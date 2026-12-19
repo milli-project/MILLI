@@ -461,7 +461,7 @@ def clipboard(key):
 
     clamp = group(start, (-0.76, 0.0, 0))
     clamp.scale = (1.213, 1.213, 1.0)
-    # One stainless mechanical pencil to the right, on the board.
+    # The metal grip rings support the pencil beside the board.
     start = now()
     cyl((0, 0.28, 0.418), 0.418, 11.97, blue, X, 0.04, 72)
     for i in range(4):
@@ -478,7 +478,7 @@ def clipboard(key):
     cyl((0.061, -2.195, 0.879), 0.127, 0.262, steel, Y)
     written("0.5     •     HB", 0, 0.073, 0.845, 0.251, paper, pi / 2, True)
 
-    group(start, (10.34, -2.1, 0), (0, 0, -0.071))
+    group(start, (10.34, -2.1, 0.027), (0, 0, -0.071))
     group(bottom, (x0, y0, 0), (0, 0, radians(deg)))
 
 
@@ -529,7 +529,17 @@ def shelf(key):
     a = now()
     sheet(0, 0, 7.706, 18.697, 12, 0.031, vellum, 0, 0.031)
     stroke(-8.217, 4.995, 8.37, 4.995, 7.745, 0.079, leather)
-    written(key + "     •     FIELD NOTES", -8.161, 4.187, 7.752, 0.406, leather, 0, True, True)
+    written(
+        key + "     •     FIELD NOTES",
+        -8.161,
+        4.187,
+        7.752,
+        0.406,
+        leather,
+        0,
+        True,
+        True,
+    )
     written(GUIDES[key][2], -8.163, 2.997, 7.75, 0.785, char, 0, True, True)
     for i, t in enumerate(GUIDES[key][4]):
         written(t, -8.036, 0.96 - i * 1.006, 7.75, 0.472, char, 0, False, True)
@@ -582,7 +592,12 @@ GUIDES = {
         "Si",
         "Silicon power sensor",
         "Ø 30.5 mm",
-        ("400 to 1100 nm", "Aperture    Ø 9.5 mm", "S120C silicon sensor", "DB9     /     PM100D"),
+        (
+            "400 to 1100 nm",
+            "Aperture    Ø 9.5 mm",
+            "S120C silicon sensor",
+            "DB9     /     PM100D",
+        ),
     ),
     "S05": (
         "Beam steering    /    Alignment",
@@ -608,7 +623,12 @@ GUIDES = {
         "M",
         "Eccentricity check",
         "Ø 25 mm",
-        ("Check mass   100 g", "Single point beam", "Foot   Ø 25 mm", "5 point sequence"),
+        (
+            "Check mass   100 g",
+            "Single point beam",
+            "Foot   Ø 25 mm",
+            "5 point sequence",
+        ),
     ),
 }
 
@@ -619,7 +639,13 @@ def logsheet(key, z):
             "Mirror alignment",
             "OPEN UC2  /  TWO MIRRORS",
             "Near and far centring",
-            ("Pitch   /   A", "Yaw   /   A", "Pitch   /   B", "Yaw   /   B", "Passive seats"),
+            (
+                "Pitch   /   A",
+                "Yaw   /   A",
+                "Pitch   /   B",
+                "Yaw   /   B",
+                "Passive seats",
+            ),
             ("M3", "M3", "M3", "M3", "6 ×"),
             "3.0 mm",
             "Check the near plane first",
@@ -711,7 +737,13 @@ def logsheet(key, z):
     ):
         y = 1.04 - i * 0.93
         stroke(
-            -6.48, y - 0.43, 6.31, y - 0.43, z, 0.021 if not i else 0.014, black if not i else fine
+            -6.48,
+            y - 0.43,
+            6.31,
+            y - 0.43,
+            z,
+            0.021 if not i else 0.014,
+            black if not i else fine,
         )
         for x, t in zip((-6.39, -4.71, -0.18, 3.81), row):
             labelat(t, x, y, 0.32 if not i else 0.406, felt if not i else char, not i)

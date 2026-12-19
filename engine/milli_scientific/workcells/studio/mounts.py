@@ -54,7 +54,10 @@ def camera_support(rig):
         for sign in (-1, 1):
             box((sign * 0.324, -D - 0.011, h / 2), (0.061, 0.028, h - 0.17), al, 0.016)
             box(
-                (sign * (W * 0.5 - 0.129), -D - 0.012, h / 2), (0.081, 0.027, h - 0.09), rail, 0.013
+                (sign * (W * 0.5 - 0.129), -D - 0.012, h / 2),
+                (0.081, 0.027, h - 0.09),
+                rail,
+                0.013,
             )
             box((sign * 0.43, -D - 0.003, h / 2), (0.023, 0.012, h - 0.10), steel, 0.004)
         if j in (0, 3):
@@ -69,7 +72,14 @@ def camera_support(rig):
                     paper,
                     0.001,
                 )
-            txt("H E A D", (0, yy - 0.047, 31.095), 0.512, paper, (pi / 2, -pi / 2, 0), True)
+            txt(
+                "H E A D",
+                (0, yy - 0.047, 31.095),
+                0.512,
+                paper,
+                (pi / 2, -pi / 2, 0),
+                True,
+            )
         for off in (2.25, 40.45):
             cyl((0, -D - 0.051, off), 0.343, 0.132, steel2, X)
             cyl((0, -D - 0.126, off), 0.168, 0.011, void, X, n=6)
@@ -99,7 +109,12 @@ def camera_support(rig):
             cyl((side * 3.948, v, 0.111), 0.077, 0.009, rubber, n=6)
         box((side * 4.502, 0, 1.847), (0.031, 2.13, 0.587), black, 0.018)
         for j in range(4):
-            box((side * 4.524, 0.28 * (j - 1.5), 1.851), (0.023, 0.082, 0.39), void, 0.016)
+            box(
+                (side * 4.524, 0.28 * (j - 1.5), 1.851),
+                (0.023, 0.082, 0.39),
+                void,
+                0.016,
+            )
         for j in range(9):
             box((side * (2.26 + j * 0.214), 0, 2.423), (0.079, 1.5, 0.02), void, 0.008)
         for v in (-1.0, 1.0):
@@ -147,10 +162,16 @@ def camera_support(rig):
         (x - 7.95, yy - 1.33, 0.179),
         (x - 10.75, yy - 6.51, 0.179),
         (x - 11.56, yy - 22.7, 0.179),
-        (x - 14, yy - 31.7, 0.18),
-        (x - 14.5, yy - 35.29, -2.4),
-        (x - 14.6, yy - 37.18, -5.65),
-        (x - 15.62, -41.1, -9.6),
+        # Clear the 42 mm slab before the first bend. The controller shelf
+        # projects a further 75 mm, so the tail cannot drop straight down.
+        (x - 13.93, -29.78, 0.182),
+        (x - 14.24, -32.68, 0.185),
+        (x - 14.65, -34.73, -0.32),
+        (x - 15.11, -36.95, -1.62),
+        (x - 15.56, -39.24, -3.09),
+        (x - 16.06, -40.84, -4.81),
+        (x - 16.52, -41.42, -6.98),
+        (x - 16.66, -41.43, -9.12),
         (x - 16.61, -41.18, -12.28),
     ]
     wire(pts, 0.148, cable)
@@ -158,7 +179,13 @@ def camera_support(rig):
         box((xx + 0.111, yy, z), (0.61, 0.79, 0.48), coal, 0.099)
         cyl((xx - 0.197, yy, z), 0.131, 0.182, al, Y, edge=0.015)
     for i in range(5):
-        ring(tip + (tip - p).normalized() * (0.1 + i * 0.096), 0.244 - i * 0.018, 0.043, coal, a)
+        ring(
+            tip + (tip - p).normalized() * (0.1 + i * 0.096),
+            0.244 - i * 0.018,
+            0.043,
+            coal,
+            a,
+        )
 
 
 rail_mat = mat("Gunmetal cap", "62676A", 0.63, 0.33, 45)
@@ -239,9 +266,11 @@ def bench_drives(rig):
                     (Xp + 0.58, Yp - 12, 0.36),
                     (Xb, -18.74, 0.356),
                     (Xb + 1.19, -27.0, 0.356),
-                    (Xb, -32.11, 0.3),
-                    (Xb, -35.2, -1.2),
-                    (Xb, -39.95, -4.266),
+                    (Xb, -32.68, 0.356),
+                    (Xb, -35.24, -0.328),
+                    (Xb, -38.11, -2.058),
+                    (Xb, -40.61, -4.487),
+                    (Xb, -41.47, -6.91),
                     (Xb, -41.2, -10.0),
                     (Xb, -41.2, -12.3),
                 ],
@@ -251,9 +280,23 @@ def bench_drives(rig):
             terminals.append((Xb, 0.74))
     cx = 0 if dual else -5.4
     for x, r in terminals + [(cx - 16.61, 0.539)]:
+        # Folded receiver bracket under the return edge and a cable gland.
+        box((x, -38.76, -9.655), (5.21, 2.426, 0.41), rail, 0.067)
+        box((x, -38.73, -10.96), (4.49, 1.46, 2.224), rail, 0.131)
+        for side in [-1, 1]:
+            bolt((x + side * 1.74, -39.48, -10.87), 0.2, X)
         box((x, -39.79, -16.48), (5.19, 4.65, 8.87), coal, 0.304)
         cyl((x, -41.18, -12.02), r, 1.48, rail_mat)
         cyl((x, -41.19, -11.55), r * 0.87, 0.55, arminset)
+        for j in range(3):
+            ring(
+                (x, -41.19, -11.36 + j * 0.165),
+                r * (0.76 - 0.083 * j),
+                0.078,
+                rubber,
+                zero,
+                32,
+            )
         box((x, -42.127, -16.27), (3.7, 0.087, 2.58), label, 0.084)
         txt("MILLI", (x, -42.189, -15.94), 0.64, black, X, True)
         txt("CAM" if r < 0.6 else "DRIVE", (x, -42.19, -16.926), 0.44, black, X, True)

@@ -64,7 +64,14 @@ def scale(rig):
     parent(txt("TARE", (0, -0.559, -0.048), 0.243, paper, zero, True), cap)
     # Thin adhesive equipment tag bonded to the front of the lower enclosure.
     box((-1.91, 26.986, 0.55), (6.22, 0.026, 0.561), coal, 0.02)
-    txt("MILLI    /    TAL220     •    26-014", (-1.91, 26.967, 0.55), 0.212, paper, X, True)
+    txt(
+        "MILLI    /    TAL220     •    26-014",
+        (-1.91, 26.967, 0.55),
+        0.212,
+        paper,
+        X,
+        True,
+    )
     # The texture lines are shallow turned bands. Markers flank, never cover, each seat.
     labelx = [(0, 0), (-2.5, 2.0), (2.5, 2.0), (2.5, -2.0), (-2.5, -2.0)]
     for j, (x, y) in enumerate(labelx):
@@ -72,7 +79,14 @@ def scale(rig):
         parent_mark = rig.byname[name]
         side = 1 if j not in (1, 2) else -1
         parent(
-            txt("C" if not j else str(j), (1.41, side * -1.54, 0.00089), 0.214, paper, zero, True),
+            txt(
+                "C" if not j else str(j),
+                (1.41, side * -1.54, 0.00089),
+                0.214,
+                paper,
+                zero,
+                True,
+            ),
             parent_mark,
         )
     # Silkscreened fiducials flush with the pan, with gaps outside the load footprint.
@@ -81,7 +95,11 @@ def scale(rig):
         for j in range(4):
             angle = (j + 0.5) * pi / 2.0
             arc = [
-                (1.41 + 1.41 * cos(angle + 0.020 * k), 1.41 * sin(angle + 0.020 * k), 0.000895)
+                (
+                    1.41 + 1.41 * cos(angle + 0.020 * k),
+                    1.41 * sin(angle + 0.020 * k),
+                    0.000895,
+                )
                 for k in range(-9, 10)
             ]
             parent(wire(arc, 0.00137, al), mark)
@@ -122,9 +140,11 @@ def scale(rig):
             (-12.8, 61, 0.17),
             (-15, 69, 0.17),
             (-12, 80, 0.17),
-            (-17.8, 91, 0.16),
-            (-20, 93, 2.0),
-            (-21.6, 94.0, 6.6),
+            (-17.38, 90.19, 0.163),
+            (-19.87, 92.08, 0.949),
+            (-21.41, 92.68, 3.298),
+            (-21.6, 92.8, 4.89),
+            (-21.6, 92.8, 6.24),
         ],
         0.148,
         cable,
@@ -132,9 +152,23 @@ def scale(rig):
     cyl((-4.9, 42.43, 1.8), 0.34, 1.45, rubber, X)
     for i in range(5):
         ring((-4.9, 42.6 + i * 0.118, 1.8), 0.34 - i * 0.013, 0.026, arminset)
-    box((-21.6, 92.06, 9.5), (4.3, 5.85, 6.8), rubber, 0.54)
-    txt("5 V", (-21.6, 89.11, 9.51), 0.59, paper)
+    # Moulded AC adapter, rear collar, lower boot and crimp. The outer
+    # housing seats against the cable raceway in the same aperture as the plug.
+    box((-21.6, 91.91, 9.5), (4.3, 5.55, 6.8), rubber, 0.45)
+    box((-21.6, 90.26, 9.5), (4.316, 0.094, 6.816), coal, 0.041)
+    cyl((-21.6, 95.12, 9.49), 1.771, 1.51, arminset, X, 0.072)
+    txt("5 V", (-21.6, 89.111, 9.73), 0.59, paper)
+    txt("DC    /    S26", (-21.6, 89.111, 9.09), 0.277, paper)
     cyl((-21.6, 92.8, 6.27), 0.44, 1.8, coal)
+    for i in range(5):
+        ring(
+            (-21.6, 92.8, 5.84 - 0.183 * i),
+            0.41 - 0.051 * i,
+            0.061,
+            arminset,
+            (0, 0, 0),
+            32,
+        )
 
 
 def indicator(rig):
@@ -157,7 +191,14 @@ def indicator(rig):
         o.parent = block
         o.matrix_parent_inverse = block.matrix_world.inverted()
     box((-6.45, 28.873, 0.836), (10.33, 0.052, 0.82), black, 0.06)
-    txt("GAUGE  STAND     •     S11   /   03", (-6.45, 28.839, 0.851), 0.344, paper, X, True)
+    txt(
+        "GAUGE  STAND     •     S11   /   03",
+        (-6.45, 28.839, 0.851),
+        0.344,
+        paper,
+        X,
+        True,
+    )
     for x in (-11.18, -1.66):
         bolt((x, 28.852, 0.853), 0.124, X)
     box((12.45, 32.62, 0.85), (7.3, 0.055, 0.75), navy, 0.044)
@@ -207,7 +248,12 @@ def post_mount(x, y, letter, sign=1.0, lock=4.3):
     bolt((x + sign * 1.896, y, 3.69), 0.23, (0, sign * pi / 2, 0))
     txt(letter, (x, y - 0.956, 2.63), 0.286, paper, strong=True)
     for j in range(8):
-        box((x, y - 0.634, 5.38 + j * 0.18), (0.24 if j % 5 else 0.44, 0.004, 0.017), rail_mat, 0)
+        box(
+            (x, y - 0.634, 5.38 + j * 0.18),
+            (0.24 if j % 5 else 0.44, 0.004, 0.017),
+            rail_mat,
+            0,
+        )
 
 
 def optical_line(rig):
@@ -267,7 +313,10 @@ def mirror_controls(rig):
                 )
             # End-face socket surround and the pitch / yaw legend.
             parent(ring((0, 0, delta.z + 0.4651), 0.361, 0.0068, brass, zero), shank)
-            parent(txt(code, (0, -0.327, delta.z + 0.4664), 0.132, paper, zero, True), shank)
+            parent(
+                txt(code, (0, -0.327, delta.z + 0.4664), 0.132, paper, zero, True),
+                shank,
+            )
             # Fine thread witness bands behind the real helical M3 mesh.
             for j in range(3):
                 parent(ring((0, 0, -0.22 + 0.05 * j), 0.139, 0.0033, black, zero), shank)

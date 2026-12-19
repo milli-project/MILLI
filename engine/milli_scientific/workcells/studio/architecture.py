@@ -20,6 +20,7 @@ from .atelier import (
     pi,
     porc,
     rng,
+    ring,
     rubber,
     s,
     sin,
@@ -113,7 +114,13 @@ def board():
         bolt((x, 73.75, 0.134), 0.33)
     for x in (-45, 45):
         box((x, -32.51, -2.28), (12.0, 0.067, 1.66), black, 0.027)
-        txt("M6   /   25     ·     1.25 × 1.30", (x, -32.56, -2.24), 0.62, paper, strong=True)
+        txt(
+            "M6   /   25     ·     1.25 × 1.30",
+            (x, -32.56, -2.24),
+            0.62,
+            paper,
+            strong=True,
+        )
         for dx in (-5.54, 5.54):
             bolt((x + dx, -32.59, -2.28), 0.15, X)
 
@@ -205,6 +212,59 @@ def cupboards():
         area((x, 89.3, 48.86), (x, 74.0, 0), (95.0, 3.0), 8830, "FFE5B9")
 
 
+def outlet(x, z):
+    """A recessed ceramic cup and tangent lip with two contact shutters."""
+    N = 64
+    pts, faces = [], []
+    # Walking from the rear square rim to the recess floor.
+    for k, (size, y, square) in enumerate(
+        [
+            (3.62, 95.98, True),
+            (3.62, 94.75, True),
+            (3.6, 94.64, True),
+            (3.53, 94.58, True),
+            (2.35, 94.58, False),
+            (2.3, 94.57, False),
+            (2.23, 94.50, False),
+            (2.18, 94.48, False),
+            (2.1, 94.48, False),
+            (2.04, 94.51, False),
+            (2.01, 94.59, False),
+            (1.99, 95.68, False),
+            (1.97, 95.76, False),
+            (1.89, 95.8, False),
+        ]
+    ):
+        for i in range(N):
+            a = 2 * pi * i / N
+            t = size / max(abs(cos(a)), abs(sin(a))) if square else size
+            pts.append((x + t * cos(a), y, z + t * sin(a)))
+            if k:
+                j = (k - 1) * N + i
+                h = (k - 1) * N + (i + 1) % N
+                faces.append((j, h, h + N, j + N))
+    faces.append(tuple(range(len(pts) - N, len(pts))))
+    arraymesh("Outlet / recessed shell", pts, faces, [0] * len(faces), [porc])
+    ring((x, 94.577, z), 2.36, 0.023, shadow, X, 64)
+    for j in [-1, 1]:
+        px = x + j * 0.95
+        cyl((px, 95.786, z), 0.307, 0.041, shadow, X, 0.015, 28)
+        cyl((px, 95.763, z), 0.238, 0.016, void, X, 0.006, 28)
+        ring((px, 95.767, z), 0.284, 0.032, rail, X, 32)
+        # Upper and lower ground springs turn back inside the cup.
+        box((x, 95.13, z + j * 1.91), (0.753, 1.147, 0.121), al, 0.056)
+        box((x, 94.61, z + j * 2.032), (0.689, 0.14, 0.296), steel2, 0.061)
+        box(
+            (x, 95.34, z + j * 1.796),
+            (0.485, 0.64, 0.127),
+            steel2,
+            0.052,
+            (j * 0.23, 0, 0),
+        )
+        bolt((x + 2.992 * j, 94.559, z + 2.979 * j), 0.147, X)
+    bolt((x, 95.756, z), 0.214, X)
+
+
 def service():
     box((0.0, 97.8, 9.46), (255.0, 3.6, 8.7), pine, 0.13)
     for z in (5.24, 13.65):
@@ -212,13 +272,7 @@ def service():
     for offset in (-67.0, -29.0, 27.0, 65.0):
         for i in range(3):
             x = offset + i * 7.4
-            box((x, 95.59, 9.49), (7.28, 0.89, 7.29), porc, 0.3)
-            cyl((x, 95.115, 9.49), 2.54, 0.199, steel2, X)
-            cyl((x, 94.976, 9.49), 2.384, 0.144, porc, X)
-            for j in (-1, 1):
-                cyl((x + j * 0.945, 94.863, 9.49), 0.287, 0.119, void, X)
-                box((x, 94.84, 9.49 + j * 2.19), (0.83, 0.18, 0.33), al, 0.058)
-                bolt((x + 2.65 * j, 95.098, 9.49 + 2.637 * j), 0.164, X)
+            outlet(x, 9.49)
         box((offset + 7.4, 95.944, 15.23), (11.2, 0.15, 1.81), label, 0.042)
         txt(
             "LINE    " + str(int(offset + 91)) + "   /   230 V",
@@ -280,7 +334,13 @@ def windows(key):
     box((91.0, -10.0, 4.74), (11.0, 211.0, 0.6), rail, 0.125)
     blades = {"S05": 23, "S01": 29, "S11": 24, "S26": 32}[key]
     for i in range(blades):
-        box((88.0, -10.0, 148.0 - 3.5 * i), (5.29, 201.0, 0.106), porc, 0.045, (0, -0.51, 0))
+        box(
+            (88.0, -10.0, 148.0 - 3.5 * i),
+            (5.29, 201.0, 0.106),
+            porc,
+            0.045,
+            (0, -0.51, 0),
+        )
     for y in (-105.0, -52.0, -4.0, 48.0, 89.0):
         for x in (86.0, 90.0):
             cyl((x, y, 148.0 - 1.75 * blades), 0.078, 3.5 * blades, paper)
