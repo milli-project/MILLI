@@ -1,12 +1,20 @@
 """Inspect design status separately from the playable 63-task scorecard."""
 
+import sys
 import argparse
 import json
 from milli_eval import domains
 
 
 def main():
-    p = argparse.ArgumentParser(description=__doc__)
+    if len(sys.argv) > 1 and sys.argv[1] in ("cells", "run", "inspect", "certify"):
+        from .workcells.cli import main as workcells
+
+        return workcells()
+    p = argparse.ArgumentParser(
+        description=__doc__,
+        epilog="Engineering: cells | run S01 --out DIR | inspect DIR | certify DIR --out AUDIT",
+    )
     p.add_argument("operation", choices=["list", "show", "check", "plan"])
     p.add_argument("key", nargs="?", help="S01 through S30, or scientific/<slug>")
     args = p.parse_args()

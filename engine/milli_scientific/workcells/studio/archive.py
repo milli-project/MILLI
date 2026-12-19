@@ -1,0 +1,281 @@
+"""Open packed benchmark scenes from a fresh Blender process. No construction imports."""
+
+from pathlib import Path
+from hashlib import sha256
+import argparse
+import json
+from .runtime import os
+import bpy as b
+import numpy as np
+from .lcd import segments
+from .spot import spot_state
+
+BASIS = np.array([[0.0, -1.0, 0.0], [1.0, 0.0, 0.0], [0.0, 0.0, 1.0]])
+
+
+def same(condition, explanation):
+    if not condition:
+        raise ValueError(explanation)
+
+
+def read(root, folder):
+    info = json.loads((root / "frames.json").read_text())
+    package = json.loads((folder / "package.json").read_text())
+    key = info["key"]
+    archive = folder / (key + ".blend")
+    same(sha256(archive.read_bytes()).hexdigest() == package["sha256"], "changed archive")
+    b.ops.wm.open_mainfile(filepath=str(archive.resolve()), load_ui=False, use_scripts=False)
+    scene = b.context.scene
+    same(scene["study"] == key and scene.frame_start == 1, "incorrect scene")
+    same(scene.frame_end == info["events"]["final"] + 1 and scene.render.fps == 50, "timeline")
+    for field in ("state", "physics", "action"):
+        same(info[field] == scene["sha256_" + field] == package[field], field)
+    for f in b.data.fonts:
+        if f.filepath and f.filepath != "<builtin>" and f.name != "Bfont":
+            same(f.packed_file is not None, "external font " + f.filepath)
+    for f in b.data.images:
+        if f.source == "FILE":
+            same(f.packed_file is not None, "external image " + f.filepath)
+    return scene, info, package
+
+
+def validate(root, folder, stride=1):
+    s, info, package = read(root, folder)
+    with np.load(root / "poses.npz") as f:
+        poses = f["world"]
+        ids = f["geom"]
+        ticks = f["tick"]
+    geo = json.loads((root / "geometry.json").read_text())
+    same(np.array_equal(ticks, np.arange(s.frame_end)), "pose order")
+    objects = {int(o["milli_geom"]): o for o in s.objects if "milli_geom" in o}
+    cameras = {o["name"]: o for o in s.objects if o.type == "CAMERA" and o.get("type") == "rgb"}
+    spots = [o for o in s.objects if "aperture_spot" in o]
+    lcd = {
+        geo[str(i)]["name"]: o for i, o in objects.items() if geo[str(i)]["name"].startswith("LCD/")
+    }
+    if info["key"] == "S26":
+        same(len(lcd) == 36, "LCD inventory")
+    if info["key"] == "S05":
+        same(len(spots) == 2, "missing spot")
+    indices = [int(np.flatnonzero(ids == i)[0]) for i in objects]
+    same(len(indices) == len(objects) and len(indices) > 90, "archive composition")
+    peak_pos = peak_q = peak_lens = peak_spot = 0.0
+    samples = sorted(set(range(0, len(ticks), stride)) | set(info["events"].values()))
+    for tick in samples:
+        s.frame_set(1 + tick)
+        obs = info["observations"][str(tick)]
+        data = obs["data"]
+        xyz = poses[tick, indices, :3] @ BASIS.T
+        angles = BASIS @ poses[tick, indices, 3:].reshape(-1, 3, 3)
+        # Blender elides the world-matrix evaluation of disabled objects. For an
+        # unlit, unparented LCD segment its local matrix is the world matrix.
+        # Display visibility is compared separately to the measured load below.
+        matrices = np.array(
+            [
+                np.asarray(
+                    obj.matrix_basis
+                    if obj.hide_viewport and obj.parent is None
+                    else obj.matrix_world
+                )
+                for obj in objects.values()
+            ]
+        )
+        delta = np.linalg.norm(matrices[:, :3, 3] * 10.0 - xyz, axis=1)
+        rotation = np.max(np.abs(matrices[:, :3, :3] - angles), axis=(1, 2))
+        peak_pos = max(peak_pos, float(delta.max()))
+        peak_q = max(peak_q, float(rotation.max()))
+        if delta.max() > 0.003 or rotation.max() > 3.0e-5:
+            i = delta.argmax() if delta.max() > 0.003 else rotation.argmax()
+            raise ValueError(
+                (tick, list(objects.values())[i].name, "registered mismatch", delta[i], rotation[i])
+            )
+        for k in obs["cameras"]:
+            cam = cameras[k["name"]]
+            M = np.asarray(cam.matrix_world)
+            peak_lens = max(
+                peak_lens, float(np.linalg.norm(M[:3, 3] * 10.0 - 1000.0 * BASIS @ k["xyz"]))
+            )
+            same(
+                np.max(abs(M[:3, :3] - BASIS @ k["R"])) < 0.00003,
+                ("camera rotation", tick, k["name"], M[:3, :3], BASIS @ k["R"]),
+            )
+            same(abs(cam.data.lens * 640 / 36 - k["K"][0]) < 0.001, "camera lens")
+        if lcd:
+            letters = segments(data["weigh"])
+            same(all(o.hide_viewport == o.hide_render for o in lcd.values()), "ambiguous display")
+            same(
+                {name for name, o in lcd.items() if not o.hide_render} == letters,
+                f"LCD differs at {tick}",
+            )
+        if spots:
+            p, hidden = spot_state(data)
+            for o in spots:
+                peak_spot = max(peak_spot, float(np.linalg.norm((np.asarray(o.location) - p) * 10)))
+                same(bool(o.hide_render) == bool(hidden), f"beam at {tick}")
+    same(peak_lens < 0.003 and peak_spot < 0.003, "sensor or beam")
+    result = dict(
+        valid=True,
+        key=info["key"],
+        state=info["state"],
+        sha256=package["sha256"],
+        frames=len(samples),
+        registered_shapes=len(indices),
+        cameras=list(cameras),
+        max_center_error_mm=peak_pos,
+        max_rotation_element_error=peak_q,
+        max_camera_error_mm=peak_lens,
+        max_spot_error_mm=peak_spot,
+        verified_display_ticks=len(samples) if lcd or spots else 0,
+    )
+    print("archive verification", result, flush=True)
+    (folder / f"checked-{stride}.json").write_text(json.dumps(result, indent=2) + "\n")
+    return result
+
+
+def survey_camera(scene, name, design):
+    """Optional still/film camera on the verified archive. No changes to its objects."""
+    from mathutils import Vector
+
+    item = b.data.objects.get("Survey / " + name)
+    if item is not None:
+        return item
+    source = b.data.objects["View / hero"]
+    event, p, t, lens, n = design
+    item = source.copy()
+    item.data = source.data.copy()
+    item.name = "Survey / " + name
+    item.location = p
+    item.rotation_euler = (Vector(t) - item.location).to_track_quat("-Z", "Y").to_euler()
+    item.data.lens = lens
+    item.data.dof.aperture_fstop = n
+    item.data.dof.focus_distance = (Vector(t) - item.location).length
+    item["event"] = event
+    scene.collection.objects.link(item)
+    return item
+
+
+def render(root, folder, dest, views, width, samples, adaptive, skip):
+    s, ep, package = read(root, folder)
+    from .device import configure
+
+    backend = configure(b, s)
+    dest.mkdir(parents=True, exist_ok=True)
+    s.render.threads_mode = "FIXED"
+    s.render.threads = int(os.environ.get("THREADS", "5"))
+    s.render.use_persistent_data = True
+    denoiser = os.getenv("MILLI_CYCLES_DENOISER", "")
+    if denoiser:
+        s.cycles.denoiser = denoiser
+    s.cycles.samples = samples
+    s.cycles.use_adaptive_sampling = adaptive
+    s.cycles.adaptive_threshold = 0.025
+    s.cycles.seed = 519
+    s.render.image_settings.file_format = "PNG"
+    s.render.image_settings.color_mode = "RGB"
+    s.render.image_settings.color_depth = "8"
+    s.render.resolution_percentage = 100
+    s.render.resolution_x = width
+    s.render.resolution_y = round(width * 9.0 / 16.0)
+    survey = json.loads(Path(__file__).with_name("survey.json").read_text()).get(ep["key"], {})
+    for view in views:
+        name, _, event = view.partition("=")
+        if name.startswith("rgb-"):
+            name = name[4:]
+            s.camera = b.data.objects["RGB / " + name]
+            s.render.resolution_x = 640
+            s.render.resolution_y = 480
+        else:
+            s.camera = (
+                survey_camera(s, name, survey[name])
+                if name in survey
+                else b.data.objects["View / " + name]
+            )
+            s.render.resolution_x = width
+            s.render.resolution_y = round(width * 9.0 / 16.0)
+        if not event:
+            event = s.camera["event"]
+            if event not in ep["events"]:
+                event = "final"
+        tick = int(event) if event.isdigit() else ep["events"][event]
+        if not 0 <= tick < s.frame_end:
+            raise ValueError(view)
+        s.frame_set(tick + 1)
+        file = (dest / (view + ".png")).resolve()
+        meta = file.with_suffix(".json")
+        if skip and file.is_file() and meta.is_file():
+            r = json.loads(meta.read_text())
+            if (
+                r.get("denoiser", "") == denoiser
+                and r.get("survey") == survey.get(name)
+                and (
+                    r["state"],
+                    r["archive"],
+                    r["tick"],
+                    r["width"],
+                    r["samples"],
+                    r["adaptive"],
+                    r["file_sha256"],
+                )
+                == (
+                    ep["state"],
+                    package["sha256"],
+                    tick,
+                    s.render.resolution_x,
+                    samples,
+                    adaptive,
+                    sha256(file.read_bytes()).hexdigest(),
+                )
+            ):
+                continue
+        s.render.filepath = str(file)
+        b.ops.render.render(write_still=True)
+        proof = dict(
+            key=ep["key"],
+            denoiser=denoiser,
+            survey=survey.get(name),
+            view=view,
+            event=event,
+            tick=tick,
+            time=tick / 50.0,
+            state=ep["state"],
+            action=ep["action"],
+            physics=ep["physics"],
+            archive=package["sha256"],
+            samples=samples,
+            width=s.render.resolution_x,
+            height=s.render.resolution_y,
+            adaptive=adaptive,
+            camera=s.camera.name,
+            render="Cycles " + b.app.version_string,
+            backend=backend,
+            measurements=ep["observations"][str(tick)]["data"],
+            file_sha256=sha256(file.read_bytes()).hexdigest(),
+        )
+        meta.write_text(json.dumps(proof, indent=2) + "\n")
+        print("saved", view, tick, flush=True)
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("root", type=Path)
+    p.add_argument("folder", type=Path)
+    p.add_argument("--check", type=int, help="verify each Nth frame, including every event")
+    p.add_argument("--render", type=Path)
+    p.add_argument("--views", nargs="+")
+    p.add_argument("--width", type=int, default=2400)
+    p.add_argument("--samples", type=int, default=48)
+    p.add_argument("--fixed", action="store_true")
+    p.add_argument("--skip", action="store_true")
+    a = p.parse_args()
+    if a.check:
+        validate(a.root, a.folder, a.check)
+    if a.render:
+        render(
+            a.root, a.folder, a.render, a.views or ["hero"], a.width, a.samples, not a.fixed, a.skip
+        )
+    if not a.check and not a.render:
+        p.error("use --check or --render")
+
+
+if __name__ == "__main__":
+    main()

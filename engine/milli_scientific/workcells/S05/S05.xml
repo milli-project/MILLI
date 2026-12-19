@@ -1,0 +1,143 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="S05_single_openUC2_diagonal">
+  <compiler angle="radian" meshdir="meshes" autolimits="true" inertiafromgeom="auto" />
+  <option timestep=".0005" gravity="0 0 -9.81" integrator="implicitfast" cone="elliptic" solver="Newton" iterations="60" tolerance="1e-10" />
+  <visual>
+    <global offwidth="1400" offheight="850" />
+    <map znear=".007" zfar="30" />
+    <headlight ambient=".33 .35 .38" diffuse=".51 .54 .55" specular=".35 .4 .38" />
+  </visual>
+  <statistic center="0 0 .018" extent=".106" />
+  <default>
+    <geom contype="0" conaffinity="0" group="1" />
+    <site rgba="0 0 0 0" size="0.00028" />
+  </default>
+  <asset>
+    <mesh name="foot" file="foot.stl" scale=".001 .001 .001" inertia="exact" />
+    <mesh name="stand" file="stand.stl" scale=".001 .001 .001" inertia="exact" />
+    <mesh name="plate" file="plate.stl" scale=".001 .001 .001" inertia="exact" />
+    <mesh name="adapter" file="adapter.stl" scale=".001 .001 .001" inertia="exact" />
+    <mesh name="lead" file="lead.stl" scale=".001 .001 .001" inertia="exact" />
+    <mesh name="hex" file="hex.stl" scale=".001 .001 .001" inertia="exact" />
+    <material name="graphite" rgba="0.104 0.151 0.188 1" specular="0.27" shininess="0.38" />
+    <material name="teal" rgba="0.063 0.358 0.335 1" specular="0.27" shininess="0.38" />
+    <material name="amber" rgba="0.99 0.62 0.185 1" specular="0.27" shininess="0.38" />
+    <material name="steel" rgba="0.592 0.629 0.667 1" specular="0.48" shininess="0.38" />
+    <material name="glass" rgba="0.44 0.618 0.684 1" specular="0.27" shininess="0.38" />
+    <material name="mirror" rgba="0.476 0.55 0.596 1" specular="0.48" shininess="0.75" />
+    <material name="boot" rgba="0.055 0.063 0.065 1" specular="0.27" shininess="0.38" />
+    <material name="green" rgba="0.061 0.17 0.158 1" specular="0.27" shininess="0.38" />
+  </asset>
+  <worldbody>
+    <light pos=".042 -.064 .135" dir="-.31 .45 -.82" diffuse=".62 .67 .71" specular=".68 .75 .82" castshadow="true" />
+    <light pos="-.057 .064 .096" dir=".3 -.53 -.8" diffuse=".56 .47 .36" specular=".47 .41 .32" castshadow="false" />
+    <geom name="bench_visual" type="plane" size="1.0 1.0 .01" material="green" pos="0 0 -.00018" />
+    <camera name="front" pos="0.096 -0.048 0.064" xyaxes="0.4472135955 0.894427191 -0 -0.35363075019 0.176815375095 0.918521429064" fovy="37" />
+    <camera name="back" pos="-0.104 0.045 0.071" xyaxes="-0.397112073096 -0.917770124487 0 0.390026277241 -0.16876136996 0.905206663183" fovy="37" />
+    <camera name="side" pos="0.062 0.109 0.062" xyaxes="-0.869222922884 0.494420378154 0 -0.164359270775 -0.288954201846 0.943128569892" fovy="37" />
+    <camera name="contact" pos="0.0381158839331 0.0481511433717 0.0293" xyaxes="-0.707106781187 0.707106781187 0 0 0 1" fovy="9.25" />
+    <body name="uc2_base" euler="0 0 0.7853981633974483">
+      <geom name="foot" type="mesh" mesh="foot" material="teal" pos="0 0 0" />
+      <geom name="stand" type="mesh" mesh="stand" material="graphite" pos="0 0 0" />
+      <geom name="fixed_head_0" type="cylinder" pos="-0.013 0.0124012 0.0015" size="0.002742 0.0015" material="steel" />
+      <geom name="fixed_shank_0" type="cylinder" pos="-0.013 0.0124012 0.007" size="0.001378 0.004" material="steel" />
+      <geom name="fixed_head_1" type="cylinder" pos="0.013 0.0124012 0.0015" size="0.002742 0.0015" material="steel" />
+      <geom name="fixed_shank_1" type="cylinder" pos="0.013 0.0124012 0.007" size="0.001378 0.004" material="steel" />
+      <body name="mirror_carriage" pos="0.003 0.00575 0.0205">
+        <inertial pos="0 -0.00296 0" mass="0.0102" diaginertia="8.8e-7 1.96e-6 1.22e-6" />
+        <joint name="float" type="slide" axis="0 1 0" range="-.002 .0016" damping="0.14" />
+        <joint name="tilt_x" type="hinge" axis="1 0 0" range="-.07 .07" damping="2.5e-05" />
+        <joint name="tilt_z" type="hinge" axis="0 0 1" range="-.07 .07" damping="2.5e-05" />
+        <geom name="plate" type="mesh" mesh="plate" material="graphite" pos="0 0 0" />
+        <geom name="tape" type="box" pos="0 -0.004125 0" size="0.014 0.000125 0.014" material="boot" />
+        <geom name="substrate" type="box" pos="0 -0.004998 0" size="0.015 0.000748 0.015" material="glass" />
+        <geom name="reflector" type="box" pos="0 -0.005748 0" size="0.014985 2e-06 0.014985" material="mirror" />
+        <site name="mirror_front" pos="0 -0.00575 0" zaxis="0 -1 0" />
+        <geom name="ball_datum" type="sphere" pos="0.015 -0.0007 0.0085" size=".00245" material="steel" contype="2" conaffinity="1" condim="1" solref=".00105 1" solimp=".95 .995 .00002 .5 2" group="2" />
+        <site name="ball_center_datum" pos="0.015 -0.0007 0.0085" />
+        <geom name="ball_yaw" type="sphere" pos="-0.015 -0.0007 0.0085" size=".00245" material="steel" contype="2" conaffinity="1" condim="1" solref=".00105 1" solimp=".95 .995 .00002 .5 2" group="2" />
+        <site name="ball_center_yaw" pos="-0.015 -0.0007 0.0085" />
+        <geom name="ball_pitch" type="sphere" pos="0.015 -0.0007 -0.0115" size=".00245" material="steel" contype="2" conaffinity="1" condim="1" solref=".00105 1" solimp=".95 .995 .00002 .5 2" group="2" />
+        <site name="ball_center_pitch" pos="0.015 -0.0007 -0.0115" />
+      </body>
+      <body name="screw_datum" pos="0.018 0.0075 0.029">
+        <inertial pos="0 0.0133 0" mass="0.0021" diaginertia="1.15e-7 1.37e-8 1.15e-7" />
+        <joint name="turn_datum" type="hinge" axis="0 1 0" range="-8.16814 8.16814" damping="1.4e-05" armature="2e-07" />
+        <joint name="travel_datum" type="slide" axis="0 1 0" range="-.000675 .000675" damping="0.065" />
+        <geom name="tip_datum" type="cylinder" pos="0 0.0003 0" size="0.00137 0.0003" material="steel" zaxis="0 1 0" contype="1" conaffinity="2" condim="1" solref=".00105 1" solimp=".95 .995 .00002 .5 2" group="2" />
+        <geom name="shank_datum" type="cylinder" pos="0 0.0093 0" size="0.001397 0.0087" material="steel" zaxis="0 1 0" />
+        <geom name="head_datum" type="cylinder" pos="0 0.0195 0" size="0.00274 0.0015" material="steel" zaxis="0 1 0" />
+        <geom name="socket_datum" type="mesh" mesh="hex" material="boot" pos="0 0.021004 0" />
+        <geom name="thread_datum" type="mesh" mesh="lead" material="steel" pos="0 0 0" />
+        <geom name="dial_datum" type="mesh" mesh="adapter" material="teal" pos="0 0.02065 0" />
+        <geom name="grip_datum" type="cylinder" size="0.004499 0.00464" pos="0 0.02065 0" zaxis="0 1 0" group="3" contype="4" conaffinity="8" friction="0.7 0.0002 0.00002" rgba="0 0 0 0" />
+        <geom name="index_datum" type="box" pos="0 0.02531 0.00398" size="0.00022 2.35e-05 0.000412" material="amber" />
+        <site name="seat_datum" pos="0 0 0" />
+      </body>
+      <body name="screw_yaw" pos="-0.012 0.0075 0.029">
+        <inertial pos="0 0.0133 0" mass="0.0021" diaginertia="1.15e-7 1.37e-8 1.15e-7" />
+        <joint name="turn_yaw" type="hinge" axis="0 1 0" range="-8.16814 8.16814" damping="1.4e-05" armature="2e-07" />
+        <joint name="travel_yaw" type="slide" axis="0 1 0" range="-.000675 .000675" damping="0.065" />
+        <geom name="tip_yaw" type="cylinder" pos="0 0.0003 0" size="0.00137 0.0003" material="steel" zaxis="0 1 0" contype="1" conaffinity="2" condim="1" solref=".00105 1" solimp=".95 .995 .00002 .5 2" group="2" />
+        <geom name="shank_yaw" type="cylinder" pos="0 0.0093 0" size="0.001397 0.0087" material="steel" zaxis="0 1 0" />
+        <geom name="head_yaw" type="cylinder" pos="0 0.0195 0" size="0.00274 0.0015" material="steel" zaxis="0 1 0" />
+        <geom name="socket_yaw" type="mesh" mesh="hex" material="boot" pos="0 0.021004 0" />
+        <geom name="thread_yaw" type="mesh" mesh="lead" material="steel" pos="0 0 0" />
+        <geom name="dial_yaw" type="mesh" mesh="adapter" material="teal" pos="0 0.02065 0" />
+        <geom name="grip_yaw" type="cylinder" size="0.004499 0.00464" pos="0 0.02065 0" zaxis="0 1 0" group="3" contype="4" conaffinity="8" friction="0.7 0.0002 0.00002" rgba="0 0 0 0" />
+        <geom name="index_yaw" type="box" pos="0 0.02531 0.00398" size="0.00022 2.35e-05 0.000412" material="amber" />
+        <site name="seat_yaw" pos="0 0 0" />
+      </body>
+      <body name="screw_pitch" pos="0.018 0.0075 0.009">
+        <inertial pos="0 0.0133 0" mass="0.0021" diaginertia="1.15e-7 1.37e-8 1.15e-7" />
+        <joint name="turn_pitch" type="hinge" axis="0 1 0" range="-8.16814 8.16814" damping="1.4e-05" armature="2e-07" />
+        <joint name="travel_pitch" type="slide" axis="0 1 0" range="-.000675 .000675" damping="0.065" />
+        <geom name="tip_pitch" type="cylinder" pos="0 0.0003 0" size="0.00137 0.0003" material="steel" zaxis="0 1 0" contype="1" conaffinity="2" condim="1" solref=".00105 1" solimp=".95 .995 .00002 .5 2" group="2" />
+        <geom name="shank_pitch" type="cylinder" pos="0 0.0093 0" size="0.001397 0.0087" material="steel" zaxis="0 1 0" />
+        <geom name="head_pitch" type="cylinder" pos="0 0.0195 0" size="0.00274 0.0015" material="steel" zaxis="0 1 0" />
+        <geom name="socket_pitch" type="mesh" mesh="hex" material="boot" pos="0 0.021004 0" />
+        <geom name="thread_pitch" type="mesh" mesh="lead" material="steel" pos="0 0 0" />
+        <geom name="dial_pitch" type="mesh" mesh="adapter" material="teal" pos="0 0.02065 0" />
+        <geom name="grip_pitch" type="cylinder" size="0.004499 0.00464" pos="0 0.02065 0" zaxis="0 1 0" group="3" contype="4" conaffinity="8" friction="0.7 0.0002 0.00002" rgba="0 0 0 0" />
+        <geom name="index_pitch" type="box" pos="0 0.02531 0.00398" size="0.00022 2.35e-05 0.000412" material="amber" />
+        <site name="seat_pitch" pos="0 0 0" />
+      </body>
+    </body>
+  </worldbody>
+  <equality>
+    <tendon name="pitch_link_datum" tendon1="screw_law_datum" solref=".00105 1" solimp=".99 .99 .00005" />
+    <tendon name="pitch_link_yaw" tendon1="screw_law_yaw" solref=".00105 1" solimp=".99 .99 .00005" />
+    <tendon name="pitch_link_pitch" tendon1="screw_law_pitch" solref=".00105 1" solimp=".99 .99 .00005" />
+  </equality>
+  <tendon>
+    <fixed name="screw_law_datum">
+      <joint joint="travel_datum" coef="1" />
+      <joint joint="turn_datum" coef="-7.957747154594768e-05" />
+    </fixed>
+    <spatial name="preload_datum" stiffness="36" damping="0.095" springlength="0" width="7e-05" rgba="0 0 0 0">
+      <site site="seat_datum" />
+      <site site="ball_center_datum" />
+    </spatial>
+    <fixed name="screw_law_yaw">
+      <joint joint="travel_yaw" coef="1" />
+      <joint joint="turn_yaw" coef="-7.957747154594768e-05" />
+    </fixed>
+    <spatial name="preload_yaw" stiffness="36" damping="0.095" springlength="0" width="7e-05" rgba="0 0 0 0">
+      <site site="seat_yaw" />
+      <site site="ball_center_yaw" />
+    </spatial>
+    <fixed name="screw_law_pitch">
+      <joint joint="travel_pitch" coef="1" />
+      <joint joint="turn_pitch" coef="-7.957747154594768e-05" />
+    </fixed>
+    <spatial name="preload_pitch" stiffness="36" damping="0.095" springlength="0" width="7e-05" rgba="0 0 0 0">
+      <site site="seat_pitch" />
+      <site site="ball_center_pitch" />
+    </spatial>
+  </tendon>
+  <actuator>
+    <position name="drive_datum" joint="turn_datum" kp="0.00145" kv="2.2e-05" ctrlrange="-7.85 7.85" forcerange="-.002 .002" />
+    <position name="drive_yaw" joint="turn_yaw" kp="0.00145" kv="2.2e-05" ctrlrange="-7.85 7.85" forcerange="-.002 .002" />
+    <position name="drive_pitch" joint="turn_pitch" kp="0.00145" kv="2.2e-05" ctrlrange="-7.85 7.85" forcerange="-.002 .002" />
+  </actuator>
+</mujoco>
