@@ -19,6 +19,11 @@ WORK = {
 }
 
 
+from .expanded import registered
+
+WORK.update(registered())
+
+
 def setup(key, seed=0, variant=None):
     mod, kind = WORK[key]
     station = importlib.import_module("." + mod, __package__)

@@ -9,6 +9,11 @@ from milli_eval import domains
 ROBOTS = {"S01": "panda", "S05": "panda", "S11": "dual_piper", "S26": "piper"}
 
 
+from .expanded import hardware, registered
+
+ROBOTS.update({k: hardware(k) for k in registered()})
+
+
 def cells():
     for key, arm in ROBOTS.items():
         record = domains.design(key)
@@ -103,7 +108,7 @@ def main():
     sub = p.add_subparsers(dest="op", required=True)
     sub.add_parser("cells", help="list runnable engineering workcells")
     run = sub.add_parser("run", help="closed-loop reference, new folder per run")
-    run.add_argument("key", help="S01, S05, S11, S26, or scientific/<slug>")
+    run.add_argument("key", help="S01 to S30, or scientific/<slug>")
     run.add_argument("--out", required=True, type=Path)
     run.add_argument("--seed", type=int, default=0)
     run.add_argument("--variant", type=json.loads)

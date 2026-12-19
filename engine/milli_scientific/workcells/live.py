@@ -33,6 +33,9 @@ class Port:
     def profile(self):
         return self.request("profile")
 
+    def challenge(self):
+        return self.request("challenge")
+
     def step(self, command):
         return self.request("step", command)
 
@@ -71,7 +74,7 @@ def workcell(task, out, *, seed=0, variant=None, samples=0, comparison=None):
                         break
                     if op == "instruction":
                         reply = s.instruction
-                    elif op in {"step", "observe", "image", "profile"}:
+                    elif op in {"step", "observe", "image", "profile", "challenge"}:
                         reply = getattr(s, op)(*args)
                     else:
                         raise ValueError("unexpected request")
@@ -88,7 +91,7 @@ def workcell(task, out, *, seed=0, variant=None, samples=0, comparison=None):
         verdict = s.finish()
     e = verify_pack(out)
     ensure(
-        report["ticks"] == calls["step"] + 116 * calls["profile"] == round(50 * e["physics_s"]),
+        report["ticks"] == calls["step"] + 116 * calls["profile"] + 24 * calls["challenge"] == round(50 * e["physics_s"]),
         "clock",
     )
     targets = [[c["tick"], c["lens"]["name"]] for c in e["captures"]]
@@ -129,7 +132,8 @@ def workcell(task, out, *, seed=0, variant=None, samples=0, comparison=None):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("task", nargs="?", choices=("S01", "S05", "S11", "S26"))
+    from .benchtest import WORK
+    p.add_argument("task",nargs="?",choices=sorted(WORK))
     p.add_argument("out", nargs="?", type=Path)
     p.add_argument("--control-fd", type=int, help=argparse.SUPPRESS)
     p.add_argument("--seed", type=int, default=0)

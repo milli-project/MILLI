@@ -46,7 +46,7 @@ def verify_pack(path, strict=True):
     ensure(ep["geometry"]["steps"] == 40 * n, "contact count")
     with np.load(path / "episode.npz") as a:
         ensure(a["states"].shape[0] == n + 1 and a["actions"].shape[0] == n, "poses")
-        ensure(a["instrument"].shape == (n, 2 if key == "S05" else 0), "aux stream")
+        ensure(a["instrument"].shape == (n, 2 if key == "S05" else int(key in {"S03","S17","S19","S22"})), "aux stream")
         ensure(
             a["feedback"].shape[0] == n + 1 and a["ctrls"].shape[0] == n + 1, "observation history"
         )

@@ -47,7 +47,8 @@ class Session:
     @property
     def instruction(self):
         b = self._b
-        layout = {n: deepcopy(b.scene.layout[n]) for n in PUBLIC[self._key]}
+        layout = ( {n: deepcopy(b.scene.layout[n]) for n in PUBLIC[self._key]}
+                  if self._key in PUBLIC else deepcopy(b.scene.layout["public"]) )
         if self._key == "S01":
             layout["tie_direction"] = -1 if b.scene.steps == -3 else 1
         if self._key == "S26":
@@ -57,7 +58,7 @@ class Session:
             robot=b.scene.robot,
             arms=[a.side for a in b.arms],
             hz=b.hz,
-            cameras=[c["name"] for c in b.rig.poses(b.d)],
+            cameras=[c["name"] for c in b.rig.poses(b.d)]+list(getattr(b.scene,"ports",())),
             layout=layout,
         )
 
@@ -88,6 +89,8 @@ class Session:
         packet["tick"] = len(b.actions)
         if self._key == "S26":
             packet["grams"] = round(readings(b)["weigh"], 2)
+        if hasattr(b.scene, "indicate"):
+            packet["display"] = b.scene.indicate(b.m,b.d)
         return packet
 
     def step(self, command):
@@ -104,7 +107,14 @@ class Session:
         if cam not in self.instruction["cameras"]:
             raise ValueError(cam)
         b = self._b
-        image, lens = capture(b, cam, f"frame-{len(b.captures):06d}")
+        label=f"frame-{len(b.captures):06d}"
+        if cam in getattr(b.scene, "ports", ()):
+            image,lens=b.scene.expose(b.m,b.d,cam)
+            if image.shape!=(240,240) or image.dtype!=np.uint8 or lens["name"]!=cam:
+                raise ValueError("invalid microscope or metrology camera")
+            b.captures.append((len(b.actions),label,lens,image.copy()))
+        else:
+            image, lens = capture(b, cam, label)
         return image.copy(), deepcopy(lens)
 
     def profile(self):
@@ -114,6 +124,20 @@ class Session:
             raise ValueError("profilers only fitted on S05")
         b = self._b
         return tuple(pixel.copy() for pixel in screens(b, f"read-{len(b.captures):06d}"))
+
+    def challenge(self):
+        """Run the calibrated bench load cycle. Hold both arm commands. No caller-selected force."""
+        self._check()
+        b = self._b
+        if self._key not in {"S03", "S17", "S22"} or not b.actions:
+            raise ValueError("load fixture unavailable")
+        load=float(b.scene.proof_load)
+        if b.aux.shape!=(1,) or not np.isfinite(load):
+            raise RuntimeError("load fixture fault")
+        for ramp in [.25,.5,.75]+[1.]*16+[.75,.50,.25,0.,0.]:
+            b.aux[0]=load*ramp
+            b.act(b.actions[-1])
+        return self.observe()
 
     def finish(self):
         self._check()

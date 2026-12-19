@@ -205,6 +205,10 @@ class Trial(Bench):
         self.dense.append(d.qpos.copy())
 
     def act(self, action):
+        # S19 has a galvanometer coil isolated from the mechanics. Derive its sampled
+        # input from the last real contact. Recompute even when re-integrating a log.
+        if hasattr(self.scene, "transduce"):
+            self.aux = self.scene.transduce(self.m, self.d)
         if len(self.aux):
             self.d.ctrl[self.scene.aux] = self.aux
         self.auxiliary.append(self.aux.copy())

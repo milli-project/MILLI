@@ -14,7 +14,7 @@ def project(lens, xyz_mm):
     return p[..., :2] * [-fx, fy] / p[..., 2:] + [u0, v0]
 
 
-def render(m, d, cameras, shape=(640, 480)):
+def render(m, d, cameras, shape=(640, 480), *, lit=None):
     w, h = shape
     opts = mj.MjvOption()
     opts.geomgroup[3:] = False
@@ -40,6 +40,12 @@ def render(m, d, cameras, shape=(640, 480)):
                         tag = m.geom(g.objid).name
                         if tag.startswith("LCD/"):
                             g.rgba[:] = (0.034, 0.072, 0.064, 1.0 if tag in active else 0.0)
+                if lit is not None:
+                    for g in viewer.scene.geoms[: viewer.scene.ngeom]:
+                        if g.objtype == int(mj.mjtObj.mjOBJ_GEOM):
+                            key=m.geom(g.objid).name
+                            if key.startswith("segment/"):
+                                g.rgba[:]=(.024,.041,.032,float(key in lit))
                 ans[name] = viewer.render().copy()
         return ans
     finally:
@@ -52,7 +58,7 @@ def capture(trial, cam="head", label="measurement"):
     rgb = (
         trial.acquire(lens, label)
         if hasattr(trial, "acquire")
-        else render(trial.m, trial.d, [cam])[cam]
+        else render(trial.m, trial.d, [cam], lit=(trial.scene.active(trial.m,trial.d) if hasattr(trial.scene,"active") else None))[cam]
     )
     trial.captures.append((len(trial.actions), label, lens, rgb.copy()))
     return rgb, lens

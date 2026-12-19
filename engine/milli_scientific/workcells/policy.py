@@ -35,6 +35,9 @@ def drawing(goal):
             nominal=np.array(layout["nominal_mm"]),
             points=np.array(layout["points_mm"]),
         )
+    from .expanded import MODULES
+    if key in MODULES:
+        return SimpleNamespace(**layout)
     raise ValueError(key)
 
 
@@ -67,6 +70,11 @@ class PublicDrive(Servo):
         self.obs = self.session.observe()
         return pair
 
+    def challenge(self):
+        self.note("load-start")
+        self.obs=self.session.challenge()
+        self.note("unloaded")
+
     def grams(self):
         return self.obs["grams"]
 
@@ -75,7 +83,8 @@ def control(session):
     """Only reads the session's instruction, observations, RGB and photodiode images."""
     goal = session.instruction
     controller = PublicDrive(session, goal)
-    name = {"S01": "wheel", "S05": "mirrors", "S11": "indicator", "S26": "balance"}[goal["key"]]
+    from .benchtest import WORK
+    name = WORK[goal["key"]][0]
     module = import_module("." + name, __package__)
     module.drive(controller, drawing(goal))
     return dict(
