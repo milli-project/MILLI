@@ -126,15 +126,43 @@ def board():
 
 
 def worktop(key):
-    if key in ("S01", "S05"):
+    from .cards import lab, FAMILIES, CARDS
+
+    if lab(key) == 0:
         board()
     else:
-        box(ORIGIN, DECK, charcoal if key == "S26" else sage, 0.22)
+        board_material = charcoal if key == "S26" else sage
+        if key in CARDS:
+            green = grain_stone(
+                "Antistatic dissipative mat",
+                ["17423E", "224A48", "285951", "2A5E53", "3D6B5F"],
+                27,
+                0.55,
+            )
+            compact = grain_stone(
+                "Phenolic laminate", ["536764", "718481", "859893", "93A6A1", "ACBEB7"], 21, 0.426
+            )
+            slate = grain_stone(
+                "Basalt lab finish", ["161B23", "26343B", "354149", "405057", "455359"], 17, 0.31
+            )
+            board_material = (deck, compact, charcoal, green, slate, sage)[lab(key)]
+        box(ORIGIN, DECK, board_material, 0.22)
         for y in (-32.503, 97.5):
             box((0, y, -3.2), (122, 0.025, 0.13), coal, 0.005)
         box((-37, -32.52, -2), (13.2, 0.04, 2.2), brass, 0.06)
-        txt("METROLOGY   /   " + key, (-37, -32.55, -1.7), 0.62, coal, strong=True)
-        txt("SURFACE PLATE     ·     20 °C", (-37, -32.55, -2.4), 0.38, coal)
+        txt(
+            (FAMILIES[lab(key)] + "   /   " if key in CARDS else "METROLOGY   /   ") + key,
+            (-37, -32.55, -1.7),
+            0.62,
+            coal,
+            strong=True,
+        )
+        txt(
+            "CONTROLLED BAY     ·     20 °C" if key in CARDS else "SURFACE PLATE     ·     20 °C",
+            (-37, -32.55, -2.4),
+            0.38,
+            coal,
+        )
         for x in (-42.9, -31.1):
             bolt((x, -32.59, -2.12), 0.16, X)
     for x in (-49, 49):
@@ -179,11 +207,13 @@ def bench():
             cyl((x + 3.2 * j, -23.0, -31.0), 0.5, 24.0, al)
 
 
-def cupboards():
+def cupboards(open_index=None):
     # Offset the front edge beyond the occupied motion volume.
     box((-17, 95.4, 78.0), (248.0, 12.0, 53.0), shadow, 0.25)
     box((-17, 96.1, 126.0), (248.0, 14.0, 44.0), wall, 0.26)
     for j in range(6):
+        if j == open_index:
+            continue
         x = -120.0 + j * 41.22
         box((x, 88.4, 78.0), (40.91, 2.22, 52.3), pine, 0.28)
         side = 1 if j % 2 == 0 else -1
@@ -370,13 +400,25 @@ def lights(key):
 
 
 def room(key):
+    original = key
+    from .cards import lab, CARDS
+
+    if key in CARDS:
+        key = "S05" if key == "S04" else ("S01", "S11", "S26", "S11", "S26", "S11")[lab(key)]
     s.view_settings.exposure = -0.14 if key != "S05" else 0.01
     area((-1.0, 95.0, 26.0), (3, 38, 12), (45.0, 3.8), 3760, "E7F6FF")
     area((11.0, 23.0, 30.0), (1, 36, 11), (2.34, 27.0), 2200, "FFE2BF")
     area((-30.0, 21.0, 19.0), (1, 36, 14), (1.79, 16.0), 1610, "C6E1F8")
-    worktop(key)
+    worktop(original)
     bench()
-    cupboards()
+    if original in CARDS:
+        from .aloft import service_library, cupboard, tint
+
+        cupboards(cupboard(original))
+        service_library(original)
+        tint(original)
+    else:
+        cupboards()
     service()
     windows(key)
     lights(key)

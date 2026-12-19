@@ -56,18 +56,25 @@ def thermostat(x):
     group(start, (x, 95.834, 30.5))
 
 
+from .cards import CARDS, lab
+
+
 def wallchart(x, key):
     ref = now()
     # Laminated instruction sheet held with two magnetic buttons.
     box((0, 0, -0.162), (21.86, 28.68, 0.328), rail, 0.145)
     box((0, 0, 0.021), (21.18, 28.07, 0.086), ivory, 0.09)
     box((0, 11.12, 0.082), (19.04, 2.82, 0.01), felt, 0.005)
-    title = {
-        "S01": "FILTER REGISTER",
-        "S05": "ALIGNMENT ROUTE",
-        "S11": "GAUGE STATION",
-        "S26": "BALANCE CHECK",
-    }[key]
+    title = (
+        {
+            "S01": "FILTER REGISTER",
+            "S05": "ALIGNMENT ROUTE",
+            "S11": "GAUGE STATION",
+            "S26": "BALANCE CHECK",
+        }[key]
+        if key not in CARDS
+        else CARDS[key][0].upper()
+    )
     written(title, -8.83, 11.11, 0.109, 1.27, ivory, 0, True, True)
     written(key, 8.04, 11.17, 0.11, 1.242, tab, 0, True)
     written(
@@ -110,7 +117,9 @@ def wallchart(x, key):
             written(
                 (
                     key,
-                    {"S01": "56-658", "S05": "M3 · UC2", "S11": "2046A", "S26": "TAL220"}[key],
+                    {"S01": "56-658", "S05": "M3 · UC2", "S11": "2046A", "S26": "TAL220"}[key]
+                    if key not in CARDS
+                    else CARDS[key][1],
                     "07",
                     "19 Dec 2026",
                 )[j],
@@ -166,6 +175,10 @@ def sockets(key):
 def bench_tag(key):
     # Small removable lab ID, engraved strip held by two stainless bolts.
     x, y = -42.0, 11.2
+    if key in CARDS:
+        from .placement import PAPERS
+
+        x, y = (42.0 if PAPERS[key][0] < 0 else -42.0), -3.2
     if key in ("S01", "S05"):
         x, y = -38.0, 2.44
     g = now()
@@ -174,12 +187,16 @@ def bench_tag(key):
     box((-4.66, 0, 0.354), (3.0, 3.3, 0.032), bluegreen, 0.064)
     written(key, -4.66, 0.03, 0.376, 1.38, paper, 0, True)
     written("MILLI    /    SCIENTIFIC", 1.27, 0.611, 0.356, 0.83, coal, 0, True)
-    title = {
-        "S01": "FILTER  WHEEL",
-        "S05": "BEAM  ALIGNMENT",
-        "S11": "DIAL  INDICATOR",
-        "S26": "BALANCE",
-    }[key]
+    title = (
+        {
+            "S01": "FILTER  WHEEL",
+            "S05": "BEAM  ALIGNMENT",
+            "S11": "DIAL  INDICATOR",
+            "S26": "BALANCE",
+        }[key]
+        if key not in CARDS
+        else CARDS[key][0].upper()
+    )
     written(title, 1.28, -0.582, 0.357, 0.613, black, 0, True)
     for x1 in (-6.5, 6.53):
         bolt((x1, 0, 0.374), 0.185)

@@ -42,7 +42,7 @@ def strap(x, y, z):
 
 
 def camera_support(rig):
-    dual = rig.key == "S11"
+    dual = rig.ep["robot"] == "dual_piper"
     x, y, w, d, h = (0, 0.6, 3.4, 3.0, 43.1) if dual else (-5.4, 1.6, 2.4, 2.5, 43.2)
     # Narrow T-channel cap strips on all four faces of the actual rectangular post.
     for j in range(4):
@@ -193,8 +193,8 @@ rail_mat = mat("Gunmetal cap", "62676A", 0.63, 0.33, 45)
 
 def bench_drives(rig):
     # Connectors face the operator aisle. The visible base is the original casting.
-    dual = rig.key == "S11"
-    if rig.key in ("S01", "S05"):
+    dual = rig.ep["robot"] == "dual_piper"
+    if rig.ep["robot"] == "panda":
         for x, y in ((0.7, -12.3), (16.7, -12.3), (4.5, -25.0), (12.9, -25.0)):
             cyl((x, y, 0.779), 0.761, 0.089, al)
             cyl((x, y, 1.167), 0.627, 0.754, steel2, edge=0.056)

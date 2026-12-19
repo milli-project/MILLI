@@ -134,6 +134,10 @@ def motion(rig):
 
 
 def displays(rig):
+    if rig.key not in ("S01", "S05", "S11", "S26"):
+        from .edition import bake
+
+        return bake(rig, channel)
     data = [rig.ep["observations"][str(t)]["data"] for t in rig.ticks]
     if rig.key == "S26":
         active = [segments(item["weigh"]) for item in data]

@@ -84,7 +84,7 @@ def sheet(x, y, z, w, h, d, m, rot=0, warp=0):
     return arraymesh("Curled page", v, f, [0] * len(f), [m])
 
 
-def book(x, y, z, W, H, D, angle, m, caption, code):
+def book(x, y, z, W, H, D, angle, m, caption, code, key=None):
     a = now()
     for t in (z + 0.071, z + D - 0.071):
         box((0, 0, t), (W, H, 0.142), m, 0.06)
@@ -188,7 +188,11 @@ def book(x, y, z, W, H, D, angle, m, caption, code):
                 0.115 + 0.042 * j,
             )
         written(
-            "DARK ZERO    /    19 DEC",
+            (
+                "DARK ZERO    /    19 DEC"
+                if not key or key not in CARDS
+                else "BENCH " + key + "   /   CAL"
+            ),
             4.035,
             H * 0.5 + 1.297,
             z + 0.949,
@@ -499,7 +503,9 @@ def shelf(key):
         2.633,
         -0.037,
         felt,
-        "OPTICAL   MEASUREMENTS" if key in ("S01", "S05") else "MEASUREMENT   RECORDS",
+        (FAMILIES[lab(key)] + "     •     TECHNIQUES")
+        if key in CARDS
+        else ("OPTICAL   MEASUREMENTS" if key in ("S01", "S05") else "MEASUREMENT   RECORDS"),
         "04",
     )
     book(
@@ -513,6 +519,7 @@ def shelf(key):
         leather,
         "Calibration   records",
         "2026",
+        key=key,
     )
     book(
         19.51,
@@ -544,11 +551,15 @@ def shelf(key):
     for i, t in enumerate(GUIDES[key][4]):
         written(t, -8.036, 0.96 - i * 1.006, 7.75, 0.472, char, 0, False, True)
         stroke(-8.14, 0.516 - i * 1.006, -0.163, 0.516 - i * 1.006, 7.75, 0.018, fine)
-    for rr in (0.744, 1.73, 2.097):
-        ring((4.405, -0.479, 7.757), rr, 0.036, char, zero)
-    for j in [-1, 1]:
-        stroke(4.409 + j * 2.204, -3.565, 4.409 + j * 2.204, 1.931, 7.753, 0.021, char)
-    stroke(2.199, -3.156, 6.61, -3.156, 7.758, 0.029, char)
+    if key in CARDS:
+        icon(key, 7.756, 4.29, -0.24, 1.473)
+        stroke(1.298, -3.156, 7.311, -3.156, 7.758, 0.029, char)
+    else:
+        for rr in (0.744, 1.73, 2.097):
+            ring((4.405, -0.479, 7.757), rr, 0.036, char, zero)
+        for j in [-1, 1]:
+            stroke(4.409 + j * 2.204, -3.565, 4.409 + j * 2.204, 1.931, 7.753, 0.021, char)
+        stroke(2.199, -3.156, 6.61, -3.156, 7.758, 0.029, char)
     written(GUIDES[key][3], 4.406, -3.928, 7.761, 0.371, char)
     # A ring-bound bench guide lying open to a photocopied sensor note.
     for j in range(19):
@@ -633,49 +644,65 @@ GUIDES = {
 }
 
 
+from .cards import CARDS, FAMILIES, lab, shelf_labels, sheet_for, icon
+
+GUIDES.update({k: shelf_labels(k) for k in CARDS})
+
+
 def logsheet(key, z):
-    spec = {
-        "S05": (
-            "Mirror alignment",
-            "OPEN UC2  /  TWO MIRRORS",
-            "Near and far centring",
-            (
-                "Pitch   /   A",
-                "Yaw   /   A",
-                "Pitch   /   B",
-                "Yaw   /   B",
-                "Passive seats",
+    spec = (
+        {
+            "S05": (
+                "Mirror alignment",
+                "OPEN UC2  /  TWO MIRRORS",
+                "Near and far centring",
+                (
+                    "Pitch   /   A",
+                    "Yaw   /   A",
+                    "Pitch   /   B",
+                    "Yaw   /   B",
+                    "Passive seats",
+                ),
+                ("M3", "M3", "M3", "M3", "6 ×"),
+                "3.0 mm",
+                "Check the near plane first",
             ),
-            ("M3", "M3", "M3", "M3", "6 ×"),
-            "3.0 mm",
-            "Check the near plane first",
-        ),
-        "S11": (
-            "Zero repeatability",
-            "2046A  /  COMPARATOR",
-            "Reference displacement",
-            ("Standard", "Resolution", "Preload", "Zero", "Repeat"),
-            ("10 mm", "0.01 mm", "0.85 mm", "±1.8°", "0.01 mm"),
-            "10 mm",
-            "Read the revolution counter",
-        ),
-        "S26": (
-            "Eccentric load",
-            "TAL220  /  MASS",
-            "Load positions",
-            ("Centre", "Right front", "Right rear", "Left rear", "Left front"),
-            ("0, 0", "+25, −20", "+25, +20", "−25, +20", "−25, −20"),
-            "100 g",
-            "Return to zero between tests",
-        ),
-    }[key]
+            "S11": (
+                "Zero repeatability",
+                "2046A  /  COMPARATOR",
+                "Reference displacement",
+                ("Standard", "Resolution", "Preload", "Zero", "Repeat"),
+                ("10 mm", "0.01 mm", "0.85 mm", "±1.8°", "0.01 mm"),
+                "10 mm",
+                "Read the revolution counter",
+            ),
+            "S26": (
+                "Eccentric load",
+                "TAL220  /  MASS",
+                "Load positions",
+                ("Centre", "Right front", "Right rear", "Left rear", "Left front"),
+                ("0, 0", "+25, −20", "+25, +20", "−25, +20", "−25, −20"),
+                "100 g",
+                "Return to zero between tests",
+            ),
+        }[key]
+        if key not in CARDS
+        else sheet_for(key)
+    )
     title, model, topic, items, refs, standard, note = spec
 
     def labelat(t, x, y, size=0.33, m=char, strong=False, hand=False):
         written(t, x, y, z + 0.002, size, m, 0, strong, True, hand)
 
     labelat("MILLI   /   SCIENTIFIC       •       " + key, -6.49, 8.92, 0.313, felt, True)
-    labelat("METROLOGY     07", 3.58, 8.92, 0.288, felt, True)
+    labelat(
+        (FAMILIES[lab(key)] if key in CARDS else "METROLOGY") + "     07",
+        3.58,
+        8.92,
+        0.288,
+        felt,
+        True,
+    )
     stroke(-6.51, 8.52, 6.32, 8.52, z, 0.042, felt)
     labelat(title, -6.56, 7.59, 1.03, char, True)
     labelat("Bench record    /    19 Dec 2026", -6.5, 6.68, 0.428)
@@ -691,7 +718,9 @@ def logsheet(key, z):
         labelat(k, -6.46, y, 0.291, felt, True)
         labelat(v, -3.97, y, 0.345)
         stroke(-6.5, y - 0.37, 0.72, y - 0.37, z, 0.013, fine)
-    if key == "S26":
+    if key in CARDS:
+        icon(key, z)
+    elif key == "S26":
         for i, (u, v) in enumerate([(0, 0), (1, -1), (1, 1), (-1, 1), (-1, -1)]):
             x, y = 3.63 + 1.17 * u, 4.34 + 0.965 * v
             ring((x, y, z + 0.002), 0.49, 0.026, felt, zero, 38)

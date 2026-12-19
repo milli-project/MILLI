@@ -57,6 +57,26 @@ def validate(root, folder, stride=1):
         same(len(lcd) == 36, "LCD inventory")
     if info["key"] == "S05":
         same(len(spots) == 2, "missing spot")
+    panel = {
+        geo[str(i)]["name"]: o
+        for i, o in objects.items()
+        if geo[str(i)]["name"].startswith("segment/")
+    }
+    if info["key"] in ("S04", "S16", "S25"):
+        same(len(panel) == {"S04": 49, "S16": 28, "S25": 21}[info["key"]], "segment count")
+    ports = {}
+    for mat in b.data.materials:
+        nt = mat.node_tree
+        if not nt or "milli_port" not in nt:
+            continue
+        n = nt["milli_port"]
+        source = json.loads((root / "ports" / (n + ".json")).read_text())
+        same(info["state"] == source["state"], "optic simulation state")
+        nx, ny = source["atlas"]
+        images = [q.image for q in nt.nodes if q.type == "TEX_IMAGE"]
+        same(len(images) == 1 and images[0].packed_file is not None, n + " unpacked")
+        same(sha256(images[0].packed_file.data).hexdigest() == source["image"], "instrument file")
+        ports[n] = (nt.nodes["Measurement phase"].inputs[1], source)
     indices = [int(np.flatnonzero(ids == i)[0]) for i in objects]
     same(len(indices) == len(objects) and len(indices) > 90, "archive composition")
     peak_pos = peak_q = peak_lens = peak_spot = 0.0
@@ -73,8 +93,12 @@ def validate(root, folder, stride=1):
         matrices = np.array(
             [
                 np.asarray(
-                    obj.matrix_basis
-                    if obj.hide_viewport and obj.parent is None
+                    (
+                        obj.matrix_basis
+                        if obj.parent is None
+                        else obj.parent.matrix_world @ obj.matrix_parent_inverse @ obj.matrix_basis
+                    )
+                    if obj.hide_viewport
                     else obj.matrix_world
                 )
                 for obj in objects.values()
@@ -100,6 +124,36 @@ def validate(root, folder, stride=1):
                 ("camera rotation", tick, k["name"], M[:3, :3], BASIS @ k["R"]),
             )
             same(abs(cam.data.lens * 640 / 36 - k["K"][0]) < 0.001, "camera lens")
+        for port, (skt, src) in ports.items():
+            i = src["frame"][tick]
+            nx, ny = src["atlas"]
+            seek = np.array(((i % nx) / nx, 1 - (i // nx + 1) / ny, 0.0))
+            same(np.max(abs(np.asarray(skt.default_value) - seek)) < 2e-6, ("stream", port, tick))
+        if panel:
+            if info["key"] == "S04":
+                value = "%07d" % round(1.0e6 * data["power"])
+            elif info["key"] == "S16":
+                value = "0004" if data["correct0"] > 0.06 and data["correct1"] > 0.06 else "    "
+            else:
+                value = "%03d" % min(999, round(100 * round(max(0.0, data["signal"]), 2)))
+            bars = (
+                "abcdef",
+                "bc",
+                "abdeg",
+                "abcdg",
+                "bcfg",
+                "acdfg",
+                "acdefg",
+                "abc",
+                "abcdefg",
+                "abcdfg",
+            )
+            want = {str(i) + q for i, c in enumerate(value) if c != " " for q in bars[int(c)]}
+            same(all(o.hide_viewport == o.hide_render for o in panel.values()), "visibility")
+            same(
+                want == {n.split("/")[-1] for n, o in panel.items() if not o.hide_render},
+                ("segment mismatch", tick),
+            )
         if lcd:
             letters = segments(data["weigh"])
             same(all(o.hide_viewport == o.hide_render for o in lcd.values()), "ambiguous display")
@@ -125,7 +179,9 @@ def validate(root, folder, stride=1):
         max_rotation_element_error=peak_q,
         max_camera_error_mm=peak_lens,
         max_spot_error_mm=peak_spot,
-        verified_display_ticks=len(samples) if lcd or spots else 0,
+        verified_display_ticks=len(samples) if lcd or spots or panel or ports else 0,
+        streams=sorted(ports),
+        segments=len(panel),
     )
     print("archive verification", result, flush=True)
     (folder / f"checked-{stride}.json").write_text(json.dumps(result, indent=2) + "\n")

@@ -113,6 +113,10 @@ leaves = [
 
 def finish_for(v):
     n, d = v["name"], v["material"]
+    if d.startswith("lab-"):
+        from .surfaces import surface
+
+        return surface(v)
     if v["robot"] or n.startswith("head_"):
         if d:
             return robots.get(d, armpaint)
@@ -206,6 +210,10 @@ def primitive(v, m):
         if v["name"] in ("weight/foot/visible", "weight/shoulder/visible"):
             r = 0.048
         return cyl(zero, a, 2 * d, m, edge=r, n=80 if a > 0.15 else 32)
+    if t == 3:
+        from .surfaces import capsule
+
+        return capsule(a, d, m)
     if t == 2:
         return sphere(zero, a, m)
     raise ValueError(v)
@@ -249,6 +257,8 @@ class Rig:
 
     def replace(self, v):
         n = v["name"]
+        if self.key not in ("S01", "S05", "S11", "S26"):
+            return n in ("desk", "fixture/register", "fixture/reference")
         # One machined breadboard replaces the uniform table visual.
         # S01 bore-box sectors are rebuilt as two true circular annuli.
         return (

@@ -59,16 +59,16 @@ FIBRE = (
 
 
 # Keep the arm envelope clear of props on the longer optical benches.
-for _i in range(1,31):
-    _k=f"S{_i:02d}"
+for _i in range(1, 31):
+    _k = f"S{_i:02d}"
     if _k not in PAPERS:
-        _side = 1 if _i%3==0 else -1
-        PAPERS[_k]=(42.0*_side,32.0+(_i%4)*2.,-5.*_side)
-        BOOKS[_k]=(34.8*_side,81.0+(_i%3)*1.5,-4.0*_side)
+        _side = 1 if _i % 3 == 0 else -1
+        PAPERS[_k] = (42.0 * _side, 32.0 + (_i % 4) * 2.0, -5.0 * _side)
+        BOOKS[_k] = (34.8 * _side, 81.0 + (_i % 3) * 1.5, -4.0 * _side)
 
 
-PAPERS["S06"]=(39.,14.,-5.)
-PAPERS["S19"]=(-41.5,4.5,4.)
+PAPERS["S06"] = (39.0, 14.0, -5.0)
+PAPERS["S19"] = (-41.5, 4.5, 4.0)
 
 
 def props(key):
