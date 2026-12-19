@@ -50,6 +50,10 @@ def environment(key=None, *, task_id=None, robot=None, number=None, arm=None,
         if arm is not None:
             raise ValueError("supply one robot")
         arm = robot
+    requested = task_id if task_id is not None else key
+    if isinstance(requested, str) and requested.startswith("scientific/"):
+        from milli_eval.domains import require_runnable
+        require_runnable(requested, arm or "ac")
     if task_id is not None:
         if key is not None or number is not None:
             raise ValueError("supply one task identifier")

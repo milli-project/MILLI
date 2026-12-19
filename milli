@@ -23,6 +23,9 @@ case "${1:-}" in
     fi ;;
 esac
 case "${1:-}" in
+  scientific)
+    shift
+    exec "$py" -m engine.milli_scientific "$@" ;;
   xpl)
     shift
     if [[ ${1:-} == setup ]]; then
@@ -41,6 +44,7 @@ MILLI v1.3.0  Robotic assembly and inspection
   milli export --resume DIR         Rebuild missing media from saved evidence
   milli verify-export DIR           Verify scores, recorded state and MP4 timelines
   milli smoke                       Test physics, HDF5 and replay
+  milli scientific list|check|plan|show S16    Scientific design catalog
   milli life --help                 Everyday workcells, mounted views and replay
   milli cameras KEY                 List RGB sensors, default and available action chains
   milli run KEY DIR --agent POLICY  Fixed layout, optional --hand auto|left|right
