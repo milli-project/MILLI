@@ -1,7 +1,7 @@
-"""MILLI Scientific S01. Standalone look development, lengths in centimetres.
+"""MILLI Scientific S01. Archived first study only, superseded by the NAS review, lengths in centimetres.
 
 Render with Blender's Python runtime (bpy 4.5) and DejaVu fonts installed.
-Example invocation: python hero.py 1440 16 hero wide
+Example invocation: python hero.py 1440 16 archive-hero archive-wide
 Use a dedicated output directory for the generated close and wide views.
 The studio model is illustrative. It carries no simulation collision data.
 """

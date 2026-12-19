@@ -9,7 +9,7 @@
       {
         "label": "Edmund #56-658",
         "url": "https://www.edmundoptics.com/p/6-position-filter-wheel-assembly-for-1quot-diameter-filters/13628",
-        "scope": "原厂规格、片位和定位节距。未公开内部止动件。"
+        "scope": "六片位、十二档和最大滤片厚度。原厂网站另提供外形图和装配参考模型。"
       },
       {
         "label": "开源滤轮设计",
@@ -20,18 +20,28 @@
         "label": "手动定位珠实例",
         "url": "https://pinshape.com/items/17790-3d-printed-filter-wheel-5-positions-for-125-inch-filters",
         "scope": "五位弹簧钢珠示例为 CC BY-NC-SA，只参考机构原理。"
+      },
+      {
+        "label": "编号图 56658",
+        "url": "https://www.edmundoptics.co.uk/document/download/485759",
+        "scope": "仅供参考，禁止据图加工。分度圆 Ø101.49 mm，六孔有效口径 Ø23 mm。"
+      },
+      {
+        "label": "原厂 STEP",
+        "url": "https://www.edmundoptics.co.uk/document/download/384209",
+        "scope": "装配参考模型有 12 个实体。孔座轴线分布半径 50.8 mm，可见定位槽和柱塞外形。"
       }
     ],
-    "drawing": "partial",
-    "gap": "开源电动轮仅供轮盘结构参考。按六孔十二槽独立设计定位珠及凹槽，槽深、弹簧预压待标定。",
-    "module": "外圈指槽传递扭矩，轮毂绕轴转动。拟用弹簧珠越过槽肩再压入槽底。压圈约束玻璃，片框和有效光面分别计触。",
+    "drawing": "public",
+    "gap": "原厂 STEP 孔座半径 50.8 mm，编号图分度圆折算 50.745 mm。分别保留，按实际模型测孔心。预压、滑动行程和回弹需标定。",
+    "module": "区分转动轮毂、压圈与固定支架。轮毂背面有十二道定位槽，单独建模可退让的柱塞头。记录越肩、回落和离手后的保持，区分片框与禁触光面。",
     "sequence": "从随机非目标片位启动，夹外缘分次拨轮，允许松爪重抓。识别刻号，跨过中间定位槽，使目标片对正固定通光口。",
-    "precision": "固定入口下有效片距 60°。目标角差 ≤0.5°，孔心偏差 ≤0.30 mm，定位珠回落量 ≥设计槽深的 90%。",
-    "success": "记录离开原槽、越肩、回落三事件。目标片就位且直径 22 mm 检验光束无截边，撤手连续保持 300 ms。",
+    "precision": "角差 ≤0.5° 且实际孔心偏差 ≤0.30 mm。柱塞回落量达到标定有效行程的 90% 以上。各阈值均为设计值。",
+    "success": "按序离槽、越肩、回落。目标片到位，Ø22 mm 虚拟检验截面无遮挡，撤手后全部条件连续保持 300 ms。",
     "reject": "只听到一档定位却停在半片位、碰巧经过目标后回弹、靠夹爪顶住轮缘、指垫扫过光学面，均失败。",
-    "test": "分别从两向拨入，检查角差 0.49°、0.50°、0.51°。加入停错 30°、弹簧失效和珠卡在槽肩的反例。",
-    "scene": "石墨色轮框前缘有细浅刻号与指触磨亮区，侧窗在镀膜玻璃上形成窄反光。后景为松绿遮帘、带编号的带盖滤片盒。",
-    "feedback": "腕摄看片号和对准线。用真实接触驱动定位珠，利用孔径几何判遮挡，不向策略输出片位或定位珠行程。",
+    "test": "分开测角差和孔心。纯转动时 0.33° 应过孔心门槛，0.34° 应失败。再测错停 30°、柱塞卡死及撤手回弹。",
+    "scene": "光纤准直器、光阑、选中片与 S120C 探头共轴。PM100D 功率计经探头线连接，台旁放防尘盒和带编号的校准记录。",
+    "feedback": "功率计读数用于布景。单独计算检验截面的遮挡。腕摄读片号和基准，不向策略提供真实片位、柱塞行程或答案标签。",
     "arms": 1,
     "tier": "A",
     "pilot": true,
@@ -106,6 +116,11 @@
         "label": "MOST 光学镜座",
         "url": "https://3d.nih.gov/entries/3DPX-002133",
         "scope": "GNU GPLv3，开源 8 mm 光杆的手拧夹紧构件与镜座。"
+      },
+      {
+        "label": "VPH-S · 第 1 页",
+        "url": "https://api.p1.mks.com/medias/sys_master/images/images/hbb/hac/8933962088478/VPH-S.pdf",
+        "scope": "VPH-3 行高 76.2，内径 12.7。未存原件。制动蹄剖面、摩擦与预压。"
       }
     ],
     "drawing": "partial",
@@ -490,6 +505,11 @@
         "label": "FreeCAD 库许可",
         "url": "https://github.com/FreeCAD/FreeCAD-library#license",
         "scope": "CC BY 3.0，按提交信息署名部件作者。"
+      },
+      {
+        "label": "2046A · 第 2 页",
+        "url": "https://www.mitutoyo.co.jp/public/cms-assets/FAQ/R452_%E3%83%80%E3%82%A4%E3%83%A4%E3%83%AB%E3%82%B2%E3%83%BC%E3%82%B8%E3%83%A2%E3%83%87%E3%83%AB%E3%83%81%E3%82%A7%E3%83%B3%E3%82%B8%E3%81%AE%E3%81%94%E6%A1%88%E5%86%85.pdf#page=2",
+        "scope": "耳背款，柄 Ø8 公差 +0 / −0.009，球头 Ø3。齿轮回差和回位弹簧。"
       }
     ],
     "drawing": "partial",
@@ -820,6 +840,11 @@
         "label": "弹簧夹体源件",
         "url": "https://github.com/SunboX/Programmer_Clip",
         "scope": "CC0 1.0，OpenSCAD 和 STL 仅作弹簧夹转轴类比。"
+      },
+      {
+        "label": "16089B · 第 18 页",
+        "url": "https://www.cmc.ca/wp-content/uploads/2023/01/16047E_5965-4792.pdf#page=18",
+        "scope": "图下部为 B 型。夹头约 41，端子 ≤7.9。分离触面和实际开口曲线。"
       }
     ],
     "drawing": "partial",
@@ -947,8 +972,8 @@
     "sources": [
       {
         "label": "Instron 2810-182",
-        "url": "https://www.instron.com/-/media/literature-library/products/2013/06/2810-series-flexure-fixture-2810182.pdf",
-        "scope": "原厂支辊、跨距及装配尺寸，公开资料。"
+        "url": "https://www.instron.com/wp-content/uploads/2024/07/2810-series-flexure-fixture-2810182-1.pdf#page=2",
+        "scope": "2810-182 英文版第 2 页为准。日文版本跨距下限和上辊文字有差异，不混用。"
       },
       {
         "label": "NopSCADlib 导轨",
@@ -1007,6 +1032,11 @@
         "label": "开源塑料拉伸机",
         "url": "https://github.com/diegura386/tensile-testing-machine-astm-d638",
         "scope": "硬件 CERN-OHL-S-2.0。楔形夹头不可直接代替侧夹。"
+      },
+      {
+        "label": "2710-111 · 第 14–15 页",
+        "url": "https://www.instron.com/wp-content/uploads/2024/07/2710-11x-screw-action-grips-reference-manual.pdf#page=14",
+        "scope": "A 为 94，图 2-1 配表 2-2，另有防转销图。夹齿、肩螺钉和回程间隙。"
       }
     ],
     "drawing": "partial",
@@ -1143,10 +1173,15 @@
         "label": "DIYUTM 压缩台",
         "url": "https://github.com/fequalsf/DIYUTM",
         "scope": "GPL-3.0，3D 目录提供压缩台零件，原设计电机驱动。"
+      },
+      {
+        "label": "ES30 原厂 CAD",
+        "url": "https://mark-10.com/downloads/product-downloads/ES30.zip",
+        "scope": "含 STP、DWG、IGS 和 SAT。适合外形核对，未证明内部传动。"
       }
     ],
-    "drawing": "partial",
-    "gap": "可参考开源压缩台的承载框架。按 ES30 进给量独建侧手轮与回差，弹簧刚度和压盘间隙待实测。",
+    "drawing": "public",
+    "gap": "原厂公开外形 CAD 与规格表分开使用。每转进给 1.27 mm 来自规格表。侧手轮回差、压盘间隙和加装弹簧刚度待测。",
     "module": "轮缘转动驱动压头沿导轨下行。端圈各自与压盘接触，弹簧可偏斜，轴向弹力和并圈限位分别建模。",
     "sequence": "单臂夹起短弹簧放入压台中心，改抓手轮摇柄。边看力计边分段下压到两档目标，反转卸载并撤手。",
     "precision": "落座偏心 ≤0.5 mm，目标 2 N 和 4 N 各允许 ±0.15 N。分档计算最大超调，切换下一档前不得超过本档目标 0.3 N。",
@@ -1196,16 +1231,21 @@
         "label": "称量台 CAD 源件",
         "url": "https://osf.io/me9a8/files/osfstorage/5e1dd85a855d4c0130b756dd",
         "scope": "作者的 CAD 文件夹，含 Mass Balance.FCStd。"
+      },
+      {
+        "label": "FreeCAD 原件",
+        "url": "https://osf.io/download/hdk53/?version=1",
+        "scope": "作者存档版本 1。安装件和应变传感器仍需核对。"
       }
     ],
     "drawing": "open",
-    "gap": "主体采用作者开放秤盘和底座。传感器内应变结构和带柄砝码另行参数化，须核对模型版本及量程。",
+    "gap": "开源 Bed.stl 的盘面存在约 8 × 23 mm 的沉槽，不能以实心平面替代。确认落点支承、传感器型号及响应。",
     "module": "秤盘以单点梁支承，微小竖向位移和偏载倾转独立记录。带柄砝码只允许底面接触盘面，视线可见四个象限中心。",
     "sequence": "单臂夹砝码颈部，在中心和按指令排序的四个象限依次垂直落放。每次松开、等待稳定、重新夹取并提离。",
     "precision": "砝码底心相对各指定点偏差 ≤0.75 mm，倾斜 ≤1°，稳定期底面切向滑移 ≤0.10 mm。",
     "success": "同一砝码完成五次独立落放，各点完全脱手且速度 ≤0.20 mm/s 持续 400 ms。换点时底面至少抬离 3 mm。",
     "reject": "重复同点、按住盘沿、拖动换点、砝码接触外框、夹爪仍在承重或未稳定就提起，均拒绝。",
-    "test": "按不同象限改变先后顺序，比较偏距 0.74、0.75、0.76 mm。构造砝码贴边、擦盘转移与缺少一次脱手。",
+    "test": "先核底径能跨过盘心沉槽。对比偏距 0.74、0.75、0.76 mm，另测架空倾斜、擦盘转移和未脱手。",
     "scene": "带细白定位点的方形秤盘置于深灰花岗岩防振台。侧窗柔光强调砝码车纹，木质砝码盒和校验签放在后景。",
     "feedback": "按位置和受力评估操作有效性，记录各点支反力。未标定传感器偏载误差时，不给出计量器具合格结论。",
     "arms": 1,

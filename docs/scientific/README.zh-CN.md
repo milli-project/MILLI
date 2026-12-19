@@ -28,11 +28,15 @@ bash milli python -m tools.check_scientific runs/lab-qualification
 
 precision 与 primary 均为待标定假设，主指标仅是门槛之一。自动边界测试检查每项主指标在阈值内、等于、阈值外时的逻辑。正式工位还要独立进行末端扰动、步长收敛、接触对照和随机布局分析。完整动作须覆盖松手、静置、回弹和主动复查窗口。6 个优先样板为 S01、S04、S05、S13、S16、S27。
 
+## 图纸复核记录
+
+[30 项原件台账与制作要求](reference-review.zh-CN.md) 区分原厂几何、开放主体、仅有局部尺寸和同类参考。原矩阵的 coverage 表示开放设计覆盖范围，不代表已下载该仪器的全套图纸。当前样张采用原厂滤光轮几何、功率计与测量记录。旧版匿名仪表与空白书脊不再作为制作参考。
+
 ## 视觉基线
 
-![Scientific 光学台环境](wide.png)
+![光功率计与滤光轮复核](wide.png)
 
-深海松绿高柜和遮光帘、乳白搪瓷外壳、石墨色阳极氧化件、拉丝银台面与琥珀色读数构成识别元素。侧窗形成宽软反光，近场仪器灯只补工作面。玻璃高光随视角变化，金属划痕沿加工方向，常接触处有轻微粗糙度变化。避免用均匀环境亮度抹平刻线与孔缘。
+深海松绿高柜和遮光帘、乳白面板、石墨色阳极氧化件、拉丝银台面与红色防护套构成识别元素。侧窗形成宽软反光，近场仪器灯只补工作面。玻璃高光随视角变化，金属划痕沿加工方向，常接触处有轻微粗糙度变化。避免用均匀环境亮度抹平刻线与孔缘。
 
 - 光路区使用遮光帘、光阑、光束终端和孔阵基座。显微区提供载台、屏幕与低反射挡板。光斑由实际命中面显示。
 - 计量区用隔振石台、量具架和标准块盒。电子区分开探针架、端子排及线槽。力学区留出加载轴线与摆动物体净空。
@@ -41,4 +45,4 @@ precision 与 primary 均为待标定假设，主指标仅是门槛之一。自�
 
 ## 复现文档
 
-在独立目录中用含 bpy 4.5 的解释器运行 python /path/to/hero.py 1440 16 hero wide 生成两幅样张。设计图为原理草图，不可作为加工图。保留当轮六机检查快照 rigs.json。从仓库根目录运行 python docs/scientific/book.py NEW.pdf 可重新排版。需要 ReportLab、Pillow、DejaVu Sans / Mono 和 Droid Sans Fallback。工位规格、展示图和检测结果更新后，同步核对矩阵统计和说明。
+当前两图来自本轮 NAS 工作区 review/visual 的 final-wheel.png 和 final-wide.png，复现见该目录 README.md。hero.py 仅用于追溯首稿。设计图为原理草图，不可作为加工图。保留当轮六机检查快照 rigs.json。从仓库根目录运行 python docs/scientific/book.py NEW.pdf 可重新排版。需要 ReportLab、Pillow、DejaVu Sans / Mono 和 Droid Sans Fallback。工位规格、展示图和检测结果更新后，同步核对矩阵统计和说明。
