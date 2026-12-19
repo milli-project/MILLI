@@ -2,10 +2,12 @@
 
 from dataclasses import asdict
 from hashlib import sha256
+from math import lcm
 
 import mujoco as mj
 import numpy as np
 from engine.milli_living.env import physics_id
+from engine.milli_living.mesh_audit import audit_meshes
 from engine.milli_living.roster import compile_rig
 from engine.milli_robots import motion, signals, robot_digest
 from engine.milli_robots.protocol import CONTROL_HZ, INTERFACE_VERSION
@@ -58,6 +60,12 @@ class Bench:
         )
         self.audit.boundary(m, d)
         self.actions = []
+        # Keep a single pose stream for playback and the independent surface check.
+        # Low-rate clients still need at least 50 Hz, including each command boundary.
+        self.states = [d.qpos.copy()]
+        self.mesh_hz = hz if hz >= 50 else lcm(50, hz)
+        if self.mesh_hz != hz:
+            self.audit.callback = self._interior_pose
         state = mj.mjtState.mjSTATE_INTEGRATION
         self.initial = np.empty(mj.mj_stateSize(m, state))
         mj.mj_getState(m, d, self.initial, state)
@@ -88,6 +96,12 @@ class Bench:
         ):
             raise FloatingPointError("invalid commissioning run")
 
+    def _interior_pose(self, m, d):
+        tick = self.audit.steps + 1
+        period = self.steps // (self.mesh_hz // self.hz)
+        if tick % period == 0 and tick % self.steps:
+            self.states.append(d.qpos.copy())
+
     def step(self, action):
         action = np.asarray(action, dtype=float)
         commands = motion.commands(
@@ -104,13 +118,19 @@ class Bench:
         self._check()
         self.audit.boundary(self.m, self.d)
         self.actions.append(action.copy())
+        self.states.append(self.d.qpos.copy())
         return signals.vector_obs(self.arms, self.d)
 
     def verdict(self, windows):
         trace = self.audit.trace()
         action_sha256 = fingerprint(np.asarray(self.actions).tolist())
+        mesh = audit_meshes(self.m, self.scene, self.arms, self.states, self.mesh_hz)
         geo = trace.bind_geometry(
-            dict(signals.plain(self.audit.report()), action_sha256=action_sha256)
+            dict(
+                signals.plain(self.audit.report()),
+                action_sha256=action_sha256,
+                mesh=signals.plain(mesh),
+            )
         )
         expected_ns = self.dt_ns * self.steps * len(self.actions)
         return dict(

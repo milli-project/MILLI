@@ -32,6 +32,20 @@ class Recording(unittest.TestCase):
                 max_depth_mm=0.0,
                 max_visual_mm=0.0,
                 limit_mm=1.0,
+                # Synthetic measurements are indexed per row. Exercise the same
+                # evidence schema as the native checker, including the initial pose.
+                mesh=dict(
+                    valid=True,
+                    violation=None,
+                    max_depth_mm=0.0,
+                    limit_mm=1.0,
+                    hz=2000,
+                    frames=len(trace.dt_ns) + 1,
+                    robot_parts=1,
+                    scene_parts=1,
+                    hits=[],
+                    open_crossings=0,
+                ),
                 instrument=[],
             )
         )
@@ -164,6 +178,29 @@ class Recording(unittest.TestCase):
         self.assertEqual(score(geo, other), "UNKNOWN")
         trace.samples[0, 0] = 12.01
         self.assertEqual(score(geo), "UNKNOWN")
+
+    def test_missing_and_incomplete_surface_evidence(self):
+        tr = Trace(
+            dict(x="mm"),
+            [500_000] * 40,
+            [[1.0]] * 40,
+            endpoint=[1.0],
+            run_id="mesh-fixture",
+        )
+        obs = Window("hold", "inspection", (Band("x", "mm", 1, 1),), 20_000_000)
+        report = self.report(tr)
+        mesh = report.pop("mesh")
+
+        def grade(**extra):
+            geo = tr.bind_geometry(dict(report, **extra))
+            return assess([obs], tr, geo, 20_000_000)["strict"]
+
+        self.assertEqual(grade(), "UNKNOWN")
+        self.assertEqual(grade(mesh=dict(mesh, frames=40)), "UNKNOWN")
+        self.assertEqual(grade(mesh=dict(mesh, scene_parts=0)), "UNKNOWN")
+        self.assertEqual(grade(mesh=dict(mesh, open_crossings=1)), "FAIL")
+        self.assertEqual(grade(mesh=dict(mesh, valid=False)), "FAIL")
+        self.assertEqual(grade(mesh=mesh), "PASS")
 
     def test_stages_consume_ordered_intervals(self):
         first = Window("open", "inspection", (Band("x", "mm", 1, 1),), 1000, False)

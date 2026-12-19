@@ -68,7 +68,13 @@ def verify_pack(path, strict=True):
     for c in ep["captures"]:
         ensure(0 <= c["tick"] <= n and (path / c["file"]).is_file(), "camera record")
     if strict:
+        from milli_eval.protocol_v2 import _everyday_motion_ok
+
         ensure(ep["geometry"]["valid"] and ep["mesh"]["valid"], "physical or visual gate failed")
+        # Keep the wire format stable. The common motion gate expects the
+        # independently generated mesh result nested under the contact report.
+        shared = dict(geometry=dict(ep["geometry"], mesh=ep["mesh"]), ticks=40 * n, fault="")
+        ensure(_everyday_motion_ok(shared) is True, "common motion gate incomplete or failed")
         surf = json.loads((path / "surfaces-50-0.1.json").read_text())
         ensure(
             surf["state_hash"] == ep["state_hash"] and surf["physics"] == unit["compiled"],

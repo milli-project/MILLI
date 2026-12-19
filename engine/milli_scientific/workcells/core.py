@@ -190,7 +190,6 @@ class Trial(Bench):
         self.log = log
         self.aux = np.zeros(len(getattr(scene, "aux", ())))
         self.auxiliary = []
-        self.states = [self.d.qpos.copy()]
         self.samples = [self.d.qvel.copy()]
         self.ctrls = [self.d.ctrl.copy()]
         self.feedback = signals.vector_obs(self.arms, self.d)
@@ -220,7 +219,7 @@ class Trial(Bench):
             self.audit.boundary(self.m, self.d)
             self.feedback = signals.vector_obs(self.arms, self.d)
             self.actions.append(action.copy())
-        self.states.append(self.d.qpos.copy())
+            self.states.append(self.d.qpos.copy())
         self.samples.append(self.d.qvel.copy())
         self.ctrls.append(self.d.ctrl.copy())
         self.observations.append(np.concatenate(tuple(self.feedback.values())))
