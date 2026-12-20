@@ -5,13 +5,26 @@ from pathlib import Path
 
 import numpy as np
 
-from . import LEVELS, TASKS, VERSION, environment
+from . import ALL_TASKS, LEVELS, TASKS, VERSION, environment, workshop
 from .reference import FAULTS, plan
 
 
 def expected_rejection(task, report, level):
     if report["success"] or report["fault"] or not report["geometry"]["valid"]:
         return False
+    if task == "dial":
+        return report["grasped"] and not report["failure"] and 10 < abs(report["angle_deg"]) < 30
+    if task == "thread":
+        return report["grasped"] and not report["through_eye"] and -16 < report["tip_mm"][0] < -8
+    if task == "pull":
+        return report["grasped"] and 0 < report["drawn_links"] < 4 and not report["failure"]
+    if task == "conveyor":
+        return report["belt_mm"] > 100 and not report["grasped"] and not report["lifted"]
+    if task == "inspect":
+        return report["failure"] == "disturbed_good_part" and report["good_displacement_mm"] > 15
+    if task == "recover":
+        return (report["withdrawn"] and not report["failure"] and not report["aligned"]
+                and abs(report["depth_mm"]-7) < 1)
     if task == "hold":
         return not report["failure"] and 0 < report["longest_hold_s"] < level.long_s
     if task == "slide":
@@ -32,7 +45,15 @@ def video(env, out):
     frames = list(range(0, env.ticks, max(1, round(hz/25))))+[env.ticks]
     cam = mj.MjvCamera()
     cam.lookat[:] = env.scene.origin*.001+[0., 0., .052]
-    cam.distance, cam.azimuth, cam.elevation = .34, 14., -50.
+    cam.distance, cam.azimuth, cam.elevation = getattr(env.scene, "distance", .34), 14., -50.
+    if env.task.name in workshop.TASKS:
+        cam.azimuth, cam.elevation = 164., -42.
+    if env.task.name == "pull":
+        cam.azimuth, cam.elevation = 112., -28.
+        cam.lookat[:] += [.025, 0., -.022]
+    if env.task.name == "thread":
+        cam.azimuth, cam.elevation = 129., -29.
+        cam.lookat[:] += [-.067, 0., -.03]
     cameras = Cameras(env.m, 960)
     data = mj.MjData(env.m)
 
@@ -77,7 +98,7 @@ def evaluate(args, out):
                 scores = []
                 with environment(task, difficulty=level, hz=args.hz, language=args.language,
                                  observation=args.observation, command=args.action,
-                                 horizon=args.horizon) as env:
+                                 horizon=args.horizon, width=args.width, stride=args.stride) as env:
                     from precisionbench import Harness
                     from precisionbench.evaluation import factory
                     for seed in dict.fromkeys(args.seeds):
@@ -91,7 +112,7 @@ def evaluate(args, out):
                 counts[task+"/"+level] = dict(episodes=len(scores), successes=sum(scores),
                                                rate=sum(scores)/len(scores))
                 print(task, level, sum(scores), "/", len(scores), flush=True)
-    summary = dict(version=VERSION, agent=args.agent, observation=args.observation,
+    summary = dict(version=VERSION, workshop_version=workshop.VERSION, agent=args.agent, observation=args.observation,
                    action=args.action, hz=args.hz, language=args.language, scores=counts)
     (out/"summary.json").write_text(json.dumps(summary, indent=2)+"\n", encoding="utf-8")
 
@@ -100,7 +121,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     demo = commands.add_parser("demo", help="save one reference or deliberately faulty trajectory")
-    demo.add_argument("task", choices=TASKS)
+    demo.add_argument("task", choices=ALL_TASKS)
     demo.add_argument("--seed", type=int, default=0)
     demo.add_argument("--difficulty", choices=LEVELS, default="nominal")
     demo.add_argument("--negative", action="store_true")
@@ -117,8 +138,10 @@ def main():
                        default="joint")
     score.add_argument("--language", choices=("zh", "en"), default="zh")
     score.add_argument("--horizon", type=int)
+    score.add_argument("--width", type=int, default=320)
+    score.add_argument("--stride", type=int, default=1)
     for sub in (check, score):
-        sub.add_argument("--tasks", nargs="+", choices=TASKS, default=TASKS)
+        sub.add_argument("--tasks", nargs="+", choices=ALL_TASKS, default=TASKS)
         sub.add_argument("--seeds", type=int, nargs="+", default=[0])
         sub.add_argument("--levels", nargs="+", choices=LEVELS, default=list(LEVELS))
     for sub in (demo, check, score):
@@ -154,7 +177,7 @@ def main():
                         if not row["passed"]:
                             print("Unexpected result:", seed, level, task, row["control"], flush=True)
                 print(f"seed {seed} {level} cumulative {passed}/{total}", flush=True)
-    summary = dict(version=VERSION, checked=total, passed=passed, failed=total-passed)
+    summary = dict(version=VERSION, workshop_version=workshop.VERSION, checked=total, passed=passed, failed=total-passed)
     (out/"summary.json").write_text(json.dumps(summary, indent=2)+"\n", encoding="utf-8")
     return int(passed != total)
 

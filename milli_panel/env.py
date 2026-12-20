@@ -8,8 +8,6 @@ from engine.milli_robots import robot_digest
 from milli_living.env import Everyday
 from engine.milli_robots import signals
 
-from . import VERSION
-
 
 class Cameras:
     def __init__(self, m, width):
@@ -36,13 +34,13 @@ class Cameras:
 class PanelEnv(Everyday):
     def prepare(self, seed=None):
         seed = super().prepare(seed)
-        self.manifest["sampler"] = VERSION
+        self.manifest["sampler"] = self.task.version
         if self.protocol.has_rgb:
             self.renderer = Cameras(self.m, self.protocol.width)
         return seed
 
     def specification(self):
-        return dict(super().specification(), version=VERSION, renderer="mujoco")
+        return dict(super().specification(), version=self.task.version, renderer="mujoco")
 
     def interface(self):
         self._require()

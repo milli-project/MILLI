@@ -2,9 +2,11 @@
 from contextlib import contextmanager
 from dataclasses import dataclass
 
+from . import workshop
 from .rules import LEVELS, TASKS
 
 VERSION = "panel-1"
+ALL_TASKS = TASKS + workshop.TASKS
 
 
 @dataclass(frozen=True)
@@ -19,7 +21,11 @@ class Case:
 
     @property
     def task(self):
-        return "panel/"+self.name
+        return ("workshop/" if self.name in workshop.TASKS else "panel/")+self.name
+
+    @property
+    def version(self):
+        return workshop.VERSION if self.name in workshop.TASKS else VERSION
 
     @property
     def cameras(self):
@@ -27,6 +33,8 @@ class Case:
         return resolve(self.arm).cameras
 
     def scene(self, seed):
+        if self.name in workshop.TASKS:
+            return workshop.station(self.name, self.difficulty, seed)
         from .scene import Panel
         return Panel(self.name, self.difficulty, seed)
 
@@ -37,7 +45,7 @@ def environment(task, *, difficulty="nominal", observation="proprio", command="j
     """Open one native MuJoCo station. Resolve output paths before entering."""
     from milli_sim import session
     from engine.milli_robots.protocol import protocol
-    if task not in TASKS or difficulty not in LEVELS:
+    if task not in ALL_TASKS or difficulty not in LEVELS:
         raise ValueError("unknown panel task or difficulty")
     case = Case(task, difficulty)
     with session():

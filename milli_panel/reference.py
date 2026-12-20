@@ -1,9 +1,11 @@
 """Privileged joint-only positive and negative controls for the two PiPER rigs."""
 import numpy as np
 
+from . import workshop
+
 FAULTS = dict(select="wrong_key", hold="short_hold", double="single_press",
               sequence="reverse", slide="undershoot", confirm="early_confirm",
-              interlock="one_hand")
+              interlock="one_hand", **workshop.FAULTS)
 
 
 def plan(env, negative=False, *, stroke_mm=4.5, dwell_s=None, undershoot_mm=0., lag_s=0.):
@@ -12,6 +14,9 @@ def plan(env, negative=False, *, stroke_mm=4.5, dwell_s=None, undershoot_mm=0., 
     if env.protocol.command != "joint":
         raise ValueError("reference requires joint commands")
     s, hz = env.scene, env.protocol.hz
+    if s.task in workshop.TASKS:
+        from .workshop.motion import trajectory
+        return trajectory(env, negative)
     fault = FAULTS[s.task] if negative else ""
     U = yaw(s.angle)
     # PiPER's fingertip extends 6.07 mm below the TCP.
