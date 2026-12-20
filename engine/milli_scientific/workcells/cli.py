@@ -6,17 +6,14 @@ import json
 from pathlib import Path
 from milli_eval import domains
 
-ROBOTS = {"S01": "panda", "S05": "panda", "S11": "dual_piper", "S26": "piper"}
-
-
-from .expanded import hardware, registered
-
-ROBOTS.update({k: hardware(k) for k in registered()})
+from .registry import ROBOTS
 
 
 def cells():
+    rows = domains.scientific()
+    by_id = {f"S{r['spec']['id']:02}": r for r in rows.values()}
     for key, arm in ROBOTS.items():
-        record = domains.design(key)
+        record = by_id[key]
         if arm not in record["candidates"]:
             raise ValueError("incompatible platform")
         yield dict(

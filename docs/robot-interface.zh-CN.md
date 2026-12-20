@@ -1,6 +1,10 @@
-# Industrial 和 Everyday 机器人接口
+# MILLI 机器人接口
 
-`milli.robot/1` 适用于两个任务域。每台机器人只注册一个模型、关节链、驱动器、夹爪和相机配置。六款内置机器人各有一份 [HDF5 模型](../engine/milli_robots/ASSETS.zh-CN.md)。同目录的 `robot.json` 声明支持范围和模型参数。任务负责摆位、接触工具、初始物体、动作预算及判分。新计划绑定机器人摘要，修改模型后应重新生成评测计划、动作数据和策略匹配配置。
+`milli.robot/1` 支持 Industrial、Everyday 与 Scientific 工程工位。每台机器人只注册一个模型、关节链、驱动器、夹爪和相机配置。六款内置机器人各有一份 [HDF5 模型](../engine/milli_robots/ASSETS.zh-CN.md)。同目录的 `robot.json` 声明支持范围和模型参数。任务负责摆位、接触工具、初始物体、动作预算及判分。新计划绑定机器人摘要，修改模型后应重新生成评测计划、动作数据和策略匹配配置。
+
+## Scientific 工程工位
+
+在根目录运行 `./milli scientific cells` 可查 30 个登记组合。使用 `environment(task_id="S17", observation="proprio")` 进入工位，按登记的 50 Hz 时钟发动作，完成后调用 `env.finish()`。固定的试拉、翻靶及仪表取数见[工程接口](../engine/milli_scientific/workcells/README.zh-CN.md)。完整示例见 [examples/scientific.py](../examples/scientific.py)。下文介绍的 Protocol v2 目录、计分配置与随机摆位规则仅覆盖 Industrial 和 Everyday。
 
 ## 接入策略
 

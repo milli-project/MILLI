@@ -78,18 +78,26 @@ def designs():
 
 
 def scientific():
+    """All proposed combinations remain visible, with tested workcells called out separately."""
+    from engine.milli_scientific.workcells.registry import ROBOTS
     result = {}
     for row in designs():
         key = "scientific/" + row["slug"]
         candidates = [k for k in available() if row["arms"] == 1 or MODELS[k].dual]
+        workcell = f"S{row['id']:02d}"
+        supported = ROBOTS.get(workcell)
+        if supported is not None:
+            require(supported in candidates, "invalid workcell arm count")
         result[key] = dict(
             domain="scientific",
             native_id=key,
             task=key,
             zh=row["name"],
-            robots=[],
+            robots=[supported] if supported else [],
             candidates=candidates,
-            status="design",
+            status="engineering" if supported else "design",
+            workcell=workcell,
+            scorecard=False,
             spec=row,
             spec_sha256=fingerprint(row),
         )
@@ -111,7 +119,10 @@ def listing():
         version=DESIGN,
         legacy_sha256=protocol_v2.digest(),
         by_domain=dict(Counter(v["domain"] for v in rows.values())),
-        runnable=sum(bool(v["robots"]) for v in rows.values()),
+        # Keep the P0/P1 scorecard count stable for Protocol v2 consumers.
+        runnable=sum(bool(v["robots"]) for v in protocol_v2.catalog().values()),
+        engineering_runnable=sum(v.get("status")=="engineering" for v in rows.values()),
+        total_runnable=sum(bool(v["robots"]) for v in rows.values()),
         design_sha256=fingerprint([v["spec"] for v in rows.values() if "spec" in v]),
     )
 
@@ -128,5 +139,5 @@ def require_runnable(key, robot):
     if robot not in record["candidates"]:
         raise ValueError(f"{robot} does not support the proposed arm count")
     if robot not in record["robots"]:
-        raise ValueError(f"{key} is a P1 design, no qualified workcell is registered")
+        raise ValueError(f"{key}: no qualified workcell for {robot}. Registered: {record['robots']}")
     return record

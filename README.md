@@ -33,6 +33,10 @@ This checkout includes [all six robot models](engine/milli_robots/models/) with 
 
 [One plan and scorecard](docs/evaluation.md#unified-five-capability-evaluation) cover 33 industrial and 30 Everyday tasks. Run `bash milli score catalog --unified` for supported robots and checks. Use `bash milli score plan unified runs/plan63 --arm ac` to generate a reproducible suite. MILLI Evaluation Protocol v2 derives strict success from the applicable physical checks. It reports five task-balanced capability rates and a score out of 100 when all five are covered with complete evidence and full budgets.
 
+## Scientific
+
+[Thirty instrument tasks](docs/scientific/cells.zh-CN.md) cover optics, microscopy, dimensional metrology, electronics, materials testing, mechanics and weighing. Run `./milli python -m examples.scientific S17 --out ./runs/scientific` for a closed-loop probe latch and load test via [milli.robot/1](examples/scientific.py). The engineering track uses one verified platform per task and preserves the Protocol v2 scorecard.
+
 ## Everyday
 
 [24 optional household tasks](docs/everyday-extension.md) cover power connectors, refill changes, keyed locks, plant care and more. Run `milli life expansion` to list IDs, instructions and robots.

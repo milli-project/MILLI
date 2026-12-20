@@ -1,4 +1,4 @@
-"""Inspect design status separately from the playable 63-task scorecard."""
+"""Run and inspect Scientific workcells separately from the 63-task Protocol v2 scorecard."""
 
 import sys
 import argparse
@@ -26,7 +26,7 @@ def main():
         data = domains.design(args.key)
     elif args.operation == "plan":
         data = [
-            dict(task=r["task"], robot=k, state="pending", spec_sha256=r["spec_sha256"])
+            dict(task=r["task"], robot=k, state="engineering" if k in r["robots"] else "pending", spec_sha256=r["spec_sha256"])
             for r in domains.scientific().values()
             for k in r["candidates"]
         ]
@@ -38,6 +38,7 @@ def main():
                 drawing=r["spec"]["drawing"],
                 tier=r["spec"]["tier"],
                 status=r["status"],
+                robots=r["robots"],
                 task=r["task"],
             )
             for r in domains.scientific().values()

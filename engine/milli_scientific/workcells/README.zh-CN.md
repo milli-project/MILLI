@@ -1,6 +1,39 @@
-# MILLI Scientific 四个实验工位
+# MILLI Scientific · 30 个精细操作工位
 
-这是一组能在 MILLI 本体上交互、记录和复核的仿真任务。四项通过单独的工程入口运行。原有 63 项正式计分任务与 30 项 Scientific 设计目录保留各自的版本及摘要。
+[任务与判据表](../../../docs/scientific/cells.zh-CN.md)列出每项的仪器、机械臂、实际采图通道、主诊断量与关键接触条件。每个工位注册一种已验证本体。14 项使用 Panda，8 项使用单台 PiPER，另有 8 项使用双 PiPER。机载相机、测量光路、仪器示值和机器人反馈都可参与闭环。Protocol v2 的 63 项原始计分目录保持不变。
+
+## 接入 MILLI 统一接口
+
+```bash
+./milli scientific check
+./milli scientific show S17
+./milli python -m examples.scientific S17 --out ./runs/scientific
+```
+
+[完整示例](../../../examples/scientific.py)使用 `milli_sim.environment` 驱动参考策略。输出的 `episode` 为本次运行目录，可交给 `inspect` 和 `certify`。同一输出根目录下，每次复位会新建子目录。以下片段只用于测试接线与时钟。单步保持会被判为未完成。
+
+```python
+import numpy as np
+from milli_sim import environment
+
+with environment(task_id="S17", observation="proprio", horizon=1) as (task, env):
+    first, _ = env.reset(seed=0)
+    port = env.interface()
+    print(port.robot, port.active_sides, env.instruction["layout"])
+    gap = first["target_gripper"]
+    target = first["target_q"].reshape(len(gap), -1)
+    hold = np.column_stack((target, gap)).ravel()
+    obs, reward, success, truncated, _ = env.step(hold)
+    assert truncated and not success and env.report()["ticks"] == 40
+```
+
+- 传入 `S01` 至 `S30` 或 `scientific/<slug>`。缺省选择登记本体，固定起始方式为 `feed`，控制频率 50 Hz。每回合最多 6,000 个控制间隔。控制模式为 `joint`、`pose_base`、`delta_base` 或 `delta_tool`，默认 `joint`。位姿使用各臂基座坐标、米和 xyzw 四元数。增量旋转以弧度表达。末项始终是夹爪开口，单位为米。双臂按左、右顺序拼接。
+- `observation` 可选 `proprio`、`rgb`、`rgb_proprio`、`state`。最后一种含额外物理状态，仅用于调试。默认 `rgb_proprio` 以 MuJoCo 生成机载图像。`stride` 控制取图间隔，`exposure_s` 对应曝光时刻，`time_s` 对应当前物理时间。设置 `on_demand=True` 可延迟渲染，旧图在重置或关闭后失效。每个已读取的取景时刻只登记一次像素摘要。
+- 用 `env.instruction` 取得本次布局、左右臂和可用仪器通道。`env.instrument()` 返回任务公开的示值，`env.image(name)` 触发独立的一次取图，返回图像及标定。它们与逐步观测中的 `images` 分开记录。S05 使用 `env.profile()` 读取两块翻靶。S03、S17、S22 使用 `env.challenge()` 按标定载荷试推或试拉并卸载，共占用 24 个控制间隔。
+- 提前结束时调用 `env.finish()`。达到时限自动判分，奖励仅在末步按成败给出。即时 `strict` 检查任务、主指标、物理接触和控制时刻的网格。正式复核使用 `certify` 重放 2 kHz 轨迹。`out` 未指定时，重置或关闭将清理临时文件。指定时另写 `engineering.json`，保留协议、标定和机载取图摘要。
+- 固定 `seed` 可复现初态。反例使用 `variant` 指定工装或初始条件。应把传感输入、动作、状态和任务条件共同用于识别回合。只凭状态摘要去重会混淆相同运动但不同光通量的记录。
+
+## 首批工位示例
 
 | 工位 | MILLI 本体 | 控制器读取的外部信号 | 一次成功的必要条件 |
 |---|---|---|---|
@@ -11,9 +44,9 @@
 
 各项还检查操作顺序、接触对象、负载、几何约束和触碰后果。完整条件见每个模块的 `score`，测量值和单位由 `read` 与 `units` 定义。所有指标都用于仿真判分。尺寸来源、开源许可、等效机构与未标定的参数见 [材料与来源](REFERENCES.zh-CN.md)。
 
-## 运行
+## 直接运行参考策略
 
-在 NAS 交付目录用 `source env.sh` 设置运行路径，然后进入 `$R`。下面的命令对四个工位通用。输出位置必须为空，以免覆盖试验。建议使用已分配的计算节点。
+在 NAS 交付目录用 `source env.sh` 设置运行路径，然后进入 `$R`。下面的命令对全部工位通用。输出位置必须为空，以免覆盖试验。建议使用已分配的计算节点。
 
 ```bash
 ./milli scientific cells
@@ -23,8 +56,8 @@
 ```
 
 - `run` 默认在独立的 Linux 进程中运行控制器。控制器接收公开指令、机器人状态、测量值或图像。它独立装载仅含机器人本体的逆运动学模型。进程间通信使用本地管道。此结构用于检查数据依赖，不构成安全隔离。
-- 默认用 MuJoCo 相机。对 S01、S11 和 S26 加 `--cycles 16` 可逐次渲染写实机载 RGB，再根据这些像素发指令。S05 的反馈由翻靶触发，不使用离线宣传镜头。需要在当前进程运行时可加 `--inline`。
-- `--seed` 改变任务初态或角位顺序。研究人员还可以给 `--variant` 传入工装参数。公开任务指令与控制器并不直接包含这些隐变量。完整案例见 `suite.json` 和 `python -m engine.milli_scientific.workcells.coverage_suite . --plan`。
+- 默认用 MuJoCo 相机。`run --cycles 16` 为控制器主动调用的机载相机逐次渲染标定后的 Cycles RGB。30 项参考控制器中，28 项使用机载图。S05 和 S06 只读取专用的翻靶或像屏。灰度测量通道始终由仪器模型计算。通过统一入口使用 `cycles=16` 时，`env.image(name)` 遵循同一设置，每步自动返回的 RGB 仍由 MuJoCo 生成。需要在当前进程运行时可加 `--inline`。
+- `--seed` 改变任务初态或角位顺序。研究人员还可以给 `--variant` 传入工装参数。公开任务指令与控制器并不直接包含这些隐变量。首批四项示例见 `suite.json`，扩展工位的机械参数和控制策略在 `expanded/` 中。
 - `inspect` 只读重建并重判记录。`certify` 从相同初态只重放命令，比较每个数组和判分，用独立网格复核每个物理步，结果写入新目录。`coherent` 表示证据可复核，任务成败由 `evaluation.pass_task` 与各项碰撞检查共同决定。重放长任务时检查网格可能显著慢于控制过程。
 
 ## 连接其他控制器
@@ -42,8 +75,8 @@ with Session("S11", "new_run", variant={"phase": -110.0}) as env:
 print(verdict["success"], verdict["episode"])
 ```
 
-- 用 `env.observe()` 读取编码器、关节速度、手爪、末端与上次目标值。换用自定义策略时循环调用 `env.step(command)`，返回下一步观测。向量长度依次为 8、8、14 和 7。双臂每步同时更新。
-- `env.image(cam)` 返回 640 × 480 彩色图与标定，不推进仿真。`env.profile()` 仅用于 S05，保持机器人命令并依次翻入和收回两张采样屏。每次消耗 116 个控制间隔，返回两张 240 × 240 灰度图。S26 的 `grams` 是传感器示值。
+- 用 `env.observe()` 读取编码器、关节速度、手爪、末端与上次目标值。换用自定义策略时循环调用 `env.step(command)`，返回下一步观测。Panda、PiPER、双 PiPER 的关节命令分别含 8、7、14 个数。双臂每步同时更新。
+- `env.image(cam)` 对机载镜头返回 640 × 480 彩色图与标定，对专用仪器返回 240 × 240 灰度图及其参数，不推进仿真。`env.profile()` 仅用于 S05，保持机器人命令并依次翻入和收回两张采样屏。每次消耗 116 个控制间隔，返回两张 240 × 240 灰度图。S26 的 `grams` 是传感器示值。
 - `finish()` 在完成或提前停止时生成证据。空命令流不产生判分，静止一步会得到完整失败记录。外部策略应自行处理时间预算和错误。Session 的即时返回包括接触和控制边界外形检查。正式复核再运行 `certify`。
 
 ## 证据与三维重放

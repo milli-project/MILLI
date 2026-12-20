@@ -34,6 +34,10 @@ AC-One 覆盖[全部 33 项任务](docs/tasks.md)。PiPER、L5 和 Panda 也能�
 
 [统一评测说明](docs/evaluation.zh-CN.md#63-项任务的统一五维评测) · 33 项工业任务与 30 项生活任务共用一份计划。运行 `bash milli score catalog --unified` 查看 63 项任务、支持的本体和分项判据。用 `bash milli score plan unified runs/plan63 --arm ac` 生成复现计划。[MILLI Evaluation Protocol v2](docs/protocol-v2.zh-CN.md) 用逐项物理判据评定严格成功，报告安装、插接、锁紧、松脱和主动检验五项能力。完整预算且五维证据齐全时另给百分制综合分。
 
+## MILLI Scientific · 科学仪器精细操作
+
+[三十项实验任务](docs/scientific/cells.zh-CN.md)涵盖光路调整、显微成像、精密尺寸、电子测量、材料试验及力学与称量。通过 [milli.robot/1 接口](engine/milli_scientific/workcells/README.zh-CN.md)与工程工位交互。运行 `./milli python -m examples.scientific S17 --out ./runs/scientific` 可执行示波器探钩闭合和试拉。Scientific 使用单独的工程判定，保留既有评测目录和计分范围。
+
 ## MILLI Everyday · 生活精细操作
 
 [24 项可选扩展场景](docs/everyday-extension.zh-CN.md)覆盖接电、换芯、开锁、绿萝养护等操作。运行 `milli life expansion` 查看任务名、指令和本体。

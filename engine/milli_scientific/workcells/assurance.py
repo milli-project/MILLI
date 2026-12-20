@@ -55,6 +55,33 @@ def replay_checks(path, original, ep, raw):
     return len(r["checks"])
 
 
+def instrument_checks(p, ep):
+    """A 240 px auxiliary sensor uses its device model even when mounted RGB uses Cycles."""
+    import mujoco as mj
+    from .skin import reopen
+
+    captures = [q for q in ep["captures"] if "K" not in q["lens"]]
+    if not captures:
+        return
+    b, _ = reopen(p)
+    with np.load(p / "episode.npz", allow_pickle=False) as f:
+        q, v, u = f["states"], f["velocity"], f["ctrls"]
+    same(sha256(q.tobytes()).hexdigest(), ep["state_hash"], "instrument pose history")
+    for cap in captures:
+        t, name = cap["tick"], cap["lens"]["name"]
+        ensure(name in getattr(b.scene, "ports", ()) and 0 <= t < len(q), "instrument channel")
+        d = b.d
+        d.qpos[:] = q[t]
+        d.qvel[:] = v[t]
+        d.ctrl[:] = u[t]
+        d.time = t / b.hz
+        mj.mj_forward(b.m, d)
+        a, lens = b.scene.expose(b.m, d, name)
+        same(plain(lens), cap["lens"], "instrument calibration")
+        with Image.open(p / cap["file"]) as photo:
+            ensure(np.array_equal(a, np.asarray(photo)), "instrument exposure differs from replay")
+
+
 def capture_checks(p, ep):
     seen = set()
     errors = []
@@ -69,7 +96,7 @@ def capture_checks(p, ep):
             ensure(np.std(pix) > 4.0, "no contrast in RGB")
         else:
             same(pix.shape, (240, 240), "profiler")
-        if ep.get("observation_backend") == "cycles":
+        if ep.get("observation_backend") == "cycles" and "K" in capture["lens"]:
             raw = p / "optics" / frame
             exp = read(raw.with_suffix(".json"))
             same(exp["tick"], capture["tick"], "exposure timing")
@@ -80,6 +107,8 @@ def capture_checks(p, ep):
                 ensure(np.array_equal(pix, np.asarray(f.convert("RGB"))), "exposure changed")
             errors.append(exp["max_projection_error_px"])
     ensure(seen, "empty observations")
+    if ep.get("observation_backend") == "cycles":
+        instrument_checks(p, ep)
     return dict(frames=len(seen), max_projection_error_px=max(errors, default=None))
 
 

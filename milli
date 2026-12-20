@@ -96,6 +96,8 @@ HELP
     shift
     exec "$py" "$root/scorecard/score.py" "$@" ;;
   python)
+    # Make engine-local imports available to direct Python clients, too.
+    export PYTHONPATH="$PYTHONPATH:$root/engine"
     shift
     exec "$py" "$@" ;;
   *)

@@ -47,6 +47,7 @@ def acquisition(b, path, samples):
         root / "frames.json",
         dict(
             key=b.scene.key,
+            robot=b.scene.robot,
             layout=b.scene.layout,
             events={"standby-0": 0},
             observations={0: dict(cameras=b.rig.poses(b.d), data=readings(b))},
@@ -58,6 +59,16 @@ def acquisition(b, path, samples):
     env.update(PYTHONPATH=str(HERE), OMP_NUM_THREADS=threads, OPENIMAGEIO_THREADS=threads)
     if "MILLI_STUDIO_LIB" in env:
         env["LD_LIBRARY_PATH"] = env["MILLI_STUDIO_LIB"] + ":" + env.get("LD_LIBRARY_PATH", "")
+    if b.scene.key not in {"S01", "S11", "S26"}:
+        from .live_optics import snapshots
+
+        b.acquire = snapshots(b, ids, root, samples, python, env)
+        try:
+            yield
+        finally:
+            del b.acquire
+        return
+
     with ExitStack() as stack:
         log = stack.enter_context((root / "studio.log").open("wb"))
         reader, writer = os.pipe()
