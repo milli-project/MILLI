@@ -78,7 +78,7 @@ class Load:
     log([name,round(d.time,4),'xyz',x.round(4),'jaw',v[:2].round(3),'pin',v[2:8].round(3),'base',round(v[8],4),
       'offs',self.err.round(5),'maxN',round(self.maxN,3),'um',round(self.peak,2),self.pen,dict(self.illegal),self.flag,round(time.monotonic()-self.start,2)])
     return not self.stop
- def demo(self,width=6.45,dx=0.,dy=0.,angle=0.,gain=24.,track=0.,end=.024,limit=.72,over=3.0,release=True,release_gap=10.3,park=(-36.,-51.,31.),inspect=False,prescan=False):
+ def demo(self,width=6.45,dx=0.,dy=0.,angle=0.,gain=24.,track=0.,end=.024,limit=.72,over=3.0,release=True,release_gap=8.2,park=(-36.,-51.,31.),inspect=False,prescan=False):
     c=self.c;down=c.src;up=c.src+vector(18.)
     if prescan:
         scan=[('view_ready',np.r_[c.src+vector(29.),81.,0.],.45),
@@ -99,8 +99,10 @@ class Load:
     if not self.move('seat',[dx,dy,end,width,angle],.20,gain,limit):return
     if not self.move('rest',[dx,dy,end,width,angle],.10,gain,limit):return
     if release:
-        self.move('release',[dx,dy,end,release_gap,angle],.19,stopN=limit,fast=True)
-        self.move('clear',[dx,dy,22.,release_gap,angle],.34,stopN=limit,fast=True)
+        # Opening wider or lifting too quickly can drag the part or strike ZU4.
+        if not self.move('release',[dx,dy,end,release_gap,angle],.19,stopN=limit):return
+        if not self.move('withdraw',[dx,dy,10.,release_gap,angle],1.10,stopN=limit):return
+        if not self.move('clear',[dx,dy,22.,release_gap,angle],.34,stopN=limit):return
         self.move('depart',[*park,10.3,angle],.58 if inspect else .42,stopN=limit,fast=True)
         self.move('verify',[*park,10.3,angle],.32,stopN=limit,fast=True)
         if inspect:

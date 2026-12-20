@@ -87,13 +87,7 @@ def worker(folder):
     cell = replace_once(
         cell, 'from throughhole.appearance import create', 'from fitted_surfaces import create'
     )
-    visual = replace_once(
-        Path('throughhole/appearance.py').read_text(), "file=Path('experiments/tht')", 'file=folder'
-    )
-    # Match the facets at all six exits to the 64-sided bores. Leave other components unchanged.
-    visual = replace_once(
-        visual, 'else tin,ri=r,k=32)', "else tin,ri=r,k=(64 if p['name']=='ICSP' else 32))"
-    )
+    visual = Path('throughhole/appearance.py').read_text()
     visual = replace_once(
         visual,
         '    fixture();laminate();components();adapter()',

@@ -1,0 +1,90 @@
+{
+  "profile": "visual-v1-realistic",
+  "width": 960,
+  "height": 720,
+  "samples": 18,
+  "model": {
+    "X": 408.0,
+    "Y": -0.06,
+    "Z": 33.0,
+    "angle": -90.0,
+    "feed_x": -126.06,
+    "feed_y": -42.0,
+    "feed_z": 0.0,
+    "hand": "L",
+    "flip": false,
+    "sides": 64,
+    "step": 25.0,
+    "diameter": 0.95,
+    "width": 0.635,
+    "bend": 0,
+    "bend_mm": 0.2,
+    "miss": 0,
+    "pitch": 2.54,
+    "ratio": 25.0,
+    "pad_tau": 0.0007,
+    "pad_imp": 0.925,
+    "pad_mu": 0.72,
+    "metal_tau": 0.00018,
+    "head_yaw": 0.0,
+    "source_x": 0.0,
+    "source_y": 0.0
+  },
+  "board": {
+    "diameter_mm": 0.95,
+    "movable_vertices": 384,
+    "topology": {
+      "holes": 173,
+      "boundary_edges": 4688,
+      "area_mm2": 3488.82588382363,
+      "min_area_mm2": 0.0003316539141930018
+    },
+    "face_sha256": "00c05a52e7eefaa006e23641887021b7fd32cb473f00188827719b6e2fdbc3de",
+    "triangle_count": 5032,
+    "xy_sha256": "c74c454fb096836c3698570ef6c74f9ae3126e32a6518a7471dc74dc05c9ccc3"
+  },
+  "frames": {
+    "underside-verify": {
+      "index": 8765,
+      "phase": "verify",
+      "time_s": 8.765,
+      "camera": "underside",
+      "robot_view": false,
+      "K_640": [
+        2133.3333333333335,
+        2133.3333333333335,
+        319.5,
+        239.5
+      ],
+      "world_from_camera_mm": [
+        [
+          0.922579877145063,
+          -0.094139510850627,
+          -0.37414452125322534,
+          385.0
+        ],
+        [
+          -0.3858061304424808,
+          -0.22511622159932546,
+          -0.8946934203881477,
+          -55.06000000000001
+        ],
+        [
+          0.0,
+          0.9697733958351549,
+          -0.2440072964694948,
+          16.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "qpos_sha256": "8df41ce2145a937898ffe61198f95f50b038d258491f4a3231b9b41ac39228b3",
+      "png_sha256": "426bc355156b993eecb337b59dd098dd46e54fb81a29542e75e436f04e441b81",
+      "projection_error_px": 0.0003167117801237155
+    }
+  }
+}
