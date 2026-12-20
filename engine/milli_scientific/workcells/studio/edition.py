@@ -57,6 +57,10 @@ def show(rig, obj, visible):
 
 
 def sync(rig):
+    if getattr(rig, "cords", []):
+        i = int(np.searchsorted(rig.ticks, rig.tick))
+        for pt, rows in rig.cords:
+            pt.co = rows[i]
     if hasattr(rig, "sockets"):
         i = int(np.searchsorted(rig.ticks, rig.tick))
         for socket, rows in rig.sockets:
@@ -68,6 +72,8 @@ def sync(rig):
 
 
 def bake(rig, channel):
+    for pt, rows in getattr(rig, "cords", []):
+        channel(pt.id_data, pt.path_from_id("co"), rows)
     for socket, rows in getattr(rig, "sockets", []):
         channel(socket.id_data, socket.path_from_id("default_value"), rows, True)
     for obj, k, v, h in rig.channels:
@@ -81,6 +87,31 @@ def placards(key):
 
 
 def parts(rig):
+    if lab(rig.key) == 3:
+        from .electronics import tester
+
+        if rig.key == "S16":
+            return tester(rig)
+        if rig.key == "S17":
+            from .oscilloscope import wire_coupon
+
+            return wire_coupon(rig)
+        if rig.key == "S18":
+            from .contacts import clips
+
+            return clips(rig)
+        if rig.key == "S19":
+            from .metre import metre
+
+            return metre(rig)
+        if rig.key == "S20":
+            from .oscilloscope import compensate
+
+            return compensate(rig)
+    if lab(rig.key) == 2:
+        from .dimensions import metrology
+
+        return metrology(rig)
     if lab(rig.key) == 1:
         from .microscopic import microscope
 
@@ -98,6 +129,9 @@ def parts(rig):
 def full(rig):
     prepare(rig)
     install("machine", parts, rig)
+    from .flex import project
+
+    project(rig)
     install("register", paperwork, rig.key)
     install("mount", camera_support, rig)
     install("mount", bench_drives, rig)

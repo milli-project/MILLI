@@ -287,6 +287,10 @@ def supply(r):
 
 
 def accessories(r):
+    if r.key in ("S12", "S13", "S14", "S15"):
+        from .reference_sets import standards
+
+        return standards(r)
     if r.key in ("S02", "S03", "S04", "S06"):
         optics_kit(r)
         if r.key == "S02":

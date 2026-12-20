@@ -131,6 +131,7 @@ def wheel(r, tag, sub=""):
         "condenser-y": "CY",
         "condenser-z": "CZ",
         "field-stop": "F",
+        "rack": "Z",
     }.get(tag, tag[:2].upper())
     p.label(word, -2.34, 0, 0.061, 5.11, paper, True, fit=9.23)
     p = face(r, n, "front")
