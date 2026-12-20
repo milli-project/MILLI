@@ -1,7 +1,7 @@
 """Opt-in extensions sharing the panel runner and PiPER protocol."""
 
 TASKS = ("dial", "thread", "pull", "conveyor", "inspect", "recover")
-VERSION = "workshop-2"
+VERSION = "workshop-3"
 FAULTS = dict(dial="underturn", thread="stop_before_eye", pull="short_pull", conveyor="miss_pick",
               inspect="reject_good_part", recover="return_to_wrong_socket")
 
