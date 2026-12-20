@@ -209,7 +209,13 @@ class Instrument(Apparatus):
         return dict(beep=bool(all(a["correct" + str(k)] > 0.06 for k in range(2))))
 
     def active(self, m, d):
-        return display.names("0004" if self.indicate(m, d)["beep"] else "    ")
+        if self.indicate(m, d)["beep"]:
+            return display.names("0004")
+        # The simulator uses a four-place seven-segment panel. Show OL without
+        # a decimal point on an open circuit. The numeric signal is unchanged.
+        return (
+            display.names(" 0  ") | {f"segment/meter/2{c}" for c in "def"} | {"blank/meter/decimal"}
+        )
 
 
 def drive(s, g, *, overlap=True, offset=0.0, pressure=0.39, grip=12.2, wrong=False):

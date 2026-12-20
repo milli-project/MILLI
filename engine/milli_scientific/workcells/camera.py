@@ -45,7 +45,9 @@ def render(m, d, cameras, shape=(640, 480), *, lit=None):
                         if g.objtype == int(mj.mjtObj.mjOBJ_GEOM):
                             key=m.geom(g.objid).name
                             if key.startswith("segment/"):
-                                g.rgba[:]=(.024,.041,.032,float(key in lit))
+                                g.rgba[:] = (0.024, 0.041, 0.032, float(key in lit))
+                            elif key == "meter/decimal" and "blank/meter/decimal" in lit:
+                                g.rgba[3] = 0.0
                 ans[name] = viewer.render().copy()
         return ans
     finally:

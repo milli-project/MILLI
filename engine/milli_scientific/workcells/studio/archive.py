@@ -290,7 +290,7 @@ def validate(root, folder, stride=1):
             if info["key"] == "S04":
                 value = "%07d" % round(1.0e6 * data["power"])
             elif info["key"] == "S16":
-                value = "0004" if data["correct0"] > 0.06 and data["correct1"] > 0.06 else "    "
+                value = "0004" if data["correct0"] > 0.06 and data["correct1"] > 0.06 else " OL "
             else:
                 value = "%03d" % min(999, round(100 * round(max(0.0, data["signal"]), 2)))
             bars = (
@@ -305,7 +305,20 @@ def validate(root, folder, stride=1):
                 "abcdefg",
                 "abcdfg",
             )
-            want = {str(i) + q for i, c in enumerate(value) if c != " " for q in bars[int(c)]}
+            want = {
+                str(i) + q
+                for i, c in enumerate(value)
+                if c != " "
+                for q in (bars[int(c)] if c.isdigit() else {"O": "abcdef", "L": "def"}[c])
+            }
+            if info["key"] == "S16":
+                decimal = next(
+                    o for j, o in objects.items() if geo[str(j)]["name"] == "meter/decimal"
+                )
+                same(
+                    decimal.hide_viewport == decimal.hide_render == ("L" in value),
+                    ("DMM decimal mismatch", tick),
+                )
             same(all(o.hide_viewport == o.hide_render for o in panel.values()), "visibility")
             same(
                 want == {n.split("/")[-1] for n, o in panel.items() if not o.hide_render},

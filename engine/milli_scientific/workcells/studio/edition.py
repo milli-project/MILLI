@@ -15,7 +15,9 @@ def segment_set(key, d):
     if key == "S04":
         value = f"{round(1e6 * d['power']):07d}"
     elif key == "S16":
-        value = "0004" if min(d["correct0"], d["correct1"]) > 0.06 else "    "
+        if min(d["correct0"], d["correct1"]) <= 0.06:
+            return {f"1{c}" for c in "abcdef"} | {f"2{c}" for c in "def"}
+        value = "0004"
     elif key == "S25":
         value = f"{min(999, round(round(max(0.0, d['signal']), 2) * 100)):03d}"
     else:
