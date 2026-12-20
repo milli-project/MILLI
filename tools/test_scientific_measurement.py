@@ -75,6 +75,25 @@ class DimensionalConsistency(unittest.TestCase):
         g.update(failures=["no_drive"], offset_mm=0.0)
         self.assertIsNone(measured("S20", g)["value"])
 
+    def test_missing_physical_observation_is_not_zero(self):
+        for key, reason, extra in [
+            ("S09", "missed_adjustment", {}),
+            ("S15", "sequence", {}),
+            ("S16", "wrong_pad1", {"peak_N": [0.43, 0.0]}),
+            ("S17", "proof", {}),
+            ("S18", "unseatedlow", {}),
+            ("S23", "short", {"lateral_mm": 0.12}),
+            ("S24", "onset", {}),
+            ("S26", "five_distinct_landings", {"points": []}),
+        ]:
+            with self.subTest(key=key):
+                r = measured(
+                    key, dict(primary=0.0, pass_task=False, failures=[reason], **extra)
+                )
+                self.assertIsNone(r["within_bound"])
+                self.assertIsNone(r["value"])
+                self.assertTrue(r["missing_observations"])
+
     def test_plateaux(self):
         data = measured("S25", grade(), dwell())
         self.assertEqual(data["unit"], "N")

@@ -92,16 +92,30 @@ def measured(key, grade, trace=None):
         value = grade.get(field)
         if field not in grade and grade["pass_task"]:
             raise ValueError((key, field))
+    # Suppress fallback zeros and one-sided measurements. A zero introduced by
+    # initializing an accumulator is not evidence of a perfectly aligned task.
     missing = {
-        "S09": {"no_inspection"},
+        "S09": {"no_inspection", "incomplete_turn", "missed_adjustment"},
         "S11": {"two_seatings"},
         "S13": {"land"},
         "S14": {"count"},
+        "S15": {"sequence"},
+        "S17": {"proof"},
+        "S18": {"unseatedhigh", "unseatedlow"},
         "S20": {"no_drive"},
-        "S23": {"start"},
+        "S23": {"start", "short"},
+        "S24": {"onset"},
         "S28": {"passes"},
     }
-    if missing.get(key, set()).intersection(grade["failures"]):
+    absent = sorted(missing.get(key, set()).intersection(grade["failures"]))
+    if key == "S16" and any(p <= 0.006 for p in grade["peak_N"]):
+        absent.append("both_target_pads")
+    if key == "S26" and len(grade["points"]) != 5:
+        absent.append("five_distinct_landings")
+    if key == "S25" and value is None:
+        absent.append("both_load_windows")
+    if absent:
+        context["missing_observations"] = absent
         value = None
     if value is not None:
         value = abs(float(value))
