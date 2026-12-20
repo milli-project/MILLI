@@ -1,0 +1,52 @@
+"""Experimental control panel tasks. Separate from the frozen MILLI catalog."""
+from contextlib import contextmanager
+from dataclasses import dataclass
+
+from .rules import LEVELS, TASKS
+
+VERSION = "panel-1"
+
+
+@dataclass(frozen=True)
+class Case:
+    start = "feed"
+    name: str
+    difficulty: str
+
+    @property
+    def arm(self):
+        return "dual_piper" if self.name == "interlock" else "piper"
+
+    @property
+    def task(self):
+        return "panel/"+self.name
+
+    @property
+    def cameras(self):
+        from engine.milli_robots import resolve
+        return resolve(self.arm).cameras
+
+    def scene(self, seed):
+        from .scene import Panel
+        return Panel(self.name, self.difficulty, seed)
+
+
+@contextmanager
+def environment(task, *, difficulty="nominal", observation="proprio", command="joint",
+                hz=50, language="zh", horizon=None, width=320, stride=1):
+    """Open one native MuJoCo station. Resolve output paths before entering."""
+    from milli_sim import session
+    from engine.milli_robots.protocol import protocol
+    if task not in TASKS or difficulty not in LEVELS:
+        raise ValueError("unknown panel task or difficulty")
+    case = Case(task, difficulty)
+    with session():
+        from .env import PanelEnv
+        spec = protocol("feed", case.cameras, seconds=15, hz=hz, language=language,
+                        observation=observation, command=command, horizon=horizon,
+                        width=width, stride=stride)
+        env = PanelEnv(case, spec)
+        try:
+            yield env
+        finally:
+            env.close()

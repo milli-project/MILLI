@@ -1,0 +1,163 @@
+"""Run deterministic physical controls and save inspectable trial data."""
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+
+from . import LEVELS, TASKS, VERSION, environment
+from .reference import FAULTS, plan
+
+
+def expected_rejection(task, report, level):
+    if report["success"] or report["fault"] or not report["geometry"]["valid"]:
+        return False
+    if task == "hold":
+        return not report["failure"] and 0 < report["longest_hold_s"] < level.long_s
+    if task == "slide":
+        return (not report["failure"] and abs(report["slider_mm"]) > 1
+                and report["error_mm"] > level.tolerance_mm)
+    return report["failure"] == dict(select="wrong_key", sequence="wrong_key",
+                                     double="double_timeout", confirm="premature_press",
+                                     interlock="interlock_timeout")[task]
+
+
+def video(env, out):
+    """Offline inspection only. The overview camera is never in policy observations."""
+    import mujoco as mj
+    from milli_eval.video import encode, micros
+    from .env import Cameras
+
+    hz = env.protocol.hz
+    frames = list(range(0, env.ticks, max(1, round(hz/25))))+[env.ticks]
+    cam = mj.MjvCamera()
+    cam.lookat[:] = env.scene.origin*.001+[0., 0., .052]
+    cam.distance, cam.azimuth, cam.elevation = .34, 14., -50.
+    cameras = Cameras(env.m, 960)
+    data = mj.MjData(env.m)
+
+    def render():
+        for i in frames:
+            data.qpos[:] = env._states[i]
+            mj.mj_forward(env.m, data)
+            yield cameras.image(data, cam)
+    try:
+        return encode(out/"review.mp4", [micros(i/hz) for i in frames],
+                      micros(env.ticks/hz), render())
+    finally:
+        cameras.close()
+
+
+def trial(task, level, seed, negative=False, *, out=None, movie=False, hz=50):
+    with environment(task, difficulty=level, hz=hz) as env:
+        obs, _ = env.reset(seed=seed)
+        for action in plan(env, negative):
+            _, _, done, timeout, _ = env.step(action)
+            if done or timeout:
+                break
+        report = env.report()
+        passed = expected_rejection(task, report, env.scene.level) if negative else report["success"]
+        result = dict(task=task, difficulty=level, seed=seed, hz=hz, robot=env.task.arm,
+                      control=FAULTS[task] if negative else "reference", passed=passed,
+                      instruction=obs["instruction"], specification=env.specification(), report=report)
+        if out is not None:
+            np.savez_compressed(out/"trajectory.npz", actions=np.stack(env._actions), **env.contact_trace())
+            if movie:
+                result["video"] = video(env, out)
+        return result
+
+
+def evaluate(args, out):
+    """Score a MILLI policy through the standard chunked action harness."""
+    from milli_eval.capture import policy_session
+    counts = {}
+    with (out/"episodes.jsonl").open("w", encoding="utf-8") as file:
+        for task in dict.fromkeys(args.tasks):
+            for level in dict.fromkeys(args.levels):
+                scores = []
+                with environment(task, difficulty=level, hz=args.hz, language=args.language,
+                                 observation=args.observation, command=args.action,
+                                 horizon=args.horizon) as env:
+                    from precisionbench import Harness
+                    from precisionbench.evaluation import factory
+                    for seed in dict.fromkeys(args.seeds):
+                        env.prepare(seed)
+                        candidate = factory(args.agent)(env.interface())
+                        fn, skills = candidate if isinstance(candidate, tuple) else (candidate, None)
+                        with policy_session(fn):
+                            result = Harness(env, fn, skills=skills).run(seed)
+                        scores.append(result["metrics"]["success"])
+                        print(json.dumps(result, ensure_ascii=False, allow_nan=False), file=file, flush=True)
+                counts[task+"/"+level] = dict(episodes=len(scores), successes=sum(scores),
+                                               rate=sum(scores)/len(scores))
+                print(task, level, sum(scores), "/", len(scores), flush=True)
+    summary = dict(version=VERSION, agent=args.agent, observation=args.observation,
+                   action=args.action, hz=args.hz, language=args.language, scores=counts)
+    (out/"summary.json").write_text(json.dumps(summary, indent=2)+"\n", encoding="utf-8")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    demo = commands.add_parser("demo", help="save one reference or deliberately faulty trajectory")
+    demo.add_argument("task", choices=TASKS)
+    demo.add_argument("--seed", type=int, default=0)
+    demo.add_argument("--difficulty", choices=LEVELS, default="nominal")
+    demo.add_argument("--negative", action="store_true")
+    demo.add_argument("--video", action="store_true")
+    check = commands.add_parser("check", help="exercise positive and negative controls")
+    probe = commands.add_parser("probe", help="replay matched actions under all three difficulty levels")
+    probe.add_argument("--out", type=Path, required=True)
+    probe.add_argument("--seeds", type=int, nargs="+", default=[0])
+    score = commands.add_parser("eval", help="score a trusted MILLI module:factory policy")
+    score.add_argument("--agent", required=True)
+    score.add_argument("--observation", choices=("proprio", "rgb", "rgb_proprio", "state"),
+                       default="proprio")
+    score.add_argument("--action", choices=("joint", "delta_base", "delta_tool", "pose_base"),
+                       default="joint")
+    score.add_argument("--language", choices=("zh", "en"), default="zh")
+    score.add_argument("--horizon", type=int)
+    for sub in (check, score):
+        sub.add_argument("--tasks", nargs="+", choices=TASKS, default=TASKS)
+        sub.add_argument("--seeds", type=int, nargs="+", default=[0])
+        sub.add_argument("--levels", nargs="+", choices=LEVELS, default=list(LEVELS))
+    for sub in (demo, check, score):
+        sub.add_argument("--out", type=Path, required=True)
+        sub.add_argument("--hz", type=int, choices=(20, 25, 50, 100), default=50)
+    args = parser.parse_args()
+    out = args.out.resolve()
+    out.mkdir(parents=True, exist_ok=False)
+    if args.command == "probe":
+        from .probe import compare
+        return compare(args.seeds, out)
+    if args.command == "eval":
+        evaluate(args, out)
+        return 0
+    if args.command == "demo":
+        row = trial(args.task, args.difficulty, args.seed, args.negative,
+                    out=out, movie=args.video, hz=args.hz)
+        (out/"episode.json").write_text(json.dumps(row, ensure_ascii=False, indent=2, allow_nan=False)+"\n",
+                                         encoding="utf-8")
+        print(row["instruction"], "success =", row["report"]["success"], out)
+        return int(not row["passed"])
+
+    total = passed = 0
+    with (out/"episodes.jsonl").open("w", encoding="utf-8") as file:
+        for seed in dict.fromkeys(args.seeds):
+            for level in dict.fromkeys(args.levels):
+                for task in dict.fromkeys(args.tasks):
+                    for negative in (False, True):
+                        row = trial(task, level, seed, negative, hz=args.hz)
+                        print(json.dumps(row, ensure_ascii=False, allow_nan=False), file=file, flush=True)
+                        total += 1
+                        passed += int(row["passed"])
+                        if not row["passed"]:
+                            print("Unexpected result:", seed, level, task, row["control"], flush=True)
+                print(f"seed {seed} {level} cumulative {passed}/{total}", flush=True)
+    summary = dict(version=VERSION, checked=total, passed=passed, failed=total-passed)
+    (out/"summary.json").write_text(json.dumps(summary, indent=2)+"\n", encoding="utf-8")
+    return int(passed != total)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
