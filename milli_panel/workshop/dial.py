@@ -11,6 +11,7 @@ from milli_living.parts import add, body
 
 from ..scene import paint
 from .base import BLUE, DARK, GOLD, METAL, MOVING, WHITE, Station, block, drum
+from .solid import convex
 
 
 def _grip_vertices():
@@ -25,6 +26,7 @@ class Dial(Station):
     target = "rotor"
     channels = ("angle_deg", "speed_rad_s", "torque_Nm", "opposed_grip_N", "shaft_reaction_Nm")
     distance = .30
+    allowed_contacts = frozenset()
 
     def configure(self):
         self.goal = int(self.rng.choice([-55, -40, 40, 55]))
@@ -41,22 +43,30 @@ class Dial(Station):
         self.overload_ticks = 0
 
     def assemble(self, root):
+        self.asset = root.find("asset")
         vertices = np.asarray(list(_grip_vertices()))*.001
         add(root.find("asset"), "mesh", name="dial_grip", vertex=vertices.ravel(), inertia="convex")
         super().assemble(root)
 
     def build(self, world, base):
-        block(base, "chassis", (0, 0, 8), (132, 132, 16), DARK)
+        # A one-piece milled base. The physical mesh carries the same rounded
+        # corners and top chamfer as the outline seen by the wrist camera.
+        shell = []
+        for z, radius in ((0, 7.), (15., 7.), (16., 6.)):
+            for i, (x, y) in enumerate(((59, 59), (-59, 59), (-59, -59), (59, -59))):
+                for a in np.linspace(i*np.pi/2, (i+1)*np.pi/2, 7):
+                    shell.append((x+radius*np.cos(a), y+radius*np.sin(a), z))
+        convex(self.asset, base, "chassis", shell, DARK)
         drum(base, "bezel", (0, 0, 17), 59, 2, METAL)
         for x in (-56, 56):
             for y in (-56, 56):
                 drum(base, f"fastener/{x}/{y}", (x, y, 16.6), 4., 1.2, METAL)
                 block(base, f"slot/{x}/{y}", (x, y, 17.25), (5, 1, .1), DARK, a=.7)
-        for angle in range(-80, 81, 5):
+        for angle in self.scale():
             a = np.deg2rad(angle)
             goal = angle == self.goal
-            block(base, f"mark/{angle}", (48*np.cos(a), 48*np.sin(a), 18.15),
-                  (15 if goal else 10 if angle%10 == 0 else 5, 4 if goal else 1.2, .3),
+            block(base, f"mark/{angle}", (48*np.cos(a), 48*np.sin(a), 18.03),
+                  (15 if goal else 10 if angle%10 == 0 else 5, 4 if goal else 1.2, .06),
                   GOLD if goal else DARK, a=a)
         rotor = body(base, self.target, (0, 0, 19))
         limit = self.layout["travel_rad"]
@@ -65,20 +75,38 @@ class Dial(Station):
             frictionloss=self.drag, damping=self.layout["damping_Nms"],
             solreffriction=(.0015, 1.), solimpfriction=(.98, .999, .0001))
         drum(rotor, "axle", (0, 0, -.5), 3, 1, METAL, **MOVING)
-        drum(rotor, "rim", (0, 0, 3.5), 31, 7, DARK, **MOVING)
+        self.add_rim(base, rotor)
         drum(rotor, "shoulder", (0, 0, 7.5), 29, 1, BLUE, **MOVING)
         paint(add(rotor, "geom", name="fin", type="mesh", mesh="dial_grip",
                   contype=MOVING["category"], conaffinity=MOVING["mask"], condim=4,
                   friction=(MOVING["mu"], .00035, .00002), solref=(.0015, 1),
                   solimp=(.96, .999, .00012)), BLUE)
         block(rotor, "pointer", (14, 0, 34.15), (16, 4, .3), WHITE, **MOVING)
-        block(rotor, "index", (26, 0, 8.15), (4, 4, .3), WHITE, **MOVING)
+        # The physical lug sweeps above the rim. At the travel limit its flat
+        # flank meets a 4 mm stop pin, tangent at a 3 mm centre-to-axis offset.
+        # The joint range remains the redundant numerical travel guard.
+        stop_radius = 35.
+        for sign in (-1, 1):
+            a = sign*(limit + np.arcsin(3./stop_radius))
+            drum(base, f"endstop/{sign}", (stop_radius*np.cos(a), stop_radius*np.sin(a), 24),
+                 2, 12, METAL)
+        block(rotor, "lug", (31, 0, 9), (12, 2, 2), DARK, **MOVING)
+        block(rotor, "index", (31, 0, 10.06), (12, 1.6, .12), WHITE, **MOVING)
+        drum(rotor, "cap/retainer", (-15, 0, 34.35), 2.35, .7, METAL, **MOVING)
+        block(rotor, "cap/slot", (-15, 0, 34.74), (3.6, .7, .08), DARK, a=-.35, **MOVING)
         # These solids meet on faces only. Let the compiler integrate the actual
         # volumes and offsets, including the asymmetric pointer's parallel axis.
         for g in rotor.findall("geom"):
             g.attrib.pop("mass", None)
-            material = "shaft_kg_m3" if g.get("name") == "axle" else "polymer_kg_m3"
+            metal = g.get("name") in ("axle", "cap/retainer", "cap/slot")
+            material = "shaft_kg_m3" if metal else "polymer_kg_m3"
             g.set("density", str(self.layout[material]))
+
+    def scale(self):
+        return range(-80, 81, 5)
+
+    def add_rim(self, base, rotor):
+        drum(rotor, "rim", (0, 0, 3.5), 31, 7, DARK, **MOVING)
 
     def setup(self, m, d):
         self.joint = d.joint("shaft")
@@ -127,7 +155,7 @@ class Dial(Station):
         self.overload_ticks = self.overload_ticks+1 if abs(self.torque) > self.layout["torque_limit_Nm"] else 0
         if self.overload_ticks*self.dt >= self.layout["overload_s"]:
             self.fail("over_torque")
-        ok = (self.free and not self.supports and abs(angle-self.goal) <= self.tol
+        ok = (self.free and self.supports <= self.allowed_contacts and abs(angle-self.goal) <= self.tol
               and abs(speed) < .04 and abs(self.driven-self.goal) <= self.tol)
         # In this one-DOF fixture the residual after removing finger torque is
         # the combined friction/stop reaction and any non-finger contacts.

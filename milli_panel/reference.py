@@ -9,7 +9,7 @@ FAULTS = dict(select="wrong_key", hold="short_hold", double="single_press",
 
 
 def plan(env, negative=False, *, stroke_mm=4.5, dwell_s=None, undershoot_mm=0., lag_s=0.,
-         insert_seconds=3.70):
+         insert_seconds=3.70, offset_mm=0.):
     from milli_living.reference import Path, yaw
     from .scene import KEY_X, SLIDE_X, TOP
     if env.protocol.command != "joint":
@@ -17,7 +17,7 @@ def plan(env, negative=False, *, stroke_mm=4.5, dwell_s=None, undershoot_mm=0., 
     s, hz = env.scene, env.protocol.hz
     if s.task in workshop.TASKS:
         from .workshop.motion import trajectory
-        return trajectory(env, negative, insert_seconds=insert_seconds)
+        return trajectory(env, negative, insert_seconds=insert_seconds, offset_mm=offset_mm)
     fault = FAULTS[s.task] if negative else ""
     U = yaw(s.angle)
     # PiPER's fingertip extends 6.07 mm below the TCP.

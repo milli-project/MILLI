@@ -6,7 +6,8 @@ from milli_living.parts import FIXED, HANDS, PART, add, body, inertia, shape
 from engine.milli_robots.rig import quat
 
 from ..scene import paint
-from .base import BLUE, BRASS, DARK, GOLD, METAL, MOVING, Station, block, drum
+from .solid import convex
+from .base import BLUE, BRASS, DARK, GOLD, METAL, MOVING, RUBBER, Station, block, drum
 
 
 # SI material parameters adapted from engine/ethernet/cord.py. The jacket is
@@ -19,7 +20,12 @@ SECTORS = 24
 BORE_HALF = 6.
 CHAMFER = 1.
 HEIGHT = 34.
-FERRULE = 4.
+FERRULE, INNER, NOSE = 4., 3.56, .2  # radii and 45-degree entry bevel
+ROOT, TIP = 14., 60.
+# Starting at the rear face of the moulding, length and radius in mm.
+BOOT = ((2., 5.2), (2., 4.7), (2., 4.2), (2., 3.7))
+EXIT = ROOT + sum(length for length, _ in BOOT)
+BRASS_DENSITY, BOOT_DENSITY = 8.45e-6, 1.1e-6  # kg/mm³, model assumptions
 NORMALS = np.column_stack((np.cos(np.arange(SECTORS)*2*np.pi/SECTORS),
                            np.sin(np.arange(SECTORS)*2*np.pi/SECTORS)))
 AXIS = np.array([0., HEIGHT])
@@ -61,19 +67,60 @@ def shank_clearance(tip, direction, radius):
     # each facet normal is r * sqrt(1+slope²). The axial extrema are at lips.
     middle = NORMALS@(tip[1:]-AXIS) - tip[0]*slope
     support = FERRULE*np.hypot(1., slope)
-    return radius-np.max(middle+support+(BORE_HALF-CHAMFER)*np.abs(slope))
+    envelope = np.maximum((BORE_HALF-CHAMFER)*np.abs(slope),
+                          BORE_HALF*np.abs(slope)-CHAMFER)
+    return radius-np.max(middle+support+envelope)
+
+
+def jacket_clearance(points, radius):
+    """Signed facet clearance in mm of the swept capsules over the entire bore.
+
+    Project the centreline into each facet's axial/radial plane. On a linear
+    taper the worst point is either a spherical end cap or a segment section
+    at a break in the bore profile. A parallel segment can be tested at either
+    end. Include caps whose centres are just *outside* the guide.
+    """
+    x = points[:, 0]
+    h = (points[:, 1:]-AXIS)@NORMALS.T
+    # Nearest permissible axial position of the support point of each sphere
+    # on a 45 degree bevel. This also covers both straight and outer limits.
+    a = np.abs(x)
+    lip = BORE_HALF-CHAMFER
+    u = np.minimum(a, np.clip(a-JACKET/np.sqrt(2.), lip, BORE_HALF))
+    projected = np.sqrt(np.maximum(0., JACKET**2-(a-u)**2))
+    caps = h.max(axis=1)+projected-np.maximum(u-lip, 0.)
+    reach = np.max(caps, where=a <= BORE_HALF+JACKET, initial=-np.inf)
+    dx = np.diff(x)
+    lo, hi = np.minimum(x[:-1], x[1:]), np.maximum(x[:-1], x[1:])
+    use = (hi >= -BORE_HALF-JACKET) & (lo <= BORE_HALF+JACKET) & (np.abs(dx) > 1.e-9)
+    if use.any():
+        slopes = np.diff(h, axis=0)[use]/dx[use, None]
+        scale = np.hypot(1., slopes)
+        # Endpoints of both bevels and of the straight land. Only use the
+        # ellipse when its support point lies on this particular segment.
+        planes = np.array([-BORE_HALF, -lip, lip, BORE_HALF])[:, None, None]
+        centre = planes+JACKET*slopes/scale
+        inside = (centre >= lo[use, None]) & (centre <= hi[use, None])
+        section = (h[:-1][use]+(centre-x[:-1][use, None])*slopes
+                   +JACKET/scale-np.maximum(np.abs(planes)-lip, 0.))
+        reach = max(reach, np.max(section, where=inside, initial=-np.inf))
+    return radius-reach if np.isfinite(reach) else None
+
+
+def single_crossing(points):
+    """The lead must not wrap around the eye and cross one lip twice."""
+    x = points[:, 0]
+    if x[0] <= BORE_HALF or x[-1] >= -BORE_HALF:
+        return False
+    for face in PLANES:
+        if np.count_nonzero((x[:-1] >= face) != (x[1:] >= face)) != 1:
+            return False
+    return True
 
 
 def linked(points, radius):
-    """Check a single oriented crossing of the actual cable polyline inside the eye."""
-    x = points[:, 0]
-    cuts = np.flatnonzero((x[:-1] >= 0) != (x[1:] >= 0))
-    if len(cuts) != 1 or x[0] <= BORE_HALF or x[-1] >= -BORE_HALF:
-        return False
-    i = cuts[0]
-    fraction = x[i]/(x[i]-x[i+1])
-    yz = points[i, 1:]+fraction*(points[i+1, 1:]-points[i, 1:])
-    return np.max(NORMALS@(yz-AXIS))+JACKET <= radius+CONTACT_TOL
+    """One oriented crossing, with the full jacket inside both lips."""
+    return single_crossing(points) and jacket_clearance(points, radius) >= -CONTACT_TOL
 
 
 def eye_sector(radius):
@@ -86,17 +133,41 @@ def eye_sector(radius):
     return np.asarray(vertices).ravel()*.001
 
 
+def ferrule_sector():
+    """One convex thin-wall tube sector. The end is genuinely open."""
+    theta = np.pi/SECTORS
+    profile = ((ROOT, INNER), (ROOT, FERRULE), (TIP-NOSE, FERRULE),
+               (TIP, FERRULE-NOSE), (TIP, INNER))
+    return np.array([(x, r*np.cos(theta), sign*r*np.sin(theta))
+                     for x, r in profile for sign in (-1., 1.)]).ravel()*.001
+
+
 def terminal_mass(terminal):
-    # A 24 g moulded block and a 4 g thin-wall crimp. Compute centre of mass
-    # and principal radii with the parallel-axis theorem, in the drawing frame.
-    sleeve, crimp, offset = .024, .004, 37.
-    mass = sleeve+crimp
-    x = crimp*offset/mass
-    radial = 4.**2+3.6**2
-    axial = (sleeve*24.**2/6+crimp*radial/2)/mass
-    transverse = (sleeve*((28.**2+24.**2)/12+x*x)
-                  +crimp*((3*radial+46.**2)/12+(offset-x)**2))/mass
-    inertia(terminal, mass, (x, 0, 0), np.sqrt((axial, transverse, transverse)))
+    """Integrate the hollow polygonal crimp and add moulding and cable boot."""
+    # Three-point Gauss quadrature is exact for these degree-four expressions.
+    t, weights = np.polynomial.legendre.leggauss(3)
+    sector = 2*np.pi/SECTORS
+    area = SECTORS*np.sin(sector)/2
+    polar = (2+np.cos(sector))/6
+    # Each component contributes mass, x-coordinate, axial and transverse
+    # centroidal inertia. Lengths stay in mm until inertia() writes SI units.
+    parts = [(.024, 0., .024*24.**2/6, .024*(28.**2+24.**2)/12)]
+    for lo, hi in ((ROOT, TIP-NOSE), (TIP-NOSE, TIP)):
+        x = .5*(hi+lo)+.5*(hi-lo)*t
+        outer = FERRULE-np.maximum(x-(TIP-NOSE), 0.)
+        mass = BRASS_DENSITY*area*(outer**2-INNER**2)*weights*(hi-lo)/2
+        axial = mass*polar*(outer**2+INNER**2)
+        parts.extend(zip(mass, x, axial, axial/2))
+    offset = ROOT
+    for length, r in BOOT:
+        mass = BOOT_DENSITY*np.pi*r*r*length
+        parts.append((mass, -(offset+length/2), mass*r*r/2, mass*(3*r*r+length**2)/12))
+        offset += length
+    m, x, ix, iy = np.array(parts).T
+    center = m@x/m.sum()
+    transverse = iy.sum()+m@((x-center)**2)
+    inertia(terminal, m.sum(), (center, 0, 0),
+            np.sqrt(np.array([ix.sum(), transverse, transverse])/m.sum()))
 
 
 class Thread(Station):
@@ -111,7 +182,10 @@ class Thread(Station):
         self.radius = (11., 8.5, 6.5)[self.index]
         self.source = np.array([-78., self.rng.uniform(-16, 16), 12.])
         self.layout.update(source_mm=self.source, eye_radius_mm=self.radius, eye_height_mm=34.,
-                           ferrule_radius_mm=FERRULE, pitch_mm=PITCH, segments=N, bend_Nm_rad=K,
+                           ferrule_radius_mm=FERRULE,
+                           ferrule_bore_mm=2*INNER*np.cos(np.pi/SECTORS),
+                           ferrule_bevel_mm=NOSE, strain_relief_mm=EXIT-ROOT,
+                           pitch_mm=PITCH, segments=N, bend_Nm_rad=K,
                            jacket_radius_mm=JACKET, line_density_kg_m=LINE_DENSITY,
                            EI_Nm2=EI, damping_Nms_rad=DAMPING, chamfer_mm=CHAMFER,
                            sector_count=SECTORS, bore_length_mm=2*BORE_HALF)
@@ -119,12 +193,20 @@ class Thread(Station):
                             "Grip the blue terminal, feed the metal cable end through the yellow eye and hold.")
         self.crossed = False
         self.max_bend = self.peak_eye = self.peak_penetration = 0.
+        self.eye_impulse = self.eye_contact_s = 0.
+        self.first_eye_s = None
+        self.margin = None
 
-    def assemble(self, root):
+    def add_assets(self, root):
         assets = root.find("asset")
         if assets is None:
             assets = add(root, "asset")
+        self.asset = assets
         add(assets, "mesh", name="eye/sector", vertex=eye_sector(self.radius))
+        add(assets, "mesh", name="ferrule/sector", vertex=ferrule_sector())
+
+    def assemble(self, root):
+        self.add_assets(root)
         super().assemble(root)
 
     def build(self, world, base):
@@ -132,7 +214,16 @@ class Thread(Station):
         block(base, "foot", (0, 0, 4), (30, 66, 8), DARK)
         block(base, "pedestal", (0, 0, 11), (12, 20, 6), METAL)
         for side in (-1, 1):
-            drum(base, f"mount/{side}", (0, 26*side, 9), 3., 2., METAL)
+            # Match the two flanking flats of the polygonal eye. The centre
+            # flat rests on the pedestal between these two machined cheeks.
+            y0 = 20.*np.tan(np.pi/SECTORS)
+            y1 = 7.5
+            rise = (y1-y0)*np.tan(2*np.pi/SECTORS)
+            cheek = [(x, side*y, 14+z) for x in (-6, 6)
+                     for y, z in ((y0, 0), (y1, 0), (y1, rise))]
+            convex(self.asset, base, f"cheek/{side}", cheek, METAL)
+            drum(base, f"washer/{side}", (0, 26*side, 8.4), 4.5, .8, METAL)
+            drum(base, f"mount/{side}", (0, 26*side, 10.1), 3., 2.6, DARK)
         for i in range(SECTORS):
             R = Rotation.from_euler("x", i*2*np.pi/SECTORS).as_matrix()
             paint(add(base, "geom", name=f"eye/{i}", type="mesh", mesh="eye/sector",
@@ -143,7 +234,17 @@ class Thread(Station):
         terminal_mass(terminal)
         block(terminal, "sleeve", (0, 0, 0), (28, 24, 24), BLUE, **MOVING)
         turn = Rotation.from_euler("y", np.pi/2).as_matrix()
-        drum(terminal, "ferrule", (37, 0, 0), FERRULE, 46., BRASS, Q=turn, **MOVING)
+        for i in range(SECTORS):
+            R = Rotation.from_euler("x", i*2*np.pi/SECTORS).as_matrix()
+            paint(add(terminal, "geom", name=f"ferrule/{i}", type="mesh",
+                      mesh="ferrule/sector", quat=quat(R), mass=0, contype=PART,
+                      conaffinity=FIXED | PART | HANDS, friction=(.32, .00035, .00002),
+                      condim=4, solref=(.0015, 1), solimp=(.96, .999, .00012)), BRASS)
+        offset = ROOT
+        for i, (length, r) in enumerate(BOOT):
+            drum(terminal, f"boot/{i}", (-(offset+length/2), 0, 0), r, length,
+                 RUBBER, Q=turn, **MOVING)
+            offset += length
         parent = terminal
         # Match the mass of a cylinder of length PITCH. The capsule ends
         # overlap at the hinges only for contact continuity, not for inertia.
@@ -152,12 +253,12 @@ class Thread(Station):
         radii = np.sqrt((JACKET**2/2, transverse, transverse))
         center = (-PITCH/2, 0, 0)
         for i in range(N):
-            link = body(parent, f"lead/{i}", (-PITCH if i else -14, 0, 0))
+            link = body(parent, f"lead/{i}", (-PITCH if i else -EXIT, 0, 0))
             inertia(link, mass, center, radii)
             add(link, "joint", name=f"bend/{i}", type="ball", stiffness=K,
                 damping=DAMPING, armature=ARMATURE, range=(0, .72), solreflimit=(.001, 1.))
             paint(shape(link, "capsule", f"jacket/{i}", center, (JACKET, PITCH/2),
-                        Q=turn, **dict(MOVING, mu=.37)), DARK if i%2 else ".12 .17 .24")
+                        Q=turn, **dict(MOVING, mu=.37)), DARK)
             parent = link
 
     def setup(self, m, d):
@@ -174,13 +275,18 @@ class Thread(Station):
                 load += self.force[0]
                 self.peak_penetration = max(self.peak_penetration, -d.contact.dist[idx]*1000)
         self.peak_eye = max(self.peak_eye, load)
+        self.eye_impulse += load*self.dt
+        if load > 1.e-5:
+            self.eye_contact_s += self.dt
+            if self.first_eye_s is None:
+                self.first_eye_s = self.tick*self.dt
         # Everyday checks robot contacts. Also reject impossible object-eye overlap.
         if self.peak_penetration > .25:
             self.fail("eye_penetration")
         return load
 
     def tip(self):
-        return self.local()+60*self.work.xmat.reshape(3, 3)[:, 0]
+        return self.local()+TIP*self.work.xmat.reshape(3, 3)[:, 0]
 
     def bend(self):
         # A twist around the cable axis is not a bend.
@@ -197,17 +303,23 @@ class Thread(Station):
         if self.previous is not None:
             traverse(self.previous, markers, self.stages, self.radius-FERRULE, self.pinched)
         self.previous = markers
-        passed = self.stages[0] == 3 and xyz[0]+14*axis[0] <= -BORE_HALF
+        passed = self.stages[0] == 3 and xyz[0]+ROOT*axis[0] <= -BORE_HALF
         if passed and not self.crossed:
             self.event("through_eye")
         self.crossed = bool(passed)
-        ok = (passed and tip[0] >= 18 and shank_clearance(tip, axis, self.radius) >= -CONTACT_TOL
+        self.margin = shank_clearance(tip, axis, self.radius) if passed else None
+        ok = (passed and tip[0] >= 18 and self.margin >= -CONTACT_TOL
               and np.linalg.norm(self.work.cvel[3:]) < .005)
         return ok, (*tip, radius, self.bend(), self.load(m, d))
 
+    def eye_metrics(self):
+        return dict(max_bend_deg=self.max_bend, peak_eye_N=self.peak_eye,
+                    eye_penetration_mm=self.peak_penetration, first_eye_s=self.first_eye_s,
+                    eye_contact_s=self.eye_contact_s, eye_impulse_Ns=self.eye_impulse)
+
     def metrics(self):
-        return dict(through_eye=self.crossed, tip_mm=self.tip(), max_bend_deg=self.max_bend,
-                    peak_eye_N=self.peak_eye, eye_penetration_mm=self.peak_penetration)
+        return dict(through_eye=self.crossed, tip_mm=self.tip(),
+                    shank_clearance_mm=self.margin, **self.eye_metrics())
 
 
 class Pull(Thread):
@@ -247,11 +359,13 @@ class Pull(Thread):
         # of the last cylinder from its centre, including the bend of the tail.
         nodes = d.xpos[self.links]*1000-self.origin
         tail = 2*centers[-1]-nodes[-1]
-        self.linked = linked(np.vstack((nodes, tail)), self.radius)
+        points = np.vstack((nodes, tail))
+        self.margin = jacket_clearance(points, self.radius) if single_crossing(points) else None
+        self.linked = self.margin is not None and self.margin >= -CONTACT_TOL
         ok = (self.exited >= self.layout["min_links"] and self.linked and self.pinched
               and np.linalg.norm(self.work.cvel[3:]) < .005)
         return ok, (self.exited, tail[0], self.bend(), self.load(m, d))
 
     def metrics(self):
-        return dict(drawn_links=self.exited, linked=self.linked, max_bend_deg=self.max_bend,
-                    peak_eye_N=self.peak_eye, eye_penetration_mm=self.peak_penetration)
+        return dict(drawn_links=self.exited, linked=self.linked,
+                    jacket_clearance_mm=self.margin, **self.eye_metrics())

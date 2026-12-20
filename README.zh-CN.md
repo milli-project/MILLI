@@ -90,7 +90,7 @@ bash milli score report runs/plan63 runs/eval63 runs/scores63 --require-complete
 - **先试两个任务**。在创建计划的命令末尾添加 `--task 2 --task life/lens`，即可同时评测 USB-C 和相机镜头。报告结果时请注明任务与能力覆盖范围。
 - **视觉策略**。用 `--observation rgb_proprio` 创建新计划。重置环境后读取 `port.active_sides` 确定动作顺序。参阅[评测与视频导出](docs/evaluation.zh-CN.md)和[随机布局](docs/random-layouts.zh-CN.md)。
 - **微米级装配实验**。[六针排针接触纠偏](docs/icsp-guarded.zh-CN.md)在同一工位改变孔径、板位和下压速度，提供逐物理步针载荷、可复放关节指令、腕部与离线近景。
-- **工业工位实验**。[六个新场景与复现实验](docs/workshop.zh-CN.md)覆盖双指旋钮、柔性线缆穿环与牵引、动力辊道截取、六针 ICSP 巡检和方插头错插恢复，附两项视觉基线与物理校验。
+- **工业工位实验**。[八项精细操作与复现实验](docs/workshop.zh-CN.md)覆盖钢球分度、凸缘轴套装配、限扭旋钮、线缆穿环与牵引、动力辊道截取、ICSP 缺针巡检和方插头恢复，附成对力学实验、两项视觉基线及 Cycles 回放。
 - **控制面板实验**。用 PiPER 测试回弹按键、滑块定位和双手联锁。[7 项任务与复现实验](docs/panel.zh-CN.md)独立计分，运行 `bash milli python -m milli_panel demo confirm --video --out runs/confirm` 查看回放。
 - **对照实验**。参阅[实验指南](docs/benchmark-studies.zh-CN.md)，检查机器人覆盖、运行三档装配和中英文对照、分析配对差异，用已知错误检验评分，并测量夹爪开度偏差的影响。
 - **批量数据采集**。[按 task/case/episode 组织并验证数据集](docs/collection.zh-CN.md)，支持每回合独立 seed、子进程隔离、断点恢复和完整录制校验。

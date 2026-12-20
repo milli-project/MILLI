@@ -12,6 +12,11 @@ from .reference import FAULTS, plan
 def expected_rejection(task, report, level):
     if report["success"] or report["fault"] or not report["geometry"]["valid"]:
         return False
+    if task == "index":
+        return (report["grasped"] and not report["failure"] and report["detent_engaged"]
+                and abs(report["detent_index"]-report["goal_index"]) == 1)
+    if task == "sleeve":
+        return report["lifted"] and report["wrong_seat"] and not report["failure"]
     if task == "dial":
         return report["grasped"] and not report["failure"] and 10 < abs(report["angle_deg"]) < 30
     if task == "thread":
@@ -75,10 +80,10 @@ def video(env, out):
         cameras.close()
 
 
-def trial(task, level, seed, negative=False, *, out=None, movie=False, hz=50, insert_seconds=3.70):
+def trial(task, level, seed, negative=False, *, out=None, movie=False, hz=50, insert_seconds=3.70, offset_mm=0.):
     with environment(task, difficulty=level, hz=hz) as env:
         obs, _ = env.reset(seed=seed)
-        for action in plan(env, negative, insert_seconds=insert_seconds):
+        for action in plan(env, negative, insert_seconds=insert_seconds, offset_mm=offset_mm):
             _, _, done, timeout, _ = env.step(action)
             if done or timeout:
                 break
@@ -89,8 +94,13 @@ def trial(task, level, seed, negative=False, *, out=None, movie=False, hz=50, in
                       instruction=obs["instruction"], specification=env.specification(), report=report)
         if task == "recover":
             result["insert_seconds"] = insert_seconds
+        if task == "sleeve":
+            result["offset_mm"] = offset_mm
         if out is not None:
-            np.savez_compressed(out/"trajectory.npz", actions=np.stack(env._actions), **env.contact_trace())
+            from .review import file_digest
+            np.savez_compressed(out/"trajectory.npz", actions=np.stack(env._actions),
+                                qpos=np.stack(env._states), **env.contact_trace())
+            result["trace_sha256"] = file_digest(out/"trajectory.npz")
             if movie:
                 result["video"] = video(env, out)
         return result
@@ -106,7 +116,8 @@ def evaluate(args, out):
                 scores = []
                 with environment(task, difficulty=level, hz=args.hz, language=args.language,
                                  observation=args.observation, command=args.action,
-                                 horizon=args.horizon, width=args.width, stride=args.stride) as env:
+                                 horizon=args.horizon, width=args.width, stride=args.stride,
+                                 renderer=args.renderer, samples=args.samples, render_threads=args.threads) as env:
                     from precisionbench import Harness
                     from precisionbench.evaluation import factory
                     for seed in dict.fromkeys(args.seeds):
@@ -126,7 +137,8 @@ def evaluate(args, out):
                 print(task, level, sum(scores), "/", len(scores), flush=True)
     summary = dict(version=VERSION, workshop_version=workshop.VERSION, agent=args.agent, observation=args.observation,
                    action=args.action, hz=args.hz, language=args.language, width=args.width,
-                   stride=args.stride, scores=counts)
+                   stride=args.stride, scores=counts, renderer=args.renderer,
+                   samples=args.samples, render_threads=args.threads)
     (out/"summary.json").write_text(json.dumps(summary, indent=2)+"\n", encoding="utf-8")
 
 
@@ -140,7 +152,17 @@ def main():
     demo.add_argument("--negative", action="store_true")
     demo.add_argument("--insert-seconds", type=float, choices=(1.75, 3.70),
                       help="compare the two measured recover reference strokes")
+    demo.add_argument("--offset-mm", type=float, default=0.,
+                      help="sleeve only: signed lateral command bias in mm")
     demo.add_argument("--video", action="store_true")
+    render = commands.add_parser("render", help="Replay a demo and ray-trace registered or review views")
+    render.add_argument("source", type=Path)
+    render.add_argument("--out", type=Path, required=True)
+    render.add_argument("--shots", nargs="+", default=["review-0", "review-final"],
+                        help="camera and control tick, event, or final (e.g. wrist-grasp detail-137)")
+    render.add_argument("--width", type=int, default=960)
+    render.add_argument("--samples", type=int, default=16)
+    render.add_argument("--threads", type=int, default=4)
     check = commands.add_parser("check", help="exercise positive and negative controls")
     probe = commands.add_parser("probe", help="replay matched actions under all three difficulty levels")
     probe.add_argument("--out", type=Path, required=True)
@@ -156,6 +178,9 @@ def main():
     score.add_argument("--horizon", type=int)
     score.add_argument("--width", type=int, default=320)
     score.add_argument("--stride", type=int, default=1)
+    score.add_argument("--renderer", choices=("mujoco", "cycles"), default="mujoco")
+    score.add_argument("--samples", type=int, default=4)
+    score.add_argument("--threads", type=int, default=1)
     for sub in (check, score):
         sub.add_argument("--tasks", nargs="+", choices=ALL_TASKS, default=TASKS)
         sub.add_argument("--seeds", type=int, nargs="+", default=[0])
@@ -164,6 +189,11 @@ def main():
         sub.add_argument("--out", type=Path, required=True)
         sub.add_argument("--hz", type=int, choices=(20, 25, 50, 100), default=50)
     args = parser.parse_args()
+    if args.command == "render":
+        from .review import render as render_frames
+        return render_frames(args.source, args.out, args.shots, args.width, args.samples, args.threads)
+    if args.command == "demo" and args.offset_mm and (args.task != "sleeve" or not abs(args.offset_mm) <= 1):
+        parser.error("--offset-mm only applies to sleeve, within ±1 mm")
     if args.command == "demo" and args.insert_seconds is not None and args.task != "recover":
         parser.error("--insert-seconds only applies to recover")
     out = args.out.resolve()
@@ -176,7 +206,8 @@ def main():
         return 0
     if args.command == "demo":
         row = trial(args.task, args.difficulty, args.seed, args.negative,
-                    out=out, movie=args.video, hz=args.hz, insert_seconds=args.insert_seconds or 3.70)
+                    out=out, movie=args.video, hz=args.hz, insert_seconds=args.insert_seconds or 3.70,
+                    offset_mm=args.offset_mm)
         (out/"episode.json").write_text(json.dumps(row, ensure_ascii=False, indent=2, allow_nan=False)+"\n",
                                          encoding="utf-8")
         print(row["instruction"], "success =", row["report"]["success"], out)

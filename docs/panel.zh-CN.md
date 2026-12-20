@@ -2,7 +2,11 @@
 
 这组实验用同一个固定面板测试选键、接触持续时间、动作时序、精细定位和双手配合。面板包括三枚弹簧按键、一条带干摩擦的直线滑轨和一个黄色目标标记。六项任务使用单臂 PiPER，双手联锁使用双臂 PiPER。实验版本为 `panel-1`，独立于 MILLI 正式 63 项任务，不参与正式总分。
 
-![双臂 PiPER 同时按下两端按键，MuJoCo 实际回放帧](media/panel-interlock.png)
+| 线性滑轨、刻度与按键 | 双臂 PiPER 同时按下两端按键 |
+| --- | --- |
+| ![滑块确认工位](media/workshop-v4/confirm-review-0.png) | ![联锁实验第 117 个控制步](media/workshop-v4/interlock-review-117.png) |
+
+两图均来自困难档种子 1 的物理回放，使用 Cycles 离线复查相机。面板实体和判据沿用 `panel-1`。轨迹核验、机载成像与相机参数详见[工位渲染说明](workshop.zh-CN.md#从评分轨迹复查外观与接触)。
 
 ## 复现
 
@@ -10,12 +14,14 @@
 
 ```bash
 bash milli python -m milli_panel demo confirm --difficulty hard --seed 0 --video --out runs/confirm
+bash milli python -m milli_panel demo interlock --difficulty hard --seed 1 --out runs/dual
+bash milli python -m milli_panel render runs/dual --shots review-117 --width 864 --out runs/dual-views
 bash milli python -m milli_panel demo interlock --negative --seed 1 --out runs/single-hand
 bash milli python -m milli_panel check --seeds 0 1 2 3 4 --out runs/panel-check
 bash milli python -m milli_panel probe --seeds 0 1 2 --out runs/panel-probe
 ```
 
-- `demo` 保存任务说明、布局、物理模型哈希和结果到 `episode.json`，保存实际关节命令及接触轨迹到 `trajectory.npz`。加 `--video` 会用仿真状态离线生成 `review.mp4`。特写相机仅供检查，策略看不到。
+- `demo` 保存任务说明、布局、物理模型哈希和结果到 `episode.json`，保存实际关节命令、逐控制步姿态及接触轨迹到 `trajectory.npz`。加 `--video` 会用仿真状态离线生成 `review.mp4`。特写相机仅供检查，策略看不到。
 - `check` 在每个组合运行参考轨迹和一条故意出错的轨迹。正例须通过完整判分，反例须因预期行为未完成任务，同时满足几何检查且无仿真故障。若有异常，进程退出码为 1。用 `--tasks hold slide --levels nominal --hz 20` 缩小范围。
 - `probe` 对选键、长按、滑块和联锁各生成两条边界轨迹。每条只在标称档规划一次，三档按同一序列执行到各自终止。查看 `pairs.jsonl` 中的计划命令哈希、实际步数、几何检查与事件记录。`matched` 统计结果符合预设边界的组数。
 

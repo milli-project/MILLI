@@ -1,4 +1,4 @@
-"""Reuse MILLI motion, control, collision and mesh checks with native MuJoCo RGB."""
+"""Reuse MILLI motion, control, collision and mesh checks with MuJoCo or Cycles sensor views."""
 import hashlib
 import json
 
@@ -32,15 +32,21 @@ class Cameras:
 
 
 class PanelEnv(Everyday):
+    backend = "mujoco"
+
     def prepare(self, seed=None):
         seed = super().prepare(seed)
         self.manifest["sampler"] = self.task.version
-        if self.protocol.has_rgb:
+        if self.protocol.has_rgb and self.backend == "mujoco":
             self.renderer = Cameras(self.m, self.protocol.width)
         return seed
 
     def specification(self):
-        return dict(super().specification(), version=self.task.version, renderer="mujoco")
+        spec = dict(super().specification(), version=self.task.version, renderer=self.backend)
+        if self.backend == "cycles":
+            from engine.visual_profile import stamp
+            spec["visual_profile"] = stamp() or "legacy"
+        return spec
 
     def interface(self):
         self._require()
@@ -67,6 +73,8 @@ class PanelEnv(Everyday):
                     model_sha=self.manifest["model_sha"])
 
     def freeze_exposure(self):
+        if self.backend == "cycles":
+            return super().freeze_exposure()
         # The native renderer needs a complete MjData. Capture before the next step.
         images = self._capture()
         return lambda: images

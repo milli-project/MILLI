@@ -3,8 +3,14 @@ import numpy as np
 from milli_living.reference import Path, blend, yaw
 
 
-def trajectory(env, negative, *, insert_seconds=3.70):
+def trajectory(env, negative, *, insert_seconds=3.70, offset_mm=0.):
     s, hz = env.scene, env.protocol.hz
+    if s.task == "index":
+        from .indexing import trajectory as index_path
+        return index_path(env, negative)
+    if s.task == "sleeve":
+        from .sleeve import trajectory as sleeve_path
+        return sleeve_path(env, negative, offset_mm=offset_mm)
     arm, = env.arms
     path = Path(env.d, env.arms, hz)
 

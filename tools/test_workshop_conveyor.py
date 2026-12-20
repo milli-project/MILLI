@@ -7,6 +7,59 @@ from milli_panel import environment
 
 
 class ConveyorTests(unittest.TestCase):
+    def test_each_steel_journal_meets_an_aligned_fixed_bushing(self):
+        with environment("conveyor", horizon=8) as env:
+            env.reset(seed=2)
+            m, d, s = env.m, env.d, env.scene
+            bearing = d.geom("bearing/0/-1").xmat.copy()
+            shaft = d.geom("spindle_tip/0/-1").xmat.copy()
+            for _ in range(6):
+                env.step(env.arms[0].read(d))
+            np.testing.assert_array_equal(bearing, d.geom("bearing/0/-1").xmat)
+            self.assertGreater(np.linalg.norm(shaft-d.geom("spindle_tip/0/-1").xmat), .1)
+            # Walk out along each axis. Adjacent exposed surfaces must meet at
+            # their end faces. The shaft's enclosed span equals the rail width.
+            for j in range(s.layout["roller_count"]):
+                roll = d.geom(f"roller/{j}")
+                for side in (-1, 1):
+                    end = m.geom(f"roller/{j}").size[1]
+                    for name in ("hub", "journal", "guide", "bearing", "seal", "spindle_tip"):
+                        rail = name == "guide"
+                        key = f"guide/{side}" if rail else f"{name}/{j}/{side}"
+                        g = d.geom(key)
+                        if not rail:
+                            np.testing.assert_allclose(g.xpos[1:], roll.xpos[1:], atol=1.e-12)
+                            np.testing.assert_allclose(g.xmat.reshape(3, 3)[:, 2], [1, 0, 0], atol=1.e-12)
+                        x = side*(g.xpos[0]-roll.xpos[0])
+                        half = m.geom(key).size[0 if rail else 1]
+                        self.assertAlmostEqual(x-half, end, delta=1.e-10)
+                        end = x+half
+                    self.assertAlmostEqual(2000*end, s.layout["shaft_length_mm"], places=7)
+
+    def test_composite_roller_and_payload_inertia(self):
+        with environment("conveyor") as env:
+            env.reset(seed=2)
+            m = env.m
+            # SI volume integrals of the shaft, core annulus and tread annulus.
+            lo = np.array([0., 1., 3.15])*.001
+            hi = np.array([1., 3.15, 3.8])*.001
+            length = np.array([90.4, 75.5, 74.])*.001
+            volume = np.pi*(hi**2-lo**2)*length
+            mass = volume*[7850., 2700., 1150.]
+            axial = mass @ ((lo**2+hi**2)/2)
+            transverse = mass @ ((3*(lo**2+hi**2)+length**2)/12)
+            roller = m.body("roll/0")
+            self.assertAlmostEqual(roller.mass.item(), mass.sum(), places=10)
+            np.testing.assert_allclose(roller.inertia, [axial, transverse, transverse], rtol=1.e-9)
+            # Housing, gasket, lid, film and four screw heads in mm and kg.
+            stock = np.array([28*24*20, 25.5*20.5*.5, 26*21*2.5, 15*10*.4, 4*np.pi*1.25**2*.98])
+            weights = stock*[2700., 1220., 2700., 1380., 7850.]*1.e-9
+            part = m.body("part")
+            self.assertAlmostEqual(part.mass.item(), weights.sum(), places=10)
+            z = weights @ [-2., 8.25, 9.75, 11.2, 11.49]/weights.sum()
+            np.testing.assert_allclose(part.ipos, [0., 0., z*.001], atol=1.e-12)
+            self.assertLess(z, 0.)
+
     def test_indexed_stop_with_no_pick(self):
         with environment("conveyor", difficulty="hard") as env:
             env.reset(seed=2)

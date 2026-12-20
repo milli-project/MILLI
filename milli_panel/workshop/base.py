@@ -111,7 +111,7 @@ class Station:
                     if abs(contact.frame[:3] @ normal) > .94:
                         side_contacts.add((pad, (contact.pos-self.work.xpos) @ normal > 0))
                 load += self.force[0]
-                if self.task == "dial":
+                if self.task in ("dial", "index"):
                     contact = d.contact[i]
                     frame = contact.frame.reshape(3, 3).T
                     lever = contact.pos-self.work.xpos

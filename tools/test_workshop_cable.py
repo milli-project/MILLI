@@ -49,19 +49,124 @@ class CableTests(unittest.TestCase):
         self.assertFalse(linked([10, -4, 3, -12], 0))
         self.assertFalse(linked([10, 1, -1], 0))
 
+    def test_tilted_jacket_fits_midplane_but_clips_lip(self):
+        # Compare with a single cylindrical capsule at controlled inclinations,
+        # against the actual triangulated convex guide sectors in the solver.
+        scene = self.cable.Pull("pull", "hard", 0)
+        for slope, y, fits in ((.5, .50, True), (.5, .8, False), (-.5, .8, False)):
+            points = np.array([[x, y+slope*x, 34.] for x in (12., -12.)])
+            with self.subTest(slope=slope, y=y):
+                self.assertLess(y+self.cable.JACKET, scene.radius)
+                self.assertEqual(self.cable.linked(points, scene.radius), fits)
+                root = ET.fromstring(
+                    '<mujoco><compiler angle="radian" autolimits="true"/>'
+                    '<option ccd_tolerance="1e-12"/><worldbody/></mujoco>')
+                scene.add_assets(root)
+                world = root.find("worldbody")
+                scene.build(ET.Element("worldbody"), world)
+                probe = ET.SubElement(world, "body")
+                ET.SubElement(probe, "freejoint")
+                ET.SubElement(probe, "geom", name="probe", type="capsule", size=".003",
+                              fromto=" ".join(map(str, (points*.001).ravel())))
+                m = mj.MjModel.from_xml_string(ET.tostring(root, encoding="unicode"))
+                d = mj.MjData(m)
+                mj.mj_forward(m, d)
+                measured = 1000*min(mj.mj_geomDistance(
+                    m, d, m.geom("probe").id, m.geom(f"eye/{i}").id, .01, None)
+                    for i in range(self.cable.SECTORS))
+                # Radial clearance projected onto the normal to the tilted line.
+                projected = self.cable.jacket_clearance(points, scene.radius)/np.hypot(1., slope)
+                self.assertAlmostEqual(measured, projected, delta=2.e-4)
+                self.assertEqual(measured > 0., fits)
+
+    def test_hollow_ferrule_and_compound_inertia(self):
+        # Re-integrate the exact solid geometry with MuJoCo's mass compiler.
+        scene = self.cable.Thread("thread", "nominal", 0)
+        root = ET.fromstring('<mujoco><compiler angle="radian"/><worldbody/></mujoco>')
+        scene.add_assets(root)
+        world = root.find("worldbody")
+        scene.build(world, ET.Element("body"))
+        end = world.find("body[@name='terminal']")
+        end.remove(end.find("body"))  # flex is a separate inertial chain
+        expected = mj.MjModel.from_xml_string(ET.tostring(root, encoding="unicode"))
+        end.remove(end.find("inertial"))
+        for geom in end.findall("geom"):
+            del geom.attrib["mass"]
+            name = geom.get("name")
+            density = (8450 if name.startswith("ferrule/") else
+                       1100 if name.startswith("boot/") else .024/(.028*.024*.024))
+            geom.set("density", str(density))
+        m = mj.MjModel.from_xml_string(ET.tostring(root, encoding="unicode"))
+        actual = m.body("terminal")
+        reference = expected.body("terminal")
+        self.assertAlmostEqual(actual.mass[0], reference.mass[0], delta=1.e-8)
+        np.testing.assert_allclose(actual.ipos, reference.ipos, atol=1.e-8)
+        np.testing.assert_allclose(np.sort(actual.inertia), np.sort(reference.inertia), rtol=1.e-6)
+        # A ray entering the axial bore sees the moulding 56 mm away.
+        # A neighbouring ray at r=3.7 mm hits the thin brass face at 10 mm.
+        d = mj.MjData(m)
+        mj.mj_forward(m, d)
+        for radius, distance, name in ((0., 56., "sleeve"), (3.7, 10., "ferrule/0")):
+            gid = np.zeros(1, dtype=np.int32)
+            origin = d.body("terminal").xpos + [.070, radius*.001, 0.]
+            hit = mj.mj_ray(m, d, origin, np.array([-1., 0., 0.]), None, 1, -1, gid)
+            self.assertAlmostEqual(hit*1000, distance, delta=1.e-4)
+            self.assertEqual(m.geom(gid[0]).name, name)
+
+    def test_crossing_the_side_clearance_changes_measured_contact(self):
+        # Same hard fixture, pickup and slow probing motion. Alter only the
+        # lateral command by 0.2 mm across the nominal 2.5 mm side clearance.
+        for y, hits in ((2.4, False), (2.6, True)):
+            with self.subTest(y=y), environment("thread", difficulty="hard") as env:
+                from milli_living.reference import Path, yaw
+                env.reset(seed=0)
+                s, arm = env.scene, env.arms[0]
+                path = Path(env.d, env.arms, env.protocol.hz)
+                for label, duration, position, gap in (
+                        ("approach", 1.35, s.source+[0, 0, 50], .043),
+                        ("descend", .5, s.source, None), ("grasp", .32, None, .020),
+                        ("hold", .1, None, None), ("lift", .52, [-78, s.source[1], 34], None),
+                        ("align", .46, [-78, y, 34], None), ("probe", 1.4, [-62, y, 34], None)):
+                    xyz = s.point(position) if position is not None else None
+                    path.move(arm, label, duration, xyz, yaw(0.) if xyz is not None else None, gap)
+                for action in path.commands:
+                    _, _, done, timeout, _ = env.step(action)
+                    if done or timeout or s.peak_eye > 1.:
+                        break
+                report = env.report()
+                self.assertTrue(report["grasped"] and report["geometry"]["valid"])
+                self.assertFalse(report["success"] or report["fault"] or report["failure"])
+                self.assertEqual(report["peak_eye_N"] > 1., hits)
+                self.assertLess(report["eye_penetration_mm"], .05)
+                trace = env.contact_trace()
+                samples = dict(zip(trace["columns"], trace["samples"].T))
+                load = samples["eye_normal_N"]
+                self.assertAlmostEqual(report["eye_impulse_Ns"], load.sum()/trace["hz"])
+                self.assertAlmostEqual(report["eye_contact_s"], (load > 1.e-5).sum()/trace["hz"])
+                if hits:
+                    first = np.flatnonzero(load > 1.e-5)[0]
+                    self.assertEqual(report["first_eye_s"], samples["time_s"][first])
+                else:
+                    self.assertIsNone(report["first_eye_s"])
+
     def test_cantilever_sag_against_discrete_static_solution(self):
         # Isolate the same physical lead. Clamp its terminal in space and use
         # one-tenth gravity so the small-deflection approximation applies.
         scene = self.cable.Thread("thread", "nominal", 0)
-        world = ET.Element("worldbody")
-        scene.build(world, ET.Element("body"))
-        terminal = world.find("body[@name='terminal']")
-        terminal.remove(terminal.find("freejoint"))
         root = ET.fromstring(
             '<mujoco><compiler angle="radian" autolimits="true"/>'
             '<option gravity="0 0 -.981" timestep=".0005" integrator="implicitfast"/>'
             '<worldbody/></mujoco>')
+        scene.add_assets(root)
+        world = ET.Element("worldbody")
+        scene.build(world, ET.Element("body"))
+        terminal = world.find("body[@name='terminal']")
+        terminal.remove(terminal.find("freejoint"))
         root.find("worldbody").append(terminal)
+        # Removing the free joint welds the parent to world. MuJoCo then
+        # stops automatically filtering the adjacent jacket/boot pair.
+        ET.SubElement(ET.SubElement(root, "contact"), "exclude",
+                      body1="terminal", body2="lead/0")
         m = mj.MjModel.from_xml_string(ET.tostring(root, encoding="unicode"))
         d = mj.MjData(m)
 
@@ -70,7 +175,9 @@ class CableTests(unittest.TestCase):
             return 2*d.geom("jacket/9").xpos[2]-d.body("lead/9").xpos[2]
 
         start = height()
-        mj.mj_step(m, d, 20_000)
+        self.assertEqual(d.ncon, 0)
+        mj.mj_step(m, d, 60_000)
+        self.assertEqual(d.ncon, 0)
         # At a hinge with j remaining links, gravity applies m*g*h*j²/2.
         # The corresponding rotation moves the tip by another factor j*h.
         pitch = .013
@@ -96,7 +203,9 @@ class CableTests(unittest.TestCase):
             mass = sum(m.body(f"lead/{i}").mass[0] for i in range(10))
             self.assertAlmostEqual(mass, .029*.130)
             self.assertAlmostEqual(m.joint("bend/0").stiffness[0]*.013, .00016)
-            self.assertAlmostEqual(m.body("terminal").ipos[0], .037*4/28)
+            # The flexible jacket starts where the stepped boot ends.
+            self.assertAlmostEqual(m.body("lead/0").pos[0], -.022)
+            self.assertAlmostEqual(m.body("terminal").mass[0], .028568, delta=1.e-6)
             # Ball-joint twist should not be reported as a cable bend.
             for q in env.scene.bends:
                 q[:] = [1., 0., 0., 0.]

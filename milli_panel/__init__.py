@@ -41,10 +41,13 @@ class Case:
 
 @contextmanager
 def environment(task, *, difficulty="nominal", observation="proprio", command="joint",
-                hz=50, language="zh", horizon=None, width=320, stride=1):
+                hz=50, language="zh", horizon=None, width=320, stride=1,
+                renderer="mujoco", samples=4, render_threads=1):
     """Open one native MuJoCo station. Resolve output paths before entering."""
     from milli_sim import session
     from engine.milli_robots.protocol import protocol
+    if renderer not in ("mujoco", "cycles"):
+        raise ValueError("renderer must be mujoco or cycles")
     if task not in ALL_TASKS or difficulty not in LEVELS:
         raise ValueError("unknown panel task or difficulty")
     case = Case(task, difficulty)
@@ -52,8 +55,9 @@ def environment(task, *, difficulty="nominal", observation="proprio", command="j
         from .env import PanelEnv
         spec = protocol("feed", case.cameras, seconds=15, hz=hz, language=language,
                         observation=observation, command=command, horizon=horizon,
-                        width=width, stride=stride)
+                        width=width, stride=stride, samples=samples, render_threads=render_threads)
         env = PanelEnv(case, spec)
+        env.backend = renderer
         try:
             yield env
         finally:
