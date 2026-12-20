@@ -90,6 +90,7 @@ Read **`runs/eval63/report.html`** for the individual checks. The verified repor
 - **Two tasks.** Append `--task 2 --task life/lens` to the plan command to evaluate USB-C and a camera lens together. Report the subset and its skill coverage.
 - **Vision policies.** Create a fresh plan with `--observation rgb_proprio`. Read `port.active_sides` after reset for the action order. See the [evaluation and video guide](docs/evaluation.md) and [random layouts](docs/random-layouts.md).
 - **Controlled studies.** See [physical difficulty settings](docs/random-layouts.md#industrial-fit-experiments) and [study commands (中文)](docs/benchmark-studies.zh-CN.md) for coverage, language, transfer, paired comparisons, scoring controls and gripper sensitivity.
+- **Batch collection.** [Plan, collect and verify a task/case/episode dataset](docs/collection.md) with unique per-episode seeds, isolated worker processes, resumable staging and strict recording checks.
 - **Integrations.** [LeRobot ACT](docs/lerobot.zh-CN.md) · [XPolicyLab](docs/xpolicylab.md) · [Separate policy process](link/)
 
 ## Environments and robots
