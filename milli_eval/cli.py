@@ -94,6 +94,15 @@ def entry(kind, item, *, prefix="", variant="default", repeat=1):
         "agent", "label", "hand", "posture", "views", "input_cameras", "observation", "action", "hz",
         "language", "frames", "width", "samples", "chunk", "stride"
     } and v is not None}
+    if "difficulty" in item:
+        from engine.industrial_difficulty import variant as fit_variant
+        require(kind == "random", "difficulty requires a random Industrial task")
+        level = item["difficulty"]
+        if fit_variant(item["number"], level) != "nominal":
+            declared["difficulty"] = level
+            # Distinct output paths, evidence and score groups for matched seeds.
+            variant = token(f"{variant}-{level}")
+            case = f"{level}-{case}"
     declared["threads"] = render_threads(item.get("render_threads", 1))
     require(type(item.get("on_demand", False)) is bool, "on_demand must be a boolean")
     if item.get("on_demand"):
@@ -236,6 +245,8 @@ def worker_args(kind, opts, path):
         fields.update(("seed", "arm", "posture"))
     if kind == "life":
         fields.add("contact_profile")
+    if kind == "random":
+        fields.add("difficulty")
     invalid = set(opts) - fields - {"fixed": {"key"}, "random": {"number"}, "life": {"task"}}[kind]
     require(not invalid, f"unknown or incompatible evaluation fields: {sorted(invalid)}")
     require(opts.get("agent"), "agent is required")

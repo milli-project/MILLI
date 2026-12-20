@@ -170,7 +170,10 @@ def bud_path(scene, d, arms, hz=50, fault="", *, platform):
             move(k+"_seat", .55, end+[0, 0, leave*.001])
             move(k+"_let_go", .29, jaw=.0189)
             move(k+"_clear", .53, end+[0, 0, .056])
-            move(k+"_back", 1.42, start, orient, .042)
+            # The swapped right bud crosses the midline. Park the idle AC
+            # wrist outboard so the fault tests fit without an arm collision.
+            park_clear = platform == "ac" and fault == "swapped" and i == 0
+            move(k+"_back", 1.42, start + [0, .050, 0] if park_clear else start, orient, .042)
             return stage
 
         # Try alternate branches if the wrist cannot follow a continuous

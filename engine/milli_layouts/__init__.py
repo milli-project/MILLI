@@ -7,6 +7,7 @@ from engine.milli_robots import resolve
 from engine.milli_robots.protocol import protocol
 from precisionbench.catalog import BY_NAME
 
+from engine import industrial_difficulty as fits
 from .sampling import MAX_PROPOSALS, VERSION, Draw, Infeasible, NoLayout, check_seed, fresh_seed
 
 
@@ -26,7 +27,8 @@ class Task:
 
     def open(self, observation="rgb_proprio", command="joint", *, hz=20, horizon=None,
              width=320, samples=4, stride=1, maximum_chunk=12, language="zh", render_threads=1,
-             posture=None, views="mounted", hand="auto"):
+             posture=None, views="mounted", hand="auto", difficulty="nominal"):
+        fits.variant(self.number, difficulty)
         settings = dict(observation=observation, command=command, hz=hz, horizon=horizon,
                         width=width, samples=samples, stride=stride, maximum_chunk=maximum_chunk,
                         language=language, render_threads=render_threads)
@@ -40,7 +42,7 @@ class Task:
         check_hand(hand, self.arm)
         if hand != "auto" and (self.station > 5 or (self.station == 4 and hand != "right")):
             raise ValueError("this task has no matching single-hand action interface")
-        return RandomEnv(self, settings, posture, views, hand)
+        return RandomEnv(self, settings, posture, views, hand, difficulty)
 
 
 def describe(number, arm="ac"):
@@ -58,7 +60,7 @@ def task(number, arm="ac"):
     return spec
 
 
-def _build(t, draw, settings, hand='auto'):
+def _build(t, draw, settings, hand='auto', difficulty='nominal'):
     resolve(t.arm, "industrial", t.number)
     if t.station in (1, 2, 3, 5):
         from .connectors import build
@@ -67,7 +69,7 @@ def _build(t, draw, settings, hand='auto'):
         from .fasteners import build
     else:
         from .fixtures import build
-    return build(t, draw, settings)
+    return build(t, draw, settings, variant=fits.variant(t.number, difficulty))
 
 
 class RandomEnv:
@@ -78,7 +80,8 @@ class RandomEnv:
     selection. On a failed action the evaluator never requests a second draw.
     """
 
-    def __init__(self, t, settings, posture, views, hand):
+    def __init__(self, t, settings, posture, views, hand, difficulty="nominal"):
+        self.difficulty = difficulty
         self.hand = hand
         self.views = views
         self.posture = posture
@@ -119,14 +122,15 @@ class RandomEnv:
                 if self.hand != "auto" and self.task.station != 4:
                     # First bind the same draw as auto, with no image render.
                     # A policy's hand requirement must never cause a redraw.
-                    probe, _ = _build(self.task, draw, dict(self.settings, observation="proprio"))
+                    probe, _ = _build(self.task, draw, dict(self.settings, observation="proprio"),
+                                      difficulty=self.difficulty)
                     try:
                         initial_observation(self.task, probe, seed, self.posture)
                         self._validate(probe)
                     finally:
                         probe.close()
                     locked = True
-                candidate, summary = _build(self.task, draw, self.settings, self.hand)
+                candidate, summary = _build(self.task, draw, self.settings, self.hand, self.difficulty)
                 check_route(candidate, self.hand)
                 configure(self.task, candidate, self.views)
                 observation, info = initial_observation(self.task, candidate, seed, self.posture)
@@ -134,6 +138,8 @@ class RandomEnv:
                 self.manifest = dict(sampler=VERSION, seed=seed, attempt=attempt, rejected=reasons,
                                      number=self.task.number, arm=self.task.arm,
                                      start=self.task.start, posture=self.posture, placement=summary)
+                if self.difficulty != "nominal":
+                    self.manifest["difficulty"] = fits.describe(self.task.number, self.difficulty, candidate)
                 self._pending = (observation, info)
                 self.native = candidate
                 return seed

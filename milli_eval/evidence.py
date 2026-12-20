@@ -99,6 +99,17 @@ def native(raw, job, files):
             require(layout["number"] == case["number"] and layout["posture"] == r["posture"],
                     "layout and task disagree")
     declared = job.get("declared", {})
+    if kind == "random":
+        level = declared.get("difficulty", "nominal")
+        require(level == r["options"].get("difficulty", "nominal")
+                == layout.get("difficulty", {}).get("level", "nominal"),
+                "physical difficulty differs from plan")
+        if level != "nominal":
+            from engine.industrial_difficulty import variant
+            require("unified_plan_sha256" not in job and
+                    layout["difficulty"]["variant"] == variant(case["number"], level)
+                    == p["config"]["options"]["variant"] and
+                    layout == p["config"]["random_layout"], "incorrect experimental geometry")
     if "unified_plan_sha256" in job:
         require(r["budget"] == "full-budget", "unified plan requires full budget")
     if "visual_profile" in declared:

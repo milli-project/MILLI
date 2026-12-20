@@ -1,18 +1,24 @@
 """Place the feeder, M3 workpiece and key rack. Keep loaded joints intact."""
 from dataclasses import replace
+from types import SimpleNamespace
 
 import gymnasium as gym
 import mujoco as mj
 import numpy as np
 
+from precisionbench.clearance import DifferentBore
+from precisionbench.servo import Servo
 from precisionbench.fasten import FROZEN, M3, TASK
 
 from .sampling import Infeasible, check_head, pose, vec
 
 
-def build(task, draw, settings):
+def build(task, draw, settings, *, variant="nominal"):
     mode = next(name for name, identifier in TASK.items() if identifier == task.task)
-    env = Bench(task.protocol(settings), mode=mode)
+    cls = Bench
+    if variant != "nominal":
+        cls = SocketBench if mode == "undo" else BoreBench
+    env = cls(task.protocol(settings), mode=mode, variant=variant)
     try:
         summary = env.arrange(draw)
     except Exception:
@@ -21,7 +27,7 @@ def build(task, draw, settings):
     return env, summary
 
 
-class Bench(M3):
+class Placement:
     def arrange(self, draw):
         from free228 import CENTER, LEG, Hand
         from fastener.pocket import design
@@ -106,3 +112,51 @@ class Bench(M3):
         self.start_relative = ((d.qpos[8:11] - m.body("fixture").pos) * 1000).tolist()
         self.ended = False
         return self._observe(), {}
+
+
+class Bench(Placement, M3):
+    """Original geometry."""
+
+
+class BoreBench(Placement, DifferentBore):
+    """Free start with a different guide diameter."""
+
+
+class SocketBench(Placement, M3):
+    """Loaded start with an unengaged key and the original guide."""
+
+    def __init__(self, protocol, *, mode, variant):
+        from fastener.guide import SOCKET_MM
+
+        if mode != "undo" or variant not in SOCKET_MM or variant == "nominal":
+            raise ValueError("socket variants require the M3 undo handoff")
+        self.socket = variant
+        super().__init__(protocol, mode=mode)
+        self.variant = variant
+
+    def _compile(self, idx):
+        from fastener.guide import compile_socket
+        from fastener.sensing import Native
+
+        m, d = compile_socket(idx, self.socket)
+        self.case_id = idx
+        self.a = SimpleNamespace(m=m, d=d, a=0, tip="right_tcp", active=slice(0, 8))
+        self.servo = Servo(self.a, self.protocol)
+        self.action_space = self.servo.action_space
+        self.witness = Native(m)
+        self.projection = mj.MjData(m)
+
+    def _capture(self):
+        from fastener.capture import View, objects
+        from fastener.guide import SOCKET_MM
+
+        if self.eye is None:
+            p = self.protocol
+            kit = dict(objects(self.a.m), socket_af_mm=SOCKET_MM[self.socket])
+            self.eye = View(self.a.m, p.width, p.samples, p.render_threads, dict(kit=kit))
+        return super()._capture()
+
+    def _finish(self):
+        from fastener.guide import SOCKET_MM
+
+        return dict(super()._finish(), socket_af_mm=SOCKET_MM[self.socket])

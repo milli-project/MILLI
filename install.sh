@@ -70,7 +70,7 @@ echo "MILLI native installation for $system/$arch"
 install_env "$root/.venv" 3.10 requirements.txt
 export PATH="$root/.venv/bin:$PATH"
 echo "Building native observers on CPU"
-( cd engine && bash build_cpu.sh )
+( cd engine && PYTHONPATH="$root" bash build_cpu.sh )
 bash ./milli verify --engine
 bash ./milli smoke
 if [[ "$full" == 1 ]]; then

@@ -2,10 +2,14 @@
 from .sensing import *
 from free229 import initialize,fixture,CFG,Half,key_xml,unmotorize,ET
 from .capture import geom_mesh
-from precision.tapped import MAJOR
+from precision.tapped import MAJOR, AF, SOCKET_DEPTH, ring_part
 from functools import lru_cache
 # Radial design allowance in micrometres. 70 is the original. These are simulation sweep values.
 ALLOW={'bore_030':30,'bore_045':45,'nominal':70,'bore_100':100,'bore_150':150}
+# Width across flats. The key stays at 2.50 mm.
+SOCKET_MM = {"nominal": AF * 1000, "socket_262": 2.62, "socket_253": 2.53}
+
+
 @lru_cache(1)
 def standard():return model(0)[0]
 def certify(m,ref,value):
@@ -46,12 +50,43 @@ def certify(m,ref,value):
 def compile_bore(variant):
     ref=standard();value=ALLOW[variant];gap=value*1.e-6
     if variant=='nominal':return model(0)
+    m,d = _compile(ref, gap)
+    certify(m,ref,value)
+    return m,d
+
+
+def compile_socket(idx, variant):
+    """Rebuild just the six socket faces, retaining this handoff's material and pose."""
+    ref, _ = model(idx)
+    af = SOCKET_MM[variant]
+    m, d = _compile(ref, ALLOW["nominal"] * 1e-6, af)
+    ids = [m.geom(f"socket{i}").id for i in range(6)]
+    other = np.ones(m.ngeom, dtype=bool)
+    other[ids] = False
+    for field in ("geom_pos", "geom_quat", "geom_size"):
+        np.testing.assert_array_equal(getattr(m, field)[other], getattr(ref, field)[other])
+    for field in ("body_mass", "body_inertia", "body_ipos", "body_iquat", "geom_dataid"):
+        np.testing.assert_array_equal(getattr(m, field), getattr(ref, field))
+    for i in ids:
+        vertices, _ = geom_mesh(m, i)
+        axis = vertices[:, :2].mean(axis=0)
+        axis /= np.linalg.norm(axis)
+        np.testing.assert_allclose(min(vertices[:, :2] @ axis), af / 2, atol=2e-6, rtol=0)
+    return m, d
+
+
+def _compile(ref, gap, socket_mm=None):
     initialize()
     with fixture('open'):
         part=Half(start='pick',**dict(CFG,clearance=gap))
         s=part.tap
         tree=ET.fromstring(key_xml(s.segments,part.dt,s.solref,len(part.sensor.walls),gap,s.allowance,s.clock,
             part.external_phase,True,.0025,s.core_sides))
+        if socket_mm is not None:
+            mesh = tree.find("asset/mesh[@name='hex_keyway']")
+            top = .0022
+            vertices = ring_part(socket_mm * .001, .006, top - SOCKET_DEPTH, top)
+            mesh.set("vertex", " ".join(map(str, vertices.ravel())))
         unmotorize(tree)
         m=mj.MjModel.from_xml_string(ET.tostring(tree,encoding='unicode'))
     m.opt.ccd_iterations=ref.opt.ccd_iterations;m.opt.ccd_tolerance=ref.opt.ccd_tolerance
@@ -59,7 +94,6 @@ def compile_bore(variant):
     for arr in ('geom_friction','geom_solref','geom_solimp','geom_condim'):
         getattr(m,arr)[:]=getattr(ref,arr)
     for b in ('fixture','feed'):m.body(b).pos[:]=ref.body(b).pos
-    certify(m,ref,value)
     return m,mj.MjData(m)
 def tour():
     for key,value in ALLOW.items():

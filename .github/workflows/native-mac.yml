@@ -100,6 +100,13 @@ jobs:
           bash milli record-info runs/native/usb
           bash milli render runs/native/header --key icsp/centre/00/ac
           bash milli render runs/native/bench --key base/31-ac-n00
+      - name: Check reference actions, safety and fault detection
+        if: inputs.scope == 'full'
+        run: |
+          set -eu
+          bash milli python -m unittest tools.test_benchmark_controls
+          bash milli python -m tools.benchmark_controls --tasks door-key yellow-leaf change-refill remote earbuds \
+            --out runs/native/controls --jobs 2
       - name: Save only test evidence and any locally compiled Intel wheel
         if: always()
         shell: bash
@@ -119,6 +126,7 @@ jobs:
             runs/native/*.txt
             runs/native/*.json
             runs/native/*.whl
+            runs/native/controls/controls.json
             runs/native/*/verdict.json
             runs/native/*/result.json
             runs/native/*/frames/*.png

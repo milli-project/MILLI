@@ -89,6 +89,7 @@ bash milli score report runs/plan63 runs/eval63 runs/scores63 --require-complete
 
 - **先试两个任务**。在创建计划的命令末尾添加 `--task 2 --task life/lens`，即可同时评测 USB-C 和相机镜头。报告结果时请注明任务与能力覆盖范围。
 - **视觉策略**。用 `--observation rgb_proprio` 创建新计划。重置环境后读取 `port.active_sides` 确定动作顺序。参阅[评测与视频导出](docs/evaluation.zh-CN.md)和[随机布局](docs/random-layouts.zh-CN.md)。
+- **对照实验**。参阅[实验指南](docs/benchmark-studies.zh-CN.md)，检查机器人覆盖、运行三档装配和中英文对照、分析配对差异，用已知错误检验评分，并测量夹爪开度偏差的影响。
 - **策略接入**。[LeRobot ACT](docs/lerobot.zh-CN.md) · [XPolicyLab](docs/xpolicylab.zh-CN.md) · [独立模型进程](link/)
 
 ## 仿真环境与机器人

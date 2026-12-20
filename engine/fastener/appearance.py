@@ -1,6 +1,6 @@
 """Geometry for the existing half-threaded coupon. Millimetres, right-handed helix.
 Both male and female teeth come directly from the contact solids of this exact simulator.
-The original hexagonal test head is retained, including its six flat faces and 2.56 mm keyway.
+The original hexagonal test head is retained, including its six flat faces and the selected keyway.
 """
 def create(G):
     globals().update({k:v for k,v in G.items()if not k.startswith('_')})
@@ -76,7 +76,8 @@ def driver(g):
     bevel(ob,.018,3);link(ob,'L_key',I)
 def bolt(g):
     verts=[];faces=[]
-    for across,z in [(6.,-2.2),(6.,2.2),(2.56,2.2),(2.56,.20)]:
+    af = g.get("socket_af_mm", 2.56)
+    for across,z in [(6.,-2.2),(6.,2.2),(af,2.2),(af,.20)]:
         for i in range(6):
             r=across/math.sqrt(3.)
             verts.append((r*math.cos(i*pi/3),r*math.sin(i*pi/3),z))

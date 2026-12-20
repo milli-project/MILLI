@@ -18,9 +18,15 @@ def design(seed=0,layout='fixture',precision='full',variant='nominal'):
     if type(seed)!=int or seed<0:raise ValueError('seed')
     if layout not in ('fixture','jitter','pilot'):raise ValueError('layout')
     if precision not in ('screen','full','convergence'):raise ValueError('precision')
+    guides = {"wide_guide": 6.70, "tight_guide": 6.53}
+    guide = guides.get(variant)
+    if guide is not None:
+        variant = "nominal"
     if variant not in ('nominal','missing','wide','wrongface','thin','thick','stiff','soft','fine','yaw'):raise ValueError('fixture variant')
     dt={'screen':20.,'full':10.,'convergence':5.}[precision]
     c=Design(**parts(variant,dt)[0])
+    if guide is not None:
+        c = replace(c, throat=guide)
     if layout=='pilot':return c
     a=replace(c,**DEFAULT)
     if layout=='fixture':return a
