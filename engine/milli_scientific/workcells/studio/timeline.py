@@ -120,16 +120,22 @@ def motion(rig):
         anchor.empty_display_size = 0.1
         anchor["body"] = owner
         s.collection.objects.link(anchor)
+        # Avoid cancellation of a large world-space translation during a
+        # complete spin. Express child offsets in the first sampled body frame
+        # about its own pivot, with the recorded orientation left intact.
+        local_origin = rig.key in ("S29", "S30")
         worst = 0
         for col in cols:
             tr = rig.poses[:, col]
             gt = tr[:, :3] @ W.T
             worst = max(worst, float(abs(gt - (d @ gt[0] + p * 10)).max()))
             rig.items[col].parent = anchor
+            if local_origin:
+                rig.items[col].location = Vector((gt[0] * 0.1 - x[0]).tolist())
         if worst > 0.00001:
             raise ValueError((owner, worst))
         dynamic[owner] = [len(cols), worst]
-        animate(anchor, p, d)
+        animate(anchor, x if local_origin else p, d)
     return dynamic
 
 

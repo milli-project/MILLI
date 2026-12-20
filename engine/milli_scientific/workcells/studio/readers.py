@@ -45,7 +45,7 @@ PORTS = {
     "S17": ("inspection", "MACRO", "HOOK VIEW", "CLEARANCE", "0.15 mm"),
     "S22": ("marks", "CAMERA 2", "MARK TRACKER", "1BA", "TENSILE"),
     "S27": ("index", "INDEX", "BEAM POSITION", "BEAM", "ZERO"),
-    "S28": ("alignment", "CAMERA 1", "PHOTOGATE", "PASSAGE", "4 CYCLES"),
+    "S28": ("alignment", "CAMERA 1", "PHOTOGATE", "PASSAGE", "4 PASSES"),
     "S30": ("vial", "LEVEL", "CIRCULAR VIAL", "CPA", "X  /  Y"),
 }
 

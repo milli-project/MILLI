@@ -87,6 +87,42 @@ def placards(key):
 
 
 def parts(rig):
+    if rig.key == "S30":
+        from .levelling import levelling
+
+        return levelling(rig)
+    if rig.key == "S29":
+        from .inertia import inertia
+
+        return inertia(rig)
+    if rig.key == "S28":
+        from .photogate import pendulum
+
+        return pendulum(rig)
+    if rig.key == "S27":
+        from .balance import balance
+
+        return balance(rig)
+    if rig.key == "S25":
+        from .press import stand
+
+        return stand(rig)
+    if rig.key == "S24":
+        from .slip import slip
+
+        return slip(rig)
+    if rig.key == "S23":
+        from .eddy import eddy
+
+        return eddy(rig)
+    if rig.key == "S22":
+        from .tension import tensile
+
+        return tensile(rig)
+    if rig.key == "S21":
+        from .structure import bending
+
+        return bending(rig)
     if lab(rig.key) == 3:
         from .electronics import tester
 
@@ -132,6 +168,11 @@ def full(rig):
     from .flex import project
 
     project(rig)
+    if rig.key == "S25":
+        from .springpath import project as winding
+        from .press import spring
+
+        winding(rig, spring)
     install("register", paperwork, rig.key)
     install("mount", camera_support, rig)
     install("mount", bench_drives, rig)

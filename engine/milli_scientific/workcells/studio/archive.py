@@ -85,6 +85,34 @@ def validate(root, folder, stride=1):
     from .flex import validate_plan
 
     cords = validate_plan(s, info["key"], ids, geo, poses)
+    levelling = None
+    if info["key"] == "S30":
+        from . import levelling_check
+
+        levelling = levelling_check.plan(s, geo, ports)
+    rotor = None
+    if info["key"] == "S29":
+        from . import inertia_check
+
+        rotor = inertia_check.plan(s, geo)
+    ir_gate = None
+    if info["key"] == "S28":
+        from . import photogate_check
+
+        ir_gate = photogate_check.plan(s, ids, geo)
+    mass_scale = None
+    if info["key"] == "S27":
+        from . import balance_check
+
+        mass_scale = balance_check.plan(s)
+    press_audit = None
+    winding = []
+    if info["key"] == "S25":
+        from . import press_check, springpath
+
+        press_audit = press_check.plan(s, geo, ids)
+        winding = [springpath.plan(s, ids, geo, poses)]
+    peak_winding = 0.0
     paths = [o for o in s.objects if "kelvin_path" in o]
     lamps = [o for o in s.objects if "contact_lamp" in o]
     if info["key"] == "S18":
@@ -98,6 +126,14 @@ def validate(root, folder, stride=1):
             == {(n, state) for n in names for state in (0, 1)},
             "four current and voltage paths",
         )
+    inclinometers = [o for o in s.objects if "inclinometer_index" in o]
+    if info["key"] == "S24":
+        same({o["inclinometer_index"] for o in inclinometers} == set(range(6)), "angle fields")
+        (slip_dial,) = [o for o in s.objects if "inclination_pointer" in o]
+    ect = [o for o in s.objects if "ect_index" in o]
+    if info["key"] == "S23":
+        same({o["ect_key"] for o in ect} == {"left", "right", "y"}, "shoe channels")
+        (cursor,) = [o for o in s.objects if "ect_origin" in o]
     contacts = [o for o in s.objects if "bridge_closed" in o]
     if info["key"] == "S19":
         same(sorted(o["bridge_closed"] for o in contacts) == [0, 1], "bridge contact flags")
@@ -114,8 +150,58 @@ def validate(root, folder, stride=1):
         s.frame_set(1 + tick)
         obs = info["observations"][str(tick)]
         data = obs["data"]
+        if levelling:
+            levelling_check.check(levelling, tick, data, BASIS)
+        if rotor:
+            inertia_check.check(rotor, tick, data, BASIS)
+        if ir_gate:
+            photogate_check.check(ir_gate, tick, data, poses, BASIS)
+        if mass_scale:
+            balance_check.check(mass_scale, tick, data)
+        if press_audit:
+            press_check.check(press_audit, poses, tick, data, BASIS)
+            for pts, route in winding:
+                p = np.array([pt.co[:3] for pt in pts])
+                peak_winding = max(
+                    peak_winding, float(np.linalg.norm(10 * p @ BASIS - route[tick], axis=1).max())
+                )
+                same(peak_winding < 0.001, ("winding registration", tick, peak_winding))
         if index_rings:
             heightface.check(index_rings, tick)
+        if inclinometers:
+            word = format(round(data["q"], 3) + 0.0, "06.3f")
+            same(
+                all(o.hide_render == o.hide_viewport for o in inclinometers),
+                ("angle viewport", tick),
+            )
+            actual = sorted(
+                (o["inclinometer_index"], o.data.body) for o in inclinometers if not o.hide_render
+            )
+            same(list(enumerate(word)) == actual, ("tilt", tick, actual, word))
+            M = np.asarray(slip_dial.matrix_world)
+            a = np.rad2deg(np.arctan2(M[2, 0], M[1, 0]))
+            same(abs(a - data["q"]) < 0.00015, ("index needle", tick, a, data["q"]))
+        if ect:
+            same(all(o.hide_render == o.hide_viewport for o in ect), ("scan viewport", tick))
+            for k, fmt in (("left", ".2f"), ("right", ".2f"), ("y", "+06.1f")):
+                actual = sorted(
+                    (o["ect_index"], o.data.body)
+                    for o in ect
+                    if o["ect_key"] == k and not o.hide_render
+                )
+                same(
+                    actual == list(enumerate(format(data[k], fmt))),
+                    ("shoe reading", tick, k, actual),
+                )
+            same(
+                cursor.hide_render == cursor.hide_viewport == (abs(data["y"]) > 102),
+                ("scan range", tick),
+            )
+            delta = np.asarray(cursor.location) - np.array(cursor["ect_origin"])
+            same(
+                np.max(np.abs(delta - np.array([-0.06 * data["y"], 0.0, 0.0]))) < 3e-5,
+                ("scan encoder", tick),
+            )
         for o in paths:
             live = data[o["kelvin_path"]] > 0.025
             same(
@@ -251,17 +337,37 @@ def validate(root, folder, stride=1):
         max_camera_error_mm=peak_lens,
         max_spot_error_mm=peak_spot,
         verified_display_ticks=len(samples)
-        if lcd or spots or panel or ports or totals or buttons or lamps or contacts or index_rings
+        if lcd
+        or spots
+        or panel
+        or ports
+        or totals
+        or buttons
+        or lamps
+        or contacts
+        or index_rings
+        or ect
+        or inclinometers
+        or rotor
         else 0,
         streams=sorted(ports),
         reset_ring=bool(index_rings),
         probe_switch=bool(buttons),
         contact_lights=len(lamps),
+        scanner_fields=3 if ect else 0,
+        paired_angles=bool(inclinometers),
         segments=len(panel),
         flexible_leads=len(cords),
         max_lead_mm=peak_flex,
         turn_counters=len(totals),
         max_counter_mm=peak_total,
+        level_mechanism=levelling[-1] if levelling else None,
+        mass_rotor=rotor[-1] if rotor else None,
+        ir_gate=ir_gate[-1] if ir_gate else None,
+        balance_marks=mass_scale[1] if mass_scale else None,
+        cad_drive=press_audit[-1] if press_audit else None,
+        continuous_helix=bool(winding),
+        max_helix_registration_mm=peak_winding,
     )
     print("archive verification", result, flush=True)
     (folder / f"checked-{stride}.json").write_text(json.dumps(result, indent=2) + "\n")
