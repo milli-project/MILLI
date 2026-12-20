@@ -42,6 +42,7 @@ def existing(path):
     from .assurance import capture_checks, read, same, ensure
     from .benchtest import WORK
     from .grading import load
+    from .measurement import measured
     from .verification import verify_pack
     from .skin import reopen
     from engine.milli_robots.signals import plain
@@ -53,7 +54,8 @@ def existing(path):
     same(ep["identity"], plain(b.identity), "physical model changed")
     ensure(ROBOTS[key] == b.scene.robot, "arm")
     module = importlib.import_module("." + WORK[key][0], __package__)
-    grade = plain(module.score(load(path / "measure.npz"), b.scene))
+    trace = load(path / "measure.npz")
+    grade = plain(module.score(trace, b.scene))
     same(grade, ep["evaluation"], "stored score differs")
     exposures = capture_checks(path, ep) if ep["captures"] else dict(frames=0)
     if (path / "live.json").exists():
@@ -76,6 +78,7 @@ def existing(path):
         steps=ep["geometry"]["steps"],
         observations=exposures,
         evaluation=grade,
+        measurement=measured(key, grade, trace),
     )
 
 

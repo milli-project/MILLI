@@ -365,11 +365,29 @@ def drive(
     s.photo("head", "zero")
 
 
-def score(trace, scene):
-    v = evaluation(trace, scene)
+def contact_mask(v):
     hands = np.zeros(v.N + 1, int)
     for g in HELIX:
         hands |= v["held/" + g].astype(int)
+    return hands
+
+
+def load_windows(v, hands):
+    """Ordered lists of uninterrupted 300 ms intervals. Also used by inspection reports."""
+    seated = (v["foot"] > 0.015) & (v["crown"] > 0.10) & (hands == 0) & (v["ecc"] <= 0.50)
+    still = np.abs(np.gradient(v["rotation"]) * 2000.0) < 2.5
+    return tuple(
+        blocks(
+            seated & still & (abs(v["signal"] - load) <= 0.15) & (abs(v["crown"] - load) <= 0.15),
+            v.steps(300),
+        )
+        for load in (2.0, 4.0)
+    )
+
+
+def score(trace, scene):
+    v = evaluation(trace, scene)
+    hands = contact_mask(v)
     v.require(v["stock"][0] > 0.03 and (hands == 3).any(), "grasp")
     turned = gripped(v, "crank")
     v.require(turned.any() and v["rotation"].max() > 120.0, "wheel")
@@ -379,15 +397,8 @@ def score(trace, scene):
     v.require(v["extension"].max() <= 2.81, "bottoming")
     v.require((hands[take:] == 0).all(), "push")
     v.require(v["ecc"][take:].max() <= 0.50, "center")
-    seated = (v["foot"] > 0.015) & (v["crown"] > 0.10) & (hands == 0) & (v["ecc"] <= 0.50)
     f = v["signal"]
-    still = np.abs(np.gradient(v["rotation"]) * 2000.0) < 2.5
-    lo = blocks(
-        seated & still & (abs(f - 2.0) <= 0.15) & (abs(v["crown"] - 2.0) <= 0.15), v.steps(300)
-    )
-    hi = blocks(
-        seated & still & (abs(f - 4.0) <= 0.15) & (abs(v["crown"] - 4.0) <= 0.15), v.steps(300)
-    )
+    lo, hi = load_windows(v, hands)
     v.require(bool(lo), "two")
     v.require(bool(hi), "four")
     first = 0.0
