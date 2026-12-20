@@ -97,8 +97,8 @@ class WorkshopTests(unittest.TestCase):
         self.assertLess(r["peak_socket_N"], 10.)
 
     def test_inspection_ambiguity_is_never_guessed(self):
-        with self.assertRaisesRegex(ValueError, "eleven"):
-            locate(np.zeros((240, 320, 3), dtype=np.uint8), {})
+        with self.assertRaisesRegex(ValueError, "fiducials"):
+            locate(np.zeros((240, 320, 3), dtype=np.uint8), {}, [0, 0])
 
 
 if __name__ == "__main__":

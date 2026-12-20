@@ -57,6 +57,9 @@ class Station:
         self.dt = m.opt.timestep
         self.pads = set(arms[0].pads)
         self.target_id = m.body(self.target).id
+        self.robot_roots = {m.body_rootid[arm.link] for arm in arms}
+        surface = getattr(self, "grip_surface", None)
+        self.grip_id = m.geom(surface).id if surface else None
         self.work = d.body(self.target)
         self.force = np.empty(6)
         self.columns = ["time_s", "x_mm", "y_mm", "z_mm", "grip_N", *self.channels]
@@ -79,10 +82,12 @@ class Station:
     def on_contact(self, m, d):
         self.tick += 1
         fingers = set()
+        robot_touch = False
+        side_contacts = set()
         load = 0.
         self.torque = 0.
         self.supports = set()
-        self.support_N = 0.
+        self.support_N = self.support_depth = 0.
         for i, (g, h) in enumerate(d.contact.geom):
             a, b = m.geom_bodyid[g], m.geom_bodyid[h]
             if self.target_id not in (a, b):
@@ -91,11 +96,20 @@ class Station:
             sign = 1 if b == self.target_id else -1
             other = g if sign == 1 else h
             pad = m.body_weldid[m.geom_bodyid[other]]
+            robot = m.body_rootid[m.geom_bodyid[other]] in self.robot_roots
+            if not robot:
+                self.support_depth = max(self.support_depth, -d.contact.dist[i]*1000)
             mj.mj_contactForce(m, d, i, self.force)
             if self.force[0] <= 1.e-5:
                 continue
+            robot_touch |= robot
             if pad in self.pads:
                 fingers.add(pad)
+                if self.grip_id in (g, h) and self.force[0] >= .01:
+                    contact = d.contact[i]
+                    normal = self.work.xmat.reshape(3, 3)[:, 1]
+                    if abs(contact.frame[:3] @ normal) > .94:
+                        side_contacts.add((pad, (contact.pos-self.work.xpos) @ normal > 0))
                 load += self.force[0]
                 if self.task == "dial":
                     contact = d.contact[i]
@@ -103,11 +117,14 @@ class Station:
                     lever = contact.pos-self.work.xpos
                     self.torque += sign*(np.cross(lever, frame@self.force[:3])
                                          +frame@self.force[3:])[2]
-            else:
+            elif not robot:
                 self.supports.add(m.geom(other).name)
                 self.support_N += self.force[0]
         self.pinched = fingers == self.pads
-        self.free = not fingers
+        if self.pinched and self.grip_id is not None:
+            a, b = self.pads
+            self.pinched = any((a, s) in side_contacts and (b, not s) in side_contacts for s in (True, False))
+        self.free = not robot_touch
         if self.pinched and not self.grasped:
             self.event("grasp")
             self.grasped = True

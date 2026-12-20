@@ -15,7 +15,8 @@ def expected_rejection(task, report, level):
     if task == "dial":
         return report["grasped"] and not report["failure"] and 10 < abs(report["angle_deg"]) < 30
     if task == "thread":
-        return report["grasped"] and not report["through_eye"] and -16 < report["tip_mm"][0] < -8
+        return (report["grasped"] and not report["failure"] and not report["through_eye"]
+                and -16 < report["tip_mm"][0] < -8)
     if task == "pull":
         return report["grasped"] and 0 < report["drawn_links"] < 4 and not report["failure"]
     if task == "conveyor":
@@ -61,7 +62,12 @@ def video(env, out):
         for i in frames:
             data.qpos[:] = env._states[i]
             mj.mj_forward(env.m, data)
-            yield cameras.image(data, cam)
+            frame = cameras.image(data, cam)
+            if env.task.name == "inspect":
+                # Full-rate offline replay of the wrist view, including the ICSP close-up.
+                wrist = cameras.image(data, env.rig.cameras["wrist"].camera_id)
+                frame = np.hstack((frame, wrist))
+            yield frame
     try:
         return encode(out/"review.mp4", [micros(i/hz) for i in frames],
                       micros(env.ticks/hz), render())
@@ -69,10 +75,10 @@ def video(env, out):
         cameras.close()
 
 
-def trial(task, level, seed, negative=False, *, out=None, movie=False, hz=50):
+def trial(task, level, seed, negative=False, *, out=None, movie=False, hz=50, insert_seconds=3.70):
     with environment(task, difficulty=level, hz=hz) as env:
         obs, _ = env.reset(seed=seed)
-        for action in plan(env, negative):
+        for action in plan(env, negative, insert_seconds=insert_seconds):
             _, _, done, timeout, _ = env.step(action)
             if done or timeout:
                 break
@@ -81,6 +87,8 @@ def trial(task, level, seed, negative=False, *, out=None, movie=False, hz=50):
         result = dict(task=task, difficulty=level, seed=seed, hz=hz, robot=env.task.arm,
                       control=FAULTS[task] if negative else "reference", passed=passed,
                       instruction=obs["instruction"], specification=env.specification(), report=report)
+        if task == "recover":
+            result["insert_seconds"] = insert_seconds
         if out is not None:
             np.savez_compressed(out/"trajectory.npz", actions=np.stack(env._actions), **env.contact_trace())
             if movie:
@@ -107,13 +115,18 @@ def evaluate(args, out):
                         fn, skills = candidate if isinstance(candidate, tuple) else (candidate, None)
                         with policy_session(fn):
                             result = Harness(env, fn, skills=skills).run(seed)
+                        if args.video:
+                            dest = out/task/level/str(seed)
+                            dest.mkdir(parents=True)
+                            result["video"] = video(env, dest)
                         scores.append(result["metrics"]["success"])
                         print(json.dumps(result, ensure_ascii=False, allow_nan=False), file=file, flush=True)
                 counts[task+"/"+level] = dict(episodes=len(scores), successes=sum(scores),
                                                rate=sum(scores)/len(scores))
                 print(task, level, sum(scores), "/", len(scores), flush=True)
     summary = dict(version=VERSION, workshop_version=workshop.VERSION, agent=args.agent, observation=args.observation,
-                   action=args.action, hz=args.hz, language=args.language, scores=counts)
+                   action=args.action, hz=args.hz, language=args.language, width=args.width,
+                   stride=args.stride, scores=counts)
     (out/"summary.json").write_text(json.dumps(summary, indent=2)+"\n", encoding="utf-8")
 
 
@@ -125,6 +138,8 @@ def main():
     demo.add_argument("--seed", type=int, default=0)
     demo.add_argument("--difficulty", choices=LEVELS, default="nominal")
     demo.add_argument("--negative", action="store_true")
+    demo.add_argument("--insert-seconds", type=float, choices=(1.75, 3.70),
+                      help="compare the two measured recover reference strokes")
     demo.add_argument("--video", action="store_true")
     check = commands.add_parser("check", help="exercise positive and negative controls")
     probe = commands.add_parser("probe", help="replay matched actions under all three difficulty levels")
@@ -132,6 +147,7 @@ def main():
     probe.add_argument("--seeds", type=int, nargs="+", default=[0])
     score = commands.add_parser("eval", help="score a trusted MILLI module:factory policy")
     score.add_argument("--agent", required=True)
+    score.add_argument("--video", action="store_true", help="save offline episode replays")
     score.add_argument("--observation", choices=("proprio", "rgb", "rgb_proprio", "state"),
                        default="proprio")
     score.add_argument("--action", choices=("joint", "delta_base", "delta_tool", "pose_base"),
@@ -148,6 +164,8 @@ def main():
         sub.add_argument("--out", type=Path, required=True)
         sub.add_argument("--hz", type=int, choices=(20, 25, 50, 100), default=50)
     args = parser.parse_args()
+    if args.command == "demo" and args.insert_seconds is not None and args.task != "recover":
+        parser.error("--insert-seconds only applies to recover")
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=False)
     if args.command == "probe":
@@ -158,7 +176,7 @@ def main():
         return 0
     if args.command == "demo":
         row = trial(args.task, args.difficulty, args.seed, args.negative,
-                    out=out, movie=args.video, hz=args.hz)
+                    out=out, movie=args.video, hz=args.hz, insert_seconds=args.insert_seconds or 3.70)
         (out/"episode.json").write_text(json.dumps(row, ensure_ascii=False, indent=2, allow_nan=False)+"\n",
                                          encoding="utf-8")
         print(row["instruction"], "success =", row["report"]["success"], out)

@@ -3,7 +3,7 @@ import numpy as np
 from milli_living.reference import Path, blend, yaw
 
 
-def trajectory(env, negative):
+def trajectory(env, negative, *, insert_seconds=3.70):
     s, hz = env.scene, env.protocol.hz
     arm, = env.arms
     path = Path(env.d, env.arms, hz)
@@ -12,9 +12,9 @@ def trajectory(env, negative):
         p = None if xyz is None else s.point(xyz)
         path.move(arm, label, duration, p, None if p is None else yaw(angle), gap)
 
-    def grasp(start, close=.020):
-        move("approach", 1.35, start+[0, 0, 50], .043)
-        move("descend", .5, start)
+    def grasp(start, close=.020, angle=0.):
+        move("approach", 1.35, start+[0, 0, 50], .043, angle)
+        move("descend", .5, start, angle=angle)
         move("grasp", .32, gap=close)
         move("hold", .1)
 
@@ -32,11 +32,12 @@ def trajectory(env, negative):
     elif s.task == "recover":
         grasp(s.source)
         end = s.source if negative else s.dest
+        heading = 0. if negative else s.angle
         move("extract", .48, [0, s.source[1], 82])
-        move("align", .86, [end[0], end[1], 82])
-        move("preinsert", .48, [end[0], end[1], 66])
+        move("align", .86, [end[0], end[1], 82], angle=heading)
+        move("preinsert", .58, [end[0], end[1], 66], angle=heading)
         move("settle", .12)
-        move("insert", 1.55, end+[0, 0, .7])
+        move("insert", insert_seconds, end+[0, 0, .35], angle=heading)
         release()
     elif s.task == "pull":
         grasp(s.source)
@@ -51,9 +52,10 @@ def trajectory(env, negative):
         move("hold", .46)
     else:
         if s.task == "inspect":
-            start = s.source[(s.defect+int(negative))%3]
-            grasp(start)
-            move("pick", .54, start+[0, 0, 56])
+            j = (s.defect+int(negative))%3
+            start = s.source[j]
+            grasp(start, angle=s.yaws[j])
+            move("pick", .54, start+[0, 0, 56], angle=s.yaws[j])
         else:
             # Track the moving pallet during closure and the first part of lift.
             def track(t, dz=0.):
