@@ -102,9 +102,20 @@ bash milli python -m milli_panel render runs/index --shots review-final detail-f
 - `render` 校验轨迹文件摘要与模型版本，从初态重放动作，逐帧核对关节和工件状态、逐积分步核对接触记录，最后核对判分。旧版缺少姿态序列的记录需要重新执行 `demo`。同一软件与平台下使用精确比较，跨平台浮点差异可能导致拒绝。
 - `review` 和 `detail` 为离线相机。机载相机依照实际挂载位姿投影。后缀可以是从零开始的控制步、`final` 或事件名，事件取发生后的第一帧。渲染时保留夹爪遮挡。面板的七个任务也能使用同一接口。
 - Cycles 读取编译后的可见物体和机器人 CAD。导环、引头和轴套去除扇区内部公共面，保留物理孔径。线身沿各关节的实际位置生成。材质、印字、微小边缘圆角和工作室灯光只影响画面。每次运行的 `frames.json` 记录相机、物理时刻、投影误差和文件摘要。参见[所用图像的复查记录](media/workshop-v4/frames.json)。
-- 策略在线评测可用 `eval --renderer cycles --samples 4 --threads 4` 配合 RGB 观测，或在 Python 的 `environment` 中指定 `renderer="cycles"`。只提供正式机载视图。默认的 `mujoco` 快速渲染和 `--video` 快速复查保留原路径。下方视觉策略的颜色阈值按快速渲染设置，不能直接把其成绩当作 Cycles 结果。
+- 策略在线评测可用 `eval --renderer cycles --samples 4 --threads 4` 配合 RGB 观测，或在 Python 的 `environment` 中指定 `renderer="cycles"`。只提供正式机载视图。默认的 `mujoco` 快速渲染和 `--video` 快速复查保留原路径。原生基线和 Cycles 适配版使用独立的策略入口。
 
 ## 视觉策略及回放
+
+[完整的 Cycles 对照实验和逐回合结果](workshop-vision.zh-CN.md)覆盖已有视觉策略的 `inspect` 和 `recover`。两者共用运动控制器，保留原生基线 `make`，光追适配版入口为 `make_cycles`。以下首条命令跑三档五种子，共 30 回合。
+
+```bash
+bash milli python -m milli_panel eval --agent milli_panel.workshop.vision:make_cycles \
+  --tasks inspect recover --observation rgb_proprio --action pose_base \
+  --width 640 --stride 25 --seeds 0 1 2 3 4 --renderer cycles --samples 4 --threads 4 \
+  --on-demand --save-rgb --out runs/cell-cycles
+```
+
+原生 MuJoCo 基线与快速回放可用以下命令运行。
 
 ```bash
 bash milli python -m milli_panel eval --agent milli_panel.workshop.vision:make \
@@ -160,7 +171,7 @@ with np.load("runs/draw/trajectory.npz", allow_pickle=False) as data:
 
 缺针分拣另用原生 MuJoCo RGB 视觉基线运行种子 0–4，三档共完成 15/15 次。分辨率为 640×480，每 25 个控制步曝光一次。误碰对照将合爪后下探的 TCP 高度从相对板心 26.90 mm 降为 26.34 mm。两次都把缺针板送至距托盘中心 0.044 mm 以内，后者触及良品排针，单针峰值 1.505 N，判为失败。
 
-另以困难档种子 2、864×648、16 样本在 CPU 上比对 Cycles 在线腕部图像与相同步骤的离线机载图像。初始帧的最大像素差为零。它只验证这次成像一致性，尚未用这一后端测量视觉策略的整回合成功率。
+另以困难档种子 2、864×648、16 样本在 CPU 上比对 Cycles 在线腕部图像与相同步骤的离线机载图像。初始帧的最大像素差为零。该检查只验证成像一致性。后续的[闭环成绩](workshop-vision.zh-CN.md)单独使用 640×480、每像素 4 个样本。
 
 以下全套成绩来自历史 `workshop-2`。50 Hz 参考动作、种子 0–4、三档六项共 90 次完成，90 个指定反例均被正确拒绝。视觉基线在 640×480、每 25 步一次曝光下，分拣与恢复共完成 30/30 次。另用 71、89、97、101、113 五个种子只测困难档，完成 10/10 次。样本范围局限于上述布局、固定灯光和已知的工位尺寸。
 

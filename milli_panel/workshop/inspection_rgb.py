@@ -4,6 +4,8 @@ Positions in metres. The board and tray dimensions are public fixture data.
 Only the four printed disks, their spacing, and the pin pitch set the search
 regions. An incomplete pattern or inconclusive pin causes the policy to hold.
 """
+from itertools import product
+
 import numpy as np
 from scipy import ndimage
 from scipy.spatial.transform import Rotation
@@ -12,7 +14,7 @@ from .vision import AmbiguousImage, project
 
 
 def tray_center(image, calibration):
-    """Find the dominant green patch and bound it on the tray floor plane."""
+    """Identify the green tray, then fit the aperture in the metal rim plane."""
     r, g, b = np.moveaxis(image.astype(float), 2, 0)
     green = (g > 42) & (g > 1.7*r) & (b < .91*g)
     labels, n = ndimage.label(green)
@@ -21,11 +23,26 @@ def tray_center(image, calibration):
     areas = np.bincount(labels.ravel())[1:]
     if areas.max() < 50 or (areas > .7*areas.max()).sum() != 1:
         raise AmbiguousImage("Ambiguous sorting tray")
-    face = project(np.argwhere(labels == areas.argmax()+1), calibration, .004)
-    lo, hi = np.quantile(face, [.01, .99], axis=0)
-    # The three clear openings are 52 to 70 mm wide. The near rim hides
-    # several millimetres of the floor in the oblique head camera.
-    if np.any((hi-lo)[:2] < .037) or np.any((hi-lo)[:2] > .077):
+    patch = labels == areas.argmax()+1
+    # The tray floor is 4 mm above the bench. Its near side is occluded by
+    # the lip, and the far wall reflects green. Use green only to identify
+    # the aperture, then intersect the *inner rim* rays at 12 mm instead.
+    metal = (image.min(axis=2) > 105) & (np.ptp(image, axis=2) < 35)
+    openings, _ = ndimage.label(~metal)
+    ids = np.bincount(openings[patch])
+    region = int(ids.argmax())
+    if not region or ids[region] < .9*patch.sum():
+        raise AmbiguousImage("No consistent tray aperture")
+    interior = openings == region
+    if (interior[[0, -1], :].any() or interior[:, [0, -1]].any()
+            or patch.sum() < .65*interior.sum()):
+        raise AmbiguousImage("Open or obstructed tray rim")
+    rim = interior & ~ndimage.binary_erosion(interior)
+    points = project(np.argwhere(rim), calibration, .012)
+    lo, hi = np.quantile(points, [.01, .99], axis=0)
+    # Match a square opening of 52, 60 or 70 mm, allowing for pixel edges.
+    size = (hi-lo)[:2]
+    if not any(np.max(np.abs(size-width)) < .003 for width in (.052, .060, .070)):
         raise AmbiguousImage("Incomplete sorting tray")
     center = (lo+hi)/2
     center[2] = .016-.042
@@ -52,18 +69,40 @@ def _fiducials(image, calibration, nominal):
     marks = marks[(ratio > .5) & (ratio < 1.55)]
     distance = np.linalg.norm(marks[:, :2]-nominal, axis=1)
     marks = marks[distance < .036]
-    if len(marks) != 4:
-        raise AmbiguousImage("Ambiguous PCB fiducials")
-    # With a yaw of at most nine degrees the two X groups stay disjoint.
-    marks = marks[np.argsort(marks[:, 0])]
-    axis = marks[2:].mean(axis=0)-marks[:2].mean(axis=0)
-    center = marks.mean(axis=0)
-    angle = np.arctan2(axis[1], axis[0])
-    xy = Rotation.from_euler("z", -angle).apply(marks-center)[:, :2]
-    if (np.max(np.abs(np.abs(xy)-[.012, .008])) > .00065
-            or len(np.unique(np.sign(xy), axis=0)) != 4):
+    return _rectangle(marks)
+
+
+def _rectangle(marks):
+    """Find a unique 24 × 16 mm pattern, even in the presence of bright pads."""
+    # A true corner pair shares a 24 mm edge. Across from each endpoint
+    # the other two corners must be a short side and a diagonal away.
+    distance = np.linalg.norm(marks[:, None, :2]-marks[None, :, :2], axis=2)
+    long = np.abs(distance-.024) < .0013
+    short = np.abs(distance-.016) < .0013
+    diagonal = np.abs(distance-np.hypot(.024, .016)) < .0013
+    pose = None
+    for i, j in zip(*np.nonzero(np.triu(long, 1))):
+        left = np.flatnonzero(short[i] & diagonal[j])
+        right = np.flatnonzero(short[j] & diagonal[i])
+        for k, m in product(left, right):
+            # A rectangle has two long edges. Test it only from the first.
+            if i >= min(k, m) or not long[k, m]:
+                continue
+            rect = marks[[i, j, k, m]]
+            rect = rect[np.argsort(rect[:, 0])]
+            axis = rect[2:].mean(axis=0)-rect[:2].mean(axis=0)
+            center = rect.mean(axis=0)
+            angle = np.arctan2(axis[1], axis[0])
+            xy = Rotation.from_euler("z", -angle).apply(rect-center)[:, :2]
+            if (np.max(np.abs(np.abs(xy)-[.012, .008])) > .00065
+                    or len(np.unique(np.sign(xy), axis=0)) != 4):
+                continue
+            if pose is not None:
+                raise AmbiguousImage("Ambiguous PCB fiducials")
+            pose = center, angle
+    if pose is None:
         raise AmbiguousImage("Inconsistent PCB fiducials")
-    return center, angle
+    return pose
 
 
 def _pin_sites(calibration, center, angle):

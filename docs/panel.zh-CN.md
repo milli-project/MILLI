@@ -61,7 +61,7 @@ bash milli python -m milli_panel eval --agent my_policy:make --observation rgb_p
 
 `hold` 是保持当前姿态的接口自检策略，预期得分为零。第二条命令的 `my_policy:make` 需替换为本地可导入的策略工厂。工厂接收 MILLI 的 `Interface`，返回可调用策略或带 `act(obs)` 的对象。支持 `joint`、`pose_base`、`delta_base`、`delta_tool`，每次可返回最多 12 步。默认控制频率 50 Hz、时限 15 秒。按任务和档位查看 `summary.json`，逐回合指标在 `episodes.jsonl`。
 
-默认 `proprio` 只有语言、时间和本体观测。视觉策略可选 `rgb` 或 `rgb_proprio`，使用 MuJoCo 原生机载相机。`state` 包含真实关节和物体状态，属于特权观测，应单列结果。参考轨迹使用真实布局和逆运动学规划，仅发送关节命令。对自定义循环可直接使用 Python 环境。
+默认 `proprio` 只有语言、时间和本体观测。视觉策略可选 `rgb` 或 `rgb_proprio`，默认使用 MuJoCo 原生机载相机，也可显式选择 [Cycles](workshop-vision.zh-CN.md)。`state` 包含真实关节和物体状态，属于特权观测，应单列结果。参考轨迹使用真实布局和逆运动学规划，仅发送关节命令。对自定义循环可直接使用 Python 环境。
 
 ```python
 from milli_panel import environment
