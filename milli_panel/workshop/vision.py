@@ -104,12 +104,26 @@ def segment(start, end, duration, hz):
 
 
 def make(port):
+    """Original detector, retained for paired renderer comparisons."""
+    return _make(port, sockets, tray_center, locate)
+
+
+def make_cycles(port):
+    """Photometric adaptation with the same controller and stop conditions."""
+    from .socket_rgb import sockets as register
+    from .inspection_rgb import tray_center as tray, locate as inspect
+    return _make(port, register, tray, inspect)
+
+
+def _make(port, register, tray, inspect):
     if port.action != "pose_base" or port.profile != "rgb_proprio":
         raise ValueError("Use pose_base and rgb_proprio")
     if port.task_id not in ("workshop/inspect", "workshop/recover"):
         raise ValueError("Choose inspect or recover")
     recovery = port.task_id == "workshop/recover"
     camera = port.calibration["cameras"]["head"]
+
+    evidence = {}
 
     def routine(obs):
         current = np.r_[obs["tcp"][:3], 0., obs["gripper"]]
@@ -124,11 +138,11 @@ def make(port):
             return result
 
         if recovery:
-            start, goal, heading = sockets(obs["images"]["head"], camera)
+            start, goal, heading = register(obs["images"]["head"], camera)
             angle = 0.
         else:
             heading = 0.
-            goal = tray_center(obs["images"]["head"], camera)
+            goal = tray(obs["images"]["head"], camera)
             boards = []
             for j, y in enumerate((-.014, .058, .130)):
                 # The scan uses the nominal rack, not the sampled board poses.
@@ -138,13 +152,16 @@ def make(port):
                 while obs["exposure_s"][0] < earliest:
                     obs = yield from move(.08, scout, .008)
                 camera_pose = wrist_camera(port, obs["tcp"])
-                boards.append(locate(obs["images"]["wrist"], camera_pose, [.338, y]))
+                boards.append(inspect(obs["images"]["wrist"], camera_pose, [.338, y]))
+                evidence.setdefault("pin_counts", []).append(boards[-1][2])
             if sorted(n for _, _, n in boards) != [5, 6, 6]:
                 raise AmbiguousImage("Ambiguous ICSP inspection")
             start, angle, _ = next(b for b in boards if b[2] == 5)
+        evidence.update(start_m=start.tolist(), goal_m=goal.tolist(), yaw_rad=float(heading))
         yield from move(1.35, start+[0, 0, .05], .043, angle)
         yield from move(.5, start, .043, angle)
         obs = yield from move(.42, start, .020, angle)
+        evidence["grasp_mm"] = float(obs["gripper"][0])*1000
         if .022 < obs["gripper"][0] < .026:
             safe_z = .040 if recovery else .036
             yield from move(.54, [*start[:2], safe_z], .020, angle)
@@ -164,11 +181,14 @@ def make(port):
         nonlocal sequence
         try:
             if obs["time_s"][0] == 0:
+                evidence.clear()
                 sequence = routine(obs)
                 return next(sequence)
             if sequence is not None:
                 return sequence.send(obs)
-        except AmbiguousImage:
+        except AmbiguousImage as fault:
+            evidence["abstention"] = str(fault)
             sequence = None
         return np.r_[obs["tcp"], obs["gripper"]]
+    act.milli_diagnostics = lambda: dict(evidence)
     return act

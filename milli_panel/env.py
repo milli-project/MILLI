@@ -33,6 +33,12 @@ class Cameras:
 
 class PanelEnv(Everyday):
     backend = "mujoco"
+    mounted = None
+
+    def _observe(self):
+        if self.mounted is not None:
+            return self.mounted.observe()
+        return super()._observe()
 
     def prepare(self, seed=None):
         seed = super().prepare(seed)

@@ -124,11 +124,20 @@ def evaluate(args, out):
                         env.prepare(seed)
                         candidate = factory(args.agent)(env.interface())
                         fn, skills = candidate if isinstance(candidate, tuple) else (candidate, None)
+                        if args.on_demand:
+                            from .demand import CameraHarness
+                            folder = out/task/level/str(seed)/"rgb" if args.save_rgb else None
+                            harness = CameraHarness(env, fn, skills, folder)
+                        else:
+                            harness = Harness(env, fn, skills=skills)
                         with policy_session(fn):
-                            result = Harness(env, fn, skills=skills).run(seed)
+                            result = harness.run(seed)
+                        diagnostics = getattr(fn, "milli_diagnostics", None)
+                        if callable(diagnostics):
+                            result["policy_diagnostics"] = diagnostics()
                         if args.video:
                             dest = out/task/level/str(seed)
-                            dest.mkdir(parents=True)
+                            dest.mkdir(parents=True, exist_ok=True)
                             result["video"] = video(env, dest)
                         scores.append(result["metrics"]["success"])
                         print(json.dumps(result, ensure_ascii=False, allow_nan=False), file=file, flush=True)
@@ -138,7 +147,8 @@ def evaluate(args, out):
     summary = dict(version=VERSION, workshop_version=workshop.VERSION, agent=args.agent, observation=args.observation,
                    action=args.action, hz=args.hz, language=args.language, width=args.width,
                    stride=args.stride, scores=counts, renderer=args.renderer,
-                   samples=args.samples, render_threads=args.threads)
+                   samples=args.samples, render_threads=args.threads,
+                   on_demand=args.on_demand, save_rgb=args.save_rgb)
     (out/"summary.json").write_text(json.dumps(summary, indent=2)+"\n", encoding="utf-8")
 
 
@@ -179,6 +189,10 @@ def main():
     score.add_argument("--width", type=int, default=320)
     score.add_argument("--stride", type=int, default=1)
     score.add_argument("--renderer", choices=("mujoco", "cycles"), default="mujoco")
+    score.add_argument("--on-demand", action="store_true",
+                       help="Cycles only: freeze poses on schedule and trace only camera views read by the policy")
+    score.add_argument("--save-rgb", action="store_true",
+                       help="save every on-demand camera exposure actually read, as a lossless PNG")
     score.add_argument("--samples", type=int, default=4)
     score.add_argument("--threads", type=int, default=1)
     for sub in (check, score):
@@ -189,6 +203,11 @@ def main():
         sub.add_argument("--out", type=Path, required=True)
         sub.add_argument("--hz", type=int, choices=(20, 25, 50, 100), default=50)
     args = parser.parse_args()
+    if args.command == "eval":
+        if args.on_demand and (args.renderer != "cycles" or not args.observation.startswith("rgb")):
+            parser.error("--on-demand requires --renderer cycles and an RGB observation")
+        if args.save_rgb and not args.on_demand:
+            parser.error("--save-rgb requires --on-demand")
     if args.command == "render":
         from .review import render as render_frames
         return render_frames(args.source, args.out, args.shots, args.width, args.samples, args.threads)
