@@ -56,6 +56,10 @@ def descriptor(model, path, platform):
 
 def description(model, path, platform, scene):
     """One asset graph for online RGB and post-evaluation Cycles playback."""
+    if scene.category in ("panel", "workshop"):
+        from .fixture_geometry import fixture_geometry
+        return dict(geometry=descriptor(model, path, platform), platform=platform,
+                    category=scene.category, layout=fixture_geometry(model, scene.task))
     cfg = dict(geometry=descriptor(model, path, platform), platform=platform,
                category=scene.category, layout=scene.layout, seed=int(scene.seed))
     if hasattr(scene, "kit"):
@@ -131,6 +135,7 @@ class Renderer:
         meta = self._read("FRAME")
         if meta["index"] != self.order or meta["pixel_error"] > .01:
             raise RuntimeError("out of order or uncalibrated render")
+        self.last = meta
         self.order += 1
         with Image.open(self.path/"output.png") as im:
             if im.size != (self.width, self.width*3//4):

@@ -1,6 +1,6 @@
 """Assembly benches with coupled parts and asymmetric tools.
 
-Keep mating surfaces, material, spring, pitch and metrology tolerances unchanged.
+Nominal draws preserve mating surfaces. Explicit fit experiments select a station variant.
 Change the base transform and the placement of stock *relative* to the fixture.
 """
 from dataclasses import replace
@@ -162,7 +162,7 @@ def check_reach(env, station):
         raise Infeasible("tool_reach")
 
 
-def build(task, draw, settings):
+def build(task, draw, settings, *, variant="nominal"):
     cls = unwrap(TASKS[task.task])
 
     class Placed(cls):
@@ -181,6 +181,8 @@ def build(task, draw, settings):
             return super().assemble(c)
 
     opts = dict(layout="r070" if task.number == 20 else "jitter")
+    if variant != "nominal":
+        opts["variant"] = variant
     if draw.station == 9:
         opts["choice"] = "sample"
     env = None

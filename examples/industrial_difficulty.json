@@ -1,0 +1,23 @@
+{
+  "defaults": {
+    "track": "random",
+    "agent": "hold",
+    "observation": "proprio",
+    "frames": 2,
+    "seed": 0
+  },
+  "cases": [
+    {"number": 5, "difficulty": "easy"},
+    {"number": 5, "difficulty": "nominal"},
+    {"number": 5, "difficulty": "hard"},
+    {"number": 6, "difficulty": "easy"},
+    {"number": 6, "difficulty": "nominal"},
+    {"number": 6, "difficulty": "hard"},
+    {"number": 16, "difficulty": "easy"},
+    {"number": 16, "difficulty": "nominal"},
+    {"number": 16, "difficulty": "hard"},
+    {"number": 22, "difficulty": "easy"},
+    {"number": 22, "difficulty": "nominal"},
+    {"number": 22, "difficulty": "hard"}
+  ]
+}

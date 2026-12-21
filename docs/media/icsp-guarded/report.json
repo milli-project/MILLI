@@ -1,0 +1,206 @@
+{
+  "outcome": "completed",
+  "model": {
+    "X": 408.0,
+    "Y": -0.06,
+    "Z": 33.0,
+    "angle": -90.0,
+    "feed_x": -126.06,
+    "feed_y": -42.0,
+    "feed_z": 0.0,
+    "hand": "L",
+    "flip": false,
+    "sides": 64,
+    "step": 25.0,
+    "diameter": 0.95,
+    "width": 0.635,
+    "bend": 0,
+    "bend_mm": 0.2,
+    "miss": 0,
+    "pitch": 2.54,
+    "ratio": 25.0,
+    "pad_tau": 0.0007,
+    "pad_imp": 0.925,
+    "pad_mu": 0.72,
+    "metal_tau": 0.00018,
+    "head_yaw": 0.0,
+    "source_x": 0.0,
+    "source_y": 0.0
+  },
+  "events": [
+    {
+      "phase": "probe",
+      "time_s": 2.824,
+      "reaction_N": [
+        0.208,
+        0.166,
+        0.259
+      ],
+      "command_mm": [
+        0.0,
+        0.0,
+        2.1672370387639774
+      ]
+    },
+    {
+      "phase": "probe",
+      "time_s": 4.065,
+      "reaction_N": [
+        0.104,
+        -0.107,
+        0.146
+      ],
+      "command_mm": [
+        0.033608863692834424,
+        0.026822458524089016,
+        2.1552659071963256
+      ]
+    }
+  ],
+  "checks": {
+    "native": true,
+    "carry": true,
+    "completed": true,
+    "no_relift": true
+  },
+  "success": true,
+  "withdrawal_lift_um": 0.0,
+  "geometry": {
+    "static": {
+      "center_margin_um": 25.955891233328977,
+      "axis_um": 35.03050382811068,
+      "diagonal_um": 25.987193946542266,
+      "yaw_deg": 0.5405577889085336,
+      "tilt_x_deg": 1.2052474020125787,
+      "tilt_x_centered_deg": 2.293398333995566
+    },
+    "first_contact": {
+      "time_s": 2.823599999996754,
+      "pins": [
+        5
+      ],
+      "normal_N": 0.06904812068757078,
+      "tilt_deg": 0.0017621176566925388,
+      "measured_depth_um": 352.8067683362169,
+      "predicted_depth_um": 352.7964215477768,
+      "error_um": 0.01034678844013115
+    }
+  },
+  "model_sha256": "ce37c994a14ec21b93521d572184fdc48e5e71a1b457cc6d2d32296c17b44942",
+  "load": {
+    "peak_N": 0.6629748654503128,
+    "per_pin_peak_N": [
+      0.10598216558597817,
+      0.08205346097692079,
+      0.1226302958250908,
+      0.09974564186323097,
+      0.13924695042492402,
+      0.11770021636855871
+    ],
+    "normal_impulse_mNs": 15.78852942771261,
+    "above_080_ms": 0.0
+  },
+  "audit": {
+    "through": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "present": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "emergence_mm": [
+      0.905,
+      0.905,
+      0.905,
+      0.905,
+      0.905,
+      0.905
+    ],
+    "radial_clearance_um": [
+      16.5219,
+      16.5135,
+      16.5127,
+      16.5043,
+      16.5034,
+      16.4951
+    ],
+    "maximum_tilt_deg": 0.0,
+    "settled_um": 7.761846720910626e-11,
+    "lower_face_mm": [
+      0.03499967749778806,
+      0.034999677497814845
+    ],
+    "pin_to_hole": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "final_xyz": [
+      0.011356913378818556,
+      0.0015376256391732542,
+      0.034999705105590806
+    ],
+    "ticks": 350600,
+    "dt": 2.4999999999999998e-05,
+    "interference_N": 0.0,
+    "forbidden": [],
+    "peak_all_um": 15.262298551816652,
+    "deepest": [
+      "grip0",
+      "nylon1"
+    ],
+    "peak_pin_um": 0.27201648196682976,
+    "thrust_peak_N": 0.6629748654503128,
+    "load_min_N": 0.0032696729999011033,
+    "grip_peak_N": 2.9351997070943323,
+    "duration_gripped_s": 5.241625,
+    "unsupported_ticks": 0,
+    "pad_residual_N": 0.0,
+    "peak_iter": 10,
+    "vertical_lift_mm": 18.13388551757955,
+    "diagnostics": {
+      "carry": true
+    },
+    "checks": {
+      "pickup": true,
+      "through_all": true,
+      "complete": true,
+      "tilt": true,
+      "flush": true,
+      "stable": true,
+      "supported": true,
+      "release": true,
+      "no_incident": true,
+      "peak_pin": true,
+      "all_contacts": true,
+      "load": true,
+      "solver": true
+    },
+    "pass": true,
+    "fails": []
+  },
+  "version": "icsp-guarded-1",
+  "settings": {
+    "dx_um": 60.0,
+    "dy_um": 0.0,
+    "variant": "nominal",
+    "step_us": 25.0,
+    "retries": 2,
+    "yaw_deg": 0.0
+  },
+  "mujoco": "3.16.0",
+  "trace_sha256": "d5e847756e344527c3c6c678bf1197f3f05a52036b513add568161dc2c9f9321",
+  "control_period_s": 0.001
+}

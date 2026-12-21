@@ -42,6 +42,8 @@ class Rack(RayEyes):
     transforms={n:matrix(d.body(n).xpos,d.body(n).xmat)for n in self.names},seq=self.order)
   req["transforms"]["cable"]=self.plug
   if hasattr(self,"tether"):req["tether"]=self.tether
+  return self._frame(req)
+ def _frame(self,req):
   self.proc.stdin.write(json.dumps(req)+'\n');self.proc.stdin.flush()
   self.last=self.read('FRAME')
   assert self.last['seq']==self.order and self.last['projection']<.004
@@ -59,6 +61,9 @@ class Rack(RayEyes):
   self.spec=dict(scene='usb',shapes=bodies,items={},variation=0,dim=False,width=w,spp=spp,threads=threads,
     light=.92,warm=.018,A=A,C=C.tolist(),P=P.tolist())
   if extra:self.spec.update(extra)
+  if self.spec.get('task')=='icsp':
+   from precisionheader.optical import board_assets
+   self.board=board_assets(self.dd,self.spec['part']['diameter'])
   (self.dd/'scene.json').write_text(json.dumps(self.spec))
   self.proc=subprocess.Popen([str(RGB_PYTHON),'-u','usbbay/render.py',str(self.dd)],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=1,text=True,env={**os.environ,'CUDA_VISIBLE_DEVICES':'','PYTHONNOUSERSITE':'1'})
   self.read('READY')

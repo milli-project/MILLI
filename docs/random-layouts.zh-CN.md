@@ -24,6 +24,45 @@ bash milli python examples/random_layouts.py
 
 `hold` 重复当前关节目标，只测试接口。`verified: true` 表示动作和观测可复放。`strict: false` 表示没有完成装配。正式评测时将 `hold` 改成 `my_policy:make`，用 `--plugins PATH` 指向可信策略目录，去掉 `--frames`。工厂函数收到任务、机载相机、控制频率、动作边界等信息，可返回接收观测的函数、有 `act` 方法的对象，或策略和技能字典组成的二元组。可参考[分块输出动作示例](../examples/hold_policy.py)。
 
+## 工业装配难度梯度
+
+在随机布局中用 `--difficulty easy|nominal|hard` 选择物理难度。省略参数与 `nominal` 完全一致，沿用原始模型、布局格式和评分。简单档和困难档修改 MuJoCo 碰撞几何或弹簧参数，保留原来的控制频率、时限、判分条件和安全限制。仅下表中的任务支持这两个实验档。
+
+| 任务编号 | 配合部位 | easy | nominal | hard |
+| --- | --- | ---: | ---: | ---: |
+| 04、05、08 | M3 插入、旋紧、全循环的导向孔直径 | 3.30 mm | 3.14 mm | 3.06 mm |
+| 06 | M3 反拧的内六角槽对边宽度 | 2.62 mm | 2.56 mm | 2.53 mm |
+| 10 | FFC 侧向导轨入口宽度 | 6.70 mm | 6.57 mm | 6.53 mm |
+| 11 | M.2 防呆键槽宽度 | 1.25 mm | 1.20 mm | 1.15 mm |
+| 12 | DIN 导轨卡扣弹簧刚度 | 0.56 N/mm | 0.94 N/mm | 1.40 N/mm |
+| 13、14 | 接线端子套环入口直径 | 4.10 mm | 3.94 mm | 3.77 mm |
+| 15、16、17 | 6004 轴承内圈与立轴的单边间隙 | 34 µm | 14 µm | 5 µm |
+| 18 | O 形圈槽宽 | 3.55 mm | 3.30 mm | 2.88 mm |
+| 21、22 | 镜片与镜筒定位段的单边间隙 | 155 µm | 42 µm | 23 µm |
+| 23–25 | 弹性线夹开口宽度 | 3.32 mm | 2.90 mm | 2.44 mm |
+| 26–29 | 载玻片夹具通道高度 | 1.22 mm | 1.098 mm | 1.04 mm |
+| 30、32、33 | 量规销与孔的单边间隙 | 47.5 µm | 10 µm | 2.5 µm |
+
+[对照实验指南](benchmark-studies.zh-CN.md)涵盖 25 个任务和 12 类物理参数。线缆直径为 3.60 mm，线夹每侧需要弹开 140、350、580 µm。DIN 导轨卡扣改变刚度时保持阻尼比不变。表中是仿真设计值，非制造公差标准。
+
+M3 螺钉保持 3 mm 公称直径和 0.5 mm 螺距。改变上部 6 mm 光孔时，内外螺纹都保持原样。反拧从已受载状态开始，缩孔会导致初始穿透，所以只调整尚未与 2.50 mm 扳手接触的六角槽。07 归位沿用原存档。轴承档位采用已有的轴径和内圈尺寸组合。镜片档位保持玻璃尺寸不变。
+
+```bash
+bash milli test 5 runs/m3-hard --difficulty hard --seed 0 --agent hold --frames 2 --observation proprio --record
+bash milli audit runs/m3-hard
+bash milli eval --plan examples/industrial_difficulty.json --out runs/fit-demo --video-renderer mujoco --video-width 640
+bash milli verify-export runs/fit-demo
+bash milli python -m tools.test_industrial_difficulty
+```
+
+Python 可用 `environment(task_id="m3-drive", difficulty="hard", observation="proprio")`。在 `reset(seed=0)` 后，评测端可从 `env.manifest["difficulty"]` 或 `layout.json` 读取实验档位、模型变体和设计参数。原始档没有该字段。用相同任务、种子、机器人和起始姿态做对照，并核对 `attempt` 和 `placement`。实验档分组保存，勿与统一基准合并计分。
+
+[示例计划](../examples/industrial_difficulty.json) 对四种配合各跑三档。每回合保持关节目标两步，只检查执行和复放。实际策略实验应替换 `agent`、删除 `frames`，并用多组配对种子统计成功率、耗时与安全违规率。
+
+### 接触验证
+
+测试在独立数据副本中对齐零件，固定插入深度，沿一个方向以 1 µm 分辨率二分查找首次碰壁的横向偏移。种子 0 下，按 easy、nominal、hard 排列，M3 导向孔为 150、70、31 µm，内六角为 61、31、16 µm，轴承为 35、15、6 µm，镜片为 151、38、19 µm。镜筒截面由直线段近似圆弧，接触会略早于标称半径。以上数值只描述该截面的几何容差。间隙更大也可能增加晃动或扳手空行程，任务成功率仍需用实际策略测量。
+
 ## 同一摆位，两种起点
 
 ```bash

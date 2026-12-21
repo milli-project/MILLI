@@ -2,9 +2,14 @@
 def create(G):
     globals().update({k:v for k,v in G.items()if not k.startswith('_')})
     global file,board,D,T,mask,flat,steel,core,pbt,pcbgreen,tan,trace,copper,tin,felt,epoxy,ring,shadow,ceramic,ox,grip,lightmetal,opal,bodycoat,laser
-    file=Path('experiments/tht')
+    file=folder if (folder/'board.json').is_file() else Path('experiments/tht')
     D=json.loads((file/'board.json').read_text())
+    if any(abs(p['hole']-cfg['part']['diameter'])>1e-9 for p in D['drills'] if p['name']=='ICSP'):
+        raise ValueError('ICSP optical and mechanical bores differ')
     board=R@transform([-D['center'][0],-D['center'][1],0])
+    global terminal
+    # A drawn terminal has fine longitudinal grain, distinct from solder on the board.
+    terminal=paint('Drawn tin terminal',(.58,.56,.525),.26,.91,18,(1.,1.,.045),.00045)
     steel=paint('Folded shield',(.405,.436,.45),.234,.94,14,(.28,1.,.053),.005)
     tin=paint('Tinned copper',(.565,.534,.494),.248,.87,8,(.5,1,.27),.003)
     pbt=paint('Insulation',(.010,.012,.014),.45,.016,24,depth=.0036)
@@ -19,7 +24,7 @@ def create(G):
     felt=paint('Antistatic rubber',(.042,.119,.109),.716,.005,9,depth=.036)
     ox=paint('Grey hard anodising',(.094,.104,.128),.453,.71,6,(.109,.8,.86),.018,True)
     grip=paint('Conductive polyurethane',(.048,.054,.055),.591,.09,30,depth=.005)
-    lightmetal=paint('Tool steel',(.355,.368,.373),.317,.902,11,(.12,.6,1.),.012,True)
+    lightmetal=paint('Tool steel',(.355,.368,.373),.317,.902,11,(.12,.6,1.),.0025,False)
     ceramic=plain('Resin white',(.78,.743,.648),.374)
     opal=plain('Clear lens',(.56,.515,.22),.193)
     opal.node_tree.nodes['Principled BSDF'].inputs['Transmission Weight'].default_value=.4
@@ -102,7 +107,7 @@ def laminate():
             link(mesh('Plated octagonal land',outline,fs,ring if p['name'] in ('ICSP','JP2')else tin),None,board)
         else:cylinder(board,'Via',(x,y,.013),w,.029,tin,w=.004,ri=r,k=24)
         if p['name']!='via':
-            cylinder(board,'Bottom land',(x,y,-1.614),w,.032,ring if p['name'] in ('ICSP','JP2')else tin,ri=r,k=32)
+            cylinder(board,'Bottom land',(x,y,-1.614),w,.032,ring if p['name'] in ('ICSP','JP2')else tin,ri=r,k=(64 if p['name']=='ICSP' else 32))
     for k in D['lands']:
         if not k['top']:continue
         x,y=k['xy'];dx,dy=k['dim']
@@ -128,7 +133,7 @@ def lead(parent,p,x,y,c,bottom=False,drift=0.):
     for j in (0,4):
         for i in range(4):fs.append((i+j,j+(i+1)%4,j+4+(i+1)%4,i+j+4))
     if bottom:fs=[tuple(reversed(f))for f in fs]
-    o=mesh('Cold formed terminal',vs,fs,tin);bevel(o,.013,2)
+    o=mesh('Cold formed terminal',vs,fs,terminal);bevel(o,.013,2)
     output(o,parent,p)
 def header(parent,P,c):
     for j,xy in enumerate(D['offsets']):

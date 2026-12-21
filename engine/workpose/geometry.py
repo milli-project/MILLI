@@ -138,16 +138,30 @@ def sweep(v, q, pairs):
         out.ctypes.data,
     )
     assert n > 0 and np.isfinite(out).all() and out[:, :, 1:].min() >= 0
-    # Full forward kinematics and unpruned, unrestricted geomDistance on each reported minimum.
+    # The native sweep uses oriented geometry AABBs. Independently bound box pairs
+    # with circumscribed spheres after full forward kinematics. With a large cutoff
+    # MuJoCo 3.16 can report box distances smaller than the separation of these
+    # spheres. Only skip pairs that provably cannot improve the reported minimum.
+    is_box = v.geom_type == mj.mjtGeom.mjGEOM_BOX
+    boxes = is_box[table].all(axis=1)
+    radii = v.geom_rbound[table].sum(axis=1)
     checks = []
     for k in sorted(set([0, len(q) // 2, len(q) - 1] + list(np.argmin(out[:, :, 0], axis=0)))):
         d.qpos[:] = q[k]
         mj.mj_forward(v, d)
+        delta = d.geom_xpos[table[:, 0]] - d.geom_xpos[table[:, 1]]
+        lower = np.linalg.norm(delta, axis=1) - radii
         for j, items in enumerate(pairs.values()):
             dist, a, b = out[k, j]
             val = mj.mj_geomDistance(v, d, int(a), int(b), 2.0, None) * 1000.0
             assert abs(val - dist) < 2.0e-3, (k, j, val, dist, a, b)
-            truth = min(mj.mj_geomDistance(v, d, x, y, 2.0, None) * 1000.0 for x, y in items)
+            group = slice(starts[j], starts[j + 1])
+            possible = ~boxes[group] | (lower[group] <= val * .001 + 1e-8)
+            if is_box[int(a)] and is_box[int(b)]:
+                assert np.linalg.norm(d.geom_xpos[int(a)] - d.geom_xpos[int(b)]) <= (
+                    v.geom_rbound[int(a)] + v.geom_rbound[int(b)] + val * .001 + 1e-8)
+            truth = min(mj.mj_geomDistance(v, d, x, y, 2.0, None) * 1000.0
+                        for (x, y), keep in zip(items, possible) if keep)
             checks.append(abs(truth - dist))
             assert abs(truth - dist) < 2.0e-3, (k, j, dist, truth, a, b)
     return out, n, max(checks)

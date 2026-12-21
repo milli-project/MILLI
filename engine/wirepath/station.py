@@ -3,7 +3,7 @@ from .grade import *
 from .path import Recipe,tape
 ACCURACY={'fast':(24,50.),'screen':(36,50.),'full':(36,25.),'spatial':(48,50.),'fine':(48,25.),'60_fast':(60,50.),'60_fine':(60,25.),
           '24_fine':(24,25.)}
-OPTIONS={'nominal':{},'loose':dict(throat=3.9),'narrow':dict(throat=2.44),'flex':dict(EI=.00012),'rigid':dict(EI=.00042),
+OPTIONS={'nominal':{},'light_press':dict(throat=3.32),'loose':dict(throat=3.9),'narrow':dict(throat=2.44),'flex':dict(EI=.00012),'rigid':dict(EI=.00042),
     'slim':dict(diameter=3.45),'heavy':dict(diameter=3.75),'weak':dict(hinge=.012),'firm':dict(hinge=.073),
     **{term+str(i+1):{term:i}for term in ['broken','jam']for i in range(3)}}
 def design(seed,layout,precision,variant):

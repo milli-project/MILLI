@@ -1,0 +1,835 @@
+{
+  "confirm": {
+    "task": "confirm",
+    "revision": "panel-1",
+    "seed": 1,
+    "difficulty": "hard",
+    "hz": 50,
+    "trace_sha256": "165ebcb4525149f2e87d94f1f8029802863b920167da20bba215ab30bcbc2e53",
+    "model_sha": "4679650931d8e1337ba5d88acd375e8949693ff934800dc55c8fcfcf9d6ee707",
+    "visual_profile": "legacy",
+    "width": 864,
+    "height": 648,
+    "samples": 16,
+    "intrinsics_reference_px": [
+      640,
+      480
+    ],
+    "frames": {
+      "review-0": {
+        "path": "confirm-review-0.png",
+        "view": "review",
+        "onboard": false,
+        "tick": 0,
+        "time_s": 0.0,
+        "camera": {
+          "name": "review",
+          "xyz": [
+            0.6922837189928062,
+            -0.07048608911022194,
+            0.402
+          ],
+          "K": [
+            1129.7453342002093,
+            1129.7453342002093,
+            319.5,
+            239.5
+          ],
+          "R": [
+            [
+              0.25242189714700275,
+              -0.7295994465517859,
+              0.6355846390780976
+            ],
+            [
+              0.9676172723968438,
+              0.19033029040481372,
+              -0.1658046884551559
+            ],
+            [
+              -0.0,
+              0.6568554088577995,
+              0.754016559403209
+            ]
+          ],
+          "focus": 0.5066201733054064,
+          "fstop": 21.0
+        },
+        "projection_error_640_px": 0.00011708464305716334,
+        "qpos_sha256": "15e566eb44bd6f2dadf5f23c2d8c480983fb3e9938f77ed510ed812a17423c96",
+        "png_sha256": "52d06adedd0a936c369eecba80b79f60552eaa367974932e5fe915c3e132c627"
+      }
+    }
+  },
+  "conveyor": {
+    "task": "conveyor",
+    "revision": "workshop-4",
+    "seed": 2,
+    "difficulty": "hard",
+    "trace_sha256": "ffc53ae02db229c5375ea8df3ca488806c7dbf0bae6c289ed0321c04e6401bcc",
+    "model_sha": "c55380868907f94500330152a7ff1fa6e407c1d6cd863e68b70060fe3d7aa03c",
+    "visual_profile": "legacy",
+    "width": 864,
+    "height": 648,
+    "samples": 16,
+    "hz": 50,
+    "intrinsics_reference_px": [
+      640,
+      480
+    ],
+    "frames": {
+      "review-grasp": {
+        "path": "conveyor-review-grasp.png",
+        "view": "review",
+        "onboard": false,
+        "tick": 106,
+        "time_s": 2.12,
+        "camera": {
+          "name": "review",
+          "xyz": [
+            0.6391857941479892,
+            -0.14383621255806106,
+            0.244
+          ],
+          "K": [
+            819.5309874290946,
+            819.5309874290946,
+            319.5,
+            239.5
+          ],
+          "R": [
+            [
+              0.41552777740750746,
+              -0.5345479754560235,
+              0.7359314697297864
+            ],
+            [
+              0.9095804891282447,
+              0.24419997439897476,
+              -0.3361989088333916
+            ],
+            [
+              -0.0,
+              0.8090888915560556,
+              0.587686281582779
+            ]
+          ],
+          "focus": 0.3777525645180983,
+          "fstop": 21.0
+        },
+        "projection_error_640_px": 0.0001985740526507304,
+        "qpos_sha256": "3fe91560d292f2eff7e658fc4e204d974881119d2fc5c6f722a0555359d813fb",
+        "png_sha256": "d1a48d6812455c01c99aa3d0296af8853bc219c2c51d0d8079704cb9c83b9885"
+      },
+      "detail-90": {
+        "path": "conveyor-detail-90.png",
+        "view": "detail",
+        "onboard": false,
+        "tick": 90,
+        "time_s": 1.8,
+        "camera": {
+          "name": "review",
+          "xyz": [
+            0.5461857941479891,
+            -0.046836212558061044,
+            0.113
+          ],
+          "K": [
+            804.2013902931102,
+            804.2013902931102,
+            319.5,
+            239.5
+          ],
+          "R": [
+            [
+              0.3292433577045986,
+              -0.4529285648534162,
+              0.828525513516166
+            ],
+            [
+              0.9442451013414904,
+              0.15792903906073064,
+              -0.2888937645812947
+            ],
+            [
+              -0.0,
+              0.8774475105447499,
+              0.47967266571988554
+            ]
+          ],
+          "focus": 0.18345844216061577,
+          "fstop": 32.0
+        },
+        "projection_error_640_px": 0.0001677843541692057,
+        "qpos_sha256": "56de5eb371669f2422c44d377eeacddc7232bc56ae4f7d2f8294a33317d8fc9a",
+        "png_sha256": "cf1f3df7542a8689517c967e10b590ea9a7810615a49c7f51462b5e29de7672b"
+      }
+    }
+  },
+  "dial": {
+    "task": "dial",
+    "revision": "workshop-4",
+    "seed": 2,
+    "difficulty": "hard",
+    "trace_sha256": "31db10bb3c6b071d3e36494361de94007b516138b7b9953eea0da347c94b4093",
+    "model_sha": "7f31fdc38bf2dd558eb770894a795385ff1fb420a50a5751c1b0733a4a1ba0aa",
+    "visual_profile": "legacy",
+    "width": 864,
+    "height": 648,
+    "samples": 16,
+    "hz": 50,
+    "intrinsics_reference_px": [
+      640,
+      480
+    ],
+    "frames": {
+      "review-final": {
+        "path": "dial-review-final.png",
+        "view": "review",
+        "onboard": false,
+        "tick": 199,
+        "time_s": 3.98,
+        "camera": {
+          "name": "review",
+          "xyz": [
+            0.47718579414798906,
+            -0.16483621255806105,
+            0.262
+          ],
+          "K": [
+            947.613768815283,
+            947.613768815283,
+            319.5,
+            239.5
+          ],
+          "R": [
+            [
+              0.8077909478592091,
+              -0.4699710849852599,
+              0.3558102919176149
+            ],
+            [
+              0.5894690700594228,
+              0.6440344497946155,
+              -0.4875918815167315
+            ],
+            [
+              -0.0,
+              0.6036114700331039,
+              0.7972786170746556
+            ]
+          ],
+          "focus": 0.3035325353236453,
+          "fstop": 21.0
+        },
+        "projection_error_640_px": 0.0002976212651840772,
+        "qpos_sha256": "dfc2701d5cae0afdd46d5b7a622c3d43dc8aadaabe9359275bcc72612fa2962e",
+        "png_sha256": "3cc312e4c5f874f4deb1d65dab2a616e52f5af01b5b942e6091bf6b7a88d98af"
+      }
+    }
+  },
+  "index": {
+    "task": "index",
+    "revision": "workshop-4",
+    "seed": 1,
+    "difficulty": "hard",
+    "trace_sha256": "c56d015d127969a2604efa6926fd0b0d5fc244b47784cb8bd80c12560c45171e",
+    "model_sha": "ffdef8d1351f06728c8326a7b260c0eb1fc2339dd3e9a85dc1ee3c01c39ad275",
+    "visual_profile": "legacy",
+    "width": 864,
+    "height": 648,
+    "samples": 16,
+    "hz": 50,
+    "intrinsics_reference_px": [
+      640,
+      480
+    ],
+    "frames": {
+      "review-final": {
+        "path": "index-review-final.png",
+        "view": "review",
+        "onboard": false,
+        "tick": 221,
+        "time_s": 4.42,
+        "camera": {
+          "name": "review",
+          "xyz": [
+            0.5311891459952042,
+            0.13781112871182244,
+            0.278
+          ],
+          "K": [
+            1007.5165765754438,
+            1007.5165765754438,
+            319.5,
+            239.5
+          ],
+          "R": [
+            [
+              -0.6605207658048217,
+              -0.5809077950329533,
+              0.47566632381383095
+            ],
+            [
+              0.7508077769579987,
+              -0.5110517943644336,
+              0.41846594310204116
+            ],
+            [
+              0.0,
+              0.6335394203574432,
+              0.7737104127857883
+            ]
+          ],
+          "focus": 0.3321656213397166,
+          "fstop": 21.0
+        },
+        "projection_error_640_px": 0.00016035630234956778,
+        "qpos_sha256": "24e16e1f3069279f26902da4ac023384f04146b6c8fb5c92088c74f7cbb17255",
+        "png_sha256": "7c4646ff0d28ab587b0e5694f5a8b7a4c033c5cb5cbf3c237f177b054d6ee100"
+      },
+      "detail-final": {
+        "path": "index-detail-final.png",
+        "view": "detail",
+        "onboard": false,
+        "tick": 221,
+        "time_s": 4.42,
+        "camera": {
+          "name": "review",
+          "xyz": [
+            0.25518914599520415,
+            -0.12718887128817755,
+            0.097
+          ],
+          "K": [
+            1351.2035200511764,
+            1351.2035200511764,
+            319.5,
+            239.5
+          ],
+          "R": [
+            [
+              0.8198428217216609,
+              0.25111819210541336,
+              -0.5145846881371166
+            ],
+            [
+              -0.572588637392906,
+              0.3595555932418419,
+              -0.7367917125599623
+            ],
+            [
+              0.0,
+              0.8986987420499795,
+              0.43856649557140615
+            ]
+          ],
+          "focus": 0.171011695506477,
+          "fstop": 32.0
+        },
+        "projection_error_640_px": 0.0001985109227181654,
+        "qpos_sha256": "24e16e1f3069279f26902da4ac023384f04146b6c8fb5c92088c74f7cbb17255",
+        "png_sha256": "9e14ec20f83771eaba0ca845a7436c671515dada10b1b0db62e8841130282fef"
+      }
+    }
+  },
+  "inspect": {
+    "task": "inspect",
+    "revision": "workshop-4",
+    "seed": 2,
+    "difficulty": "hard",
+    "trace_sha256": "f4f87db9af47b7845f317ffad2dd41a27584f7fc5f82fab8318ae32726098cc6",
+    "model_sha": "6e18eec15323c3912a4ceddde4133bd227e522e26613596333d1b968defa125e",
+    "visual_profile": "legacy",
+    "width": 864,
+    "height": 648,
+    "samples": 16,
+    "hz": 50,
+    "intrinsics_reference_px": [
+      640,
+      480
+    ],
+    "frames": {
+      "detail-0": {
+        "path": "inspect-detail-0.png",
+        "view": "detail",
+        "onboard": false,
+        "tick": 0,
+        "time_s": 0.0,
+        "camera": {
+          "name": "review",
+          "xyz": [
+            0.5271857941479892,
+            -0.05983621255806104,
+            0.18
+          ],
+          "K": [
+            1959.3878469100794,
+            1959.3878469100794,
+            319.5,
+            239.5
+          ],
+          "R": [
+            [
+              0.32297977946113227,
+              -0.7119289271212083,
+              0.6235713790636028
+            ],
+            [
+              0.9464058653977364,
+              0.24295987195406316,
+              -0.21280610555345178
+            ],
+            [
+              -0.0,
+              0.6588836796795852,
+              0.7522448382354574
+            ]
+          ],
+          "focus": 0.20206187171260195,
+          "fstop": 32.0
+        },
+        "projection_error_640_px": 0.00020446919682704767,
+        "qpos_sha256": "4cecc18082faa8a136689114dcad1f9c7542692357a3f48b24497dca192b76e6",
+        "png_sha256": "8f6cc88e3d64b6a42e6908e7a3a5161c1fb46408b6653b8d3097af99f1a9a092"
+      },
+      "wrist-0": {
+        "path": "inspect-wrist-0.png",
+        "view": "wrist",
+        "onboard": true,
+        "tick": 0,
+        "time_s": 0.0,
+        "camera": {
+          "name": "wrist",
+          "K": [
+            362.6004464675763,
+            362.6004464675763,
+            319.5,
+            239.5
+          ],
+          "xyz": [
+            0.4210004202361015,
+            -0.12599987289869458,
+            0.2409297131707901
+          ],
+          "R": [
+            [
+              -1.0956797906747084e-06,
+              0.8964513940819958,
+              0.44314207433648833
+            ],
+            [
+              -0.9999999999992799,
+              -7.652637095123538e-07,
+              -9.244395762497692e-07
+            ],
+            [
+              -4.895945992233752e-07,
+              -0.4431420743371821,
+              0.8964513940821888
+            ]
+          ]
+        },
+        "projection_error_640_px": 7.167165461752295e-05,
+        "qpos_sha256": "4cecc18082faa8a136689114dcad1f9c7542692357a3f48b24497dca192b76e6",
+        "png_sha256": "5cebf325c569a994abb055719c21f22fddeac9502088f989da720f6d37d9159f"
+      }
+    }
+  },
+  "interlock": {
+    "task": "interlock",
+    "revision": "panel-1",
+    "seed": 1,
+    "difficulty": "hard",
+    "hz": 50,
+    "trace_sha256": "64583c153197fc8df43fdfeed671419c1a127b4aab957f2214d59cc94e4593df",
+    "model_sha": "5222beee2b6c5e15b4372ff4babd846e38650f5ea1c1eaaf2dc44f8b07d288e1",
+    "visual_profile": "legacy",
+    "width": 864,
+    "height": 648,
+    "samples": 16,
+    "intrinsics_reference_px": [
+      640,
+      480
+    ],
+    "frames": {
+      "review-117": {
+        "path": "interlock-review-117.png",
+        "view": "review",
+        "onboard": false,
+        "tick": 117,
+        "time_s": 2.34,
+        "camera": {
+          "name": "review",
+          "xyz": [
+            0.6922837189928062,
+            -0.07048608911022194,
+            0.402
+          ],
+          "K": [
+            1129.7453342002093,
+            1129.7453342002093,
+            319.5,
+            239.5
+          ],
+          "R": [
+            [
+              0.25242189714700275,
+              -0.7295994465517859,
+              0.6355846390780976
+            ],
+            [
+              0.9676172723968438,
+              0.19033029040481372,
+              -0.1658046884551559
+            ],
+            [
+              -0.0,
+              0.6568554088577995,
+              0.754016559403209
+            ]
+          ],
+          "focus": 0.5066201733054064,
+          "fstop": 21.0
+        },
+        "projection_error_640_px": 0.00011708464305716334,
+        "qpos_sha256": "25d54c29134999ffaac00c3ea85479385f3b8ee5fbfdb6a8efea78eed87e3d0c",
+        "png_sha256": "83acb6a97b61ee5349895e25b4ae04609faf503f3d60265b1cf889bdc3741056"
+      }
+    }
+  },
+  "pull": {
+    "task": "pull",
+    "revision": "workshop-4",
+    "seed": 0,
+    "difficulty": "hard",
+    "trace_sha256": "557af63559ec4aa672c6da9f3ab973d0d51faa34ad4bd9f23d14a6be2e7c8d4d",
+    "model_sha": "4f073505fee82a168e886894375470aeb2ed99d9cec8c1fded99060e6c44bb0e",
+    "visual_profile": "legacy",
+    "width": 864,
+    "height": 648,
+    "samples": 16,
+    "hz": 50,
+    "intrinsics_reference_px": [
+      640,
+      480
+    ],
+    "frames": {
+      "detail-183": {
+        "path": "pull-detail-183.png",
+        "view": "detail",
+        "onboard": false,
+        "tick": 183,
+        "time_s": 3.66,
+        "camera": {
+          "name": "review",
+          "xyz": [
+            0.22119138699714325,
+            -0.1355251188696671,
+            0.081
+          ],
+          "K": [
+            1320.0652565972844,
+            1320.0652565972844,
+            319.5,
+            239.5
+          ],
+          "R": [
+            [
+              0.6835556467089209,
+              0.19930757894578877,
+              -0.7021596448295196
+            ],
+            [
+              -0.7298984024180002,
+              0.1866531294889133,
+              -0.6575780800784391
+            ],
+            [
+              0.0,
+              0.9619964127930848,
+              0.27306208410036875
+            ]
+          ],
+          "focus": 0.17944637081869333,
+          "fstop": 32.0
+        },
+        "projection_error_640_px": 0.0002016474376898057,
+        "qpos_sha256": "7e4c48b610044cb5a8f276008bdac506dbf3bdb76b6271bd91234c6f957c0dbb",
+        "png_sha256": "813aa0a07b92ca48927e6540125cbfc8d6eb9c82689bb5cb19b0153506d25217"
+      }
+    }
+  },
+  "recover": {
+    "task": "recover",
+    "revision": "workshop-4",
+    "seed": 2,
+    "difficulty": "hard",
+    "trace_sha256": "f943b2e60cf9f48ea2e5c353d98d5407a56d7e57ca4fb94e1db2a791e4106c3f",
+    "model_sha": "40365e393ede300fcccb14c3dbc850429ad6e7fa64dee9eda31e04766a1b51ae",
+    "visual_profile": "legacy",
+    "width": 864,
+    "height": 648,
+    "samples": 16,
+    "hz": 50,
+    "intrinsics_reference_px": [
+      640,
+      480
+    ],
+    "frames": {
+      "review-aligned": {
+        "path": "recover-review-aligned.png",
+        "view": "review",
+        "onboard": false,
+        "tick": 207,
+        "time_s": 4.14,
+        "camera": {
+          "name": "review",
+          "xyz": [
+            0.6131857941479891,
+            -0.12083621255806105,
+            0.211
+          ],
+          "K": [
+            1018.1395158905102,
+            1018.1395158905102,
+            319.5,
+            239.5
+          ],
+          "R": [
+            [
+              0.392098440666464,
+              -0.5300730468002256,
+              0.7518519654046621
+            ],
+            [
+              0.9199232646405501,
+              0.2259327740459978,
+              -0.3204614934511675
+            ],
+            [
+              -0.0,
+              0.8172985664173198,
+              0.5762144161093108
+            ]
+          ],
+          "focus": 0.32453197069010015,
+          "fstop": 21.0
+        },
+        "projection_error_640_px": 0.00010894033396054438,
+        "qpos_sha256": "65f7b7642c7b29a52664ce570bf1d0eab69f26732ac0347aedd8e4396992a6e5",
+        "png_sha256": "898402b3e9b3b4fbe548f6719a6b60fc966c6601a3f3fb821a7b5f4c05d75e78"
+      }
+    }
+  },
+  "sleeve": {
+    "task": "sleeve",
+    "revision": "workshop-4",
+    "seed": 2,
+    "difficulty": "hard",
+    "trace_sha256": "73cc2160a2d7194a41eb5a0a4156210786542fc9d5a848ce2f98cb6856473fbc",
+    "model_sha": "9cab04afd32d0b9216f711f1ed7e529138fd34b7d1f3619d5b3d5684baf5d3ea",
+    "visual_profile": "legacy",
+    "width": 864,
+    "height": 648,
+    "samples": 16,
+    "hz": 50,
+    "intrinsics_reference_px": [
+      640,
+      480
+    ],
+    "frames": {
+      "review-0": {
+        "path": "sleeve-review-0.png",
+        "view": "review",
+        "onboard": false,
+        "tick": 0,
+        "time_s": 0.0,
+        "camera": {
+          "name": "review",
+          "xyz": [
+            0.5451857941479891,
+            -0.19183621255806105,
+            0.223
+          ],
+          "K": [
+            971.8035480442825,
+            971.8035480442825,
+            319.5,
+            239.5
+          ],
+          "R": [
+            [
+              0.7050893704174279,
+              -0.4515837237347704,
+              0.5467367924167841
+            ],
+            [
+              0.709118452534099,
+              0.449017907122641,
+              -0.5436303333689614
+            ],
+            [
+              -0.0,
+              0.7710091176769842,
+              0.6368241048036405
+            ]
+          ],
+          "focus": 0.3219099252896686,
+          "fstop": 21.0
+        },
+        "projection_error_640_px": 0.000279270297670794,
+        "qpos_sha256": "fef40b4d150df9e91215a263e5a104c99889ec11476361ebaeeeffd98347e500",
+        "png_sha256": "f30234d83c59b8318b972c050d9925e558ed93526957a73bc259f573863d66c6"
+      },
+      "detail-engaged": {
+        "path": "sleeve-detail-engaged.png",
+        "view": "detail",
+        "onboard": false,
+        "tick": 284,
+        "time_s": 5.68,
+        "camera": {
+          "name": "review",
+          "xyz": [
+            0.16118579414798906,
+            -0.019836212558061044,
+            0.106
+          ],
+          "K": [
+            1592.1821501822826,
+            1592.1821501822826,
+            319.5,
+            239.5
+          ],
+          "R": [
+            [
+              0.21517753103661566,
+              0.37764114315778735,
+              -0.9006030186111225
+            ],
+            [
+              -0.9765749485507943,
+              0.08320906544154635,
+              -0.19843795325329816
+            ],
+            [
+              0.0,
+              0.922205735409851,
+              0.3866996012115554
+            ]
+          ],
+          "focus": 0.19653498416312554,
+          "fstop": 32.0
+        },
+        "projection_error_640_px": 7.961360072295686e-05,
+        "qpos_sha256": "1bb013d7c0d8f43b5ebf5a0f25fc61ad920555012bd05ccf72cef8e06ea2857a",
+        "png_sha256": "7f52b8d5370f25d59ea8bb54f81ee079111c372cb608c8d6e94823721a2f487c"
+      },
+      "detail-final": {
+        "path": "sleeve-detail-final.png",
+        "view": "detail",
+        "onboard": false,
+        "tick": 436,
+        "time_s": 8.72,
+        "camera": {
+          "name": "review",
+          "xyz": [
+            0.16118579414798906,
+            -0.019836212558061044,
+            0.106
+          ],
+          "K": [
+            1592.1821501822826,
+            1592.1821501822826,
+            319.5,
+            239.5
+          ],
+          "R": [
+            [
+              0.21517753103661566,
+              0.37764114315778735,
+              -0.9006030186111225
+            ],
+            [
+              -0.9765749485507943,
+              0.08320906544154635,
+              -0.19843795325329816
+            ],
+            [
+              0.0,
+              0.922205735409851,
+              0.3866996012115554
+            ]
+          ],
+          "focus": 0.19653498416312554,
+          "fstop": 32.0
+        },
+        "projection_error_640_px": 7.961360072295686e-05,
+        "qpos_sha256": "b07027bead4eb60b1bca10f3b5a87efe748863b7b3d46295729880d89d8b2c27",
+        "png_sha256": "2c7f2fc9bee22ebdc3199f8a02f66f4d180faf06e00b83171a6769008bf725b4"
+      }
+    }
+  },
+  "thread": {
+    "task": "thread",
+    "revision": "workshop-4",
+    "seed": 0,
+    "difficulty": "hard",
+    "trace_sha256": "6ac4c41541d56b375a33b20994dd1105bc0d741b510e72ba464a691fa7afd203",
+    "model_sha": "8713c0ef644382f1cec85fd42b0a5f04f9332c8c53504086548d869890c7b65d",
+    "visual_profile": "legacy",
+    "width": 864,
+    "height": 648,
+    "samples": 16,
+    "hz": 50,
+    "intrinsics_reference_px": [
+      640,
+      480
+    ],
+    "frames": {
+      "detail-through_eye": {
+        "path": "thread-detail-through_eye.png",
+        "view": "detail",
+        "onboard": false,
+        "tick": 186,
+        "time_s": 3.72,
+        "camera": {
+          "name": "review",
+          "xyz": [
+            0.5491913869971432,
+            -0.11652511886966711,
+            0.07200000000000001
+          ],
+          "K": [
+            1283.3487315109928,
+            1283.3487315109928,
+            319.5,
+            239.5
+          ],
+          "R": [
+            [
+              0.5692099788303082,
+              -0.18428017710396685,
+              0.801274494993152
+            ],
+            [
+              0.8221921916437785,
+              0.1275785841489001,
+              -0.5547284965337206
+            ],
+            [
+              -0.0,
+              0.9745586289152093,
+              0.22413272587221034
+            ]
+          ],
+          "focus": 0.17846568297574747,
+          "fstop": 32.0
+        },
+        "projection_error_640_px": 0.00014496163314637258,
+        "qpos_sha256": "5d41a016514ab5c5208b9f2db1ebfd96319d1755cc3e3523aba4f1ad894e7d97",
+        "png_sha256": "44914112d7ace6bf0727828d6c390a8040cedd592ec9dfea327a1e237f5015f3"
+      }
+    }
+  }
+}

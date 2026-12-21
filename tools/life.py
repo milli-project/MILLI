@@ -209,6 +209,17 @@ def audit(args):
         require(fingerprint(tuple(map(str, hashes))) == report["observation_chain"], "observation chain")
         require(int(trace["seed"]) == seed == report["seed"] and str(trace["task"]) == case["key"]
                 and str(trace["robot"]) == case["arm"], "source")
+        if getattr(args, "check_reference", False):
+            require(launch.get("privileged") and launch["budget"] == "example"
+                    and launch["method"] == "privileged-reference", "expected a reference demonstration")
+            from milli_living.reference import example
+            env.prepare(seed)
+            plan = example(env, launch["example_fault"])
+            # Successful demos can terminate before the end of the planned hold.
+            require(len(plan.commands) == env.protocol.horizon and
+                    np.array_equal(actions, plan.commands[:n]) and
+                    load(dest / "reference.json") == dict(sides=plan.side, phases=plan.phases[:n]),
+                    "saved reference differs from the current plan; use a new output directory")
         if compare and "exposure_mode" in launch:
             from demand import replay_episode
             env = replay_episode(env, report, dest / "episode.npz")
@@ -394,6 +405,8 @@ def main(argv=None):
     a.set_defaults(fn=audit)
     a.add_argument("directory", type=Path)
     a.add_argument("--with-images", action="store_true", help="Also regenerate RGB pixel hashes")
+    a.add_argument("--check-reference", action="store_true",
+                   help="Also regenerate the current demonstration and compare its commands and phases")
     a = sub.add_parser("replay", help="Render a PNG or MP4 after the episode")
     a.set_defaults(fn=replay)
     a.add_argument("source", type=Path, help="Saved episode directory or trace.npz")

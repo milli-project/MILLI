@@ -10,12 +10,16 @@ import milli_sim
 from engine.milli_robots import available
 from engine.milli_robots.protocol import COMMANDS, INTERFACE_VERSION, OBSERVATIONS
 from engine import visual_profile
+from engine.industrial_difficulty import FITS, LEVELS
 from runner import milli
 from runner.milli import load, require, result, sha, write
 
 
 def identity(case, layout):
-    return dict(key=f"random/{case.number:02}-{case.arm}-{layout['seed']}-{layout['posture']}",
+    key = f"random/{case.number:02}-{case.arm}-{layout['seed']}-{layout['posture']}"
+    if "difficulty" in layout:
+        key += "-" + layout["difficulty"]["level"]
+    return dict(key=key,
                 number=case.number, arm=case.arm, task=case.task, start=case.start)
 
 
@@ -32,6 +36,7 @@ def evaluate(args):
     start = time.monotonic()
     with milli_sim.environment(
         args.number, arm=args.arm, observation=args.observation, command=args.action,
+        difficulty=args.difficulty,
         hz=args.hz, language=args.language, maximum_chunk=args.chunk, width=args.width,
         samples=args.samples, stride=args.stride, render_threads=getattr(args, "render_threads", 1),
         horizon=args.frames or None, posture=args.posture, views=args.views, hand=args.hand,
@@ -56,6 +61,8 @@ def evaluate(args):
             budget="diagnostic" if args.frames else "full-budget", options=env.settings,
             method=args.agent, label=args.label, capture=args.record,
         )
+        if "difficulty" in env.manifest:
+            tag["options"] = dict(env.settings, difficulty=args.difficulty)
         visual_profile.record(tag)
         if getattr(args, "on_demand", False):
             from demand import MODE, DemandHarness
@@ -169,6 +176,8 @@ def main():
     p.add_argument("--plugins", type=Path, help="directory of trusted policy modules")
     p.add_argument("--arm", choices=available("industrial"), default="ac")
     p.add_argument("--seed", type=int, help="uint32, omit to draw a new seed")
+    p.add_argument("--difficulty", choices=LEVELS, default="nominal",
+                   help=f"physical difficulty for tasks {tuple(FITS)} (default: nominal)")
     p.add_argument("--hand", default="auto", choices=("auto", "left", "right"),
                    help="require this control hand on the same draw. Does not select cameras")
     p.add_argument("--posture", choices=("home", "ready", "handoff"),

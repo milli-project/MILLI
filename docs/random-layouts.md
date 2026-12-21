@@ -24,6 +24,39 @@ bash milli python examples/random_layouts.py
 
 The hold probe is expected to fail the assembly test. `verified` means the saved episode replayed. `strict` reports the physical verdict. For a full episode replace `hold` with `my_policy:make`, add `--plugins PATH` for a trusted module and omit `--frames`. The factory gets a policy interface with the selected cameras, command limits, timing and task. Return a callable, a policy object with `act`, or a policy and a skills dictionary. See [an agent with action chunks](../examples/hold_policy.py).
 
+## Industrial fit experiments
+
+Use `--difficulty easy|nominal|hard` on seeded Industrial layouts, or pass `difficulty="hard"` to `milli_sim.environment`. The default `nominal` preserves the original geometry and manifest. The experimental levels change contact geometry or spring parameters and keep the scoring rules and time budgets unchanged.
+
+| Tasks | Design dimension | easy | nominal | hard |
+| --- | --- | ---: | ---: | ---: |
+| 04, 05, 08 | M3 smooth guide diameter | 3.30 mm | 3.14 mm | 3.06 mm |
+| 06 | M3 socket width across flats | 2.62 mm | 2.56 mm | 2.53 mm |
+| 10 | FFC guide throat | 6.70 mm | 6.57 mm | 6.53 mm |
+| 11 | M.2 keyway width | 1.25 mm | 1.20 mm | 1.15 mm |
+| 12 | DIN latch stiffness | 0.56 N/mm | 0.94 N/mm | 1.40 N/mm |
+| 13–14 | Terminal collar inlet diameter | 4.10 mm | 3.94 mm | 3.77 mm |
+| 15–17 | Bearing radial clearance | 34 µm | 14 µm | 5 µm |
+| 18 | O-ring groove width | 3.55 mm | 3.30 mm | 2.88 mm |
+| 21–22 | Lens pilot radial clearance | 155 µm | 42 µm | 23 µm |
+| 23–25 | Elastic wire clip throat | 3.32 mm | 2.90 mm | 2.44 mm |
+| 26–29 | Slide gripper opening height | 1.22 mm | 1.098 mm | 1.04 mm |
+| 30, 32, 33 | Gauge pin radial clearance | 47.5 µm | 10 µm | 2.5 µm |
+
+The [study guide](benchmark-studies.zh-CN.md) covers 25 tasks across 12 physical parameters. Each lip of the wire clip must deflect by 140, 350 or 580 µm around the 3.60 mm cable. The DIN latch retains its damping ratio. The values describe the simulation models only.
+
+The M3×0.5 thread stays intact. Task 06 preserves the loaded guide and varies the fit of the disengaged 2.50 mm key. Task 07 uses the original handoff only. Bearing variants use matched shaft and bore dimensions. Lens variants change the housing around the original glass.
+
+```bash
+bash milli test 5 runs/m3-hard --difficulty hard --seed 0 --agent hold --frames 2 --observation proprio --record
+bash milli audit runs/m3-hard
+bash milli eval --plan examples/industrial_difficulty.json --out runs/fit-demo --video-renderer mujoco --video-width 640
+bash milli verify-export runs/fit-demo
+bash milli python -m tools.test_industrial_difficulty
+```
+
+The [example plan](../examples/industrial_difficulty.json) runs two stationary steps for each of 12 cases. Match seed, robot, posture, proposal and placement across levels. Experimental layouts record dimensions under `layout.json` → `difficulty` and use separate score groups. Keep them separate from unified benchmarks. The contact test probes one cross-section in scratch data. Polygonal facets can cause contact slightly before the design clearance, particularly on the lens pilot. Measure policy performance separately over multiple seeds.
+
 ## One placement, two starts
 
 ```bash

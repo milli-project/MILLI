@@ -1,0 +1,173 @@
+{
+  "version": "workshop-4",
+  "hz": 50,
+  "comparisons": [
+    {
+      "task": "index",
+      "seed": 1,
+      "offset_mm": 0.0,
+      "planned_ticks": 244,
+      "action_sha256": "3299b047a40b77735e6a56479bf1609f6a2f87191ac87fbb846f73019d7925b1",
+      "trials": [
+        {
+          "difficulty": "hard",
+          "base_model_sha": "ffdef8d1351f06728c8326a7b260c0eb1fc2339dd3e9a85dc1ee3c01c39ad275",
+          "executed_ticks": 221,
+          "success": true,
+          "failure": "",
+          "fault": "",
+          "valid_geometry": true,
+          "spring_N_m": 1000.0,
+          "ball_lift_mm": -0.019116975102517975,
+          "cam_normal_N": 1.3120935440843344,
+          "angle_deg": 45.000006317223786,
+          "error_deg": 6.3172237858566405e-06,
+          "detent_engaged": true,
+          "crests_crossed": 3,
+          "peak_lift_mm": 1.0282158477586265,
+          "peak_torque_Nm": 0.030065612300664023,
+          "work_J": 0.004769286578304124
+        },
+        {
+          "difficulty": "hard",
+          "base_model_sha": "ffdef8d1351f06728c8326a7b260c0eb1fc2339dd3e9a85dc1ee3c01c39ad275",
+          "executed_ticks": 244,
+          "success": false,
+          "failure": "",
+          "fault": "",
+          "valid_geometry": true,
+          "spring_N_m": 0.0,
+          "ball_lift_mm": 1.070002118582913,
+          "cam_normal_N": 0.0,
+          "angle_deg": 45.00001884492253,
+          "error_deg": 1.8844922529126507e-05,
+          "detent_engaged": false,
+          "crests_crossed": 0,
+          "peak_lift_mm": 1.070002118582913,
+          "peak_torque_Nm": 0.0043556985369361464,
+          "work_J": 0.0018947923611002861
+        }
+      ]
+    },
+    {
+      "task": "sleeve",
+      "seed": 2,
+      "offset_mm": 0.35,
+      "planned_ticks": 458,
+      "action_sha256": "74294cb48bbfe56f56e4dc724440f319c0c63f5e8abe47d7c770b75f2aea7d0a",
+      "trials": [
+        {
+          "difficulty": "easy",
+          "base_model_sha": "35289fb9ac7ea433e93aa7f4ed34e228af83edf27db3f5a81266527241db3357",
+          "executed_ticks": 436,
+          "success": true,
+          "failure": "",
+          "fault": "",
+          "valid_geometry": true,
+          "radial_clearance_mm": 0.6,
+          "peak_pin_N": 0.0,
+          "pin_impulse_Ns": 0.0,
+          "engagement_mm": 22.0,
+          "face_support_N": 0.39695307415808057,
+          "goal_margin_mm": 0.26214587299903425,
+          "max_penetration_mm": 0.03330332199759367,
+          "guided_to_seat": true
+        },
+        {
+          "difficulty": "nominal",
+          "base_model_sha": "8b75961ef826f96a1a7a4c5ca2b54bde99546e235eb33149069ed858fcbec1c8",
+          "executed_ticks": 436,
+          "success": true,
+          "failure": "",
+          "fault": "",
+          "valid_geometry": true,
+          "radial_clearance_mm": 0.3,
+          "peak_pin_N": 10.941147522634232,
+          "pin_impulse_Ns": 2.467343844240942,
+          "engagement_mm": 22.0,
+          "face_support_N": 0.4228017546538364,
+          "goal_margin_mm": 0.03015530243138631,
+          "max_penetration_mm": 0.018773317522730038,
+          "guided_to_seat": true
+        },
+        {
+          "difficulty": "hard",
+          "base_model_sha": "9cab04afd32d0b9216f711f1ed7e529138fd34b7d1f3619d5b3d5684baf5d3ea",
+          "executed_ticks": 436,
+          "success": true,
+          "failure": "",
+          "fault": "",
+          "valid_geometry": true,
+          "radial_clearance_mm": 0.15,
+          "peak_pin_N": 11.67440596378384,
+          "pin_impulse_Ns": 6.166994917279401,
+          "engagement_mm": 22.0,
+          "face_support_N": 0.4353364365684411,
+          "goal_margin_mm": 0.036724482400587455,
+          "max_penetration_mm": 0.030490855689426638,
+          "guided_to_seat": true
+        }
+      ]
+    },
+    {
+      "task": "sleeve",
+      "seed": 2,
+      "offset_mm": 0.6,
+      "planned_ticks": 458,
+      "action_sha256": "05102211a9f7d531546362ee5d56f017fbfb2643af611901e5c5a14d496babda",
+      "trials": [
+        {
+          "difficulty": "easy",
+          "base_model_sha": "35289fb9ac7ea433e93aa7f4ed34e228af83edf27db3f5a81266527241db3357",
+          "executed_ticks": 436,
+          "success": true,
+          "failure": "",
+          "fault": "",
+          "valid_geometry": true,
+          "radial_clearance_mm": 0.6,
+          "peak_pin_N": 10.90163545527585,
+          "pin_impulse_Ns": 1.35086895847076,
+          "engagement_mm": 22.0,
+          "face_support_N": 0.3969526953428941,
+          "goal_margin_mm": 0.04785630907179694,
+          "max_penetration_mm": 0.04120846279978205,
+          "guided_to_seat": true
+        },
+        {
+          "difficulty": "nominal",
+          "base_model_sha": "8b75961ef826f96a1a7a4c5ca2b54bde99546e235eb33149069ed858fcbec1c8",
+          "executed_ticks": 437,
+          "success": true,
+          "failure": "",
+          "fault": "",
+          "valid_geometry": true,
+          "radial_clearance_mm": 0.3,
+          "peak_pin_N": 12.438540312636821,
+          "pin_impulse_Ns": 8.567463109072198,
+          "engagement_mm": 22.0,
+          "face_support_N": 0.42280152497943724,
+          "goal_margin_mm": 0.05397844573018862,
+          "max_penetration_mm": 0.02793007485078769,
+          "guided_to_seat": true
+        },
+        {
+          "difficulty": "hard",
+          "base_model_sha": "9cab04afd32d0b9216f711f1ed7e529138fd34b7d1f3619d5b3d5684baf5d3ea",
+          "executed_ticks": 436,
+          "success": true,
+          "failure": "",
+          "fault": "",
+          "valid_geometry": true,
+          "radial_clearance_mm": 0.15,
+          "peak_pin_N": 15.235895808582443,
+          "pin_impulse_Ns": 13.538197008440584,
+          "engagement_mm": 22.0,
+          "face_support_N": 0.43533640512219385,
+          "goal_margin_mm": 0.11683651815119767,
+          "max_penetration_mm": 0.026047250796173288,
+          "guided_to_seat": true
+        }
+      ]
+    }
+  ]
+}

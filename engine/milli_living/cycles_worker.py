@@ -74,7 +74,11 @@ s.view_settings.look = "AgX - Medium High Contrast"
 s.view_settings.exposure = -.3
 artkit.MAST_CUTOUT = cfg["platform"] == "tianji"
 palette()
-if cfg["category"] == "yellow_leaf":
+fixture = cfg["category"] in ("panel", "workshop")
+if fixture:
+    import workshop_art
+    workshop_art.bench()
+elif cfg["category"] == "yellow_leaf":
     from balcony_art import build as balcony
     balcony(cfg)
     s.view_settings.exposure = -.11
@@ -84,7 +88,9 @@ elif "objects" in cfg["layout"] or "product" in cfg:
 else:
     interior(cfg)
 attach_robot(cfg, folder)
-if "product" in cfg:
+if fixture:
+    build = workshop_art.build
+elif "product" in cfg:
     from product_art import build as product
     product(cfg, folder)
 elif "objects" in cfg["layout"]:
@@ -124,6 +130,8 @@ s.camera = cam
 
 
 def render(req):
+    if fixture:
+        workshop_art.update(req["poses"])
     if cfg["category"] in ("laptop_power", "laptop_usbc"):
         from power_art import update
         update(req["poses"])

@@ -5,7 +5,8 @@ from .fixed import Fixture,Recipe,replace,tape,route,np
 from .designs import cycle
 from .grade import MODES,pane
 ACCURACY={'screen':100.,'full':50.,'fine':25.,'refined':12.5}
-OPTIONS={'nominal':{},'rear':dict(target_slot=0),'front':dict(target_slot=2),
+OPTIONS={'nominal':{},'wide_cradle':dict(tunnel=1.22),'tight_cradle':dict(tunnel=1.04),
+         'rear':dict(target_slot=0),'front':dict(target_slot=2),
          'rotated':dict(flip=1),'shift_id':dict(serials=(5,6,4)),
          'broken':dict(missing=True),'blocked':dict(jam=True),'no_spring':dict(spring=0.),
          'no_preload':dict(offset=0.),'stack':dict(twin=1,upper=1.42),'other_stack':dict(twin=0,upper=1.42),

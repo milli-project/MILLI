@@ -119,14 +119,15 @@ def pluck(env, fault):
     t = v / np.linalg.norm(v)
     n = np.cross([0.0, 0.0, 1.0], t)
     n /= np.linalg.norm(n)
+    # The midpoint and shallow entry keep the palm clear of adjacent leaves.
     local = np.column_stack((t, n, np.cross(t, n)))
     R = (
         local
-        @ Rotation.from_euler("y", 45.0, degrees=True).as_matrix()
+        @ Rotation.from_euler("y", 40.0, degrees=True).as_matrix()
         @ np.diag([-1.0, -1.0, 1.0])
     )
     h = R[:, 2]
-    p = root + 0.41 * v + 0.0001 * h
+    p = root + 0.50 * v + 0.0001 * h
     path.move(arm, "seek", 1.42, p + 0.070 * h, R, 0.009)
     path.move(arm, "near", 0.69, p + 0.015 * h)
     path.move(arm, "slide", 0.53, p)
@@ -431,10 +432,10 @@ def load_cells(env, fault):
                         [x, 0.0, z] + A @ [32.0, 0.0, 8.25 - indent - extra]
                     )
                     target = pos * 0.001
-                    # Move the first stroke away from the pack rim. On the
-                    # narrower pad the corner otherwise catches the AA jacket.
+                    # Clear the pack rim and keep the first stroke shallow
+                    # enough that the pad corner slides over the AA jacket.
                     if i == 0 and label in ("touch", "drag", "seat", "end"):
-                        target += (pack[:, 0] * 1.5 + [0.0, 0.0, -0.32]) * 0.001
+                        target += (pack[:, 0] * 1.5 + [0.0, 0.0, -0.15]) * 0.001
                     move(label, t, target, B @ A @ H)
 
                 press("above", 0.61, 18.23, -19.5, 6.96, -12.0)
@@ -519,13 +520,14 @@ def feed_refill(path, a, p, q, r, start, stop, U, V, W, A, *, exchange=False):
     go("letgo", 0.24, w=0.009)
     go("clear", 0.42, r + [0, 0, 0.022])
     # Finish from behind the writing point after the tube enters the bore.
-    # Press with the new 20 mm face. A small pitch helps the shoulder
-    # clear the 0.35 mm radial clearance at the end of the barrel.
-    pitch = A @ Rotation.from_euler("y", 3.0, degrees=True).as_matrix() @ A.T
-    height = 0.45 if exchange else 0.75
+    # On exchange the free barrel has already moved during extraction.
+    # Push level, higher on the nib, to avoid levering the collar into the rim.
+    pitch = 0.0 if exchange else 3.0
+    face = A @ Rotation.from_euler("y", pitch, degrees=True).as_matrix() @ A.T
+    height = 1.0 if exchange else 0.75
     above = A @ [0.0, 0.0, height] * 0.001
     offset = A @ [-2.0, 0.0, height] * 0.001
-    go("back", 0.72, start + [0, 0, 0.022] + above, pitch @ V, 0.00025)
+    go("back", 0.72, start + [0, 0, 0.022] + above, face @ V, 0.00025)
     go("touch", 0.46, start + above)
     go("push", 1.55, stop + offset)
     if exchange:
@@ -740,15 +742,16 @@ def open_cupboard(env, fault):
     A, B = yaw(s.angle), yaw(s.heading)
     right = next(a for a in env.arms if a.side == "right")
     left = next(a for a in env.arms if a.side == "left")
-    reach, grab, bow, z = 97.0, 17.0, 49.5, 2.28
-    depth = 25.2
-    # Approach the ring at an angle in its plane to keep the wrist off the
-    # floor for the entire quarter turn. The chamfered pads let the key sag.
-    J = yaw(np.deg2rad(-12.0)) @ np.array(
+    reach, grab, bow, z = 88.0, 17.0, 49.5, 2.28
+    # Compensate for the tip's lateral deflection in the angled grasp (mm).
+    lateral, depth = 0.30, 25.2
+    # Keep the elbow clear of the camera mast at handoff. Limit the turn and
+    # opening arc so the wrist clears the floor and the parked right arm.
+    J = yaw(np.deg2rad(-22.0)) @ np.array(
         [[-1.0, 0.0, 0.0], [0.0, 0.0, 1.0], [0.0, 1.0, 0.0]]
     )
     G = Rotation.from_euler("x", -3.0, degrees=True).as_matrix() @ J
-    turned = Rotation.from_euler("y", -90.7, degrees=True).as_matrix() @ G
+    turned = Rotation.from_euler("y", -83.0, degrees=True).as_matrix() @ G
 
     def world(x, y, z):
         return 0.001 * (s.origin + A @ [x, y, z + AXIS - 0.025])
@@ -776,27 +779,27 @@ def open_cupboard(env, fault):
                 A @ Rotation.from_euler("x", 1.0, degrees=True).as_matrix() @ H,
             )
             go(right, "steady", 0.25)
-            go(left, "reach", 1.57, world(0.0, reach + bow + 29.0, 0.0), A @ J, 0.021)
+            go(left, "reach", 1.57, world(0.0, reach + bow + 12.0, 0.0), A @ J, 0.021)
             go(left, "grip_bow", 0.55, world(0.0, reach + bow, 0.0))
             go(left, "transfer", 0.39, w=0.00176)
             go(right, "release", 0.32, w=0.022)
             go(right, "retract", 0.79, handoff + [-0.015, -0.038, 0.032])
             go(right, "clear", 0.84, handoff + [-0.038, -0.139, 0.046])
             go(left, "level", 0.39, world(0.0, reach + bow, -0.09), A @ G)
-            go(left, "approach", 1.07, world(0.0, bow + 6.0, -0.09))
-            go(left, "enter", 0.53, world(0.0, bow - 6.0, -0.09))
-            go(left, "insert", 0.68, world(0.0, bow - depth, -0.09))
+            go(left, "approach", 1.07, world(lateral, bow + 6.0, -0.09))
+            go(left, "enter", 0.53, world(lateral, bow - 6.0, -0.09))
+            go(left, "insert", 0.68, world(lateral, bow - depth, -0.09))
             go(left, "seat", 0.24)
             if fault == "insert":
                 return path
-            go(left, "turn", 2.34, world(0.09, bow - depth, 0.0), A @ turned)
+            go(left, "turn", 2.34, world(lateral + 0.09, bow - depth, 0.0), A @ turned)
             go(left, "hold", 0.19)
             if fault == "turn":
                 return path
             hinge = np.array([-177.45, 1.8, 0.0])
             for t in range(1, 76):
-                Y = yaw(np.deg2rad(14.0 * blend(t / 75.0)))
-                x = hinge + Y @ ([0.09, bow - depth, 0.0] - hinge)
+                Y = yaw(np.deg2rad(8.5 * blend(t / 75.0)))
+                x = hinge + Y @ ([lateral + 0.09, bow - depth, 0.0] - hinge)
                 go(left, "pull", 0.02, world(*x), A @ Y @ turned)
             go(left, "pause", 0.37)
             return path
