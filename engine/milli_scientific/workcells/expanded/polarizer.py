@@ -12,10 +12,7 @@ from .platform import (
     PART,
     HANDS,
     EX,
-    EY,
-    EZ,
     X,
-    Y,
     I,
     rot,
     Apparatus,
@@ -43,10 +40,10 @@ RIMS = tuple(f"rim/{k:02}" for k in range(36))
 
 def annulus(w, root):
     # A single wedge asset instanced for a nonconvex annulus, sharing radial faces.
-    # Include intermediate points at the outer radius so the three rollers run on fine facets.
+    # A 0.5-degree outer step keeps the nominal chord sag below 0.33 um.
     pts = []
     for side in (-4.0, 4.0):
-        for r, n in ((25.0, 1), (34.0, 6)):
+        for r, n in ((25.0, 1), (34.0, 20)):
             for a in np.linspace(-5.0, 5.0, n + 1):
                 pts.append(rot("x", a) @ [side, 0, r])
     add(group(root, "asset"), "mesh", name="analyzer-sector", vertex=mm(np.asarray(pts).ravel()))
@@ -79,7 +76,7 @@ def annulus(w, root):
 def line(w):
     x, y, h = CENTER
     box(w, "polarimeter/bench", [395.0, y, 5.0], [371, 49, 10], "anodic")
-    for j, (u, r, z, l, c) in enumerate(
+    for j, (u, r, z, length, c) in enumerate(
         (
             (255.0, 14, 63, 55.0, "ink"),
             (332.0, 29, 53, 6, "optic"),
@@ -90,17 +87,19 @@ def line(w):
         box(w, f"foot{j}", [u, y, 15], [32, 47, 10], "coal")
         cyl(w, f"holder{j}", [u, y, (z + 20.0) * 0.5], 8.0, z - 20, "satin")
         if j != 2:
-            cyl(w, f"optic{j}", [u, y, h], r, l, c, X)
+            cyl(w, f"optic{j}", [u, y, h], r, length, c, X)
             if j == 1:
                 from .platform import ring
 
-                ring(w, "fixed/bezel", [u + l / 2 + 1.0, y, h], 25.0, 30.0, 2.0, "coal", X, n=28)
+                ring(
+                    w, "fixed/bezel", [u + length / 2 + 1.0, y, h], 25.0, 30.0, 2.0, "coal", X, n=28
+                )
             else:
-                cyl(w, f"cap{j}", [u + l / 2 + 1.0, y, h], r + 1.4, 2.0, "coal", X)
+                cyl(w, f"cap{j}", [u + length / 2 + 1.0, y, h], r + 1.4, 2.0, "coal", X)
                 cyl(
                     w,
                     f"port{j}",
-                    [u + (1 if j == 0 else -1) * (l / 2 + (2.25 if j == 0 else 0.25)), y, h],
+                    [u + (1 if j == 0 else -1) * (length / 2 + (2.25 if j == 0 else 0.25)), y, h],
                     7,
                     0.5,
                     "optic",
@@ -115,7 +114,7 @@ def line(w):
         race = body(carriage, k, mass=0.006, dims=(11, 9, 9))
         shaft(race, k + "/spin", EX, c=0.00000033)
         cyl(race, k, [0, 0, 0], 6.0, 10.0, "satin", X, mu=0.21)
-        cyl(carriage, k + "/head", [6.0, 0, 0], 2.0, 1.8, "gold", X, mask=0)
+        cyl(carriage, k + "/head", [6.0, 0, 0], 2.0, 1.8, "gold", X)
         # Steel backing ears attach to the yoke behind the analyzer.
         box(w, k + "/lug", p + [-10, 0, 0], [6.0, 12.0, 13.0], "coal", R)
     display.hardware(w, PANEL, 7, 1)
@@ -235,7 +234,7 @@ def drive(s, g, *, bias=0.0, reverse=True):
     if reverse:
         # Infer which side of the trough was reached by tracking the change after the forward step.
         step = math.degrees(math.asin(math.sqrt(max(0.0, b - g.base))))
-        final = seek(s.obs["display"]["belt_deg"] + (-step if b > a else step) + bias)
+        seek(s.obs["display"]["belt_deg"] + (-step if b > a else step) + bias)
     s.pinch(27.0, 0.23, name="released")
     R = s.targets[0][1]
     s.move(c + R[:, 2] * 105.0, 0.61)

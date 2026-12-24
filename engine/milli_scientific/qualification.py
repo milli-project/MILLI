@@ -27,13 +27,21 @@ class Bench:
         self.robot = robot
         self.command = command
         self.scene = instrument
-        self.m, chains, self.rig = compile_rig(robot, instrument)
+        pair = getattr(instrument, "pair_installation", None)
+        if pair is None:
+            self.m, chains, self.rig = compile_rig(robot, instrument)
+        else:
+            from .workcells.paired import compile_pair, standby
+            self.m, chains, self.rig = compile_pair(robot, instrument, pair[0])
         m = self.m
         self.d = d = mj.MjData(m)
         self.arms = tuple(motion.Arm(m, c) for c in chains)
         if hasattr(instrument, "initial"):
             instrument.initial(m, d)
-        motion.standby(m, d, robot, self.arms)
+        if pair is None:
+            motion.standby(m, d, robot, self.arms)
+        else:
+            standby(robot, self.arms, d, pair[1])
         instrument.bind(m, d, self.arms)
         self.space = signals.bounds(self.arms, command)
         self.dt_ns = round(m.opt.timestep * 1_000_000_000)

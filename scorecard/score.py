@@ -1,4 +1,4 @@
-"""MILLI portable scorecard. Reads files only and never imports the simulation engine."""
+"""MILLI scorecard. The separate Scientific mode can replay native physics."""
 
 import argparse
 import json
@@ -171,11 +171,14 @@ def main():
     rescore.add_argument("source", type=Path)
     rescore.add_argument("output", type=Path)
     rescore.set_defaults(fn=lambda a: compare(a.source, a.output))
+    from scorecard.scientific import register as register_scientific
+    register_scientific(cmds)
     a = p.parse_args()
     try:
         print(json.dumps(a.fn(a), indent=2, allow_nan=False, ensure_ascii=False))
     except (
         ValueError,
+        RuntimeError,
         TypeError,
         KeyError,
         AttributeError,

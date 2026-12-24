@@ -34,7 +34,9 @@ class ScientificEntrance(unittest.TestCase):
         for key, arm in ROBOTS.items():
             spec = domains.require_runnable(key, arm)
             self.assertEqual(spec["workcell"], key)
-            self.assertEqual(spec["robots"], [arm])
+            self.assertIn(arm, spec["robots"])
+            self.assertEqual(spec["default_robot"], arm)
+            self.assertEqual(set(spec["robots"]), set(spec["candidates"]))
             self.assertEqual(spec["status"], "engineering")
             self.assertEqual(spec, domains.design(spec["task"]))
             self.assertFalse(spec["scorecard"])
@@ -42,7 +44,7 @@ class ScientificEntrance(unittest.TestCase):
     def test_unsupported(self):
         for kw in [
             dict(hz=20),
-            dict(robot="ac"),
+            dict(robot="piper"),
             dict(reward="privileged_dense"),
             dict(hand="left"),
             dict(on_demand=True, observation="proprio"),

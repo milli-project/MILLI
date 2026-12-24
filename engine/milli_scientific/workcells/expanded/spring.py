@@ -7,20 +7,14 @@ from .platform import (
     free,
     box,
     cyl,
-    ball,
     ring,
     shape,
     slide,
     shaft,
-    ratio,
     PART,
-    HANDS,
-    FIXED,
-    I,
     EX,
     EY,
     EZ,
-    X,
     Y,
     rot,
     Apparatus,
@@ -32,6 +26,7 @@ from .platform import (
     transfer,
 )
 from .dials import thread
+from .micrometer import sector, part
 from . import display
 
 P = np.array([243.0, 92.0, 33.4])  # ground plate
@@ -47,9 +42,10 @@ GAUGE = np.array([P[0] - 18.0, P[1], 172.0])
 GAUGE_R = rot("y", -70.0)
 LIFT = 1.27
 SPACING = 0.65
-TOP = tuple("spring/top/%02d" % j for j in range(12))
-BASE = tuple("spring/base/%02d" % j for j in range(12))
-SEGMENTS = 16
+END_SECTORS = 48
+TOP = tuple("spring/top/%02d" % j for j in range(END_SECTORS))
+BASE = tuple("spring/base/%02d" % j for j in range(END_SECTORS))
+SEGMENTS = 48
 COUNT = 7
 HELIX = tuple(f"wire/{q:03d}" for q in range(COUNT * SEGMENTS))
 
@@ -101,7 +97,12 @@ def forcehead(w, root, backlash):
     cyl(h, "crank", [0.0, 0.0, 0.0], 7.0035, 32.4, "pine", Y, mask=PART, mu=1.14)
     cyl(h, "rivet", [0.0, -17.1, 0.0], 4.1, 1.8, "steel", Y, mask=PART)
     t = body(
-        w, "nut", [P[0], P[1], P[2] + H + SPACING], mass=0.124, dims=(37.0, 37.0, 56.0), gravcomp=1
+        w,
+        "nut",
+        [P[0], P[1], P[2] + H + SPACING],
+        mass=0.124,
+        dims=(37.0, 37.0, 56.0),
+        gravcomp=1,
     )
     slide(t, "feed", -EZ, [-0.4, 6.0], c=3.2)
     thread(root, "handwheel", "feed", LIFT * 1e3 / 360.0)
@@ -122,24 +123,34 @@ def forcehead(w, root, backlash):
 
 
 def endturn(b, p, key):
-    # Ground end turns are flat annular bearing surfaces.
-    ring(
-        b,
-        "spring/" + key,
-        p,
-        COIL_R - WIRE,
-        RIM,
-        1.80,
-        "wire",
-        n=12,
-        mask=PART,
-        mu=0.86,
-        solref=".0014 1.17",
-        solimp=".98 .999 .000046",
+    # Adjacent facets share a radial edge. Rectangular tiles double-count load at corners.
+    for index in range(END_SECTORS):
+        part(
+            b,
+            f"spring/{key}/{index:02}",
+            p,
+            rot("z", index * 360 / END_SECTORS),
+            "spring/ground",
+            "wire",
+            mask=PART,
+            mu=0.86,
+            friction=".86 .00008 .000008",
+            solref=".0014 1.17",
+            solimp=".98 .999 .000046",
+        )
+
+
+def coil(w, root, k):
+    sector(
+        root,
+        "spring/ground",
+        [
+            rot("z", sign * 180 / END_SECTORS) @ [radius, 0, height]
+            for radius in (COIL_R - WIRE, RIM)
+            for sign in (-1, 1)
+            for height in (-WIRE, WIRE)
+        ],
     )
-
-
-def coil(w, k):
     b = free(w, "spring", HOLDER, 0.0084, (16.0, 16.0, 22.0), com=[0.0, 0.0, 12.0])
     endturn(b, [0.0, 0.0, 0.9], "base")
     h = body(b, "upper", mass=0.0061, dims=(16.0, 16.0, 17.0), com=(0, 0, 30.0))
@@ -158,8 +169,8 @@ def coil(w, k):
     for j, n in enumerate(HELIX):
         u = center(j)
         v = center(j + 1)
-        l = np.linalg.norm(v - u)
-        x = (v - u) / l
+        length = np.linalg.norm(v - u)
+        x = (v - u) / length
         y = np.cross(EZ, x)
         y /= np.linalg.norm(y)
         t = np.column_stack((y, np.cross(x, y), x))
@@ -170,7 +181,7 @@ def coil(w, k):
             n,
             "capsule",
             z,
-            [WIRE, l * 0.5],
+            [WIRE, length * 0.5],
             "wire",
             t,
             mask=PART,
@@ -231,7 +242,7 @@ class Instrument(Apparatus):
     def build(self, w, root):
         base(w)
         forcehead(w, root, self.gap)
-        coil(w, self.k)
+        coil(w, root, self.k)
 
     def measure(self, m, d, obs):
         p = self.pos(d, "spring")

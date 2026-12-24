@@ -60,15 +60,19 @@ def environment(key=None, *, task_id=None, robot=None, number=None, arm=None,
         from milli_eval.domains import design, require_runnable
         registration = design(requested)
         if arm is None:
-            if len(registration["robots"]) != 1:
-                raise ValueError("specify a registered Scientific robot")
-            arm = registration["robots"][0]
-        record = require_runnable(requested, arm)
+            arm = registration["default_robot"]
+        paired = settings.pop("paired", False)
+        if paired:
+            from engine.milli_scientific.workcells.placement import check_pair
+            check_pair(registration["workcell"], arm, paired)
+            record = registration
+        else:
+            record = require_runnable(requested, arm)
         if settings.get("out") is not None:
             settings["out"] = Path(settings["out"]).resolve()
         with session():
             from engine.milli_scientific.workcells.environment import Case
-            case = Case(record["workcell"], record["task"], arm, record["zh"])
+            case = Case(record["workcell"], record["task"], arm, record["zh"], paired=paired)
             env = case.open(on_demand=on_demand, **settings)
             try:
                 yield case, env

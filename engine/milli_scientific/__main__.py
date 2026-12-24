@@ -7,7 +7,7 @@ from milli_eval import domains
 
 
 def main():
-    if len(sys.argv) > 1 and sys.argv[1] in ("cells", "run", "inspect", "certify"):
+    if len(sys.argv) > 1 and sys.argv[1] in ("cells", "run", "inspect", "certify", "diagnose"):
         from .workcells.cli import main as workcells
 
         return workcells()

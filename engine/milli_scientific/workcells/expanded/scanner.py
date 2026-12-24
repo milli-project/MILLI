@@ -7,15 +7,14 @@ from .platform import (
     free,
     box,
     cyl,
-    ball,
     slide,
     PART,
+    FIXED,
     I,
     EX,
     EY,
     EZ,
     X,
-    Y,
     rot,
     Apparatus,
     evaluation,
@@ -24,6 +23,8 @@ from .platform import (
     blocks,
 )
 from .multimeter import lead
+from .responses import scan
+from .micrometer import part, sector
 from ..core import group, add
 
 ROW = 343.0
@@ -36,18 +37,78 @@ END = 102.0
 SHOES = ("transmit", "receive")
 
 
-def plate(w):
+BORE_SIDES = 32
+HEAD_RADIUS = 3.98
+POCKET_RADIUS = 4.0
+
+
+def pocket_assets(root):
+    # Each corner is a fan of triangular prisms ending on a tangent polygon.
+    # The four axis-aligned tangents already exist on the neighbouring plate strips.
+    half = math.pi / BORE_SIDES
+    for i in range(1, BORE_SIDES // 4):
+        corner = [POCKET_RADIUS] * 2
+        arc = [
+            (rot("z", (i + offset) * 360 / BORE_SIDES) @ EX)[:2] * POCKET_RADIUS / math.cos(half)
+            for offset in (-0.5, 0.5)
+        ]
+        sector(
+            root,
+            f"counterbore/{i}",
+            [[*point, z] for point in (corner, *arc) for z in (-2, 2)],
+        )
+    # A square seat beneath the flush head leaves the original 4 mm shank unobstructed.
+    for i in range(4):
+        points = []
+        for j in (i, i + 1):
+            ray = (rot("z", j * 22.5) @ EX)[:2]
+            points.extend(
+                [
+                    ray * 2.0 / math.cos(math.pi / 16),
+                    ray * POCKET_RADIUS / max(abs(ray)),
+                ]
+            )
+        sector(root, f"seat/{i}", [[*point, z] for point in points for z in (-1.5, 1.5)])
+
+
+def pocket(w, name, x, y):
+    for j in range(4):
+        orientation = rot("z", 90 * j)
+        for i in range(1, BORE_SIDES // 4):
+            part(
+                w,
+                f"{name}/rim{j}/{i}",
+                [x, y, 24.0],
+                orientation,
+                f"counterbore/{i}",
+                "aluminum",
+                mask=FIXED,
+            )
+        for i in range(4):
+            part(
+                w,
+                f"{name}/seat{j}/{i}",
+                [x, y, 20.5],
+                orientation,
+                f"seat/{i}",
+                "aluminum",
+                mask=FIXED,
+            )
+
+
+def plate(w, root):
+    pocket_assets(root)
     box(w, "mat", [357.0, -30.0, 3.5], [332.0, 459.0, 7.0], "pine")
     box(w, "backer", [376.0, 0.0, 13.0], [190.0, 342.0, 12.0], "coal")
     # Flush heads in a machined strip. Bearing flats to either side are independent of the heads.
     box(w, "flat-A", [ROW - 35.0, 0.0, 22.5], [58.0, 321.0, 7.0], "aluminum", mu=0.12)
     box(w, "flat-B", [ROW + 35.0, 0.0, 22.5], [58.0, 321.0, 7.0], "aluminum", mu=0.12)
     box(w, "flat-C", [ROW + 95.0, 0.0, 22.5], [38.0, 321.0, 7.0], "aluminum")
-    for l in range(2):
-        x = ROW + 70 * l
+    for lane in range(2):
+        x = ROW + 70 * lane
         last = -160.5
         for i, y in enumerate(CENTERS):
-            n = f"flush{l}/{i}"
+            n = f"flush{lane}/{i}"
             box(
                 w,
                 n + "/land",
@@ -56,11 +117,24 @@ def plate(w):
                 "aluminum",
             )
             for j in (-1, 1):
-                box(w, n + "/strip" + str(j), [x + 5.0 * j, y, 22.5], [2.0, 8.0, 7.0], "aluminum")
-            cyl(w, n, [x, y, 24.0], 3.98, 4.0, "brushed", mu=0.25)
+                box(
+                    w,
+                    n + "/strip" + str(j),
+                    [x + 5.0 * j, y, 22.5],
+                    [2.0, 8.0, 7.0],
+                    "aluminum",
+                )
+            pocket(w, n, x, y)
+            cyl(w, n, [x, y, 24.0], HEAD_RADIUS, 4.0, "brushed", mu=0.25)
             cyl(w, n + "/stem", [x, y, 20.5], 2.0, 3.0, "steel")
             last = y + 4.0
-        box(w, f"runout{l}", [x, (160.5 + last) * 0.5, 22.5], [12.0, 160.5 - last, 7.0], "aluminum")
+        box(
+            w,
+            f"runout{lane}",
+            [x, (160.5 + last) * 0.5, 22.5],
+            [12.0, 160.5 - last, 7.0],
+            "aluminum",
+        )
     box(w, "holder", RACK - EZ * 7.0, [62.0, 45.0, 14.0], "ink")
     cyl(w, "anchor", [491.0, -177.0, 47.0], 5.0, 80.0, "steel")
     cyl(w, "cable-stay", [491.0, -177.0, 90.0], 8.0, 6.0, "rubber")
@@ -72,7 +146,14 @@ def carriage(w, root, mu, shim, cable, shoe, tau, shear):
     for i, n in enumerate(SHOES):
         x = 2 * i - 1
         box(b, n + "/cap", [x * 17.175, 0, 13.8], [10.35, 25.4, 21.6], "abs", mask=PART)
-        a = body(b, n, [x * 14.0, 0.0, 0.0], mass=shoe, dims=(9.0, 19.0, 3.0), com=(0.0, 0.0, 1.1))
+        a = body(
+            b,
+            n,
+            [x * 14.0, 0.0, 0.0],
+            mass=shoe,
+            dims=(9.0, 19.0, 3.0),
+            com=(0.0, 0.0, 1.1),
+        )
         slide(
             a,
             n + "/flex",
@@ -147,8 +228,26 @@ class Instrument(Apparatus):
     )
 
     def __init__(
-        self, seed=0, *, mu=None, shim=0.0, cable=0.072, shoe=0.003, tau=0.0014, shear=0.045
+        self,
+        seed=0,
+        *,
+        mu=None,
+        shim=0.0,
+        cable=0.072,
+        shoe=0.003,
+        tau=0.0014,
+        shear=0.045,
+        defect_index=None,
+        contrast=0.35,
     ):
+        if defect_index is not None and (
+            type(defect_index) is not int or not 0 <= defect_index < len(CENTERS)
+        ):
+            raise ValueError("defect_index must be None or a zero-based fastener index")
+        if not 0.0 <= contrast <= 1.0:
+            raise ValueError("invalid simulated contrast")
+        self.defect_index = defect_index
+        self.contrast = contrast
         self.shear = shear
         self.inertia = shoe
         self.tau = tau
@@ -174,9 +273,11 @@ class Instrument(Apparatus):
             tau=tau,
             shear=shear,
         )
+        if defect_index is not None:
+            self.layout["assembly"].update(defect_index=defect_index, contrast=contrast)
 
     def build(self, w, root):
-        plate(w)
+        plate(w, root)
         carriage(w, root, self.mu, self.shim, self.cable, self.inertia, self.tau, self.shear)
 
     def measure(self, m, d, obs):
@@ -202,7 +303,11 @@ class Instrument(Apparatus):
 
     def indicate(self, m, d):
         r = self.read(m, d)
-        return dict(left=round(r["left"], 2), right=round(r["right"], 2))
+        return dict(
+            left=round(r["left"], 2),
+            right=round(r["right"], 2),
+            **scan(r, CENTERS, HEAD_RADIUS, self.defect_index, self.contrast),
+        )
 
 
 def drive(
@@ -237,9 +342,9 @@ def drive(
     s.move(a + EZ * 2.0, 0.68)
     s.move(a - EZ * pressure, 0.42)
     s.wait(0.18, "both")
-    l = s.obs["display"]
+    gauge = s.obs["display"]
     down = pressure
-    if min(l["left"], l["right"]) < 0.08 and not angle:
+    if min(gauge["left"], gauge["right"]) < 0.08 and not angle:
         down += 0.15
         s.move(a - EZ * down, 0.23)
         s.wait(0.14, "seated")
@@ -261,7 +366,8 @@ def score(trace, scene):
     v = evaluation(trace, scene)
     y = v["y"]
     grab = gripped(v, "grip")
-    both = (v["left"] > 0.03) & (v["right"] > 0.03) & grab
+    pressure = (v["left"] > 0.03) & (v["right"] > 0.03)
+    both = pressure & grab
     valid = (
         both
         & (abs(v["x"]) <= 0.50)
@@ -273,12 +379,17 @@ def score(trace, scene):
     v.require(v["dock"][0] > 0.02 and (both & (y < START)).any(), "start")
     touched = np.flatnonzero(both & (y < START))
     t0 = touched[0] if len(touched) else 0
-    used = (np.arange(len(y)) >= t0) & (y >= START) & (y <= END) & grab
-    stop = np.flatnonzero((np.arange(len(y)) >= t0) & (y >= END))
-    t1 = stop[0] if len(stop) else len(y) - 1
-    used[t1 + 1 :] = False
-    v.require(len(stop) > 0, "short")
-    gaps = blocks(used & ~both)
+    # Clock the whole pass independently of grip, shoe load or backtracking.
+    # Count integrated intervals only. Still check the endpoint as a pose.
+    idx = np.arange(len(y))
+    entry = np.flatnonzero((idx >= t0) & (y >= START))
+    begin = int(entry[0]) if len(entry) else v.N
+    stop = np.flatnonzero((idx >= begin) & (y >= END))
+    t1 = int(stop[0]) if len(stop) else v.N
+    used = (idx >= begin) & (idx <= t1)
+    v.require(len(entry) > 0 and len(stop) > 0, "short")
+    v.require(grab[used].all(), "lost_grip")
+    gaps = blocks((used & ~pressure)[:v.N])
     gap = max(((b - a) * v.ms for a, b in gaps), default=0.0)
     v.require(gap <= 10.0, "lift")
     v.require(abs(v["x"][used]).max(initial=0) <= 0.50, "lane")
@@ -314,6 +425,7 @@ def score(trace, scene):
         hold_ms=ms,
         windows=len(passed),
         longest_ms=gap,
+        grip_loss_ms=np.count_nonzero((used & ~grab)[:v.N]) * v.ms,
         lateral_mm=abs(v["x"][used]).max(initial=0.0),
         tilt_deg=v["tilt"][used].max(initial=0.0),
         left_N=v["left"][used].mean() if used.any() else 0.0,

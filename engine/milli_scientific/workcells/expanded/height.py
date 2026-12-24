@@ -7,7 +7,6 @@ from .platform import (
     body,
     box,
     cyl,
-    ball,
     slide,
     shaft,
     ratio,
@@ -15,20 +14,16 @@ from .platform import (
     EY,
     EZ,
     I,
-    X,
     Y,
     rot,
     PART,
-    FIXED,
-    HANDS,
     Apparatus,
     evaluation,
     certify,
     terminal,
-    gripped,
     blocks,
 )
-from .dials import socket, thread, Turn, controls
+from .dials import socket, thread, Turn
 from ..core import add, group, mm
 
 T = rot("z", -135.0)
@@ -256,22 +251,56 @@ class Instrument(Apparatus):
         stand(w, root, self.initial_gap)
         keypad(w)
 
+    def ready(self, m, d):
+        self._press_time = None
+        self._reference = None
+        self._latched = False
+        self._last_clock = None
+
+    def update_zero(self, clock, pressed, raw):
+        # Re-reading a sample or requesting extra images cannot advance the timer.
+        if self._last_clock is not None and clock < self._last_clock:
+            self._reference = self._press_time = None
+            self._latched = False
+        self._last_clock = clock
+        if not pressed:
+            self._press_time = None
+            self._latched = False
+        elif self._press_time is None:
+            self._press_time = clock
+        elif not self._latched and clock - self._press_time >= 0.1 - 1e-10:
+            self._reference = raw
+            self._latched = True
+
     def measure(self, m, d, obs):
+        self.update_zero(
+            float(d.time),
+            -self.mm(d, "key/up") > 0.81 and -self.mm(d, "key/down") > 0.81
+            and obs["up"] > 0.05 and obs["down"] > 0.05,
+            15.0 + self.initial_gap + self.deg(d, "dial") / 360.0,
+        )
         tip = self.xyz(d, "tip/sole")
-        h = tip[2] - 0.75 - C[2]
+        # Project the four bottom corners into the actual step frame. Tilt
+        # changes both the lowest point during transfer and edge clearance.
+        basis = self.U(d, "tip/sole")
+        half = 1000.0 * m.geom_size[self.geom["tip/sole"]]
+        bottom = tip - half[2] * basis[:, 2]
+        h = bottom[2] - C[2]
+        lower = h - np.abs(basis[2, :2]) @ half[:2]
+        span = np.abs(T[:, :2].T @ basis[:, :2]) @ half[:2]
         base = self.pos(d, "column")[2] - BASE[2]
         Q = self.R(d, "column")
         zmax = max(base + Q[2, 0] * x + Q[2, 1] * y for x in (-67.5, 67.5) for y in (-45.5, 45.5))
         edges = []
         for k in (15, 16):
-            dx = tip[0] - SPOTS[k][0]
-            dy = tip[1] - SPOTS[k][1]
-            edges.append(5.0 - 0.7071067812 * (abs(dx) + abs(dy) + 3.6))
+            offset = np.abs(T[:, :2].T @ (bottom - SPOTS[k]))
+            width = m.geom_size[self.geom["NIST/" + str(k)], :2] * 1000.0
+            edges.append(np.min(width - offset - span))
         return dict(
             gauge=15.0 + self.initial_gap + self.mm(d, "gauge/z"),
             dial_mm=15.0 + self.initial_gap + self.deg(d, "dial") / 360.0,
             high=h,
-            clear=h - 17.0,
+            clear=lower - max(TOPS),
             lift=zmax,
             travel=self.mm(d, "base/y"),
             speed=d.qvel[self.dof["base/y"]] * 1000.0,
@@ -289,6 +318,8 @@ class Instrument(Apparatus):
         raw = 15.0 + self.initial_gap + self.deg(d, "dial") / 360.0
         return dict(
             scale=round(raw, 2),
+            zeroed=self._reference is not None,
+            relative_mm=None if self._reference is None else round(raw - self._reference, 2),
             drum=round(self.deg(d, "rack"), 2),
             witness=bool(self.mm(d, "feel") > 0.065),
             up=bool(-self.mm(d, "key/up") > 0.81),
@@ -351,7 +382,9 @@ def drive(s, g, *, zero=True, back=True, span=0.0, double=False, press=1.63, off
         s.pinch(18.45, 0.23)
         s.pinch(16.3, 0.31, name="clamp")
         s.require_grip(17.80, 18.15)
-        s.move(p + EY * (y1 - y0), 0.94)
+        # Limit acceleration of the loaded slide. On an oblique installation
+        # the moving column otherwise drives the trailing pad into its grip.
+        s.move(p + EY * (y1 - y0), 1.30)
         s.settle(0.24, name="transfer")
         s.pinch(27.0, 0.27)
         s.move(s.targets[0][0] + EZ * 95.0, 0.76)
@@ -376,7 +409,7 @@ def score(trace, scene):
     v = evaluation(trace, scene)
     a = (v["zeroA"] > 0.81) & (v["up"] > 0.05)
     b = (v["zeroB"] > 0.81) & (v["down"] > 0.05)
-    reset = blocks(a & b, v.steps(100))
+    reset = blocks((a & b)[:v.N], v.steps(100))
     v.require(
         len(reset) == 1 and len(blocks(a, v.steps(30))) == 1 and len(blocks(b, v.steps(30))) == 1,
         "zero",
@@ -385,8 +418,12 @@ def score(trace, scene):
     v.require(not v["snag"].any(), "blade")
     v.require(not any(np.any(v["land" + str(k)] > 0.04) for k in (13, 14, 17)), "adjacent")
     v.require(abs(v["dial_mm"] - v["gauge"]).max() <= 0.02, "gear")
-    moving = abs(v["speed"]) > 1.0
-    v.require(moving.any() and (v["clear"][moving] > 0.08).all(), "scrape")
+    moving = abs(v["speed"]) > 0.10
+    creep = max(
+        (np.ptp(v["travel"][a:b]) for a, b in blocks(v["clear"] <= 0.08)),
+        default=0.0,
+    )
+    v.require(moving.any() and (v["clear"][moving] > 0.08).all() and creep <= 0.01, "scrape")
     on = (v["pads"] == 0) & (abs(v["speed"]) < 0.1)
     tracks = {}
     for k in (15, 16):
@@ -407,6 +444,12 @@ def score(trace, scene):
         selected.append(found[0])
     v.require(len(selected) == 3, "sequence")
     measured = closure = 0.0
+    zero = relative = None
+    if len(selected) == 3 and reset:
+        v.require(selected[0][0] < reset[0][0] < selected[1][0], "zero_order")
+        zero = v["dial_mm"][reset[0][0] + v.steps(100)]
+        relative = v["dial_mm"][-1] - zero
+        v.require(abs(relative) <= 0.02, "zero_return")
     if len(selected) == 3:
         vals = [v["dial_mm"][(i + j) // 2] for i, j in selected]
         measured = vals[1] - vals[0]
@@ -423,5 +466,8 @@ def score(trace, scene):
         foot_mm=v["lift"].max(),
         seated_ms=[(j - i) * v.ms for i, j in selected],
         reset_count=len(reset),
+        zero_reference_mm=zero,
+        returned_relative_mm=relative,
+        low_clearance_travel_mm=creep,
         span=np.ptp(v["travel"]),
     )

@@ -391,5 +391,7 @@ class Audit(unittest.TestCase):
         record = domains.design("S16")
         self.assertNotIn("piper", record["candidates"])
         self.assertIn("ac", record["candidates"])
-        with self.assertRaisesRegex(ValueError, "no qualified"):
-            domains.require_runnable(record["task"], "ac")
+        self.assertEqual(domains.require_runnable(record["task"], "ac"), record)
+        self.assertEqual(domains.listing()["engineering_pairs"], 156)
+        with self.assertRaisesRegex(ValueError, "arm count"):
+            domains.require_runnable(record["task"], "piper")

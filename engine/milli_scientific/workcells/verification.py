@@ -15,6 +15,7 @@ from engine.milli_scientific.evidence import Trace
 from engine.milli_living.mesh_audit import _closed, audit_meshes
 from .benchtest import dump, run, setup
 from .grading import load
+from .recording import check_manifest, verify_record
 from .skin import reopen, skin
 
 TASKS = json.loads(Path(__file__).with_name("suite.json").read_text())
@@ -39,6 +40,7 @@ def trials(root, names):
 def verify_pack(path, strict=True):
     """Check the correspondence between integrated steps, commands, feedback and task grading."""
     ep = json.loads((path / "episode.json").read_text())
+    check_manifest(path, ep)
     key = ep["key"]
     unit = ep["identity"]
     n = round(ep["physics_s"] * 50)
@@ -64,7 +66,7 @@ def verify_pack(path, strict=True):
         len(t.samples) == 40 * n and t.endpoint is not None and np.all(t.dt_ns == 500000),
         "trace stream",
     )
-    ensure(ep["mesh"]["frames"] == n + 1, "boundary check count")
+    ensure(ep.get("mesh", {}).get("frames") == n + 1, "missing or incomplete boundary mesh check")
     for c in ep["captures"]:
         ensure(0 <= c["tick"] <= n and (path / c["file"]).is_file(), "camera record")
     if strict:
@@ -86,7 +88,7 @@ def verify_pack(path, strict=True):
     return ep
 
 
-def exact_replay(path, out):
+def exact_replay(path, out, *, return_trial=False):
     """Only feed joint commands and, where applicable, separate sampling-card inputs."""
     orig = verify_pack(path)
     b, ep = run(
@@ -94,6 +96,7 @@ def exact_replay(path, out):
         out,
         seed=orig["seed"],
         variant=orig["variant"],
+        setup_options=orig.get("setup_options"),
         debug=False,
         full=True,
         mesh=50,
@@ -101,6 +104,7 @@ def exact_replay(path, out):
     )
     ep = json.loads((out / "episode.json").read_text())
     ensure(ep["identity"] == orig["identity"], "identity differs")
+    ensure(ep.get("setup_options") == orig.get("setup_options"), "setup differs")
     checks = {}
     for fn in ("episode.npz", "measure.npz", "dense.npz"):
         with np.load(path / fn) as a, np.load(out / fn) as r:
@@ -120,13 +124,14 @@ def exact_replay(path, out):
         identity=orig["identity"]["compiled"],
         state=ep["state_hash"],
         action=ep["action_hash"],
+        recording=verify_record(path, b, render=True),
         passed=all(checks.values()),
         checks=checks,
         steps=ep["geometry"]["steps"],
     )
     dump(out / "exact.json", result)
     print(path.name, "exact", len(checks), result["steps"], flush=True)
-    return result
+    return (result, b) if return_trial else result
 
 
 class Mutations:

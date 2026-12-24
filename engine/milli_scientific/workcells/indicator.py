@@ -6,6 +6,30 @@ from .core import Fixture, source, install, table, apply_pose, rot, IDENTITY, ad
 from engine.milli_scientific.monitor import Contact, Surface
 
 
+def _contact_profiles(base):
+    # Keep the angular valleys open. Each visible ridge transmits its own finger load.
+    bezel = base.find(".//body[@name='s11_bezel']")
+    template = bezel.find("geom[@name='s11_rim_hit0']")
+    attributes = {
+        key: template.get(key)
+        for key in ("contype", "conaffinity", "friction", "condim", "solref", "solimp")
+    }
+    for geom in bezel.findall("geom"):
+        name = geom.get("name", "")
+        if name.startswith("s11_knurl"):
+            geom.attrib.update(attributes)
+        elif name.startswith("s11_rim_hit"):
+            # Inscribe each strip inside the 28.26 mm root radius.
+            point = np.fromstring(geom.get("pos"), sep=" ") * 1000
+            point[[0, 2]] *= 26.46 / np.linalg.norm(point[[0, 2]])
+            geom.attrib.update(pos=mm(point), size=mm([1.388, 3.45, 1.76]))
+
+    # The guard uses the same convex frustum as the visible probe.
+    cone = base.find(".//geom[@name='s11_cone_hit']")
+    cone.attrib.pop("size")
+    cone.attrib.update(type="mesh", mesh="s11_cone", pos="0 0 0")
+
+
 class Indicator(Fixture):
     key = "S11"
     robot = "dual_piper"
@@ -65,6 +89,7 @@ class Indicator(Fixture):
             for item in list(parent):
                 if item.tag in ("camera", "light"):
                     parent.remove(item)
+        _contact_profiles(base)
         apply_pose(base, self.C, self.R)
         w.append(base)
         from .furniture import solid, disc, INK, BRIGHT, GREY
@@ -281,6 +306,46 @@ class Indicator(Fixture):
             v["hands"],
             v["wrong"],
         )
+
+
+def reachable(trial):
+    """Preflight the two-arm route to the dial; never advance the instrument."""
+    from copy import copy
+    from engine.milli_robots.motion import ReachError
+
+    m, d, scene = trial.m, copy(trial.d), trial.scene
+    left, right = trial.arms
+
+    def clear(q, gap):
+        d.qpos[right.qpos] = right.drives(q, gap * 0.001)
+        mj.mj_fwdPosition(m, d)
+        return not scene.hands[d.contact.geom].any()
+
+    def wrist(theta, depth, q):
+        p = scene.dial + scene.R @ [0., -depth, 0.]
+        R = scene.R @ rot("y", theta) @ rot("x", 60.) @ rot("z", 90.)
+        return right.solve(0.001 * p, R, q)
+
+    try:
+        park = left.solve(np.array([.335, .185, .145]), IDENTITY, left.read(d)[:-1])
+        d.qpos[left.qpos] = left.drives(park, .047)
+        entry = right.solve(np.array([.355, -.188, .144]), IDENTITY, right.read(d)[:-1])
+        read = wrist(0., 65., entry)
+        for f in np.linspace(0., 1., 30):
+            q = entry + (read - entry) * f + 4 * f * (1 - f) * np.array([0, .125, .125, 0, 0, 0])
+            if not clear(q, 47. + 20. * f):
+                return False
+        # Both signs of a full 25-degree regrasp must admit a release
+        # before the angle is known. The fingers are open throughout this check.
+        for theta in (-14., 11.):
+            q = read
+            for distance in (53., 36., 19.):
+                q = wrist(theta, distance, q)
+                if not clear(q, 67.):
+                    return False
+    except ReachError:
+        return False
+    return True
 
 
 def drive(

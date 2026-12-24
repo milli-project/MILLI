@@ -4,17 +4,13 @@ from .platform import (
     Apparatus,
     free,
     body,
-    ball,
     box,
     cyl,
     slide,
     X,
     Y,
-    Z,
     I,
     EX,
-    EY,
-    EZ,
     PART,
     FIXED,
     HANDS,
@@ -26,13 +22,11 @@ from .platform import (
 )
 from ..camera import project
 import numpy as np
-from ..core import add, mm
+from ..core import add, group, mm
 
 
 def rail_cross_section(root):
     # Six-sided entry profile, 1.0 x 2.2 lower lead-in. Mesh carries no unobserved proxy.
-    from ..core import mm, add, group
-
     profile = [(-2, 0), (2, 0), (3, 2.2), (3, 36), (-3, 36), (-3, 2.2)]
     pts = np.array([[x, y, z] for y in (-2.0, 2.0) for x, z in profile])
     add(group(root, "asset"), "mesh", name="cassette-upright", vertex=mm(pts.ravel()))
@@ -89,19 +83,32 @@ def cassette(w, k, p):
 def holder(w, k, p, shim):
     x, y, z = p
     h = body(w, "fixture-" + k, p)
-    box(h, k + "/base", [0, 0, -3], [31, 58, 5.8], "anodic")
+    # The shoulders sit in 0.7 mm recesses. Split the top skin so their
+    # underside is supported without sharing volume with the base.
+    box(h, k + "/base", [0, 0, -3.35], [31, 58, 5.1], "anodic")
+    box(h, k + "/deck-centre", [0, 0, -0.45], [9, 27, 0.7], "anodic")
+    for side in (-1, 1):
+        box(h, k + f"/deck-side{side}", [10 * side, 0, -0.45], [11, 58, 0.7], "anodic")
+        box(h, k + f"/deck-end{side}", [0, 23.75 * side, -0.45], [9, 10.5, 0.7], "anodic")
     for t, knee in [(-1, "left"), (1, "right")]:
         lift = shim if t == 1 else 0.0
+        if lift > 0:
+            box(h, k + "/shim-" + knee, [0, 16 * t, lift / 2 - 0.8], [9, 5, lift], "steel")
         box(h, k + "/ledge-" + knee, [0, 16 * t, lift - 0.4], [9, 5, 0.8], "steel")
         box(h, k + "/guide-" + knee, [0, 20.85 * t, 13.8], [14, 4.7, 27.6], "anodic")
         for u in (-1, 1):
-            box(h, k + f"/way{t}{u}", [u * 5.35, t * 16.7, 11.2], [3.5, 3.6, 21.8], "coal")
+            # Leave an open channel for the full stroke of the spring tail.
+            # Keep the 7.2 mm throat and the original outer envelope.
+            way = k + f"/way{t}{u}"
+            box(h, way, [u * 4.65, t * 16.7, 11.2], [2.1, 3.6, 21.8], "coal")
+            box(h, way + "-heel", [u * 6.4, t * 16.7, 5.1], [1.4, 3.6, 9.6], "coal")
+            box(h, way + "-rib", [u * 6.4, t * 18.1, 16], [1.4, 0.8, 12.2], "coal")
             # One floating shoe on each side. A rounded nose opens on the leading edge.
             name = k + f"/leaf{t}{u}"
             b = body(w, name, p + [u * 4.52, 16 * t, 24], mass=0.003, dims=(6, 5, 20))
             slide(b, name, EX * u, [-0.12, 0.95], k=165, c=0.32, inertia=0.0008)
             cyl(b, name, [0, 0, 0], 1.8, 3.6, "brass", Y, mask=PART, mu=0.20)
-            box(b, name + "-tail", [u * 1.6, 0, -6.8], [0.38, 3.25, 14.5], "satin", mask=0)
+            box(b, name + "-tail", [u * 1.6, 0, -6.8], [0.38, 3.25, 14.5], "satin", mask=PART)
     for d in [-1, 1]:
         cyl(w, k + "/window" + str(d), [x + d * 40, y, z + 18], 11, 2, "optic", X)
         cyl(w, k + "/baffle" + str(d), [x + d * 45, y, z + 18], 15, 8, "anodic", X)
@@ -110,9 +117,12 @@ def holder(w, k, p, shim):
 
 class Instrument(Apparatus):
     key = "S02"
+    revision = "scientific-30.2-carrier"
     handles = tuple(k + "/grip" for k in KINDS)
 
     def __init__(self, seed=0, *, exchange=None, shim=0.0, mask_mm=0.0):
+        if not np.isfinite(shim) or shim < 0:
+            raise ValueError("shim thickness must be finite and nonnegative")
         rng = np.random.default_rng(seed)
         self.swap = bool((rng.integers(2) if seed else False) if exchange is None else exchange)
         self.shim, self.mask = shim, mask_mm
@@ -138,7 +148,30 @@ class Instrument(Apparatus):
             ]
         }
         self.monitor_pairs = {}
+        # A tilted or swapped cassette must not load its glass on either slot.
+        guards = [
+            slot + "/" + part
+            for slot in KINDS
+            for part in (
+                "base",
+                "deck-centre",
+                *(f"deck-{part}{sign}" for part in ("side", "end") for sign in (-1, 1)),
+                *(("shim-right",) if shim > 0 and slot == KINDS[1] else ()),
+                "ledge-left",
+                "ledge-right",
+                "guide-left",
+                "guide-right",
+                *(
+                    f"{stem}{t}{u}{end}"
+                    for t in (-1, 1)
+                    for u in (-1, 1)
+                    for stem, ends in (("way", ("", "-heel", "-rib")), ("leaf", ("", "-tail")))
+                    for end in ends
+                ),
+            )
+        ]
         for k in KINDS:
+            self.monitor_pairs[k + "/glass-load"] = (k + "/glass", guards)
             for side in ("left", "right"):
                 self.monitor_pairs[k + "/support-" + side] = (k + "/" + side, k + "/ledge-" + side)
             for t in (-1, 1):
@@ -266,6 +299,7 @@ def score(trace, scene):
     readings = []
     last = -1
     for k in KINDS:
+        v.require(np.max(v[k + "/glass-load"]) <= 1e-6, k + "/glass_contact")
         held = gripped(v, k + "/grip")
         i = np.flatnonzero(held)
         v.require(len(i) >= v.steps(150) and i[0] > last, k + "/bilateral_order")
@@ -291,6 +325,7 @@ def score(trace, scene):
         readings.append(
             dict(
                 frame=k,
+                peak_glass_N=v[k + "/glass-load"].max(),
                 gap_mm=float(gap[-1]),
                 angle_deg=float(normal[-1]),
                 beam_clearance_mm=float(v[k + "/margin"][-1]),

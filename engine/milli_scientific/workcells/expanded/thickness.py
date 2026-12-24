@@ -6,16 +6,12 @@ from .platform import (
     body,
     box,
     cyl,
-    ball,
-    ring,
     slide,
     shaft,
     ratio,
     PART,
     FIXED,
-    HANDS,
     X,
-    Y,
     I,
     EX,
     EY,
@@ -55,14 +51,14 @@ DRILL = np.array(
     ]
 )
 NOMINAL = np.array([104.0, 112.0])
-O = np.array([328.0, 0.0, 0.0])
+ORIGIN = np.array([328.0, 0.0, 0.0])
 Z = 43.0
 UP = 137.0
 STROKE = 46.0
 SUPPORT = 0.070
-P = O + [0.0, -STROKE, Z + SUPPORT]
-PAD = O + [0.0, -STROKE - 102.0, Z + 18.0]
-LEVER = O + [0.0, 97.0, UP - 11.0]
+P = ORIGIN + [0.0, -STROKE, Z + SUPPORT]
+PAD = ORIGIN + [0.0, -STROKE - 102.0, Z + 18.0]
+LEVER = ORIGIN + [0.0, 97.0, UP - 11.0]
 
 
 def coupon(w, root, h):
@@ -108,20 +104,19 @@ def coupon(w, root, h):
             tile(u0, u1, top, v - a)
             tile(u0, u - a, v - a, v + a)
             tile(u + a, u1, v - a, v + a)
-            # Eight convex sectors leave a through bore, including both faces of the board.
+            # Tile the square through the corners. Each convex wedge has a single
+            # bore chord so the hull cannot cap the opening. Max radial loss 2.41 µm.
             n = "drill/" + str(len(names))
-            outer = np.array([[a, 0.0], [a, a], [0.0, a]])
-            verts = []
-            for z in (0.0, h):
-                for q in outer[:2]:
-                    verts.append([q[0], q[1], z])
-                    t = q * (0.5 * d / np.linalg.norm(q))
-                    verts.append([t[0], t[1], z])
-            for side in range(2):
-                g = n + str(side)
-                sector(root, g, [((y, x, z) if side else (x, y, z)) for x, y, z in verts])
+            rays = np.linspace(0.0, np.pi / 2, 9)
+            unit = np.column_stack((np.cos(rays), np.sin(rays)))
+            outer = a * unit / unit.max(axis=1, keepdims=True)
+            inner = 0.5 * d * unit
+            for side in range(8):
+                g = n + "/" + str(side)
+                corners = (outer[side], outer[side + 1], inner[side + 1], inner[side])
+                sector(root, g, [(x, y, z) for z in (0.0, h) for x, y in corners])
                 for j in range(4):
-                    key = n + f"/{side}/{j}"
+                    key = g + "/" + str(j)
                     part(b, key, [v - 112.0, 104.0 - u, 0.0], rot("z", 90 * j), g, "board", mu=0.45)
                     names.append(key)
             top = v + a
@@ -130,7 +125,7 @@ def coupon(w, root, h):
 
 
 def fixture(w, root):
-    b = body(w, "gauge", O)
+    b = body(w, "gauge", ORIGIN)
     box(b, "plate", [0.0, -36.0, 6.0], [138.0, 290.0, 12.0], "abs")
     for k in (-1, 1):
         box(b, "runner/" + str(k), [k * 26.8, -108.0, 24.5], [6.0, 159.0, 25.0], "coal")
@@ -145,7 +140,7 @@ def fixture(w, root):
     sector(
         root,
         "anvil-disc",
-        [rot("z", t * 7.5) @ [5.0, 0.0, z] for z in (-2.0, 2.0) for t in range(48)],
+        [rot("z", t * 3.75) @ [5.0, 0.0, z] for z in (-2.0, 2.0) for t in range(96)],
     )
     part(
         b,
@@ -165,7 +160,7 @@ def fixture(w, root):
     cyl(b, "pivot", [0.0, 37.0, UP], 3.2, 26.0, "steel", X)
     for k in (-1, 1):
         box(b, "pivot/ear" + str(k), [k * 11.0, 37.0, 105.0], [4.0, 10.0, 67.0], "coal")
-    rod = body(w, "stem", O, mass=0.029, dims=(7.0, 8.0, 100.0), com=(0.0, 0.0, 89.0))
+    rod = body(w, "stem", ORIGIN, mass=0.029, dims=(7.0, 8.0, 100.0), com=(0.0, 0.0, 89.0))
     slide(rod, "reading", EZ, [-0.12, 10.0], c=2.4, k=69.0, rest=-7.8)
     cyl(
         rod,
@@ -182,7 +177,12 @@ def fixture(w, root):
     cyl(rod, "shoulder", [0, 0, UP + 4.24], 8.5, 2.0, "brushed", mask=PART)
     cyl(rod, "stop-nut", [0, 0, UP + 6.24], 4.0, 2.0, "gold", mask=PART)
     lever = body(
-        w, "yoke", O + [0.0, 37.0, UP], mass=0.016, dims=(19.0, 101.0, 7.0), com=(0.0, 12.0, -3.0)
+        w,
+        "yoke",
+        ORIGIN + [0.0, 37.0, UP],
+        mass=0.016,
+        dims=(19.0, 101.0, 7.0),
+        com=(0.0, 12.0, -3.0),
     )
     shaft(lever, "lift", EX, [-13.0, 0.06], k=0.065, rest=4.5, c=0.00032)
     # Split fork avoids the centre shaft and pushes only the collar.
@@ -192,7 +192,12 @@ def fixture(w, root):
     box(lever, "pull", [0.0, 25.0, -4.8], [13.0, 44.0, 4.0], "brushed", rot("x", -11.0), mask=PART)
     box(lever, "lever/key", [0.0, 60.0, -11.0], [14.0, 6.0, 5.0], "pine", mask=PART)
     hand = body(
-        w, "needle", O + [-34.2, 0.0, 104.0], mass=0.00024, dims=(1.0, 2.0, 24.0), com=[0, 0, 7.5]
+        w,
+        "needle",
+        ORIGIN + [-34.2, 0.0, 104.0],
+        mass=0.00024,
+        dims=(1.0, 2.0, 24.0),
+        com=[0, 0, 7.5],
     )
     shaft(hand, "dial", EX, c=0.00000012)
     box(hand, "pointer", [0, 0, 8.0], [0.6, 0.61, 31.0], "ink", mask=PART)
@@ -320,8 +325,16 @@ def score(trace, scene):
     lifted = (
         ((v["held/lever/key"].astype(int) & 3) > 0) & (v["fork_N"] > 0.03) & (v["clearance"] > 0.42)
     )
-    crossings = (v["travel"] > STROKE - 24.0) & (abs(v["speed"]) > 4.0)
+    throat = v["travel"] > STROKE - 24.0
+    crossings = throat & (abs(v["speed"]) > 0.10)
     v.require(crossings.any() and np.all(lifted[crossings] & gr[crossings]), "drag")
+    # A slow scrape can evade a velocity-only test. Only 10 um of elastic
+    # settling is allowed in any uninterrupted low-clearance interval.
+    creep = max(
+        (np.ptp(v["travel"][a:b]) for a, b in blocks(throat & (v["clearance"] <= 0.42))),
+        default=0.0,
+    )
+    v.require(creep <= 0.01, "drag")
     valid = (
         (v["upper_N"] > 0.04)
         & (v["lower_N"] > 0.04)
@@ -352,6 +365,7 @@ def score(trace, scene):
         v,
         primary=v["gap"][i],
         reading=v["dial_mm"][i],
+        low_clearance_travel_mm=creep,
         upper_N=v["upper_N"][i],
         lower_N=v["lower_N"][i],
         drill_mm=v["drill"][i],

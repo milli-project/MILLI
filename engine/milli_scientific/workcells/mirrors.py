@@ -2,13 +2,19 @@
 
 import numpy as np
 import mujoco as mj
-from .core import Fixture, source, install, table, rot, mm, quat, IDENTITY, HANDS, FIXED, PART
+from .core import add, Fixture, source, install, table, rot, mm, quat, IDENTITY, HANDS, FIXED, PART
 from .furniture import disc, post, INK, PINE, GLASS
 
 NAMES = ("datum", "yaw", "pitch")
 AXES = ("yaw", "pitch")
 SCREWS = ("A/yaw", "A/pitch", "B/yaw", "B/pitch")
-PITCH = 0.5 / (2 * np.pi)  # mm / rad
+LEAD = 0.50  # mm / turn
+PITCH = LEAD / (2 * np.pi)  # mm / rad
+# The four axial vertices of each cross section in S05/meshes/lead.stl (mm).
+THREAD_PROFILE = ((1.374, 0.0), (1.494, 0.114), (1.494, 0.186), (1.374, 0.300))
+THREAD_START = 9.43
+THREAD_TURNS = 12
+THREAD_SEGMENTS = 36
 LOC = dict(
     datum=np.array([15.0, 28.15, 8.5]),
     yaw=np.array([-15.0, 28.15, 8.5]),
@@ -32,19 +38,52 @@ def optical_hardware(w, c):
     post(w, "source_post", src[0], src[1], src[2] - 15.0)
 
 
+def exposed_threads(x, base):
+    """Keep the flanks open between turns. One convex hull of lead.stl fills the grooves."""
+    pitch_step = LEAD / THREAD_SEGMENTS
+    step = 360 / THREAD_SEGMENTS
+    vertices = [
+        rot("y", step * j) @ [radius, offset + pitch_step * j, 0.0]
+        for j in (0, 1)
+        for radius, offset in THREAD_PROFILE
+    ]
+    add(x.find("asset"), "mesh", name="crest", vertex=mm(np.ravel(vertices)))
+    rotations = [quat(rot("y", step * j)) for j in range(THREAD_SEGMENTS)]
+    # Only the outside surface interacts with hands. Internal engagement is
+    # represented separately by screw_law and the passive turning resistance.
+    for key in NAMES:
+        body = base.find(f"./body[@name='screw_{key}']")
+        for j in range(THREAD_SEGMENTS * THREAD_TURNS):
+            add(
+                body,
+                "geom",
+                name=f"crest_{key}/{j:03d}",
+                type="mesh",
+                mesh="crest",
+                pos=mm([0, THREAD_START + j * pitch_step, 0]),
+                quat=rotations[j % THREAD_SEGMENTS],
+                density=0,
+                group=3,
+                rgba="0 0 0 0",
+                contype=FIXED,
+                conaffinity=HANDS,
+            )
+
+
 def add_mount(root, index, center, resistance):
     w = root.find("worldbody")
     letter = "AB"[index]
     prefix = letter + "/"
     B = BASIS[index]
     x = source("S05/S05.xml")
+    base = x.find("worldbody/body[@name='uc2_base']")
+    exposed_threads(x, base)
     for asset in x.find("asset"):
         asset.set("name", "uc2/" + asset.get("name"))
     for g in x.findall(".//worldbody//geom"):
         for a in ("material", "mesh"):
             if a in g.attrib:
                 g.set(a, "uc2/" + g.get(a))
-    base = x.find("worldbody/body[@name='uc2_base']")
     base.attrib.pop("euler")
     # The front-face datum is [3,0,20.5] mm in the supplied local coordinate system.
     pos = center - B @ [3.0, 0, 20.5]
@@ -537,8 +576,13 @@ def score(trace, scene):
         deviation = np.max(np.abs(v[key + "_travel"] - q / 720.0))
         v.require(deviation < 0.005, "lead_error")
         v.require(swept >= 0.65 * abs(q[-1] - q[0]) - 0.04, "noncontact_turn")
+        travel = v[key + "_travel"]
         events[key] = dict(
             start_deg=q[0],
+            net_turn_deg=q[-1] - q[0],
+            start_travel_mm=travel[0],
+            end_travel_mm=travel[-1],
+            net_travel_mm=travel[-1] - travel[0],
             end_deg=q[-1],
             bilateral_sweep_deg=swept,
             lead_error_mm=deviation,

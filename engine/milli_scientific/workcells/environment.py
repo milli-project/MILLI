@@ -1,6 +1,6 @@
 """Opt-in Scientific environments over the same measured Session as the reference controls.
 
-One public action clock drives all three platforms. The 2 kHz event history remains
+One public action clock drives all six platforms. The 2 kHz event history remains
 on the evaluator side. Historical Protocol v2 scorecards do not consume these reports.
 """
 
@@ -20,10 +20,10 @@ from engine.milli_robots import motion, signals, resolve, robot_digest
 from engine.milli_robots.protocol import protocol as make_protocol
 from milli_layouts.sampling import check_seed, fresh_seed
 from .session import Session
-from .benchtest import dump
 from .grading import load
 from .measurement import measured
 from .camera import render as robot_rgb
+from .recording import save_exposure, save_record
 
 
 INSTRUCTIONS = json.loads(Path(__file__).with_name("instructions.json").read_text(encoding="utf8"))
@@ -36,9 +36,13 @@ class Case:
     arm: str
     name: str
     domain: str = "scientific"
+    paired: bool = False
 
     @property
     def cameras(self):
+        if self.paired:
+            from .paired import CAMERAS
+            return tuple(CAMERAS)
         return tuple(resolve(self.arm).cameras)
 
     def open(self, **settings):
@@ -93,6 +97,8 @@ class Shot:
             self.rgb = robot_rgb(
                 b.m, d, self.names, (w, w * 3 // 4), lit=active(b.m, d) if active else None
             )
+            if owner.out is not None:
+                save_exposure(owner, self.tick, d, self.rgb)
             self.saved = None
             owner._rgb_hashes[self.tick] = {
                 k: sha256(a.tobytes()).hexdigest() for k, a in self.rgb.items()
@@ -108,7 +114,7 @@ class Shot:
 def interface_for(case, proto, space, b):
     # Keep the shared robot definitions and Protocol v2 robot fingerprints untouched.
     arms = tuple(a.side for a in b.arms)
-    mounted = ("left", "right") if resolve(case.arm).dual else ("right",)
+    mounted = ("left", "right") if case.paired or resolve(case.arm).dual else ("right",)
     if arms != mounted:
         raise ValueError("Scientific active arm order")
     cal = signals.calibration(b.m, b.rig, b.arms, proto)
@@ -162,6 +168,7 @@ class Environment:
         *,
         out=None,
         variant=None,
+        spatial=None,
         on_demand=False,
         horizon=None,
         hz=50,
@@ -197,6 +204,7 @@ class Environment:
         self.out = Path(out).resolve() if out is not None else None
         self.task = case
         self.variant = deepcopy(variant)
+        self.spatial = spatial
         self.cycles = cycles
         self.closed = False
         self.serial = 0
@@ -224,6 +232,8 @@ class Environment:
         self._shot = None
         self._outcome = None
         self._rgb_hashes = {}
+        self._camera_poses = {}
+        self._public_calls = []
 
     def close(self):
         if self.closed:
@@ -247,7 +257,8 @@ class Environment:
                 self.out.mkdir(parents=True, exist_ok=True)
                 root = Path(mkdtemp(prefix=f"{self.task.key}-{self.serial:03d}-", dir=self.out))
             sensor = stack.enter_context(
-                Session(self.task.key, root, seed=seed, variant=self.variant, cycles=self.cycles)
+                Session(self.task.key, root, seed=seed, variant=self.variant, cycles=self.cycles,
+                        robot=self.task.arm, spatial=self.spatial, paired=self.task.paired)
             )
             b = sensor._b
             if b.hz != self.protocol.hz or b.scene.robot != self.task.arm:
@@ -268,6 +279,8 @@ class Environment:
                 seed=seed,
                 model_sha=b.identity["compiled"],
                 registration=self.task.key,
+                setup_options=deepcopy(b.setup_options),
+                installation=deepcopy(b.scene.layout.get("installation")),
                 mode="engineering",
             )
             result = self._observe()
@@ -376,6 +389,7 @@ class Environment:
         """S05 profile cycle. Two physical screen exposures span 116 controller intervals."""
         self._reserve(116)
         pair = self._sensor.profile()
+        self._public_calls.append(dict(op='profile', tick=self.idx))
         if self.protocol.has_rgb:
             self._observe()
         self._boundary()
@@ -385,6 +399,7 @@ class Environment:
         """Fixed load cycle for S03, S17 or S22. Its 24 intervals count against the same budget."""
         self._reserve(24)
         self._sensor.challenge()
+        self._public_calls.append(dict(op='challenge', tick=self.idx))
         obs = self._observe()
         self._boundary()
         return obs
@@ -392,11 +407,13 @@ class Environment:
     def step(self, action):
         self._reserve(1)
         proto, b = self.protocol, self._trial
-        u = np.asarray(action, dtype=np.float64).copy()
+        original = np.asarray(action, dtype=np.float64).copy()
+        u = original
         if proto.command != "joint":
             commands = motion.commands(b.arms, b.d.ctrl, u, self._space, proto.command)
             u = np.concatenate([np.r_[q, gap] for q, gap in commands])
         self._sensor.step(u)
+        self._public_calls.append(dict(op='step', tick=self.idx, action=original.tolist()))
         packet = self._observe()
         self._boundary()
         success = bool(self._outcome and self._outcome["strict"])
@@ -452,9 +469,8 @@ class Environment:
 
     def _persist_receipts(self):
         if self.out is not None:
-            temp = self.path / "engineering.json.tmp"
-            dump(
-                temp,
+            save_record(
+                self,
                 dict(
                     report=self._outcome,
                     spec=self.specification(),
@@ -462,4 +478,3 @@ class Environment:
                     camera_receipts=self._rgb_hashes,
                 ),
             )
-            temp.replace(self.path / "engineering.json")

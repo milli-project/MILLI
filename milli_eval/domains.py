@@ -13,6 +13,7 @@ from .common import fingerprint, require
 
 SPEC = Path(__file__).resolve().parents[1] / "engine/milli_scientific/tasks.json"
 DESIGN = "scientific-p1-v1"
+SCIENTIFIC_PROTOCOL = "milli-scientific/1"
 TEXT = "name slug device fact gap module sequence precision success reject test scene feedback".split()
 
 
@@ -78,26 +79,27 @@ def designs():
 
 
 def scientific():
-    """All proposed combinations remain visible, with tested workcells called out separately."""
+    """Register compatible single-platform runs separately from the frozen v2 catalog."""
     from engine.milli_scientific.workcells.registry import ROBOTS
     result = {}
     for row in designs():
         key = "scientific/" + row["slug"]
         candidates = [k for k in available() if row["arms"] == 1 or MODELS[k].dual]
         workcell = f"S{row['id']:02d}"
-        supported = ROBOTS.get(workcell)
-        if supported is not None:
-            require(supported in candidates, "invalid workcell arm count")
+        default_robot = ROBOTS[workcell]
+        require(default_robot in candidates, "invalid workcell arm count")
         result[key] = dict(
             domain="scientific",
             native_id=key,
             task=key,
             zh=row["name"],
-            robots=[supported] if supported else [],
+            robots=candidates.copy(),
+            default_robot=default_robot,
             candidates=candidates,
-            status="engineering" if supported else "design",
+            status="engineering",
             workcell=workcell,
-            scorecard=False,
+            scorecard=False,  # Not part of Protocol v2.
+            score_protocol=SCIENTIFIC_PROTOCOL,
             spec=row,
             spec_sha256=fingerprint(row),
         )
@@ -121,7 +123,8 @@ def listing():
         by_domain=dict(Counter(v["domain"] for v in rows.values())),
         # Keep the P0/P1 scorecard count stable for Protocol v2 consumers.
         runnable=sum(bool(v["robots"]) for v in protocol_v2.catalog().values()),
-        engineering_runnable=sum(v.get("status")=="engineering" for v in rows.values()),
+        engineering_runnable=sum(v.get("status") == "engineering" for v in rows.values()),
+        engineering_pairs=sum(len(v["robots"]) for v in rows.values() if v["domain"] == "scientific"),
         total_runnable=sum(bool(v["robots"]) for v in rows.values()),
         design_sha256=fingerprint([v["spec"] for v in rows.values() if "spec" in v]),
     )

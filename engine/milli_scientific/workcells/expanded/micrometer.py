@@ -15,7 +15,6 @@ from .platform import (
     PART,
     FIXED,
     HANDS,
-    EX,
     EY,
     EZ,
     X,
@@ -24,7 +23,6 @@ from .platform import (
     rot,
     Apparatus,
     gripped,
-    terminal,
     evaluation,
     certify,
     blocks,
@@ -72,7 +70,8 @@ def race(w, root, r, skew=0.0):
         for a in (-22.5, 22.5):
             pts.append(rot("x", a) @ [x, 4.356, 0.0])
     for x, radius in ((-3.5, r - 0.30), (-3.2, r), (3.2, r), (3.5, r - 0.30)):
-        for a in np.linspace(-22.5, 22.5, 17):
+        # 256 facets around the 22 mm reference diameter keep chord loss below 1 µm.
+        for a in np.linspace(-22.5, 22.5, 33):
             pts.append(rot("x", a) @ [x, radius, 0.0])
     sector(root, "race-sector", pts)
     b = free(
@@ -336,7 +335,6 @@ def drive(
         b = a + travel
     else:
         step = 0.22
-        from ..core import ease
 
         for t in range(1, round((travel - first) / step) + 1):
             rate = min(1.0, t / 12)

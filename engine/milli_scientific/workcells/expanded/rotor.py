@@ -10,24 +10,16 @@ from .platform import (
     cyl,
     shaft,
     slide,
-    ratio,
     PART,
-    HANDS,
-    FIXED,
     I,
-    EX,
     EY,
     EZ,
-    X,
     Y,
     rot,
     Apparatus,
     evaluation,
     gripped,
     certify,
-    blocks,
-    terminal,
-    transfer,
 )
 from .micrometer import sector, part
 from .dials import thread
@@ -39,6 +31,9 @@ STEM = 35.0
 LEAD = 7.8
 KEY = 16.0
 SIDES = ("north", "south")
+BORE_FACETS = 100
+BORE_RADIUS = 4.30
+KEYWAY_HALF_DEG = 27.0
 M = (0.054, 0.0105, 0.0045, 0.006)
 
 
@@ -66,15 +61,21 @@ def weight(root, b, j, r0, mu):
     )
     slide(g, n + "stroke", EY * (-1) ** j, [37.0 - r0, 169.0 - r0], c=0.09, drag=0.0028)
     # Bore radius 4.30. Separate prismatic faces leave the radial keyway open.
-    for i in range(20):
-        if i in (14, 15, 16):
+    for i in range(BORE_FACETS):
+        angle = 360.0 * i / BORE_FACETS
+        if abs(angle - 270.0) < KEYWAY_HALF_DEG:
             continue
-        Q = Y @ rot("z", 18.0 * i)
+        Q = Y @ rot("z", angle)
         part(g, n + f"collar{i:02}", [0.0, 0.0, 0.0], Q, "sector", "brass")
     box(g, n + "bridge", [0, 0, 14.95], [15.0, 15.5, 2.0], "brass", mask=PART)
     # A square overcap on a knurled barrel gives the stock gripper two parallel flats.
     h = body(
-        g, n + "drive", [0.0, 0.0, STEM], mass=M[1], dims=(16.0, 16.0, 25.0), com=(0.0, 0.0, -3.0)
+        g,
+        n + "drive",
+        [0.0, 0.0, STEM],
+        mass=M[1],
+        dims=(16.0, 16.0, 25.0),
+        com=(0.0, 0.0, -3.0),
     )
     shaft(h, n + "turn", EZ, [-3.0, 33.0], c=0.0003, drag=0.0036, inertia=0.0000028)
     box(h, n + "key", [0.0, 0.0, 0.0], [KEY, KEY, 23.0], "pine", mask=PART, mu=1.22)
@@ -120,8 +121,8 @@ def rotor(w, root, r0, mu, drag):
         root,
         "sector",
         [
-            [r, s * r * math.tan(math.pi / 20.0), y]
-            for r in (4.3, 14.0)
+            [r, s * r * math.tan(math.pi / BORE_FACETS), y]
+            for r in (BORE_RADIUS, 14.0)
             for s in (-1.0, 1.0)
             for y in (-7.75, 7.75)
         ],
@@ -146,7 +147,13 @@ class Instrument(Apparatus):
     key = "S29"
     handles = ("rod", "north/key", "south/key")
     fields = dict(
-        theta="deg", omega="deg/s", touch="mm", diff="mm", target="mm", error="mm", moment="kg m2"
+        theta="deg",
+        omega="deg/s",
+        touch="mm",
+        diff="mm",
+        target="mm",
+        error="mm",
+        moment="kg m2",
     )
     monitor_pairs = {}
     for n in SIDES:
@@ -346,7 +353,12 @@ def drive(
             t = i / s.hz
             a = q + (0.5 * t0 + t) * flick
             v = height + max(0.0, t - 0.035) * 225.0
-            s.cart(0, point(0, g.end, -3.0 + v, a), rot("z", yaw + a), min(47.0, hold + 284.0 * t))
+            s.cart(
+                0,
+                point(0, g.end, -3.0 + v, a),
+                rot("z", yaw + a),
+                min(47.0, hold + 284.0 * t),
+            )
             s.tick()
         s.note("coast")
         s.move(s.targets[0][0] + EZ * 41.0, 0.40)
@@ -363,7 +375,8 @@ def score(trace, scene):
         fixed = gripped(v, "rod", 1 - j)
         v.require((held & fixed).any() and ((~held) | fixed).all(), "brace/" + n)
         v.require(
-            np.ptp(v[n + "/r"]) > 5.0 and (held & (abs(v[n + "/speed"]) > 2.0)).any(), "move/" + n
+            np.ptp(v[n + "/r"]) > 5.0 and (held & (abs(v[n + "/speed"]) > 2.0)).any(),
+            "move/" + n,
         )
         v.require(v[n + "/pressure"][-1] > 0.35 and v[n + "/turn"][-1] > 12.0, "screw/" + n)
     hit = v["held/rod"] > 0

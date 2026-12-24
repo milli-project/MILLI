@@ -109,10 +109,18 @@ def bind(s, m, d):
     s.pivot_qpos = m.jnt_qposadr[[m.joint(k + "/flip").id for k in GATES]]
 
 
-def profile(trial, tag):
+def profile(trial, tag, commands=None):
     from .core import ease
 
-    # A complete read cycle is recorded on the same 50 Hz clock as the stationary arm.
+    # The two flip cards stay on the instrument clock, even when a separate
+    # observer arm moves while the mirrors are being read.
+    start = len(trial.actions)
+    def advance():
+        if commands is not None:
+            trial.act(commands[len(trial.actions) - start])
+        else:
+            trial.act(trial.actions[-1] if trial.actions else _hold(trial))
+
     scene = trial.scene
     result = []
     for j, key in enumerate(GATES):
@@ -120,9 +128,9 @@ def profile(trial, tag):
         cmd[j] = -np.pi / 2
         for u in np.arange(1, 19) / 18:
             trial.aux = cmd * ease(u)
-            trial.act(trial.actions[-1] if trial.actions else _hold(trial))
+            advance()
         for _ in range(11):
-            trial.act(trial.actions[-1])
+            advance()
         tick = len(trial.actions)
         image = scene.screen(trial.m, trial.d, j, tick)
         trial.record("measure-" + key, source=tag)
@@ -133,9 +141,9 @@ def profile(trial, tag):
         trial.captures.append((tick, tag, lens, image))
         for u in np.arange(1, 19) / 18:
             trial.aux = cmd * (1.0 - ease(u))
-            trial.act(trial.actions[-1])
+            advance()
         for _ in range(11):
-            trial.act(trial.actions[-1])
+            advance()
     return result
 
 

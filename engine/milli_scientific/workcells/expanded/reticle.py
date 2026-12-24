@@ -2,25 +2,19 @@
 
 import math
 import numpy as np
-import cv2
 from .platform import (
     body,
     box,
-    cyl,
     slide,
     shaft,
     PART,
     EX,
     EY,
     EZ,
-    I,
-    rot,
     Apparatus,
-    gripped,
     terminal,
     evaluation,
     certify,
-    blocks,
 )
 from .dials import Turn, thread, coupler, controls
 from . import scope
@@ -72,6 +66,8 @@ class Instrument(Apparatus):
             if angle is None
             else angle
         )
+        if not math.isfinite(pitch) or pitch <= 0:
+            raise ValueError("positive ocular pitch required")
         self.pitch = pitch
         self.configure(
             seed,
@@ -84,7 +80,9 @@ class Instrument(Apparatus):
     def build(self, w, root):
         scope.frame(w, KNOBS)
         scope.fixed(w)
-        carriage = body(w, "carriage", scope.O, mass=0.120, com=(0, 0, 86.0), dims=(108, 14, 10))
+        carriage = body(
+            w, "carriage", scope.ORIGIN, mass=0.120, com=(0, 0, 86.0), dims=(108, 14, 10)
+        )
         slide(carriage, "screw/x", EX, [-0.15, 0.15], c=1.0)
         slide(carriage, "screw/y", EY, [-0.15, 0.15], c=1.0)
         for sign in (-1, 1):
@@ -109,7 +107,9 @@ class Instrument(Apparatus):
         slide(stage, "lost/x", EX, [-0.0008, 0.0008], k=5000, rest=0.017, c=28.0)
         slide(stage, "lost/y", EY, [-0.0008, 0.0008], k=5000, rest=0.017, c=28.0)
         scope.slide_plate(stage, xy=False)
-        eye = body(w, "eyepiece", scope.O + [3.0, 0.0, 273.0], mass=0.029, dims=(42.0, 42.0, 14.0))
+        eye = body(
+            w, "eyepiece", scope.ORIGIN + [3.0, 0.0, 273.0], mass=0.029, dims=(42.0, 42.0, 14.0)
+        )
         shaft(eye, "reticle", EZ, [-12.0, 12.0], c=0.00032)
         slide(eye, "reticle/z", EZ, [-0.004, 0.004], c=18.0, k=3000.0)
         # External graduated locking sleeve clears fixed camera tube and is axially captured.
@@ -145,7 +145,9 @@ class Instrument(Apparatus):
         )
 
     def expose(self, m, d, cam):
-        data = self.measure(m, d, {})
+        return self.render_windows(self.measure(m, d, {}), cam)
+
+    def render_windows(self, data, cam):
         a = math.radians(data["theta"])
         c = math.cos(a)
         h = math.sin(a)
@@ -218,6 +220,19 @@ def drive(s, g, *, fudge=0.0, skew=0.0, correct=True):
     observe(s, g)
 
 
+def optical_pitch(scene, theta):
+    # Reconstruct the calibrated ocular image at the measured final angle.
+    # Decode both fiducials from pixels, independent of the pitch trace.
+    image, lens = scene.render_windows(dict(theta=theta, x_um=0, y_um=0), "ocular")
+    markers = []
+    for index, center in enumerate(lens["windows_um"]):
+        tile = image[120 * index:120 * (index + 1)].astype(float)
+        tile[0] = tile[-1] = 255.0
+        spot = scope.sample_centroid(np.maximum(99.0 - tile, 0.0))
+        markers.append(spot / lens["pixels_um"] + [center, 0.0])
+    return float(np.linalg.norm(markers[1] - markers[0]) / N)
+
+
 def score(trace, scene):
     v = evaluation(trace, scene)
     hits = [controls(v, k) for k in KEYS]
@@ -233,6 +248,16 @@ def score(trace, scene):
         & (v["far"] <= 3.0)
         & (abs(v["pitch"] - 10.0) <= 0.12)
     )
+    try:
+        observed = optical_pitch(scene, v["theta"][-1])
+    except ValueError:
+        observed = None
+    v.require(
+        observed is not None
+        and abs(observed - 10.0) <= 0.12
+        and abs(observed - v["pitch"][-1]) <= 0.01,
+        "optical_scale",
+    )
     ms = terminal(v, valid, 400)
     return certify(
         v,
@@ -242,6 +267,7 @@ def score(trace, scene):
         hold_ms=ms,
         angle_deg=v["theta"][-1],
         um_per_div=SPAN * math.cos(math.radians(v["theta"][-1])) / N,
-        independent_pitch=v["pitch"][-1],
+        independent_pitch=observed,
+        nominal_pitch=v["pitch"][-1],
         play_um=max(np.ptp(v["lost_x"]), np.ptp(v["lost_y"])),
     )

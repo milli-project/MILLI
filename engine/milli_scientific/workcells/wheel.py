@@ -135,6 +135,59 @@ class Wheel(Fixture):
         )
 
 
+def inspection_pose(arm, start, center):
+    """Choose a wrist view without sweeping through the mounted head camera.
+
+    The inspection frame is expressed in the instrument frame. Rotating the
+    entire camera/TCP pose about the wheel keeps the wheel centre on the same
+    pixel. The routine only uses the arm's own geometry and known wheel centre.
+    """
+    from engine.milli_robots.motion import ReachError
+
+    anchor = np.array([0.275, -0.012, 0.109])
+    axes = rot("y", -95) @ rot("z", 180)
+    nominal = np.array([0.042, 0.543, 0.284, -2.964, -2.840, 1.11, 0.747])
+    elevated = np.array([0.0, -0.20, 0.35, -2.8, -2.65, 2.67, 0.35])
+    pivot = center * 0.001
+    m = arm.m
+    d = mj.MjData(m)
+    fixed = np.array([m.geom(i).name.startswith("head_") for i in range(m.ngeom)])
+    # Search camera elevations first, then use redundancy to move the elbow.
+    views = [
+        (0, 0, 0), (10, 45, -15), (4, 47, -15), (10, 42, -25),
+        (5, 40, -20), (0, 45, -25), (15, 50, -15), (-5, 35, 0),
+        (4, 40, -20), (0, 35, -15), (0, 40, -5), (5, 45, -10),
+    ]
+    def candidates():
+        for offset in (0.0, 0.35, -0.35, 0.7, -0.7):
+            for yaw, pitch, roll in views:
+                seed = (elevated if pitch else nominal).copy()
+                seed[0] += offset
+                yield yaw, pitch, roll, 0.0, seed
+        # At the inner reach limit, shorten the horizontal standoff and
+        # approach from higher up to keep the lens clear of the wheel.
+        raised = np.array([-0.14, -0.25, 0.4, -2.68, -2.72, 3.11, 0.4])
+        for yaw, pitch, roll, closer in [(-5, 55, -5, 0.018), (4, 47, -24, 0.008)]:
+            for seed in (raised, elevated):
+                yield yaw, pitch, roll, closer, seed
+
+    for yaw, pitch, roll, closer, seed in candidates():
+        turn = rot("z", yaw) @ rot("y", pitch) @ rot("x", roll)
+        pos = pivot + turn @ (anchor - pivot + [closer, 0, 0]) if pitch else anchor
+        try:
+            q = arm.solve(pos, turn @ axes if pitch else axes, seed)
+        except ReachError:
+            continue
+        for t in np.linspace(0.0, 1.0, 143):
+            d.qpos[arm.qpos] = arm.drives(start + t * (q - start), 0.054 - 0.014 * t)
+            mj.mj_fwdPosition(m, d)
+            if d.ncon and fixed[d.contact.geom].any():
+                break
+        else:
+            return q
+    raise ReachError("No unobstructed Panda inspection path past the head camera")
+
+
 def drive(
     s,
     scene,
@@ -156,17 +209,21 @@ def drive(
 
     start_q = s.q[0].copy()
     a = s.chains[0]
-    inspection = a.solve(
-        np.array([0.275, -0.012, 0.109]),
-        rot("y", -95) @ rot("z", 180),
-        np.array([0.042, 0.543, 0.284, -2.964, -2.840, 1.11, 0.747]),
-    )
+    inspection = inspection_pose(a, start_q, C)
     home = s.targets[0]
+    session = getattr(s, "session", None)
+    mounting = session.instruction.get("installation") if session else None
+    shifted = bool(mounting and mounting["spatial"])
 
     def inspect(tag):
         head, _ = decode(*s.photo(label="head-" + tag), C, B)
         s.bias[0][:] = 0.0
-        for dest, g in [(inspection, 40.0), (start_q, 54.0)]:
+        route = [(inspection, 40.0), (start_q, 54.0)]
+        # With a relocated base the post-release posture can be on a
+        # different IK branch from standby. Rejoin the checked path.
+        if tag == "end" and shifted:
+            route.insert(0, (start_q, 54.0))
+        for dest, g in route:
             q0 = s.q[0].copy()
             g0 = s.gap[0]
             for u in np.arange(1, 143) / 142:
@@ -233,8 +290,14 @@ def drive(
             break
         s.move(C + [0, 0, 110], 0.58, R=B @ rot("z", yaw), name="withdraw")
     if back and not half:
-        s.move([310, -143, 224], 1.04, gap=29)
-        s.move([272, -167, 170], 0.78, R=np.eye(3), gap=45, name="return")
+        if shifted:
+            # Follow the unobstructed approach corridor in reverse. The old
+            # absolute side waypoint can put the elbow into the camera mast.
+            s.move([310, -138, 211], 1.04, gap=31)
+            s.move(home[0], 0.78, R=home[1], gap=54, name="return")
+        else:
+            s.move([310, -143, 224], 1.04, gap=29)
+            s.move([272, -167, 170], 0.78, R=np.eye(3), gap=45, name="return")
     s.wait(0.48, "clear")
     if back and not half:
         end, similarity = inspect("end")

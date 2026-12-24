@@ -8,15 +8,11 @@ from .platform import (
     ring,
     slide,
     PART,
-    FIXED,
-    HANDS,
-    EX,
     EY,
     EZ,
     X,
     Y,
     I,
-    rot,
     Apparatus,
     certify,
     evaluation,
@@ -27,7 +23,6 @@ from .platform import (
 from ..core import group, add
 import numpy as np
 import math
-import cv2
 
 PIN = np.array([324.0, 0.0, 76.0])
 ORIGIN = PIN + [0.0, 4.9, -1.47]
@@ -38,6 +33,9 @@ CATCH = -0.322
 WIRE = 0.5
 DEFLECT = 2.35
 RAILS = ["tip", "lip", "floor", "nose"]
+NEIGHBOR = ("neighbor",) + tuple(
+    f"neighbor/{sign}/{piece}" for sign in (-1, 1) for piece in ("pin", "radius", "fillet")
+)
 
 
 def board(w, delta):
@@ -54,7 +52,7 @@ def board(w, delta):
             label = f"{key}/{a}"
             cyl(b, label + "/pin", [a * 2.54, y, -3.3], WIRE, 6.2, "satin")
             cyl(b, label + "/fillet", [2.54 * a, y, -6.23], 1.375, 0.34, "bright")
-            ball(b, label + "/radius", [2.54 * a, y, -0.14], 0.50, "steel", mask=0)
+            ball(b, label + "/radius", [2.54 * a, y, -0.14], WIRE, "steel")
         cyl(b, key, [0.0, y, 0.0], WIRE, 5.08, "steel", X, mu=0.35)
     # Fixed bench bearings are well outside the wire-loop clearance envelope.
     box(b, "mast", [0.0, 136.0, -39.0], [49.0, 22.0, 46.0], "grey")
@@ -126,7 +124,7 @@ class Instrument(Apparatus):
     )
     monitor_pairs = {
         **{name + "_N": (name, "loop") for name in RAILS},
-        "other_N": (RAILS + ["shank"] + ["nozzle/%02d" % j for j in range(12)], "neighbor"),
+        "other_N": (RAILS + ["shank"] + ["nozzle/%02d" % j for j in range(12)], NEIGHBOR),
     }
 
     def __init__(self, seed=0, *, k=None, delta=None, limit=3.12):
@@ -179,13 +177,13 @@ class Instrument(Apparatus):
         a = np.full(x.shape, 28.0)
         u = x - r["y"]
         v = y - r["z"]
-        for h, w, l, t in [
+        for left, right, lower, upper in [
             (-0.94, 2.0, -0.93, -0.50),
             (-0.93, -0.5, -0.5, 0.38),
             (-0.93, -0.322, 0.38, 0.61),
             (END + r["retraction"], END + 2.24 + r["retraction"], -0.27, 0.48),
         ]:
-            a[(u >= h) & (u <= w) & (v >= l) & (v <= t)] = 136.0
+            a[(u >= left) & (u <= right) & (v >= lower) & (v <= upper)] = 136.0
         a[(x * x + y * y) < 0.25] = 228.0
         return np.uint8(a), dict(name=cam, px_mm=18.0)
 
@@ -203,16 +201,16 @@ def image(s):
 
 
 def drive(s, g, *, retract=DEFLECT, go=True, pull=True, bias=0.0, up=0.017, grip=16.4):
-    l, r = np.array(g.barrel), np.array(g.sleeve)
+    barrel, sleeve = np.array(g.barrel), np.array(g.sleeve)
     s.photo("head", "board")
-    for i, p in enumerate((l, r)):
+    for i, p in enumerate((barrel, sleeve)):
         s.move(p + EZ * 41.0, 0.96, I, 28.0, i=i)
         s.move(p, 0.61, i=i)
         s.settle(0.24, i)
         s.pinch(18.43, 0.22, i)
         s.pinch(grip, 0.37, i, "clamped")
         s.require_grip(17.83, 18.22, i)
-    s.move(r + retract * EY, 0.64, i=1)
+    s.move(sleeve + retract * EY, 0.64, i=1)
     s.wait(0.21, name="uncapped")
     y, z = image(s)
 
@@ -229,19 +227,41 @@ def drive(s, g, *, retract=DEFLECT, go=True, pull=True, bias=0.0, up=0.017, grip
         s.wait(0.14, name=tag)
 
     d = (-y + bias) * EY if go else -0.25 * EY
-    together(l + d, r + d + retract * EY, 0.89, "pass")
+    together(barrel + d, sleeve + d + retract * EY, 0.89, "pass")
     y, z = image(s)
     if go:
         d = d + EZ * (up - z)
-        together(l + d, r + d + retract * EY, 0.71, "seat")
+        together(barrel + d, sleeve + d + retract * EY, 0.71, "seat")
         image(s)
     s.pinch(28.0, 0.46, 1, "spring")
     s.wait(0.24)
     s.move(s.targets[1][0] + EZ * 44.0, 0.58, i=1)
     s.pinch(28.0, 0.39, 0, "hands-off")
     s.move(s.targets[0][0] + EZ * 44.0, 0.59, i=0)
-    s.move([365.0, -191.0, 142.0], 1.04, I, 48.0, i=1)
-    s.move([364.0, 192.0, 142.0], 1.02, I, 48.0, i=0)
+
+    def park(i, target, duration):
+        # After release keep the tips above the work while retreating. A
+        # rotated fixture can put the original park point past the elbow stop.
+        from engine.milli_robots.motion import ReachError
+        from ..core import ease
+
+        start = s.targets[i][0]
+        n = round(duration * s.hz)
+        sign = 1 - 2 * i
+        for end in (target, [355., sign * 175., 134.], [351., sign * 171., 112.]):
+            q = s.q[i].copy()
+            try:
+                for t in np.arange(1, n + 1) / n:
+                    p = start + (end - start) * ease(t)
+                    q = s.chains[i].solve(0.001 * p, I, q)
+            except ReachError:
+                continue
+            s.move(end, duration, I, 48.0, i=i)
+            return
+        raise ReachError("no clear park point for hook proof test")
+
+    park(1, [365.0, -191.0, 142.0], 1.04)
+    park(0, [364.0, 192.0, 142.0], 1.02)
     s.wait(0.32, name="stabilized")
     s.photo("inspection", "before")
     if pull:
@@ -268,21 +288,40 @@ def score(trace, scene):
         & (abs(v["y"]) < 0.30)
         & (abs(v["z"]) < 0.30)
     )
-    proof = blocks(v["pull"] >= 0.09999, v.steps(100))
+    # The terminal sample carries no time. A minimum dwell and a complete
+    # 24-command challenge with its release ramp are separate requirements.
+    load = v["pull"][:v.N]
+    proof = blocks(load >= 0.09999, v.steps(100))
     v.require(len(proof) == 1, "proof")
+    expected = np.repeat(
+        [0.25, 0.5, 0.75] + [1.0] * 16 + [0.75, 0.5, 0.25, 0.0, 0.0], v.steps(20)
+    ) * scene.proof_load
+    first = np.flatnonzero(abs(load) > 1e-7)
+    onset = int(first[0]) if len(first) else v.N
+    release = onset + len(expected)
+    cycle_ok = (
+        onset % v.steps(20) == 0
+        and release <= v.N
+        and np.allclose(load[onset:release], expected, rtol=0.0, atol=1e-7)
+        and not (abs(v["pull"][release:]) > 1e-7).any()
+    )
+    v.require(cycle_ok, "proof_cycle")
     slip = 0.0
     for a, b in proof:
-        start = max(0, a - v.steps(310))
-        v.require(a - start >= v.steps(250) and (v["pads"][start:b] == 0).all(), "assistance")
-        v.require(captured[start:b].all(), "escaped")
-        slip = max(slip, math.hypot(np.ptp(v["y"][start:b]), np.ptp(v["z"][start:b])))
+        start = max(0, onset - v.steps(250))
+        stop = min(v.N, max(b, release))
+        v.require(onset - start >= v.steps(250) and (v["pads"][start:stop] == 0).all(), "assistance")
+        v.require(captured[start:stop].all(), "escaped")
+        slip = max(slip, math.hypot(np.ptp(v["y"][start:stop]), np.ptp(v["z"][start:stop])))
     v.require(slip <= 0.30, "movement")
-    ms = terminal(v, captured, 250)
+    ms = terminal(v, captured & (abs(v["pull"]) <= 1e-7), 250)
     return certify(
         v,
         primary=slip,
         hold_ms=ms,
         force=v["pull"].max(),
+        proof_ms=max(((b - a) * v.ms for a, b in proof), default=0.0),
+        cycle_complete=bool(cycle_ok),
         retention=v["retention"][-1],
         maximum_extra=v["opening"].max(),
         tip_N=v["tip_N"][-1],

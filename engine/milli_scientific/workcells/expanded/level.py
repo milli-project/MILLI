@@ -14,31 +14,29 @@ from .platform import (
     slide,
     ratio,
     PART,
-    HANDS,
-    FIXED,
     I,
     EX,
     EY,
     EZ,
-    X,
-    Y,
     rot,
     Apparatus,
     evaluation,
     gripped,
     certify,
-    blocks,
     terminal,
-    transfer,
 )
 from .dials import thread
+from .micrometer import part, sector
 from .scope import xy
 
-O = np.array([319.0, 0.0, 28.0])
+ORIGIN = np.array([319.0, 0.0, 28.0])
 B = 86.0
 D = 282.0
 RADIUS = 622.0
 PITCH = 1.50
+BEARING_SECTORS = 64
+STEM_RADIUS = 5.0
+BORE_RADIUS = STEM_RADIUS + 0.02  # Radial relief of this fixture, independent of axial play.
 Z = 51.0
 CELL = np.array([40.0, 40.0, 59.0])
 NAMES = ("left", "right")
@@ -50,7 +48,7 @@ def base(w):
     box(
         w,
         "stone",
-        O + [137.0, 0.0, -11.0],
+        ORIGIN + [137.0, 0.0, -11.0],
         [437.0, 331.0, 22.0],
         "abs",
         mu=0.95,
@@ -59,7 +57,14 @@ def base(w):
     )
     for x in (-1, 1):
         for y in (-1, 1):
-            cyl(w, f"isolator{x}{y}", O + [137.0 + 193 * x, 142.0 * y, -25.0], 14.0, 6.0, "rubber")
+            cyl(
+                w,
+                f"isolator{x}{y}",
+                ORIGIN + [137.0 + 193 * x, 142.0 * y, -25.0],
+                14.0,
+                6.0,
+                "rubber",
+            )
 
 
 def enclosure(c):
@@ -73,9 +78,30 @@ def enclosure(c):
     box(c, "top", [217.0, 0.0, 335.0], [194.0, 203.0, 10.0], "ivory", mask=PART)
     box(c, "guard/face", [121.0, 0.0, 206.25], [2.0, 196.0, 247.5], "glass", mask=PART)
     for s in (-1, 1):
-        box(c, f"guard/{s}", [190.0, s * 99.0, 206.25], [136.0, 2.0, 247.5], "glass", mask=PART)
-        box(c, f"pull/{s}", [162.0, s * 103.0, 183.0], [50.0, 6.0, 9.0], "anodic", mask=PART)
-        box(c, f"corner/{s}", [123.0, s * 100.0, 206.25], [6.0, 5.0, 247.5], "brushed", mask=PART)
+        box(
+            c,
+            f"guard/{s}",
+            [190.0, s * 99.0, 206.25],
+            [136.0, 2.0, 247.5],
+            "glass",
+            mask=PART,
+        )
+        box(
+            c,
+            f"pull/{s}",
+            [162.0, s * 103.0, 183.0],
+            [50.0, 6.0, 9.0],
+            "anodic",
+            mask=PART,
+        )
+        box(
+            c,
+            f"corner/{s}",
+            [123.0, s * 100.0, 206.25],
+            [6.0, 5.0, 247.5],
+            "brushed",
+            mask=PART,
+        )
     cyl(c, "seat", [190.0, 0.0, 85.5], 52.0, 6.0, "coal", mask=PART)
     cyl(c, "mount", [190.0, 0.0, 91.0], 13.0, 5.0, "steel", mask=PART)
     cyl(c, "pan", [190.0, 0.0, 95.75], 40.0, 4.5, "bright", mask=PART)
@@ -98,17 +124,42 @@ def enclosure(c):
 def foot(c, root, j, initial, mu, wear):
     n = NAMES[j]
     y = B * (-1) ** j
-    box(c, n + "/nose", [20.0, y, 24.0], [32.0, 34.0, 12.0], "ivory", mask=PART)
-    cyl(c, n + "/bearing", [0.0, y, 24.0], 12.0, 15.0, "brushed", mask=PART)
-    a = body(c, n + "/knob", [0.0, y, Z], mass=0.042, com=[0.0, 0.0, -6.0], dims=(26.0, 26.0, 31.0))
+    # The boss has a through bore for the translating stem. The arm meets its outside flat.
+    box(c, n + "/nose", [24.0, y, 24.0], [24.0, 34.0, 12.0], "ivory", mask=PART)
+    for i in range(BEARING_SECTORS):
+        part(
+            c,
+            f"{n}/bearing/{i:02}",
+            [0, y, 24.0],
+            rot("z", 360 * i / BEARING_SECTORS),
+            "foot/bearing",
+            "brushed",
+            mu=0.62,
+        )
+    a = body(
+        c,
+        n + "/knob",
+        [0.0, y, Z],
+        mass=0.042,
+        com=[0.0, 0.0, -6.0],
+        dims=(26.0, 26.0, 31.0),
+    )
     shaft(a, n + "/angle", EZ, [-212.0, 212.0], c=0.0014, drag=0.0124, inertia=0.000017)
-    box(a, n + "/handle", [0.0, 0.0, 0.0], [SIZE, SIZE, 25.0], "pine", mask=PART, mu=1.24)
+    box(
+        a,
+        n + "/handle",
+        [0.0, 0.0, 0.0],
+        [SIZE, SIZE, 25.0],
+        "pine",
+        mask=PART,
+        mu=1.24,
+    )
     cyl(a, n + "/rim", [0.0, 0.0, -15.0], 15.0, 5.0, "coal", mask=PART)
     cyl(a, n + "/stub", [0.0, 0.0, -18.5], 5.0, 2.0, "steel", mask=PART)
     b = body(c, n + "/nut", [0.0, y, -initial], mass=0.011, dims=(10.0, 10.0, 9.0))
     slide(b, n + "/screw", -EZ, [-1.1, 1.1], c=3.9)
     thread(root, n + "/angle", n + "/screw", 1.0e3 * PITCH / 360.0)
-    cyl(b, n + "/threads", [0.0, 0.0, 13.2], 5.0, 5.6, "steel", mask=PART)
+    cyl(b, n + "/threads", [0.0, 0.0, 19.45], STEM_RADIUS, 18.1, "steel", mask=PART)
     h = body(b, n + "/gimbal", mass=0.021, dims=(14.0, 14.0, 10.0), com=[0, 0, 6.0])
     slide(h, n + "/clearance", EZ, [-wear * 0.5, wear * 0.5], c=8.0, k=1900.0)
     ball(
@@ -149,13 +200,23 @@ def build(w, root, gap, mu, wear, drag):
     c = free(
         w,
         "chassis",
-        O + EZ * (h + 0.027),
+        ORIGIN + EZ * (h + 0.027),
         6.34958,
         (320.0, 206.0, 257.0),
         com=(155.0, 0.0, 111.0),
         Q=rot("y", angle) @ rot("x", roll),
     )
     enclosure(c)
+    sector(
+        root,
+        "foot/bearing",
+        [
+            [r, sign * r * math.tan(math.pi / BEARING_SECTORS), z]
+            for r in (BORE_RADIUS, 12.0)
+            for sign in (-1, 1)
+            for z in (-7.5, 7.5)
+        ],
+    )
     for j in range(2):
         foot(c, root, j, gap[j], mu, wear)
     bubble(c, root, drag)
@@ -202,8 +263,8 @@ class Instrument(Apparatus):
         self.configure(
             seed,
             dict(
-                left=(O + [0, B, Z]).tolist(),
-                right=(O + [0, -B, Z]).tolist(),
+                left=(ORIGIN + [0, B, Z]).tolist(),
+                right=(ORIGIN + [0, -B, Z]).tolist(),
                 spacing=2 * B,
                 base=D,
                 lead=PITCH,
@@ -221,7 +282,7 @@ class Instrument(Apparatus):
 
     def measure(self, m, d, obs):
         t = self.R(d, "chassis")
-        p = self.pos(d, "chassis") - O
+        p = self.pos(d, "chassis") - ORIGIN
         x, y = (self.mm(d, n + "/bubble") for n in ("x", "y"))
         ax = math.degrees(math.asin(float(np.clip(t[2, 0], -1.0, 1.0))))
         ay = math.degrees(math.asin(float(np.clip(t[2, 1], -1.0, 1.0))))

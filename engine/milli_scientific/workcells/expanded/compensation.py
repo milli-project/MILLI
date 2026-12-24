@@ -7,15 +7,11 @@ from .platform import (
     free,
     box,
     cyl,
-    ball,
     ring,
     shaft,
     PART,
-    FIXED,
-    HANDS,
     I,
     EX,
-    EY,
     EZ,
     X,
     Y,
@@ -24,8 +20,6 @@ from .platform import (
     gripped,
     evaluation,
     certify,
-    blocks,
-    terminal,
 )
 from .micrometer import part, sector
 
@@ -96,7 +90,7 @@ def screw(w, root, drag):
     pts = [
         [1.467 * math.cos(math.radians(i)), 1.467 * math.sin(math.radians(i)), z]
         for z in [-ENGAGE, 0.0]
-        for i in np.linspace(ang, 180 - ang, 25)
+        for i in np.linspace(ang, 180 - ang, 73)
     ]
     sector(root, "brass-half", pts)
     for j, n in enumerate(WALLS):
@@ -208,6 +202,10 @@ class Instrument(Apparatus):
     def measure(self, m, d, obs):
         x, y, z = self.pos(d, "screwdriver") - AXIS
         U = self.R(d, "screwdriver")
+        # The slot has a flat floor. A tilted blade can ground one corner
+        # while its centre is still inside the allowed insertion range.
+        half = m.geom_size[self.geom[TIP], :2] * 1000.0
+        corner_rise = np.abs(U[2, :2]) @ half
         a = self.deg(d, "angle")
         yaw = math.degrees(math.atan2(U[1, 0], U[0, 0]))
         e = GAIN * (a - self.bias)
@@ -230,7 +228,7 @@ class Instrument(Apparatus):
             angle=a,
             tilt=math.degrees(math.acos(np.clip(U[2, 2], -1.0, 1.0))),
             yaw=yaw,
-            filling=-z / ENGAGE,
+            filling=(-z - corner_rise) / ENGAGE,
             residual=e,
             overshoot=max(peak, 0.0),
             plateau=abs(peak - late),
@@ -344,18 +342,25 @@ def drive(s, g, *, depth=0.80, lateral=0.0, turn=True, fail_flat=False, offset=0
 
 def score(trace, scene):
     v = evaluation(trace, scene)
-    applied = abs(np.diff(v["angle"], prepend=v["angle"][0])) > 0.000015
+    increments = np.diff(v["angle"], prepend=v["angle"][0])
+    applied = abs(increments) > 0.000015
     hold = gripped(v, "screwdriver/handle")
     contact = v["wall_a"] + v["wall_b"] > 0.00035
     active = applied & contact & hold
     v.require(v["rack"][0] > 0.04 and hold.any(), "no_pickup")
     v.require(max(v["plateau"][0], v["overshoot"][0]) > 0.02, "initial")
     v.require(v["scuff"].max() <= 0.005, "shell")
-    v.require(np.ptp(v["angle"]) >= 2 and active.any(), "no_drive")
+    # Motion outside the held, loaded slot contributes no angular travel.
+    # Summing signed travel prevents tiny oscillations counting as a full turn.
+    driven = np.cumsum(np.where(active, increments, 0.0))
+    travel = np.ptp(driven)
+    v.require(travel >= 2.0 and active.any(), "no_drive")
     if active.any():
         v.require(v["ecc"][active].max() <= 0.15, "axis")
         v.require(v["filling"][active].min() >= 0.60, "shallow")
-        v.require(v["filling"][active].max() <= 1.03, "grounding")
+        # Opposite corners are symmetric about the measured blade centre.
+        deepest = -2.0 * v["z"][active] / ENGAGE - v["filling"][active]
+        v.require(deepest.max() <= 1.03, "grounding")
     v.require((v["vmax"] - v["vmin"]).min() > 0.65, "level")
     out = (v["z"] > 3.0) & (v["wall_a"] + v["wall_b"] < 1.0e-5)
     v.require(v.terminal(out, 250)[0], "withdrawal")
@@ -369,7 +374,8 @@ def score(trace, scene):
         v,
         primary=100 * max(v["plateau"][-1], v["overshoot"][-1]),
         hold_ms=ms,
-        drive_ms=active.sum() * v.ms,
+        drive_ms=active[:v.N].sum() * v.ms,
+        driven_degrees=travel,
         cycles=full_periods,
         overshoot=100 * v["overshoot"][-1],
         plateau=100 * v["plateau"][-1],

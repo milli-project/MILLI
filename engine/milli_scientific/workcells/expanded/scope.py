@@ -4,31 +4,23 @@ MILLI uses external manual drive extensions for wrist clearance. The camera port
 is conjugate to the specimen plane. The apparent field is computed in each task.
 """
 
-import math
 import numpy as np
-import cv2
 from .platform import (
     body,
     box,
     cyl,
-    shaft,
     slide,
-    ring,
-    ratio,
     rot,
     PART,
-    FIXED,
     EZ,
     EX,
     EY,
-    I,
-    X,
     Y,
 )
 from .dials import socket
 
-O = np.array([452.0, 0.0, 0.0])
-D = O + [26.0, 0.0, 157.0]
+ORIGIN = np.array([452.0, 0.0, 0.0])
+D = ORIGIN + [26.0, 0.0, 157.0]
 POSITIONS = (
     [336.0, -149.0, 111.0],
     [336.0, 0.0, 111.0],
@@ -47,7 +39,7 @@ def layout(names, order=(0, 1, 2, 3, 4)):
 
 def frame(w, knobs, *, black=False, polar=False, idler=True, substage=True, drives=None):
     paint = "coal" if black else "ivory"
-    b = body(w, "frame", O)
+    b = body(w, "frame", ORIGIN)
     # Wide sub-plate carries the remote handwheels. Four rubber pucks split floor contact.
     for i in (-1, 1):
         for j in (-1, 1):
@@ -117,7 +109,19 @@ def objectives(b, n=4):
         cyl(b, k + "/barrel", p - (25.0 + h * 0.5) * EZ, 9.5, h, "steel", mask=PART)
         cyl(b, k + "/lip", p + (face + 5.5) * EZ, 7.5, 5.0, "brushed", mask=PART)
         cyl(b, k + "/nose", p + (face + 1.5) * EZ, 4.4, 3.0, "coal", mask=PART)
-        cyl(b, k + "/front", p + (face - 0.018) * EZ, 2.6, 0.036, "optic", mask=0)
+        cyl(b, k + "/front", p + (face - 0.018) * EZ, 2.6, 0.036, "optic", mask=PART)
+
+
+def axial_gap(scene, m, d, window):
+    """Vertical clearance to the slide plane. Cylinders and slide stay upright."""
+    front = scene.geom[window]
+    slide = scene.geom["slide"]
+    return 1000.0 * (
+        d.geom_xpos[front, 2]
+        - m.geom_size[front, 1]
+        - d.geom_xpos[slide, 2]
+        - m.geom_size[slide, 2]
+    )
 
 
 def fixed(w, n=4):
@@ -150,7 +154,7 @@ def sample(b):
 
 
 def stage(w, xy=True, focus=False):
-    b = body(w, "stage", O, mass=0.095 if xy else None, dims=(133, 117, 11), com=[0, 0, 95.0])
+    b = body(w, "stage", ORIGIN, mass=0.095 if xy else None, dims=(133, 117, 11), com=[0, 0, 95.0])
     slide_plate(b, xy=xy, focus=focus)
     return b
 

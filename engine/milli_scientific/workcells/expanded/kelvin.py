@@ -7,15 +7,11 @@ from .platform import (
     free,
     box,
     cyl,
-    ball,
     shaft,
     ratio,
     PART,
-    HANDS,
-    FIXED,
     I,
     EZ,
-    EY,
     EX,
     X,
     rot,
@@ -23,10 +19,10 @@ from .platform import (
     evaluation,
     certify,
     terminal,
-    gripped,
     blocks,
 )
 from .multimeter import lead
+from .responses import four_wire
 
 HEADS = ("high", "low")
 ENAMEL = ("red", "coal")
@@ -166,11 +162,19 @@ class Instrument(Apparatus):
             monitor_pairs[label] = (lands, k + "/terminal")
             monitor_pairs[label + "/fault"] = (
                 lands,
-                (k + "/adjacent", HEADS[1 - i] + "/terminal", k + "/insulator"),
+                (
+                    k + "/adjacent",
+                    HEADS[1 - i] + "/adjacent",
+                    HEADS[1 - i] + "/terminal",
+                    k + "/insulator",
+                ),
             )
 
-    def __init__(self, seed=0, *, stiffness=None, insulator=None):
+    def __init__(self, seed=0, *, stiffness=None, insulator=None, park_guides=True):
         self.insulator = insulator
+        if type(park_guides) is not bool:
+            raise ValueError("park_guides must be a boolean")
+        self.park_guides = park_guides
         rng = np.random.default_rng(seed)
         self.k = (
             (0.375 if not seed else rng.uniform(0.345, 0.407)) if stiffness is None else stiffness
@@ -181,6 +185,8 @@ class Instrument(Apparatus):
             spring=self.k,
             insulator=insulator,
         )
+        if self.park_guides:
+            self.layout["assembly"]["park_guides"] = "S18-park-guides-2"
 
     def build(self, w, root):
         terminal_block(w)
@@ -197,18 +203,54 @@ class Instrument(Apparatus):
                 self.insulator,
             )
 
+        # Older replay wrappers can still append the identical physical guides.
+        if self.park_guides and "rack18" not in self.layout:
+            for name, (x, y, _) in zip(HEADS, REST):
+                for side in SIDES:
+                    box(
+                        w,
+                        f"{name}/park_stop{side}",
+                        [x, y + side * (12.53 + 4.5 / 2), (18.0 + 69.60) / 2],
+                        [8.0, 4.5, 69.60 - 18.0],
+                        "brushed",
+                    )
+
+    def ready(self, m, d):
+        self.inserts = {}
+        for k in HEADS:
+            for j in SIDES:
+                tag = branch(k, j)
+                materials = ("contact", "oxide") if self.insulator == tag else ("contact",)
+                self.inserts[tag] = np.array(
+                    [self.geom[tag + "/" + layer + str(n)] for layer in materials for n in SIDES]
+                )
+
     def measure(self, m, d, obs):
         out = {}
         for i, k in enumerate(HEADS):
             p = self.pos(d, k)
-            lhs, rhs = (
-                np.mean([self.xyz(d, branch(k, j) + "/contact" + str(n)) for n in SIDES], axis=0)
-                for j in SIDES
-            )
-            gap = np.linalg.norm(lhs - rhs) - 2 * (
-                1.52 * math.sin(math.radians(23)) + 0.6 * math.cos(math.radians(23))
-            )
-            mid = (lhs + rhs) * 0.5
+            # Support functions of the actual oriented inserts (including the
+            # insulating layer) along the jaw axis and the upright terminal.
+            axis = self.R(d, k)[:, 1]
+            inside = []
+            centers = []
+            low, high = math.inf, -math.inf
+            for j in SIDES:
+                ids = self.inserts[branch(k, j)]
+                centers_mm = d.geom_xpos[ids] * 1000.0
+                half = m.geom_size[ids] * 1000.0
+                basis = d.geom_xmat[ids].reshape(-1, 3, 3)
+                reach = np.sum(np.abs(axis @ basis) * half, axis=1)
+                inside.append(np.min(j * ((centers_mm - p) @ axis) - reach))
+                extent = np.sum(np.abs(basis[:, 2, :]) * half, axis=1)
+                low = min(low, np.min(centers_mm[:, 2] - extent))
+                high = max(high, np.max(centers_mm[:, 2] + extent))
+                centers.append(np.mean(centers_mm[:2], axis=0))
+            gap = sum(inside)
+            mid = (centers[0] + centers[1]) * 0.5
+            post = self.geom[k + "/terminal"]
+            post_z = 1000.0 * d.geom_xpos[post, 2]
+            post_half = 1000.0 * m.geom_size[post, 1]
             angle = math.degrees(math.acos(np.clip(self.R(d, k)[2, 2], -1, 1)))
             out.update(
                 {
@@ -218,15 +260,15 @@ class Instrument(Apparatus):
                     k + "/gap": gap,
                     k + "/angle": angle,
                     k + "/mid": math.hypot(mid[0] - BINDING[i][0], mid[1] - BINDING[i][1]),
-                    k + "/low": min(lhs[2], rhs[2]) - 4.11 - 29.0,
-                    k + "/high": 46.0 - 4.11 - max(lhs[2], rhs[2]),
+                    k + "/low": low - (post_z - post_half),
+                    k + "/high": post_z + post_half - high,
                 }
             )
         return out
 
     def indicate(self, m, d):
-        x = self.read(m, d)
-        return dict(paths=[bool(x[branch(k, j)] > 0.025) for k in HEADS for j in SIDES])
+        tags = [branch(k, j) for k in HEADS for j in SIDES]
+        return four_wire(self.read(m, d), tags, self.insulator)
 
 
 def drive(
@@ -236,7 +278,8 @@ def drive(
     close=23.0,
     takeup=30.65,
     slow=1.34,
-    release=1.70,
+    # Unload the spring progressively as the four contacts close on each post.
+    release=2.15,
     extra=0.0,
     only=False,
     lateral=0.04,

@@ -11,15 +11,9 @@ from .platform import (
     ring,
     slide,
     PART,
-    FIXED,
-    HANDS,
     EZ,
-    EX,
-    EY,
     I,
     X,
-    Y,
-    rot,
     Apparatus,
     gripped,
     terminal,
@@ -29,6 +23,7 @@ from .platform import (
 )
 from ..core import add, group, mm
 from . import display
+from .responses import two_wire
 
 PAD = 23.675
 FIELD = np.array([[341.0, 95.0, PAD], [333.0, -95.0, PAD]])
@@ -47,6 +42,9 @@ def point(side, n):
 
 def pad_key(k, n):
     return k + "/pad" + str(n)
+
+
+FIDUCIALS = tuple(name + "/fiducial" + str(j) for name in IDS for j in (-1, 1))
 
 
 def panel(w):
@@ -74,7 +72,7 @@ def panel(w):
             )
         for i in (-1, 1):
             u = FIELD[k] + [14.0, i * 14.0, -0.017]
-            cyl(w, name + "/fiducial" + str(i), u, 1.6, 0.034, "bright", mask=0)
+            cyl(w, name + "/fiducial" + str(i), u, 1.6, 0.034, "bright")
     box(w, "shunt", [370.0, 0.0, 29.0], [32.0, 34.0, 10.72], "coal")
     box(w, "socket", [396.0, 0.0, 35.0], [16.0, 57.0, 22.72], "blue")
     # Passive DMM panel and guarded jacks, unpowered board. No mains circuit.
@@ -156,6 +154,7 @@ class Instrument(Apparatus):
         for i, key in enumerate(IDS):
             pad = pad_key(key, self.ids[i])
             rivals = [pad_key(k, n) for k in IDS for n in range(len(NODES)) if pad_key(k, n) != pad]
+            rivals.extend(FIDUCIALS)
             self.monitor_pairs.update(
                 {
                     "correct" + str(i): (key + "/tip", pad),
@@ -205,12 +204,12 @@ class Instrument(Apparatus):
 
     def indicate(self, m, d):
         # The buffered resistance check is made only between the named test pads.
-        a = self.read(m, d)
-        return dict(beep=bool(all(a["correct" + str(k)] > 0.06 for k in range(2))))
+        return two_wire(self.read(m, d))
 
     def active(self, m, d):
-        if self.indicate(m, d)["beep"]:
-            return display.names("0004")
+        value = self.indicate(m, d)["resistance_ohm"]
+        if value is not None:
+            return display.names(f"{round(value * 1000):04d}")
         # The simulator uses a four-place seven-segment panel. Show OL without
         # a decimal point on an open circuit. The numeric signal is unchanged.
         return (
@@ -249,14 +248,40 @@ def drive(s, g, *, overlap=True, offset=0.0, pressure=0.39, grip=12.2, wrong=Fal
         s.wait(0.12)
         s.move(pos(i) + EZ * 48.0, 0.65, I, i=i)
 
+    # The dock ring has 7.1 mm inner radius and the probe sleeve is
+    # 5.5 mm in radius. Allow 0.2 mm for pickup error and cable loading.
+    # Predict lateral lag from the measured lift at the same dock, using
+    # the sleeve centre 35 mm below the nominal TCP, never the object state.
+    def lift(i):
+        start, orientation = s.targets[i]
+        peak = 0.0
+
+        def sample(t):
+            nonlocal peak
+            xyz, frame = s.pose(i)
+            sleeve = xyz - 35.0 * frame[:, 2]
+            peak = max(peak, float(np.linalg.norm((sleeve - docks[i])[:2])))
+            return start + t * (high(i) - start), orientation
+
+        s.path(0.76, sample, i=i)
+        # Same smoothstep profile. Scale the outgoing peak by the ratio
+        # of peak speeds for the 51 mm lift and 49.5 mm return.
+        predicted = peak * (49.5 / 51.0) * (0.76 / 0.68)
+        duration = 1.05 if predicted > 7.1 - 5.5 - 0.2 else 0.68
+        s.note("dock-lag", arm=i, estimate_mm=predicted, descent_s=duration)
+        return duration
+
+    descent = {}
     for i in (0, 1):
-        s.move(high(i), 0.91, I, 26.0, i=i)
+        # The upper strain relief ends 104 mm above the dock. Clear it
+        # with both finger guards before approaching along the probe axis.
+        s.move(high(i) + EZ * 15.0, 0.91, I, 34.0, i=i)
         s.move(docks[i] + u, 0.65, i=i)
         s.settle(0.24, i)
         s.pinch(14.41, 0.22, i)
         s.pinch(grip, 0.33, i, "pickup")
         s.require_grip(13.81, 14.12, i)
-        s.move(high(i), 0.76, i=i)
+        descent[i] = lift(i)
         s.wait(0.14)
         s.move(pos(i) + EZ * 48.0, 1.10, i=i)
         s.move(pos(i) + EZ * 8.0, 0.66, i=i)
@@ -277,7 +302,7 @@ def drive(s, g, *, overlap=True, offset=0.0, pressure=0.39, grip=12.2, wrong=Fal
         retreat(0)
     for i in (1, 0):
         s.move(high(i), 1.10, i=i)
-        s.move(docks[i] + u + EZ * 1.5, 0.68, i=i)
+        s.move(docks[i] + u + EZ * 1.5, descent[i], i=i)
         s.move(docks[i] + u, 0.37, i=i)
         s.wait(0.18)
         s.pinch(25.0, 0.35, i, "stow")

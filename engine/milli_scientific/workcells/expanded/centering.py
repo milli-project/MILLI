@@ -1,7 +1,6 @@
 """S09. Polarising stage with a five position objective carrier and three rolling contacts."""
 
 import math
-import cv2
 import numpy as np
 from ..core import add, group, mm, quat
 from .platform import (
@@ -10,21 +9,17 @@ from .platform import (
     cyl,
     shaft,
     slide,
-    ratio,
     PART,
     HANDS,
     FIXED,
     EZ,
     EX,
     EY,
-    I,
     rot,
     Apparatus,
-    gripped,
     terminal,
     evaluation,
     certify,
-    blocks,
 )
 from .dials import Turn, thread, coupler, controls
 from . import scope
@@ -40,7 +35,7 @@ SLOTS = (0.0, 120.0, 240.0)
 
 
 def bearing(w, root):
-    rim = body(w, "stage/race", scope.O, mass=0.092, com=(0, 0, 94.0), dims=(84.0, 84.0, 12.0))
+    rim = body(w, "stage/race", scope.ORIGIN, mass=0.092, com=(0, 0, 94.0), dims=(84.0, 84.0, 12.0))
     slide(rim, "runout/u", EX, [-0.035, 0.035], c=21.0, k=4800.0)
     slide(rim, "runout/v", EY, [-0.035, 0.035], c=21.0, k=4800.0)
     shaft(rim, "stage/turn", EZ, c=0.00018)
@@ -48,7 +43,8 @@ def bearing(w, root):
     for h in (-5.0, 5.0):
         for a in (-6.0, 6.0):
             vertices.append(rot("z", a) @ [16.0, 0, h])
-        for a in np.linspace(-6.0, 6.0, 13):
+        # A 1-degree step gives 2.44 um chord sag. Keep each convex sector below 64 vertices.
+        for a in np.linspace(-6.0, 6.0, 29):
             vertices.append(rot("z", a) @ [R, 0, h])
     add(group(root, "asset"), "mesh", name="turning-ring", vertex=mm(np.ravel(vertices)))
     for j, name in enumerate(SECTORS):
@@ -72,13 +68,13 @@ def bearing(w, root):
     for j, a in enumerate(SLOTS):
         T = rot("z", a)
         v = T[:, 0]
-        p = scope.O + v * (R + 5.0) + [0, 0, 94.5]
+        p = scope.ORIGIN + v * (R + 5.0) + [0, 0, 94.5]
         b = body(w, "guide-" + str(j), p, mass=0.008, dims=(10.0, 10.0, 8.0))
         slide(b, f"guide/{j}/slide", v, [-0.08, 0.1], k=2100.0, rest=-0.085, c=2.0)
         wheel = body(b, f"guide/{j}", mass=0.004, dims=(9.0, 9.0, 8.0))
         shaft(wheel, f"guide/{j}/spin", EZ, c=0.00000012)
         cyl(wheel, f"guide/{j}", [0, 0, 0], 5.0, 8.0, "brushed", mu=0.17)
-        cyl(b, f"guide/{j}/hub", [0, 0, 4.7], 1.8, 1.4, "brass", mask=0)
+        cyl(b, f"guide/{j}/hub", [0, 0, 4.7], 1.8, 1.4, "brass")
         box(w, f"guide/{j}/arm", p - v * 8.0 - EZ * 8.8, [33.0, 10.0, 5.0], "brushed", T)
     plate = body(rim, "slide/carrier", mass=0.041, dims=(91, 60, 5), com=(0, 0, 100.5))
     slide(plate, "stage/u", EX, [-0.18, 0.18], c=1.0)
@@ -116,7 +112,7 @@ class Instrument(Apparatus):
     handles = tuple(k + "/grip" for k in KEYS)
     monitor_pairs = {f"normal{j}": (f"guide/{j}", SECTORS) for j in range(3)}
     monitor_pairs["interference"] = (
-        tuple(f"glass/{j}/nose" for j in range(5)),
+        tuple(f"glass/{j}/{part}" for j in range(5) for part in ("nose", "front")),
         ("slide", "holder/bolt", "holder/lip", "holder/toe", "holder/arm", "holder/back"),
     )
     fields = dict(
@@ -206,7 +202,7 @@ class Instrument(Apparatus):
             mount_v=y,
             runout=math.hypot(ur, vr),
             visible=int(r < 102.0),
-            clearance=self.xyz(d, "glass/0/nose")[2] - 1.5 - self.xyz(d, "slide")[2] - 0.6,
+            clearance=scope.axial_gap(self, m, d, "glass/0/front"),
         )
 
     def indicate(self, m, d):

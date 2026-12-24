@@ -289,10 +289,35 @@ def drive(
     if retighten:
         walk(-a, a + 2.5, 1.20, "locked")
     s.pinch(25.0, 0.30, 1, "free-knob")
-    p, Q = knob((a + 2.5) if retighten else -a, 32.0)
-    s.move(p, 0.65, Q, i=1)
-    p, Q = knob(0.0, 70.0)
-    s.move(p, 0.65, Q, i=1)
+    # A changed rig pose can put the fifth wrist joint against its limit as
+    # the fingers clear the knob. Preflight both segments on scratch IK and
+    # start unwinding earlier if needed, without changing the grasp or turn.
+    from engine.milli_robots.motion import ReachError
+    from ..core import ease, mix
+
+    retract_angle = a + 2.5 if retighten else -a
+    duration = 0.65
+    samples = round(duration * s.hz)
+    for straight in (32.0, 24.0, 18.0, 12.0):
+        away = (knob(retract_angle, straight), knob(0.0, 70.0))
+        previous = s.q[1].copy()
+        origin, initial = s.targets[1]
+        try:
+            for target, orientation in away:
+                for u in np.arange(1, samples + 1) / samples:
+                    t = ease(u)
+                    xyz = origin + t * (target - origin)
+                    previous = s.chains[1].solve(
+                        0.001 * xyz, mix(initial, orientation, t), previous
+                    )
+                origin, initial = target, orientation
+        except ReachError:
+            continue
+        break
+    else:
+        raise ReachError("no feasible withdrawal from post knob")
+    for target, orientation in away:
+        s.move(target, duration, orientation, i=1)
     transfer(s, 1, [365.0, -201.0, 140.0], I, 49.0, 2.0, bow, "right-out")
     s.pinch(26.0, 0.28, 0, "free-bracket")
     p, Q = grasp(level, aim)

@@ -14,9 +14,8 @@ from .platform import (
     FIXED,
     HANDS,
     EX,
-    EY,
+    X,
     EZ,
-    I,
     rot,
     Apparatus,
     gripped,
@@ -54,7 +53,9 @@ def revolver(w, root, preload):
         for z in (-6.0, 6.0):
             for q in (a, b):
                 pts.append(rot("z", q) @ [26.02, 0, z])
-            for q in np.linspace(a, b, 2 if a == 0 or b == 90 else 7):
+            # Preserve both straight detent ramps. Only the running arc is circular.
+            count = 2 if a == 0 or b == 90 else 1 + 2 * (b - a)
+            for q in np.linspace(a, b, count):
                 pts.append(rot("z", q) @ [R - (DM if q in (0, 90) else 0.0), 0, z])
         key = f"cam-sector-{j}"
         add(group(root, "asset"), "mesh", name=key, vertex=mm(np.ravel(pts)))
@@ -81,9 +82,9 @@ def revolver(w, root, preload):
     ball(
         u, "detent", [0, 0, 0], RB, "steel", mu=0.045, solref=".0011 1.1", solimp=".987 .999 .00004"
     )
-    cyl(u, "ram", [4.0, 0.0, 0.0], 1.44, 5.0, "steel", scope.X)
+    cyl(u, "ram", [4.0, 0.0, 0.0], 1.44, 5.0, "steel", X)
     box(w, "plunger/carrier", scope.D + [58.0, 0, 4.0], [16.0, 14.0, 26.0], "anodic")
-    cyl(w, "plunger/nut", scope.D + [68.0, 0, 0], 3.1, 4.0, "brass", scope.X)
+    cyl(w, "plunger/nut", scope.D + [68.0, 0, 0], 3.1, 4.0, "brass", X)
     coupler(root, "index", "objective", RATIO)
     slide_table = scope.stage(w, True, True)
     # Flush spring steel edge on the swept side. A high 2 mm rail here collides at 37 degrees.
@@ -103,8 +104,8 @@ class Instrument(Apparatus):
     monitor_pairs = {
         "ball_N": ("detent", PARTS),
         "lens_N": (
-            tuple(f"glass/{j}/nose" for j in range(4)),
-            ("slide", "holder/lip", "holder/back", "holder/toe", "holder/arm"),
+            tuple(f"glass/{j}/{part}" for j in range(4) for part in ("nose", "front")),
+            ("slide", "holder/lip", "holder/back", "holder/toe", "holder/arm", "holder/bolt"),
         ),
     }
     fields = dict(
@@ -159,7 +160,8 @@ class Instrument(Apparatus):
         slot = self.mm(d, "plunger")
         low = abs(a) < 45.0
         mag = 10 if low else 40
-        nose = self.xyz(d, "glass/0/nose" if low else "glass/1/nose")
+        active = "glass/0/front" if low else "glass/1/front"
+        nose = self.xyz(d, active)
         p = self.xyz(d, "slide")
         dx = (p[0] - nose[0]) * 1000.0 + self.off[0]
         dy = (p[1] - nose[1]) * 1000.0 + self.off[1]
@@ -181,7 +183,7 @@ class Instrument(Apparatus):
             focus_um=defocus,
             mag=mag,
             captor=self.deg(d, "objective"),
-            clearance=nose[2] - 1.5 - p[2] - 0.6,
+            clearance=scope.axial_gap(self, m, d, active),
             visible=int(math.hypot(dx, dy) < 9000.0 / mag - 92.0),
         )
 

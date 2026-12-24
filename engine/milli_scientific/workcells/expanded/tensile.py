@@ -8,18 +8,12 @@ from .platform import (
     free,
     box,
     cyl,
-    ring,
     slide,
     shaft,
-    ratio,
     PART,
-    FIXED,
-    HANDS,
-    I,
     EX,
     EY,
     EZ,
-    X,
     Y,
     rot,
     Apparatus,
@@ -57,12 +51,22 @@ def coupon(w, root):
     for j, (p, q) in enumerate(zip(pts[:9], pts[1:10])):
         label = "step-" + str(j)
         sector(
-            root, label, [[a * u, b * 2.0, h] for h, u in (p, q) for a in (-1, 1) for b in (-1, 1)]
+            root,
+            label,
+            [[a * u, b * 2.0, h] for h, u in (p, q) for a in (-1, 1) for b in (-1, 1)],
         )
         for h, k in zip((0, 180), KEYS):
             part(b, f"curve{j}/{k}", [0, 0, 0], rot("x", h), label, "ivory", mu=0.7)
     for k, d in zip(KEYS, CENTERS):
-        box(b, k + "/sample", [0, 0, d], [2 * pts[-1, 1], 4.0, 26.0], "ivory", mask=PART, mu=0.72)
+        box(
+            b,
+            k + "/sample",
+            [0, 0, d],
+            [2 * pts[-1, 1], 4.0, 26.0],
+            "ivory",
+            mask=PART,
+            mu=0.72,
+        )
     p = STOCK - 55.0 * EZ
     box(w, "tray", p - 9.5 * EZ, [33.0, 32.0, 19.0], "ink")
     for j in (-1, 1):
@@ -133,7 +137,12 @@ def head(w, root, k, z, failed, load, stiffness):
     cyl(t, k + "/thread", [0, 16.0, 0], 3.15, 16.3, "brushed", Y, mask=PART)
     cyl(t, k + "/stem", [0, 38.5, 0], 3.15, 5.4, "brushed", Y, mask=PART)
     spring = body(
-        t, k + "/washer", [0.0, 42.50 - FREE, 0.0], mass=0.0035, dims=(9.0, 1.0, 9.0), **prop
+        t,
+        k + "/washer",
+        [0.0, 42.50 - FREE, 0.0],
+        mass=0.0035,
+        dims=(9.0, 1.0, 9.0),
+        **prop,
     )
     slide(spring, k + "/squeeze", EY, [-0.165, 0.012], k=stiffness, c=22.0, inertia=0.020)
     cyl(spring, k + "/washer-rim", [0, -0.25, 0], 4.6, 0.5, "gold", Y, mask=PART)
@@ -218,6 +227,7 @@ class Instrument(Apparatus):
                 k + "/run": "mm",
                 k + "/angle": "deg",
                 k + "/pin": "mm",
+                k + "/pin_offset": "mm",
                 k + "/seat": "mm",
             }
         )
@@ -291,7 +301,22 @@ class Instrument(Apparatus):
             out[k + "/pin"] = min(
                 abs(self.xyz(d, k + "/way" + str(j))[2] - self.pos(d, k)[2]) - 3.40 for j in (-1, 1)
             )
-            out[k + "/seat"] = 13.0 - 8.0 - abs(out[k + "/depth"])
+            out[k + "/pin_offset"] = self.xyz(d, k + "/dowel")[2] - self.pos(d, k)[2]
+            # Project the entire 12 x 16 mm jaw footprint onto the coupon axis.
+            remaining = []
+            for name in ("fixed", "moving"):
+                face = k + "/" + name
+                rotation = self.U(d, face)
+                half = m.geom_size[self.geom[face]] * 1000
+                centre = self.xyz(d, face) - self.pos(d, "strip") - v * u[:, 2]
+                normal = rotation[:, 1] * (-1 if name == "fixed" else 1)
+                shift = abs((centre + half[1] * normal) @ u[:, 2])
+                reach = (
+                    abs(rotation[:, 0] @ u[:, 2]) * half[0]
+                    + abs(rotation[:, 2] @ u[:, 2]) * half[2]
+                )
+                remaining.append(13.0 - shift - reach)
+            out[k + "/seat"] = min(remaining)
         return out
 
     def expose(self, m, d, cam):
@@ -320,7 +345,10 @@ def inspect(s, g):
             raise RuntimeError("registration lost")
         pts.append(
             np.array(
-                [(a @ (np.arange(240.0) - 119.5)).sum(), ((np.arange(120.0) - 59.5) @ a).sum()]
+                [
+                    (a @ (np.arange(240.0) - 119.5)).sum(),
+                    ((np.arange(120.0) - 59.5) @ a).sum(),
+                ]
             )
             / a.sum()
             / g.scale
@@ -356,7 +384,9 @@ def drive(
     s.photo("head", "open")
     p = np.asarray(g.stock) + [0, engage, zleft]
     Q = rot("x", -left) @ rot("z", rz)
-    transfer(s, 0, p + EY * prep, Q, 17.0, 1.61, 0.045, "lateral")
+    # Arc the camera bracket away from the test-frame crossbar during
+    # the approach. The stock pose and the contact trajectory are unchanged.
+    transfer(s, 0, p + EY * prep, Q, 17.0, 1.61, 0.080, "lateral")
     s.move(p + EY * 27.0, 0.76, i=0)
     s.move(p, 0.68, i=0)
     s.settle(0.25, 0, "acquire")
@@ -411,7 +441,14 @@ def drive(
         s.pinch(16.39, 0.31, 1)
         s.pinch(drivegap, 0.39, 1, "held")
         s.require_grip(15.5, 16.3, 1)
-        s.track(1.27, lambda t: grip(start + t * step), i=1, name="seating", pre=0.94, corr=0.25)
+        s.track(
+            1.27,
+            lambda t: grip(start + t * step),
+            i=1,
+            name="seating",
+            pre=0.94,
+            corr=0.25,
+        )
         s.wait(0.19, "clamp")
         s.pinch(24.0, 0.32, 1)
         s.move(grip(start + step, 33.0)[0], 0.91, i=1, name="out")
@@ -446,7 +483,10 @@ def score(trace, scene):
             times.append(int(begins[0]))
         v.require(len(begins) > 0, "seat/" + k)
         v.require(
-            v[k + "/pin"].max() <= 0.075 and np.max(np.abs(v[k + "/angle"])) < 0.48, "guide/" + k
+            v[k + "/pin"].max() <= 0.075
+            and np.max(np.abs(v[k + "/pin_offset"])) <= 0.075
+            and np.max(np.abs(v[k + "/angle"])) < 0.48,
+            "guide/" + k,
         )
         v.require(not (v[k + "/moving_err"] + v[k + "/fixed_err"] > 0.005).any(), "shoulder")
         v.require(abs(v[k + "/x"][-1]) <= 0.30, "lateral")

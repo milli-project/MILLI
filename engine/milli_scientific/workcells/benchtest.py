@@ -47,12 +47,18 @@ def run(
     mesh=50,
     play=None,
     cycles=0,
+    setup_options=None,
 ):
     begin = time.monotonic()
     path = Path(path)
     path.mkdir(parents=True, exist_ok=True)
-    module, scene = setup(key, seed, variant)
-    b = Trial(scene, full=full, debug=debug)
+    if setup_options is None:
+        module, scene = setup(key, seed, variant)
+        b = Trial(scene, full=full, debug=debug)
+    else:
+        from .placement import build
+        module, b = build(key, seed, variant, full=full, debug=debug, **setup_options)
+        scene = b.scene
     print(key, b.identity["robot"], scene.layout, b.m.ngeom, flush=True)
     if play is None:
         from .sensor import acquisition
@@ -93,6 +99,8 @@ def persist(b, module, path, begin, seed, variant, params, full, mesh, play, cyc
         events=b.events,
         geometry=b.audit.report(),
     )
+    if hasattr(b, "setup_options"):
+        record["setup_options"] = b.setup_options
     record["observation_backend"] = (
         "controls"
         if play is not None
@@ -103,6 +111,7 @@ def persist(b, module, path, begin, seed, variant, params, full, mesh, play, cyc
     from .camera import save
 
     record["captures"] = save(path, b.captures)
+    record["capture_receipts"] = [sha256(a.tobytes()).hexdigest() for _, _, _, a in b.captures]
     dump(path / "episode.json", record)
     np.savez_compressed(
         path / "episode.npz",

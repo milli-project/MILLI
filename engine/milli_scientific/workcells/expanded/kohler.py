@@ -11,15 +11,11 @@ from .platform import (
     shaft,
     slide,
     PART,
-    HANDS,
-    FIXED,
     EZ,
     EX,
     EY,
-    I,
     rot,
     Apparatus,
-    gripped,
     terminal,
     evaluation,
     certify,
@@ -41,12 +37,12 @@ RATIO = 0.57
 PIX = 200.0
 GAIN = 2.5
 SENS = 0.24
-C = scope.O + [0.0, 0.0, 58.0]
+C = scope.ORIGIN + [0.0, 0.0, 58.0]
 
 
 def plate(w, root, bad):
-    box(w, "led/tray", scope.O + [0, 0, 45.0], [64.0, 64.0, 2.0], "anodic")
-    cyl(w, "source", scope.O + [0, 0, 47.0], 12.0, 2.0, "ceramic")
+    box(w, "led/tray", scope.ORIGIN + [0, 0, 45.0], [64.0, 64.0, 2.0], "anodic")
+    cyl(w, "source", scope.ORIGIN + [0, 0, 47.0], 12.0, 2.0, "ceramic")
     ring(w, "stop/foot", C - [0, 0, 8], 12.0, 33.0, 4.0, "coal", n=18)
     ring(w, "stop/cover", C + [0, 0, 2.6], 13.0, 33.0, 2.0, "anodic", n=24)
     # The outer race never intersects the travelling follower pins.
@@ -78,7 +74,7 @@ def plate(w, root, bad):
                 0.38,
                 -0.6 - slide_center,
                 "steel",
-                mask=0,
+                mask=PART,
             )
         else:
             # A missing follower leaves an empty bore. Do not constrain this leaf to the cam.
@@ -100,7 +96,7 @@ def plate(w, root, bad):
 
 
 def condenser(w, root):
-    b = body(w, "condenser", scope.O + [0, 0, 73.0], mass=0.077, dims=(36.0, 32.0, 19.0))
+    b = body(w, "condenser", scope.ORIGIN + [0, 0, 73.0], mass=0.077, dims=(36.0, 32.0, 19.0))
     for axis, direction in zip("xyz", (EX, EY, EZ)):
         slide(b, "cond/" + axis, direction, [-0.24, 0.24], c=2.0)
         thread(root, "condenser-" + axis, "cond/" + axis, GAIN)

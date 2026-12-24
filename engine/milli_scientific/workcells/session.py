@@ -9,9 +9,9 @@ from pathlib import Path
 from time import monotonic
 import numpy as np
 from engine.milli_robots.motion import validate_action
-from .benchtest import setup, persist
+from .benchtest import persist
+from .placement import build
 from .camera import capture
-from .core import Trial
 from .gates import profile as screens
 from .sensor import acquisition, readings
 
@@ -26,7 +26,7 @@ PUBLIC = {
 class Session:
     """One public joint-control episode. Units are rad, m, rad/s, s unless noted."""
 
-    def __init__(self, key, path, *, seed=0, variant=None, cycles=0):
+    def __init__(self, key, path, *, seed=0, variant=None, cycles=0, robot=None, spatial=None, paired=False):
         self._key = key
         self._path = Path(path)
         self._seed = int(seed)
@@ -34,8 +34,8 @@ class Session:
         self._cycles = int(cycles)
         if self._cycles < 0:
             raise ValueError("negative sample count")
-        self._module, scene = setup(key, self._seed, self._variant)
-        self._b = Trial(scene, full=True, debug=False)
+        self._module, self._b = build(key, self._seed, self._variant, robot=robot,
+                                      spatial=spatial, paired=paired)
         self._entered = False
         self._closed = False
         self._finished = False
@@ -56,6 +56,7 @@ class Session:
         return dict(
             key=self._key,
             robot=b.scene.robot,
+            installation=deepcopy(b.scene.layout.get("installation")),
             arms=[a.side for a in b.arms],
             hz=b.hz,
             cameras=[c["name"] for c in b.rig.poses(b.d)]+list(getattr(b.scene,"ports",())),
@@ -117,13 +118,19 @@ class Session:
             image, lens = capture(b, cam, label)
         return image.copy(), deepcopy(lens)
 
-    def profile(self):
-        """S05 only. Park the robot at its current command for 116 control intervals."""
+    def profile(self, commands=None):
+        """S05 only. Hold by default or stream 116 joint targets during readout."""
         self._check()
         if self._key != "S05":
             raise ValueError("profilers only fitted on S05")
         b = self._b
-        return tuple(pixel.copy() for pixel in screens(b, f"read-{len(b.captures):06d}"))
+        if commands is not None:
+            commands = np.array(commands, dtype=float, copy=True)
+            if commands.shape != (116, *b.space.shape):
+                raise ValueError("one 116-step joint trajectory required")
+            for u in commands:
+                validate_action(u, b.space, b.command)
+        return tuple(pixel.copy() for pixel in screens(b, f"read-{len(b.captures):06d}", commands))
 
     def challenge(self):
         """Run the calibrated bench load cycle. Hold both arm commands. No caller-selected force."""

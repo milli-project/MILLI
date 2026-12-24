@@ -43,7 +43,14 @@ def drawing(goal):
 
 class PublicDrive(Servo):
     def __init__(self, session, goal):
-        model, chains, _ = compile_model(goal["robot"])
+        platform = goal.get("installation")
+        if platform and platform["paired"]:
+            from .paired import compile_pair
+            model, chains, _ = compile_pair(goal["robot"], None, platform["mounts_mm_rad"])
+        else:
+            from .placement import apply_mount
+            place = (lambda root: apply_mount(root, platform["transform"])) if platform else None
+            model, chains, _ = compile_model(goal["robot"], place)
         if [chain.side for chain in chains] != goal["arms"]:
             raise ValueError("unexpected joint order")
         self._act = session.step
@@ -82,6 +89,10 @@ class PublicDrive(Servo):
 def control(session):
     """Only reads the session's instruction, observations, RGB and photodiode images."""
     goal = session.instruction
+    from .registry import ROBOTS
+    if goal["robot"] != ROBOTS[goal["key"]]:
+        from .transfer import demonstrate
+        return demonstrate(session, goal)
     controller = PublicDrive(session, goal)
     from .benchtest import WORK
     name = WORK[goal["key"]][0]
@@ -89,6 +100,7 @@ def control(session):
     module.drive(controller, drawing(goal))
     return dict(
         instruction=goal,
+        policy="native",
         events=controller.events,
         measurements=controller.measurements,
         ticks=controller.obs["tick"],

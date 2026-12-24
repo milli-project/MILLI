@@ -285,7 +285,9 @@ def score(trace, scene):
     v.require(
         max(drifts, default=0.0) <= 0.20 and np.abs(v["x"][touch]).max(initial=0) <= 0.20, "slip"
     )
-    ok = (abs(v["angular"]) <= 0.02) & (abs(v["delta"]) <= 1.0) & touch & (abs(v["speed"]) < 1.5)
+    # The pointer and the travelling contact have different units.
+    still = (abs(v["feed"]) < 1.5) & (abs(v["speed"]) < 1.5)
+    ok = (abs(v["angular"]) <= 0.02) & (abs(v["delta"]) <= 1.0) & touch & still
     good, ms = v.terminal(ok, 300)
     v.require(touch[-1], "open_circuit")
     v.require(abs(v["delta"][-1]) <= 1.0, "position")
@@ -298,6 +300,8 @@ def score(trace, scene):
         mark_mm=v["position"][-1],
         null_mm=scene.zero + 500.0,
         swing_deg=v["swing"][-1],
+        final_feed_peak_mm_s=abs(v["feed"][-v.steps(300) - 1:]).max(),
+        final_needle_peak_deg_s=abs(v["speed"][-v.steps(300) - 1:]).max(),
         percent=100 * v["angular"][-1],
         load_N=v["touch"][-1],
         slip_mm=max(drifts, default=0.0),

@@ -1,7 +1,7 @@
 """Separate process controller and simulated workcell over a private local pipe.
 
 The child is started with only a file descriptor. It receives no variant, seed,
-planned sequence or recorded trajectory. This is an API test, not a security boundary.
+internal instrument state or score. Non-default arms use public command examples. This is an API test, not a security boundary.
 """
 
 import argparse
@@ -30,8 +30,8 @@ class Port:
     def image(self, cam):
         return self.request("image", cam)
 
-    def profile(self):
-        return self.request("profile")
+    def profile(self, commands=None):
+        return self.request("profile", commands)
 
     def challenge(self):
         return self.request("challenge")
@@ -49,14 +49,14 @@ def controller(fd):
         channel.send(("stop", result))
 
 
-def workcell(task, out, *, seed=0, variant=None, samples=0, comparison=None):
+def workcell(task, out, *, seed=0, variant=None, samples=0, comparison=None, robot=None, spatial=None, paired=False):
     from .session import Session
     from .verification import verify_pack, ensure
     from .benchtest import dump
 
     calls = Counter()
     images = []
-    with Session(task, out, seed=seed, variant=variant, cycles=samples) as s:
+    with Session(task, out, seed=seed, variant=variant, cycles=samples, robot=robot, spatial=spatial, paired=paired) as s:
         host, guest = Pipe()
         with host, guest:
             proc = subprocess.Popen(
@@ -67,7 +67,12 @@ def workcell(task, out, *, seed=0, variant=None, samples=0, comparison=None):
             guest.close()
             try:
                 while True:
-                    op, args = host.recv()
+                    try:
+                        op, args = host.recv()
+                    except EOFError as exc:
+                        # Give the worker time to flush its original exception.
+                        code = proc.wait(timeout=15)
+                        raise RuntimeError(f"controller exited with status {code}") from exc
                     calls[op] += 1
                     if op == "stop":
                         report = args
@@ -124,7 +129,7 @@ def workcell(task, out, *, seed=0, variant=None, samples=0, comparison=None):
     )
     dump(out / "live.json", result)
     print(task, "live", result["passed"], dict(calls), check, flush=True)
-    ensure(verdict["success"], "closed loop did not pass")
+    ensure(verdict["success"], "operation did not pass")
     if check is not None:
         ensure(all(check.values()), "different public client output")
     return result

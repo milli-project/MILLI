@@ -32,4 +32,6 @@ def compile_rig(platform, scene=None):
         else:
             scene.assemble(root)
         station_contacts(root, platform)
+        if hasattr(scene, "align_support"):
+            scene.align_support(root)
     return compile_model(platform, populate)

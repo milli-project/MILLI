@@ -75,8 +75,13 @@ def skin(m, scene):
 def reopen(path):
     path = Path(path)
     episode = json.loads((path / "episode.json").read_text())
-    _, scene = setup(episode["key"], episode["seed"], episode["variant"])
-    b = Trial(scene)
+    if "setup_options" in episode:
+        from .placement import build
+        _, b = build(episode["key"], episode["seed"], episode["variant"],
+                     full=False, **episode["setup_options"])
+    else:
+        _, scene = setup(episode["key"], episode["seed"], episode["variant"])
+        b = Trial(scene)
     if b.identity["compiled"] != episode["identity"]["compiled"]:
         raise RuntimeError("physical drawing changed. Run episode again.")
     return b, episode

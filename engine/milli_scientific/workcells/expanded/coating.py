@@ -1,4 +1,4 @@
-"""S14 straight-probe seating test. Contact sequence only, no electromagnetic transfer model."""
+"""S14 probe seating with an uncalibrated geometric lift-off reading."""
 
 import math
 import numpy as np
@@ -7,12 +7,9 @@ from .platform import (
     free,
     box,
     cyl,
-    ring,
     slide,
     shaft,
     PART,
-    FIXED,
-    HANDS,
     EZ,
     EX,
     EY,
@@ -28,6 +25,7 @@ from .platform import (
 )
 from ..core import group, add, mm
 from .micrometer import part, sector
+from .responses import film
 
 CENTER = np.array([355.0, -14.0, 21.0])
 DOCK = np.array([327.0, -178.0, 42.0])
@@ -43,6 +41,10 @@ MEASURE = np.array(
 )
 CABLE = np.array([504.0, -76.0, 110.0])
 RING = tuple(f"shoe/{j}" for j in range(8))
+SHOE_RADIUS = 4.03
+FOIL_CENTER = np.array([-3.0, -41.0])
+FOIL_HALF = np.array([34.5, 36.0])
+FOIL_HEIGHT = 0.120
 
 
 def substrate(w):
@@ -67,7 +69,9 @@ def substrate(w):
         for s in (-1, 1):
             box(b, f"clip/{side}/{s}", [126.0 * s, side * 69.0, 1.25], [13.0, 22.0, 2.5], "blue")
             cyl(b, f"fastener/{side}/{s}", [131.0 * s, side * 69.0, 3.15], 2.32, 1.3, "steel")
-    box(b, "foil", [-3.0, -41.0, 0.060], [69.0, 72.0, 0.120], "film", mu=0.54)
+    box(
+        b, "foil", [*FOIL_CENTER, FOIL_HEIGHT / 2], [*(2 * FOIL_HALF), FOIL_HEIGHT], "film", mu=0.54
+    )
     box(b, "foil/flag", [-4.0, -81.0, 0.125], [51.0, 8.0, 0.25], "amber")
     box(b, "foil/bar", [28.0, -41.0, 1.1], [4.0, 65.0, 2.0], "blue")
     cyl(w, "park", DOCK - 6.0 * EZ, 19.0, 12.0, "ink")
@@ -106,8 +110,8 @@ def stylus(w, root, k):
     for z in (0.0, 2.2):
         for a in (-22.5, 22.5):
             points.append(rot("z", a) @ [2.65, 0.0, z])
-        for a in np.linspace(-22.5, 22.5, 5):
-            points.append(rot("z", a) @ [4.03, 0.0, z])
+        for a in np.linspace(-22.5, 22.5, 17):
+            points.append(rot("z", a) @ [SHOE_RADIUS, 0.0, z])
     sector(root, "annular-pad", points)
     for j, g in enumerate(RING):
         part(
@@ -135,6 +139,14 @@ def stylus(w, root, k):
     )
     add(line, "site", site="strain")
     add(line, "site", site="support")
+
+
+def shoe_clearance(p, normal):
+    # Conservative lower bound over the entire tilted ring. A partial overlap
+    # with the foil is referenced to its upper face, not the steel below.
+    offset = np.maximum(np.abs(p[:2] - CENTER[:2] - FOIL_CENTER) - FOIL_HALF, 0.0)
+    surface = CENTER[2] + (FOIL_HEIGHT if offset @ offset <= SHOE_RADIUS**2 else 0.0)
+    return p[2] - surface - SHOE_RADIUS * math.hypot(normal[0], normal[1])
 
 
 class Instrument(Apparatus):
@@ -196,12 +208,15 @@ class Instrument(Apparatus):
             foil_N=sum(film),
             steel_N=sum(sheet),
             strain=self.stiffness * max(0.0, d.ten_length[m.tendon("flex").id] - 0.182),
-            clearance=p[2] - 21.0 - (0.12 if p[1] < -19.0 else 0.0),
+            clearance=shoe_clearance(p, u),
         )
 
     def indicate(self, m, d):
-        # Instrument contact switch. The cable, orientation, grip and material remain private.
-        return dict(seated=bool(self.mm(d, "compliance") > 0.17))
+        row = self.read(m, d)
+        return dict(
+            seated=bool(row["tip"] > 0.17),
+            thickness_um=film(row, CENTER[2]),
+        )
 
 
 def drive(
