@@ -51,11 +51,11 @@
     ],
     "left_wrist": [
       "left_link6",
-      "AC-One / dual.json"
+      "MILLI simulated AC-One centre-ray mount / original dual.json intrinsics"
     ],
     "right_wrist": [
       "right_link16",
-      "AC-One / dual.json"
+      "MILLI simulated AC-One centre-ray mount / original dual.json intrinsics"
     ]
   }
 }

@@ -32,6 +32,12 @@
     <mesh name="mv_Head_depth_Link" file="mv_Head_depth_Link.stl" inertia="shell" maxhullvert="112" />
     <mesh name="mv_Left_monocular_Link" file="mv_Left_monocular_Link.stl" inertia="shell" maxhullvert="112" />
     <mesh name="mv_Right_monocular_Link" file="mv_Right_monocular_Link.stl" inertia="shell" maxhullvert="112" />
+    <mesh name="tcp_left_bracket0_visual" file="tcp_left_bracket0_visual.stl" inertia="shell" />
+    <mesh name="tcp_left_lens0_visual" file="tcp_left_lens0_visual.stl" inertia="shell" />
+    <mesh name="tcp_left_bracket_collision" file="tcp_left_bracket_collision.stl" inertia="shell" />
+    <mesh name="tcp_right_bracket0_visual" file="tcp_right_bracket0_visual.stl" inertia="shell" />
+    <mesh name="tcp_right_lens0_visual" file="tcp_right_lens0_visual.stl" inertia="shell" />
+    <mesh name="tcp_right_bracket_collision" file="tcp_right_bracket_collision.stl" inertia="shell" />
   </asset>
   <worldbody>
     <body name="base_link" pos="-.045 0 -.77" quat=".7071067811865 0 0 .7071067811865">
@@ -82,7 +88,10 @@
                           <inertial pos="0 .018 0" mass=".036" diaginertia=".000007 .000003 .000007" />
                           <geom mesh="mv_Link_Right_wrist" type="mesh" group="2" rgba=".11 .12 .14 1" mass="0" contype="0" conaffinity="0" name="right_housing0_visual" />
                           <geom mesh="mv_Link_Right_wrist" type="mesh" group="3" mass="0" rgba="0 0 0 0" contype="32" conaffinity="31" condim="4" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" name="right_housing_collision" />
-                          <camera name="right_wrist" pos="0 -.002 0" xyaxes="-1 0 0 0 0.30901699437495 0.95105651629515" fovy="77" />
+                          <camera name="right_wrist" pos="1.8153799949058302e-06 -0.013999999817347897 1.3485751152383929e-06" fovy="77" quat="0.092493473314746374 -0.048538552310709533 0.88093839013736241 0.46155879269703759" />
+                          <geom mesh="tcp_right_bracket0_visual" type="mesh" group="2" rgba=".11 .12 .14 1" mass="0" contype="0" conaffinity="0" name="right_bracket0_visual" />
+                          <geom mesh="tcp_right_lens0_visual" type="mesh" group="2" rgba=".04 .24 .32 1" mass="0" contype="0" conaffinity="0" name="right_lens0_visual" />
+                          <geom mesh="tcp_right_bracket_collision" type="mesh" group="3" mass="0" rgba="0 0 0 0" contype="32" conaffinity="31" condim="4" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" name="right_bracket_collision" />
                         </body>
                         <body name="Arm_R9_Link" pos="0 0 -0.038" quat="-2.5973434669646e-06 2.5973530075574e-06 0.7071080798547 -0.70710548250647" gravcomp="1">
                           <inertial pos="0 -.087 0" mass=".2144" diaginertia=".00058 .00049 .00025" />
@@ -155,7 +164,10 @@
                           <inertial pos="0 .018 0" mass=".036" diaginertia=".000007 .000003 .000007" />
                           <geom mesh="mv_Link_Left_wrist" type="mesh" group="2" rgba=".11 .12 .14 1" mass="0" contype="0" conaffinity="0" name="left_housing0_visual" />
                           <geom mesh="mv_Link_Left_wrist" type="mesh" group="3" mass="0" rgba="0 0 0 0" contype="16" conaffinity="47" condim="4" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" name="left_housing_collision" />
-                          <camera name="left_wrist" pos="0 -.002 0" xyaxes="-1 0 0 0 0.30901699437495 0.95105651629515" fovy="77" />
+                          <camera name="left_wrist" pos="1.8153799949249122e-06 -0.013999999817347862 1.3485751152383929e-06" fovy="77" quat="0.092496261318625719 -0.048543873548869611 0.88093809690910607 0.46155823402590312" />
+                          <geom mesh="tcp_left_bracket0_visual" type="mesh" group="2" rgba=".11 .12 .14 1" mass="0" contype="0" conaffinity="0" name="left_bracket0_visual" />
+                          <geom mesh="tcp_left_lens0_visual" type="mesh" group="2" rgba=".04 .24 .32 1" mass="0" contype="0" conaffinity="0" name="left_lens0_visual" />
+                          <geom mesh="tcp_left_bracket_collision" type="mesh" group="3" mass="0" rgba="0 0 0 0" contype="16" conaffinity="47" condim="4" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" name="left_bracket_collision" />
                         </body>
                         <body name="Arm_L9_Link" pos="0 0 -0.038" quat="-2.5973434669646e-06 2.5973530075574e-06 -0.7071080798547 0.70710548250647" gravcomp="1">
                           <inertial pos="0 -.087 0" mass=".2144" diaginertia=".00058 .00049 .00025" />
@@ -226,5 +238,6 @@
   <visual>
     <global offwidth="960" offheight="720" />
     <headlight ambient="0.44 0.44 0.44" diffuse="0.77 0.77 0.77" specular="0.25 0.25 0.25" />
+    <map znear=".002" />
   </visual>
 </mujoco>

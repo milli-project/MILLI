@@ -53,11 +53,11 @@
     ],
     "left_wrist": [
       "Link_Left_wrist",
-      "Marvin Pro wrist housing / MILLI +18 deg wedge, 77 deg vertical lens"
+      "MILLI simulated 12 mm forward wedge, TCP centered, 77 deg vertical"
     ],
     "right_wrist": [
       "Link_Right_wrist",
-      "Marvin Pro wrist housing / MILLI +18 deg wedge, 77 deg vertical lens"
+      "MILLI simulated 12 mm forward wedge, TCP centered, 77 deg vertical"
     ]
   }
 }

@@ -54,6 +54,8 @@ def environment(key=None, *, task_id=None, robot=None, number=None, arm=None,
     order, independently of the mounted cameras. forward(q, side) returns the
     registered TCP in the arm base. Keep manifest on the evaluator side.
     With on_demand=True, access lazy RGB images before reset or close.
+    S01 through S30 and scientific/<slug> select the 50 Hz engineering track.
+    Use env.finish() to grade a complete sequence before the horizon.
     """
     if interface != INTERFACE_VERSION:
         raise ValueError("expected milli.robot/1")
@@ -61,6 +63,33 @@ def environment(key=None, *, task_id=None, robot=None, number=None, arm=None,
         if arm is not None:
             raise ValueError("supply one robot")
         arm = robot
+    requested = task_id if task_id is not None else key
+    if isinstance(requested, str) and (requested.startswith("scientific/") or
+            (len(requested) == 3 and requested[0] == "S" and requested[1:].isdigit())):
+        if (task_id is not None and key is not None) or number is not None:
+            raise ValueError("supply one task identifier")
+        from milli_eval.domains import design, require_runnable
+        registration = design(requested)
+        if arm is None:
+            arm = registration["default_robot"]
+        paired = settings.pop("paired", False)
+        if paired:
+            from engine.milli_scientific.workcells.placement import check_pair
+            check_pair(registration["workcell"], arm, paired)
+            record = registration
+        else:
+            record = require_runnable(requested, arm)
+        if settings.get("out") is not None:
+            settings["out"] = Path(settings["out"]).resolve()
+        with session():
+            from engine.milli_scientific.workcells.environment import Case
+            case = Case(record["workcell"], record["task"], arm, record["zh"], paired=paired)
+            env = case.open(on_demand=on_demand, **settings)
+            try:
+                yield case, env
+            finally:
+                env.close()
+        return
     if task_id is not None:
         if key is not None or number is not None:
             raise ValueError("supply one task identifier")

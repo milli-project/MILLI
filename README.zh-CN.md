@@ -128,6 +128,10 @@ bash milli python -m tools.scene scenes/industrial/bearing.json --task bearing-s
 
 </details>
 
+## Scientific 精细操作工位
+
+[Scientific](docs/scientific/layouts.zh-CN.md) 提供 30 个仪器实验工位和六种已标定机型。运行 `./milli scientific cells` 查看工位，或通过 `./milli python -m examples.scientific S17 --out ./runs/scientific` 执行[示波器探钩闭合与试拉](examples/scientific.py)。Scientific 分列原生控制与关节示教结果，单独评测，保留原有 63 项基准。
+
 ## 引用与许可
 
 [引用 MILLI](https://milli-project.github.io/?lang=zh#cite) 时请注明源码提交、计划、机器人、观测配置和协议版本。原创代码与示例采用 [MIT 许可](LICENSE)。再分发模型和材料时请保留[第三方声明](THIRD_PARTY.md)。

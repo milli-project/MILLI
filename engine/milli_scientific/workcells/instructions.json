@@ -1,0 +1,122 @@
+{
+  "S01": {
+    "zh": "腕部相机识别轮位。夹爪沿外缘逐档拨动轮盘，每档都松手复查，使 {target} 号滤片对准光轴。",
+    "en": "Rotate the filter wheel one detent at a time, releasing and checking after each step. Leave filter {target} on axis."
+  },
+  "S02": {
+    "zh": "俯视图识别 A 与 B。先提起样品框，沿导向面进入右槽，再将参比框移入左槽。夹爪只抓框柄。",
+    "en": "Transfer the two frames to the specified sample and reference channels and release both."
+  },
+  "S03": {
+    "zh": "一臂托住镜座，另一臂退开螺钉。根据分划屏上的光点微调高度和方位，拧紧后松手，再轻推镜座。",
+    "en": "Set the post height, lock it, check with a push and verify it under the calibrated load."
+  },
+  "S04": {
+    "zh": "读取探测器数码窗，根据起始亮度估算角度。在暗点两侧取样，结合编码带读数判断回转方向。",
+    "en": "Turn the analyser past extinction, reverse to the minimum and release it."
+  },
+  "S05": {
+    "zh": "先读两块观察屏上的光斑。调 A 镜使近孔对中，再转 B 镜修正出射方向，复核两孔和末端光路。",
+    "en": "Read both flip screens and adjust both mirrors until the beam clears both apertures."
+  },
+  "S06": {
+    "zh": "夹住透镜滑架，沿光轨移动并多次观察条纹屏。越过清晰点后反向修正，最后把夹爪撤出光路。",
+    "en": "Slide the lens past focus and return to a sharp image on the required conjugate branch."
+  },
+  "S07": {
+    "zh": "10× 下移动载台，使标靶居中。拨动物镜转换器，换到 40×，分两次夹持细调旋钮恢复清晰。",
+    "en": "Center the target, change objective until it seats and refocus at high magnification."
+  },
+  "S08": {
+    "zh": "先看上下分像并旋转目镜环，消除两排刻线的夹角。随后分别调节纵向和横向手轮，在两端复读。",
+    "en": "Align the reticle and stage scale at both endpoints by turning the ring and the two handwheels."
+  },
+  "S09": {
+    "zh": "先转 180° 观察标记对径位置，分出光轴偏差和台面偏心。依次调整镜座与载台，在同一方向复核四个象限。",
+    "en": "Observe a full turn, correct the stage eccentricity and check another complete turn."
+  },
+  "S10": {
+    "zh": "先收小视场光阑。升降聚光器使边缘清楚，居中后放开旋钮观察，再将光阑开到刚好盖过视野。",
+    "en": "Close the field diaphragm, adjust focus and centre, then reopen it just beyond the field."
+  },
+  "S11": {
+    "zh": "一臂抬起测头，另一臂送入量块。测球接触后转动外圈归零，重新抬头再放下，第二次不得转表圈。",
+    "en": "Raise the plunger, feed the block, zero the dial and lift for an independent second reading."
+  },
+  "S12": {
+    "zh": "左臂扶稳轴承，右臂转动棘轮。两侧测面接触后继续转，等待棘爪越齿并复位，再分别放开两臂。",
+    "en": "Steady the bearing and turn the ratchet until its pawl crosses a tooth and returns. Release both arms."
+  },
+  "S13": {
+    "zh": "先抬起上砧，再夹着板件穿过测量区。放下测砧读厚度，复提后抽回试片，最后复核空砧零位。",
+    "en": "Lift the anvil, insert a solid area of the coupon, read thickness and remove it for a zero check."
+  },
+  "S14": {
+    "zh": "取出直探头，在标准箔上做三次独立接触。移到裸钢面归零，再回到箔上复核，最后将探头放回座内。",
+    "en": "Land the probe on the shim three times. Zero on bare steel, check the shim again and return the probe."
+  },
+  "S15": {
+    "zh": "先在 15 mm 台阶落针，同时压下双计数器归零键。抬尖，移至 16 mm 台阶读数，再退回原台面复核。",
+    "en": "Zero the two counters at the 15 mm step, measure the 16 mm step and return to the first."
+  },
+  "S16": {
+    "zh": "双臂分别取出红黑表笔，抬离支座后靠近试板。将针尖落在指定测试点，保持接触，再提起并归还。",
+    "en": "Pick up both probes. Make simultaneous contact with their assigned pads and put the probes back."
+  },
+  "S17": {
+    "zh": "两臂分别持探头与套管。拉开钩喉，从线桥下方穿过，抬起进入钩腔。放回弹簧套管，再双臂撤离。",
+    "en": "Open the hook, pass under the bridge, close around it and release before the pull test."
+  },
+  "S18": {
+    "zh": "依次夹住高端和低端的开尔文夹。捏开两臂，让开直径 5 mm 的端柱。对准后松手，再检查四路指示。",
+    "en": "Seat both Kelvin clips so each current and sense contact stays on the correct post."
+  },
+  "S19": {
+    "zh": "落下滑触探针读检流计，提起后沿电阻丝移动，再次点触。找到偏转方向相反的两点后缩小搜索范围。",
+    "en": "Touch down on the resistance wire, lift to move, bracket the null and settle at balance."
+  },
+  "S20": {
+    "zh": "从工具座取出调节刀，沿补偿器轴线插入狭槽。接触槽壁后转动，根据屏幕上的方波修正，再把刀完全抽出。",
+    "en": "Seat the trimming tool, tune the square wave and check the trace after withdrawal."
+  },
+  "S21": {
+    "zh": "先松开近侧锁柄，移动滑座并压紧。用同样方法调整远侧，再把试条从料盘移到两只支承辊上。",
+    "en": "Unlock and adjust both supports, relock them and centre the specimen across both rollers."
+  },
+  "S22": {
+    "zh": "一臂扶正试片，另一臂依次旋紧上、下夹头。两臂完全放开，再施加轴向试拉并卸载。",
+    "en": "Hold the coupon while tightening both clamps. Release it and check the grip under a proof load."
+  },
+  "S23": {
+    "zh": "取出滑动探头，在首个测量窗前落下两只滑靴。沿同一排扫过 204 mm，越过末端窗口再提起。",
+    "en": "Set down both probe shoes and scan the complete row without lifting between fasteners."
+  },
+  "S24": {
+    "zh": "夹取试样，在下试块上对齐并静置。松开夹爪后只转动升降手轮，监测相对运动，达到起滑条件便停止。",
+    "en": "Seat and release the specimen on the plane. Turn the wheel slowly and stop at the onset of slip."
+  },
+  "S25": {
+    "zh": "提起压簧并放入下座。松手后用手轮推进横梁，依次停在 2 N 和 4 N。反向回程，直至压头与端圈分开。",
+    "en": "Seat the spring, hold 2 N and 4 N in turn and return to full separation."
+  },
+  "S26": {
+    "zh": "从旁边的垫座抓住砝码颈部。先放在秤盘中心，再依次转移到四角。每次提起、落下、松开，待示值稳定再抓取。",
+    "en": "Place the same mass at the centre and four corners. Release it completely at each reading."
+  },
+  "S27": {
+    "zh": "先拨百克梁，观察指针偏转。再用十克梁夹逼平衡点，最后沿细梁连续微调到指针稳定。",
+    "en": "Lift and seat both coarse riders, then trim the fine rider until the pointer settles at zero."
+  },
+  "S28": {
+    "zh": "调整光电门高度并锁定。把摆球带到约 10°，静止释放。只统计最后一次接触以后摆球完整进出光束的事件。",
+    "en": "Set and lock the photogate. Release the pendulum at ten degrees and observe four free crossings."
+  },
+  "S29": {
+    "zh": "双臂轮流扶住杆端并移动另一侧重块。把两块都调到 {target} mm，分别旋紧压块。拨动杆端，松手观察自由转动。",
+    "en": "Set and lock both masses at {target} mm. Start the rod and clear its path for at least half a turn."
+  },
+  "S30": {
+    "zh": "待气泡稳定，读出圆心偏差。交替转动左右两个前脚，每次离手后重读。最后同时核对两轴倾角和气泡。",
+    "en": "Adjust both front feet of the balance. Wait between readings and centre the bubble."
+  }
+}

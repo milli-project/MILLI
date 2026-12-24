@@ -274,11 +274,11 @@
                     </body>
                   </body>
                   <site name="left_tcp" size=".0001" pos="0 0 0.13393" rgba="0 0 0 0" quat="0 0 1 0" />
-                  <camera name="left_wrist" pos="-0.055000117542192264 0.031999797973503434 0.03799999999999999" quat="0.16089617789831406 0.6885595519199961 -0.6885570227041812 -0.16089558689473774" resolution="320 240" fovy="67" mode="fixed" />
-                  <geom name="left_housing0_visual" type="mesh" group="2" contype="0" conaffinity="0" mesh="housing0" mass="0" rgba=".21 .26 .31 1" pos="-0.0543352846769226 0.000499800415358409 0.0393446750901665" quat="0.581257298142784 0.402668337417164 -0.402666858336488 -0.581255163069431" />
-                  <geom name="left_housing1_visual" type="mesh" group="2" contype="0" conaffinity="0" mesh="housing1" mass="0" rgba=".21 .26 .31 1" pos="-0.0543352846769226 0.000499800415358409 0.0393446750901665" quat="0.581257298142784 0.402668337417164 -0.402666858336488 -0.581255163069431" />
+                  <camera name="left_wrist" pos="-0.055 0 0.050000000000000003" quat="0.20223183328554556 0.67757087127913596 -0.67757087127913596 -0.20223183328554556" resolution="320 240" fovy="67" mode="fixed" />
+                  <geom name="left_housing0_visual" type="mesh" group="2" contype="0" conaffinity="0" mesh="housing0" mass="0" rgba=".21 .26 .31 1" pos="-0.054335284676922599 0.00049980041535840902 0.051344675090166506" quat="0.581257298142784 0.402668337417164 -0.402666858336488 -0.581255163069431" />
+                  <geom name="left_housing1_visual" type="mesh" group="2" contype="0" conaffinity="0" mesh="housing1" mass="0" rgba=".21 .26 .31 1" pos="-0.054335284676922599 0.00049980041535840902 0.051344675090166506" quat="0.581257298142784 0.402668337417164 -0.402666858336488 -0.581255163069431" />
                   <geom name="left_bracket0_visual" type="mesh" group="2" contype="0" conaffinity="0" mesh="bracket0" mass="0" rgba=".16 .17 .20 1" pos="0 0 0.00299999999999999" quat="0.707105482511236 0 0 0.707108079859474" />
-                  <geom name="left_housing_collision" type="box" size="0.044957123696804 0.0125273447483778 0.0124999796971679" group="3" mass="0" contype="16" conaffinity="47" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" pos="-0.0587378347078544 0.000456839097328206 0.0276164220966206" quat="0.581257298142784 0.402668337417164 -0.402666858336488 -0.581255163069431" />
+                  <geom name="left_housing_collision" type="box" size="0.044957123696804 0.0125273447483778 0.0124999796971679" group="3" mass="0" contype="16" conaffinity="47" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" pos="-0.058737834707854403 0.000456839097328206 0.039616422096620599" quat="0.581257298142784 0.402668337417164 -0.402666858336488 -0.581255163069431" />
                   <geom name="left_bracket_collision" type="mesh" mesh="bracket0" group="3" mass="0" contype="16" conaffinity="47" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" pos="0 0 0.00299999999999999" quat="0.707105482511236 0 0 0.707108079859474" />
                 </body>
               </body>
@@ -422,11 +422,11 @@
                     </body>
                   </body>
                   <site name="right_tcp" size=".0001" pos="0 0 0.13393" rgba="0 0 0 0" quat="0 0 1 0" />
-                  <camera name="right_wrist" pos="-0.055000117542192264 0.031999797973503434 0.03799999999999999" quat="0.16089617789831406 0.6885595519199961 -0.6885570227041812 -0.16089558689473774" resolution="320 240" fovy="67" mode="fixed" />
-                  <geom name="right_housing0_visual" type="mesh" group="2" contype="0" conaffinity="0" mesh="housing0" mass="0" rgba=".21 .26 .31 1" pos="-0.0543352846769226 0.000499800415358409 0.0393446750901665" quat="0.581257298142784 0.402668337417164 -0.402666858336488 -0.581255163069431" />
-                  <geom name="right_housing1_visual" type="mesh" group="2" contype="0" conaffinity="0" mesh="housing1" mass="0" rgba=".21 .26 .31 1" pos="-0.0543352846769226 0.000499800415358409 0.0393446750901665" quat="0.581257298142784 0.402668337417164 -0.402666858336488 -0.581255163069431" />
+                  <camera name="right_wrist" pos="-0.055 0 0.050000000000000003" quat="0.20223183328554556 0.67757087127913596 -0.67757087127913596 -0.20223183328554556" resolution="320 240" fovy="67" mode="fixed" />
+                  <geom name="right_housing0_visual" type="mesh" group="2" contype="0" conaffinity="0" mesh="housing0" mass="0" rgba=".21 .26 .31 1" pos="-0.054335284676922599 0.00049980041535840902 0.051344675090166506" quat="0.581257298142784 0.402668337417164 -0.402666858336488 -0.581255163069431" />
+                  <geom name="right_housing1_visual" type="mesh" group="2" contype="0" conaffinity="0" mesh="housing1" mass="0" rgba=".21 .26 .31 1" pos="-0.054335284676922599 0.00049980041535840902 0.051344675090166506" quat="0.581257298142784 0.402668337417164 -0.402666858336488 -0.581255163069431" />
                   <geom name="right_bracket0_visual" type="mesh" group="2" contype="0" conaffinity="0" mesh="bracket0" mass="0" rgba=".16 .17 .20 1" pos="0 0 0.00299999999999999" quat="0.707105482511236 0 0 0.707108079859474" />
-                  <geom name="right_housing_collision" type="box" size="0.044957123696804 0.0125273447483778 0.0124999796971679" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" pos="-0.0587378347078544 0.000456839097328206 0.0276164220966206" quat="0.581257298142784 0.402668337417164 -0.402666858336488 -0.581255163069431" />
+                  <geom name="right_housing_collision" type="box" size="0.044957123696804 0.0125273447483778 0.0124999796971679" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" pos="-0.058737834707854403 0.000456839097328206 0.039616422096620599" quat="0.581257298142784 0.402668337417164 -0.402666858336488 -0.581255163069431" />
                   <geom name="right_bracket_collision" type="mesh" mesh="bracket0" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" pos="0 0 0.00299999999999999" quat="0.707105482511236 0 0 0.707108079859474" />
                 </body>
               </body>
@@ -463,5 +463,6 @@
   <visual>
     <global offwidth="960" offheight="720" />
     <headlight ambient="0.44 0.44 0.44" diffuse="0.77 0.77 0.77" specular="0.25 0.25 0.25" />
+    <map znear=".003" />
   </visual>
 </mujoco>

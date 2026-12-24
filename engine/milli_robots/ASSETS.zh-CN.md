@@ -37,7 +37,7 @@ with milli_sim.environment(task_id="lens", robot="panda", observation="proprio",
 | --- | --- | --- |
 | [ac](../../assets/robots/ac/) | head、left_wrist、right_wrist | D405 腕机、ARX 连接件、两块按各自高清腕壳拟合的垫块。中央支架槽中装有简化外壳 |
 | [panda](../../assets/robots/panda/) | head、wrist | D435、降至 13.40 mm 的平台、26° 楔块。螺柱与掌侧孔位约有 1 mm 偏心，装配前需复核 |
-| [piper](../../assets/robots/piper/) | head、wrist | D435 和 RoboTwin 腕座。机身使用定向盒，支架使用凸包 |
+| [piper](../../assets/robots/piper/) | head、wrist | 基于 RoboTwin 腕座的前移平台和居中光心。机身使用定向盒，支架使用凸包 |
 | [dual_piper](../../assets/robots/dual_piper/) | head、left_wrist、right_wrist | 两套 PiPER 腕机，各自跟随所在的第六连杆。中央立柱上装总览相机 |
 | [l5](../../assets/robots/l5/) | head、wrist | 使用原有 camera 网格。将原来简化的胶囊改为相机及连接臂的统一凸包 |
 | [tianji](../../assets/robots/tianji/) | head、left_wrist、right_wrist | 保留 Marvin Pro 的两台腕机和头部深度相机。为头部网格补碰撞体。两侧单目外壳也有碰撞网格，未新增观测通道 |
@@ -79,3 +79,22 @@ PiPER、双臂 PiPER、Panda 和 L5 的总览相机、立柱和横梁以 MILLI �
 - [RealSense D405 网格和坐标](https://github.com/realsenseai/realsense-ros/blob/960306819f45006ca3f903aa046bed32c509679a/realsense2_description/urdf/_d405.urdf.xacro) 与 [ARX D405 连接件](https://github.com/ARXroboticsX/ARX_Model/blob/a45e8dbb4b1844ae7aef62d16182e5f1724da6d3/standard/d405%E7%9B%B8%E6%9C%BA%E8%BF%9E%E6%8E%A5.STL)。
 - [RoboTwin 对应版本的机器人装配](https://huggingface.co/datasets/TianxingChen/RoboTwin2.0/blob/3dc3b798668feb99ac61cc9086d84cbcc3d79186/embodiments.zip) 中的相机与支架。Panda 采用等价的 D435 网格轴变换，按原光心和 MILLI 倾角修改了腕座。
 - [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie/tree/526cc497b73413ecd990200b926be9357c6e6b26) 和 [天机 Marvin Pro 夹爪版模型](https://docs.gentorobotics.ai/resources/downloads/)。
+
+## PiPER 腕机版本 centered_tcp_z50_v1
+
+单臂和双臂使用相同的固定安装。每个光心在对应 link6 系中为 (−55, 0, 50) mm，沿夹爪开合方向居中，光轴指向 (0, 0, 133.93) mm 的 TCP，垂直视场角为 67°。在 320 × 240 画幅上，TCP 投影为 (159.5, 119.5)。支架夹持环保持原位，过渡肋分段剪切，安装平台、机壳和碰撞盒沿 link6 的 +Z 方向前移 12 mm。支架视觉与碰撞共用同一 STL，接触使用凸包。模型近裁剪系数为 0.003，实际距离为该值乘以场景 extent。
+
+仿真使用虚拟针孔，相机外壳沿用上游姿态。外壳轴向和虚拟光轴可不同。该版本用于居中取景和接触仿真，没有在特定实机上标定，也未验证紧固件、安装强度或线缆。上游来源信息及旧的 RoboTwin 基准仅用于追溯。使用注册模型 H5 中的相机位姿和本次回合 rgb/cameras.npz 复现当前视频。相机固定在腕部，观察工作点时需重新求解副臂姿态。
+
+通过 `python -m tools.build_centered_piper --source <旧版模型目录>` 从旧版 piper/robot.h5 与 dual_piper/robot.h5 构建。已安装新版时，无参数重跑会跳过。运行 `python -m unittest tools.test_centered_piper` 和 `python -m tools.check_robot_assets piper dual_piper --check` 复核。旧计划依赖的模型摘要会变化。
+
+## AC-One 与天机的居中腕机
+
+两款机器人左右腕均采用固定安装。按 320 × 240、左上角像素中心为 (0, 0) 的约定，抓取中心投影为 (159.5, 119.5)，夹爪开合方向在抓取处水平。副手跟拍由关节运动完成。更换模型后应以本版相机位姿重新规划和采集，不要搭配旧视频。以下位置均用于仿真，未做实机标定、装配强度或布线验证。
+
+- AC-One 保留 dual.json 内参。将 D405 左侧成像器的光心放在夹爪中面，随之移动面板、机壳和碰撞盒，添加楔形支座。左右光心在各自腕系中为 (68, 1.786, 64) 和 (77, 1.786, 64) mm。由于标定主点有偏移，穿过抓取中心的是画幅中心射线，左右光轴与它分别相差 1.137°、1.651°。面板中心距夹爪中面约 9 mm。
+- 天机保留 Marvin Pro 原壳体，两侧光心沿 Link8 的 +Z 方向前移 12 mm 至 (60, 0, 71.822) mm。新增贴合前盖的光学座、镜窗及凸碰撞体，光轴指向抓取中心。垂直视场为 77°，近裁剪系数为 0.002。新增部件未额外计入负载惯量。
+
+从各自旧版 robot.h5 通过 tools/build_centered_ac.py 和 tools/build_centered_tianji.py 构建。执行 `python -m unittest tools.test_centered_ac tools.test_centered_tianji` 与 `python -m tools.check_robot_assets ac tianji --check` 复核。采集包的 rgb/cameras.npz 记录内参与逐帧外参。两指间的几何中心居中后，仍需独立检查工作端偏差、可见像素和遮挡。
+
+运行时读取 `assets/robots/<id>/model.xml` 和对应网格。以上构建脚本面向 HDF5 快照。变更安装后需同步可编辑的资产、快照及校验清单，再用运行时模型复核相机姿态和碰撞。

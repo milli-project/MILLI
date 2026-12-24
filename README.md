@@ -128,6 +128,10 @@ The [fixed Industrial registry](runner/data/index.csv) lists 934 runnable cases 
 
 </details>
 
+## Scientific workcells
+
+[Scientific](docs/scientific/layouts.zh-CN.md) adds 30 instrument tasks for six calibrated robots. Run `./milli scientific cells` to list the workcells, or try the [probe latch and load test](examples/scientific.py) with `./milli python -m examples.scientific S17 --out ./runs/scientific`. Scientific reports native control and joint demonstrations separately and leaves the 63-task benchmark unchanged.
+
 ## Citation and license
 
 [Cite MILLI](https://milli-project.github.io/?lang=en#cite) with your source commit, plan, robot, observation profile and protocol version. The original code and examples use the [MIT license](LICENSE). Retain the [third-party notices](THIRD_PARTY.md) when redistributing models and materials.

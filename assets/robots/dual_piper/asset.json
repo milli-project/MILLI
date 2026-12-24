@@ -51,11 +51,11 @@
     ],
     "left_wrist": [
       "L/link6",
-      "RoboTwin wrist / MILLI 67 deg vertical lens"
+      "MILLI simulation, virtual centered TCP pinhole, +12 mm platform, 67 deg vertical"
     ],
     "right_wrist": [
       "R/link6",
-      "RoboTwin wrist / MILLI 67 deg vertical lens"
+      "MILLI simulation, virtual centered TCP pinhole, +12 mm platform, 67 deg vertical"
     ]
   }
 }

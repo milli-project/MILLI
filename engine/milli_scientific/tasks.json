@@ -1,0 +1,1461 @@
+[
+  {
+    "id": 1,
+    "name": "六位滤光轮换片",
+    "slug": "index-filter-wheel",
+    "device": "Edmund Optics #56-658 六位滤光轮",
+    "fact": "6 个片位，12 个定位位，每 30° 一档。光学通孔直径 23 mm，装片直径 25–25.4 mm，厚度上限 3.6 mm。",
+    "sources": [
+      {
+        "label": "Edmund #56-658",
+        "url": "https://www.edmundoptics.com/p/6-position-filter-wheel-assembly-for-1quot-diameter-filters/13628",
+        "scope": "六片位、十二档和最大滤片厚度。原厂网站另提供外形图和装配参考模型。"
+      },
+      {
+        "label": "开源滤轮设计",
+        "url": "https://github.com/chemistorge/Arduino-Motorised-Filter-Wheel-Xagyl-compatible-ASCOM-and-INDI-/tree/e68d52d7a9d0a62827e114b905c3667b48f3e7dc/3d%20Print%20files",
+        "scope": "仓库标注 GPL-3.0，核见轮盘 STL 与 F3D，属另一款电动轮。"
+      },
+      {
+        "label": "手动定位珠实例",
+        "url": "https://pinshape.com/items/17790-3d-printed-filter-wheel-5-positions-for-125-inch-filters",
+        "scope": "五位弹簧钢珠示例为 CC BY-NC-SA，只参考机构原理。"
+      },
+      {
+        "label": "编号图 56658",
+        "url": "https://www.edmundoptics.co.uk/document/download/485759",
+        "scope": "仅供参考，禁止据图加工。分度圆 Ø101.49 mm，六孔有效口径 Ø23 mm。"
+      },
+      {
+        "label": "原厂 STEP",
+        "url": "https://www.edmundoptics.co.uk/document/download/384209",
+        "scope": "装配参考模型有 12 个实体。孔座轴线分布半径 50.8 mm，可见定位槽和柱塞外形。"
+      }
+    ],
+    "drawing": "public",
+    "gap": "原厂 STEP 孔座半径 50.8 mm，编号图分度圆折算 50.745 mm。分别保留，按实际模型测孔心。预压、滑动行程和回弹需标定。",
+    "module": "区分转动轮毂、压圈与固定支架。轮毂背面有十二道定位槽，单独建模可退让的柱塞头。记录越肩、回落和离手后的保持，区分片框与禁触光面。",
+    "sequence": "从随机非目标片位启动，夹外缘分次拨轮，允许松爪重抓。识别刻号，跨过中间定位槽，使目标片对正固定通光口。",
+    "precision": "角差 ≤0.5° 且实际孔心偏差 ≤0.30 mm。柱塞回落量达到标定有效行程的 90% 以上。各阈值均为设计值。",
+    "success": "按序离槽、越肩、回落。目标片到位，Ø22 mm 虚拟检验截面无遮挡，撤手后全部条件连续保持 300 ms。",
+    "reject": "只听到一档定位却停在半片位、碰巧经过目标后回弹、靠夹爪顶住轮缘、指垫扫过光学面，均失败。",
+    "test": "分开测角差和孔心。纯转动时 0.33° 应过孔心门槛，0.34° 应失败。再测错停 30°、柱塞卡死及撤手回弹。",
+    "scene": "光纤准直器、光阑、选中片与 S120C 探头共轴。PM100D 功率计经探头线连接，台旁放防尘盒和带编号的校准记录。",
+    "feedback": "功率计读数用于布景。单独计算检验截面的遮挡。腕摄读片号和基准，不向策略提供真实片位、柱塞行程或答案标签。",
+    "arms": 1,
+    "tier": "A",
+    "pilot": true,
+    "axes": [
+      "mounting",
+      "locking",
+      "inspection"
+    ],
+    "primary": {
+      "label": "孔心偏差",
+      "unit": "mm",
+      "upper_inclusive": 0.3
+    },
+    "coverage": "同类参考"
+  },
+  {
+    "id": 2,
+    "name": "双光束分光仪装片",
+    "slug": "seat-reference-pair",
+    "device": "Agilent Cary 5000 固体样品架",
+    "fact": "Cary 固体样品架沿样品仓光轨滑动，配多种孔径遮罩。允许在样品束和参比束各安装一副独立支架。",
+    "sources": [
+      {
+        "label": "Cary 固体样品架",
+        "url": "https://www.agilent.com/cs/library/flyers/public/5991-2220EN_PromoFlyer_UV_Solid_Sample_Holder.pdf",
+        "scope": "Agilent 原厂双架布置、滑轨和遮罩说明，未见开源许可。"
+      },
+      {
+        "label": "BioStruct 滤片夹",
+        "url": "https://github.com/BioStruct-UdeM/microscopy-filter-analysis/tree/9b80702252587598dabc46426d7b41c52099ecf4/3D_models",
+        "scope": "MIT，核见 Varian Cary 50 的 filter_holder.step 与 F3D。"
+      }
+    ],
+    "drawing": "partial",
+    "gap": "开源片夹适配 Cary 50。拟重绘双导轨、挡肩与压片结构，另核 Cary 5000 仓深、双束间距及夹爪净空。",
+    "module": "分别建片框斜面、槽侧壁、下挡肩及弹性压片。插入时框边顶开压片，落座后压片复位压紧框边，玻璃保持悬空。",
+    "sequence": "仓盖预开，样品与参比均有边框刻号。夹持非光学边缘，依次对准两路导槽，沿槽下送至止挡后逐件撤手。",
+    "precision": "每个片框两侧落座缝隙 ≤0.20 mm，法线偏差 ≤0.5°，光束轮廓距有效窗边缘 ≥0.50 mm。",
+    "success": "样品与参比身份、朝向正确，两个框均压紧落座。第二件释放后两路同时满足净空与落座要求 300 ms。",
+    "reject": "样品参比互换、任一角挂在槽口、压片卡死、手指触碰有效光面，或后装的框把先装的框顶起，均失败。",
+    "test": "交换近远槽，单侧垫高 0.19、0.20、0.21 mm。将遮罩错移至刚好侵入光束，区分坐稳和能通光。",
+    "scene": "乳白机壳内为低反射深色样品仓。工作灯擦亮导轨边缘和压片，后方可见琥珀状态灯、编号托盘与绒面片盒。",
+    "feedback": "以两路固定光束截面和窗框投影验收。无需模拟光谱响应。必须从机载视角读到框号，看到槽口和撤手后的片框。",
+    "arms": 1,
+    "tier": "A",
+    "pilot": false,
+    "axes": [
+      "mounting",
+      "insertion",
+      "locking"
+    ],
+    "primary": {
+      "label": "框边落座缝隙",
+      "unit": "mm",
+      "upper_inclusive": 0.2
+    },
+    "coverage": "同类参考"
+  },
+  {
+    "id": 3,
+    "name": "光学立柱定高锁紧",
+    "slug": "lock-optical-post",
+    "device": "Newport VPH-3 防滑光学杆座",
+    "fact": "杆座高 3 英寸，适配直径 1/2 英寸立柱。弹簧制动蹄在松开手拧螺钉时仍施压，对侧孔壁与杆形成两条接触线。",
+    "sources": [
+      {
+        "label": "Newport VPH-3",
+        "url": "https://www.newport.com/p/VPH-3",
+        "scope": "原厂外形、制动蹄及双线接触说明，商业 CAD 未获开放授权。"
+      },
+      {
+        "label": "MOST 光学镜座",
+        "url": "https://3d.nih.gov/entries/3DPX-002133",
+        "scope": "GNU GPLv3，开源 8 mm 光杆的手拧夹紧构件与镜座。"
+      },
+      {
+        "label": "VPH-S · 第 1 页",
+        "url": "https://api.p1.mks.com/medias/sys_master/images/images/hbb/hac/8933962088478/VPH-S.pdf",
+        "scope": "VPH-3 行高 76.2，内径 12.7。未存原件。制动蹄剖面、摩擦与预压。"
+      }
+    ],
+    "drawing": "partial",
+    "gap": "开放模型只覆盖同类杆孔及手拧件。按 12.7 mm 杆径独立重建制动蹄和两条支撑棱，标定松锁、紧锁两段阻力。",
+    "module": "滑杆可轴移和绕轴转动，螺钉推进制动蹄，杆压向双棱。保留弹簧预压、螺旋轴向进给、反向间隙和接触滑移。",
+    "sequence": "一臂夹住镜架侧边，另一臂松钮。托举滑杆对准两支基准的高度与朝向，锁紧后依次撤手，再轻推镜架检验。",
+    "precision": "光轴高度误差 ≤0.25 mm，方位误差 ≤0.5°。锁紧后承受 1 N 轴向试载 200 ms，滑移 ≤0.10 mm。",
+    "success": "松钮后实际移动杆件，锁紧后螺钉承载且双棱接触。撤手与试载通过，卸载后位姿继续达标 300 ms。",
+    "reject": "制动蹄原有摩擦使未锁立柱暂不下滑、夹爪托住镜架、仅旋钮转动未产生进给或推压光面，均失败。",
+    "test": "扫描目标高度两侧 0.24、0.25、0.26 mm 偏差。比较只靠弹簧、正常锁紧和螺钉打滑三种载荷曲线。",
+    "scene": "刷纹不锈钢立柱映出一条侧窗亮带，石墨杆座有滚花和磨损。后排放低矮镜座与绿帘，暖灯仅照刻线。",
+    "feedback": "腕摄读标高和方位参照。外加轴向试载独立列作验收，机械臂主动轻推另记，避免把外力测试当主动检验。",
+    "arms": 2,
+    "tier": "A",
+    "pilot": false,
+    "axes": [
+      "mounting",
+      "locking",
+      "loosening",
+      "inspection"
+    ],
+    "primary": {
+      "label": "光轴高度误差",
+      "unit": "mm",
+      "upper_inclusive": 0.25
+    },
+    "coverage": "同类参考"
+  },
+  {
+    "id": 4,
+    "name": "偏振片消光调整",
+    "slug": "null-polarizer",
+    "device": "PASCO EX-5543A 偏振实验套件",
+    "fact": "650 nm 光通过两片偏振片，由传感器测量相对光强。手转检偏片，传动带将旋转传给角度传感器。",
+    "sources": [
+      {
+        "label": "PASCO EX-5543A",
+        "url": "https://www.pasco.com/products/complete-experiments/waves-and-optics/polarization-experiment",
+        "scope": "原厂实验、波长、手动旋转及光强关系。"
+      },
+      {
+        "label": "openUC2 旋转座",
+        "url": "https://github.com/openUC2/UC2-Motorized-Rotator",
+        "scope": "25 mm 转环、三轴承与传动带，提供 Inventor 及 STL。"
+      },
+      {
+        "label": "UC2 硬件许可",
+        "url": "https://github.com/openUC2/UC2-GIT/blob/master/License.md",
+        "scope": "旋转座仓库链接的硬件许可为 CERN OHL v1.2。"
+      }
+    ],
+    "drawing": "partial",
+    "gap": "UC2 为电动转座。仿真改为手转，皮带仅带动测角轮，另标定环阻尼、皮带回差、暗电流及漏光。",
+    "module": "三只轴承约束带槽转环，压圈锁住偏振片。测角轮与转环用带传动连接，分别记录镜片真角与测角轮角度。",
+    "sequence": "固定起偏片，并随机改变偏振轴初角。夹检偏环转动，观察读数下降后的小幅回升，再反向微调到最低点并撤手。",
+    "precision": "交叉偏差按 180° 周期折算，≤1.0°。扣除漏光基线后，残余强度占可调动态范围 ≤0.04%。",
+    "success": "光源和探测器有效且光路无遮挡，已观察到亮态及有效调节。撤手后角差、光强连续达标 300 ms。",
+    "reject": "手掌遮光、关闭光源、转动固定片、皮带打滑造成读角正确而片轴错误，或光斑离开探测面，均失败。",
+    "test": "在消光点两侧扫 0.9°、1.0°、1.1°，加入 180° 等效姿态，检查读数分辨率、噪声与基线漂移。",
+    "scene": "深海松绿遮帘压低环境反光。黑色转环露出细密白刻度，探测器接入乳白读数盒，暖光落在低处走线夹上。",
+    "feedback": "按相对角余弦平方生成带暗底的仪表读数，给机载相机显示足够小数位。内部以独立光路有效性排除遮挡。",
+    "arms": 1,
+    "tier": "B",
+    "pilot": true,
+    "axes": [
+      "mounting",
+      "inspection"
+    ],
+    "primary": {
+      "label": "偏振轴交叉角误差",
+      "unit": "deg",
+      "upper_inclusive": 1
+    },
+    "coverage": "同类参考"
+  },
+  {
+    "id": 5,
+    "name": "双反射镜光路对准",
+    "slug": "walk-two-mirrors",
+    "device": "openUC2 45° 运动镜架及圆光阑",
+    "fact": "UC2 斜镜架用三颗 M3 调节螺钉与三只球磁铁支撑 30 × 30 mm 平面镜。配套光阑设计的可调直径约 2–25 mm。",
+    "sources": [
+      {
+        "label": "UC2 斜镜架",
+        "url": "https://github.com/openUC2/UC2-GIT/tree/master/CAD/ASSEMBLY_CUBE_Mirror_Kinematic_45",
+        "scope": "CERN OHL v1.2，已核实双底座与镜托的 v3 STL。"
+      },
+      {
+        "label": "UC2 圆光阑",
+        "url": "https://github.com/openUC2/UC2-GIT/tree/master/CAD/ASSEMBLY_CUBE_Aperture_Circular",
+        "scope": "UC2 机构图、叶片、轮盘与导向件，复用前复核上游署名。"
+      },
+      {
+        "label": "UC2 硬件许可",
+        "url": "https://github.com/openUC2/UC2-GIT/blob/master/License.md",
+        "scope": "硬件按 CERN OHL v1.2 声明。"
+      },
+      {
+        "label": "Edmund 双镜实验",
+        "url": "https://www.edmundoptics.ca/knowledge-center/application-notes/lasers/laser-alignment-activity-1/",
+        "scope": "双镜双孔对准实验原理及机位，未采用其商用镜架。"
+      }
+    ],
+    "drawing": "open",
+    "gap": "直接采用 UC2 镜架和光阑设计。双镜间距、磁吸预载、丝杆回差及机器人操作空间仍须用台架试验确定。",
+    "module": "每镜固定一个基准螺钉，另两杆顶推磁球改变俯仰和偏转。保留三点贴合与脱离，光阑销槽先调定后锁止。",
+    "sequence": "单臂交替抓取两镜的调节头。先将光斑送入近孔，再修正远孔偏差，反复复查近孔，直至远端靶仍受光。",
+    "precision": "试设两孔直径 3 mm、束斑直径 1 mm。各孔截面光轴偏心 ≤0.30 mm，两镜各三点均持续贴合。",
+    "success": "两次反射依次命中有效镜面，整束通过近远两孔并命中终端靶。撤手后光斑及两镜支撑状态连续合格 500 ms。",
+    "reject": "只过近孔、光束掠过孔边、夹指推开光阑、镜托一角脱离、遮挡导致光斑消失或直达终端靶，均失败。",
+    "test": "分别注入近孔与远孔 0.29、0.30、0.31 mm 偏差。对调节螺杆反向逼近，复查磁球失贴与残余回差。",
+    "scene": "深松绿遮光帘吸收侧光，微光擦过孔阵台面。镜托保留细微层纹，在光阑和消光靶上显出光斑，空气中不画发光线。",
+    "feedback": "按镜面位姿追踪有限束径。工位依次翻入近、远十字靶，验收前退出两靶。只在受光面显示光斑，避免全透时看不见偏心。",
+    "arms": 1,
+    "tier": "C",
+    "pilot": true,
+    "axes": [
+      "mounting",
+      "inspection"
+    ],
+    "primary": {
+      "label": "两孔最大偏心",
+      "unit": "mm",
+      "upper_inclusive": 0.3
+    },
+    "coverage": "核心开放"
+  },
+  {
+    "id": 6,
+    "name": "光具座透镜成像",
+    "slug": "focus-optical-bench",
+    "device": "PASCO OS-8459 初级光具座",
+    "fact": "OS-8459 配 1.2 m 光轨、OS-8460 观察屏和直径 50 mm 的透镜。本任务选用焦距 +100 mm 的凸透镜。",
+    "sources": [
+      {
+        "label": "PASCO 实验手册",
+        "url": "https://cdn.pasco.com/product_document/012-09655B.pdf#page=3",
+        "scope": "原厂光具座清单、焦距与实像实验。"
+      },
+      {
+        "label": "MOST 光轨滑座",
+        "url": "https://3d.nih.gov/entries/3DPX-002097",
+        "scope": "GNU GPLv3，OpenBeam 滑轨座、M3 紧固及 8 mm 立杆设计。"
+      },
+      {
+        "label": "MOST 镜座",
+        "url": "https://3d.nih.gov/entries/3DPX-002133",
+        "scope": "GNU GPLv3，1 英寸镜座与手拧件的 OpenSCAD 模型。"
+      }
+    ],
+    "drawing": "partial",
+    "gap": "OpenBeam 与 PASCO 的轨道截面不同。镜片直径也不同，需按 50 mm 重绘压环和托座，另测滑动阻力。",
+    "module": "轨道滑靴限制偏摆，导向棱与侧向弹片产生静摩擦。镜片由环肩和压圈夹持，记录推座时的回滑和镜片倾角。",
+    "sequence": "光源靶和白屏固定，机器人沿轨移动镜座，辨认放大或缩小的倒像。观察清晰度峰值后回调，放开镜座复查。",
+    "precision": "试设物屏距 500 mm。以薄透镜共轭条件为基准，像面偏差 ≤1.0 mm，像心偏移 ≤1.0 mm，亮度达基准的 70%。",
+    "success": "规定倍率分支正确，测试条纹对比度达到同倍率标定峰值的 90%。撤手后光轨各接触正常，实像稳定 400 ms。",
+    "reject": "落在另一清晰共轭位置、镜片歪斜、移动白屏凑焦、挡光使局部对比度虚高或滑靴脱轨，均失败。",
+    "test": "两共轭位置都作正反例，扫描像面误差 0.9、1.0、1.1 mm。比较单向推进与反向调节后的回滑。",
+    "scene": "横贯实验台的拉丝铝轨延伸至远景，奶白漫射屏保留纸纤维和照度衰减。刻尺斜接冷窗光，支座旁有写过的记录卡。",
+    "feedback": "由薄透镜近轴关系计算成像尺度和焦平面，以有限孔径模糊核生成倒像。按屏上条纹判清晰度，排除无光假峰。",
+    "arms": 1,
+    "tier": "C",
+    "pilot": false,
+    "axes": [
+      "mounting",
+      "inspection"
+    ],
+    "primary": {
+      "label": "像面偏差",
+      "unit": "mm",
+      "upper_inclusive": 1.0
+    },
+    "coverage": "同类参考"
+  },
+  {
+    "id": 7,
+    "name": "显微镜换倍复焦",
+    "slug": "refocus-objective",
+    "device": "Nikon ECLIPSE Ei 显微镜",
+    "fact": "原厂建议先以 4× 或 10× 找到目标并居中，再用 20× 或 40× 观察细节并调焦。本任务采用 10× 至 40×。",
+    "sources": [
+      {
+        "label": "Nikon 换倍指南",
+        "url": "https://www.microscope.healthcare.nikon.com/guides/ei/en/page/observing.html",
+        "scope": "Ei 原机低倍定位、高倍复焦顺序。"
+      },
+      {
+        "label": "UC2 机械 Z 台",
+        "url": "https://github.com/openUC2/UC2-GIT/tree/master/CAD/ASSEMBLY_CUBE_Z-STAGE_mechanical",
+        "scope": "CERN OHL v1.2，齿轮、螺杆和柔性杠杆，已核对聚焦插芯 STL。"
+      },
+      {
+        "label": "UC2 硬件许可",
+        "url": "https://github.com/openUC2/UC2-GIT/blob/master/License.md",
+        "scope": "CAD 硬件许可与软件条款分列。"
+      }
+    ],
+    "drawing": "partial",
+    "gap": "UC2 图纸只覆盖机械调焦。原机转换器内定位机构待核，拟采用弹性定位件加分度槽，并单独校准焦距变化。",
+    "module": "转换器轴、分度槽和预紧定位件应经历离槽、越肩和重新入槽。载台 XY 移动与调焦丝杆独立，镜头前沿参与碰撞。",
+    "sequence": "标定片已装夹。低倍率下移台寻找指定蚀刻符号并对中。拨动转盘换至高倍，分次夹持细调轮恢复同一符号的细节。",
+    "precision": "40× 档角差 ≤0.3°，定位件回落 ≥设计深度的 90%。目标中心距 ≤视场直径的 5%，清晰度 ≥标定峰值的 90%。",
+    "success": "留存低倍对中、换档和高倍有效调焦的连续证据。目标身份不变、物镜不触片，撤手后高倍画面合格 350 ms。",
+    "reject": "物镜转盘未锁、误认相似标记、镜头压片、借整体移动机身对中或只在换档瞬间清晰，均失败。",
+    "test": "保持清晰图像但让定位件悬在槽肩。扫角差 0.29°、0.30°、0.31°，另将符号移出高倍窗口测试找回能力。",
+    "scene": "乳白铸壳、黑色转盘、不同倍率色环和细纹调焦轮形成层次。绿灰台面上摆编号标定片盒，屏幕保留窗边微反射。",
+    "feedback": "用已知标定片图案、倍率、视场遮罩和真实 Z 位置生成屏幕图像。机载相机观察屏幕，不向策略提供焦差。",
+    "arms": 1,
+    "tier": "C",
+    "pilot": false,
+    "axes": [
+      "mounting",
+      "locking",
+      "inspection"
+    ],
+    "primary": {
+      "label": "物镜档位角误差",
+      "unit": "deg",
+      "upper_inclusive": 0.3
+    },
+    "coverage": "局部开放"
+  },
+  {
+    "id": 8,
+    "name": "目镜测微尺对线",
+    "slug": "align-reticle",
+    "device": "Nikon CFI 10XCM 目镜及载物台测微尺",
+    "fact": "10XCM 的视场数为 22，带十字线和测微刻度。Nikon 示范对齐两处刻线，选择跨距 100–1000 μm 校准。",
+    "sources": [
+      {
+        "label": "Nikon CFI 目镜",
+        "url": "https://www.microscope.healthcare.nikon.com/products/accessories/eyepieces",
+        "scope": "10XCM 适配机型、视场数与十字分划。"
+      },
+      {
+        "label": "Nikon 测微尺标定",
+        "url": "https://www.microscopyu.com/tutorials/reticlecalibration",
+        "scope": "目镜旋转、载台平移与跨距选取规则。"
+      },
+      {
+        "label": "OpenFlexure 手动台",
+        "url": "https://build.openflexure.org/openflexure-microscope/v7.0.0-beta6/manual_microscope/actuator_assembly.html",
+        "scope": "CERN-OHL-S-2.0，手轮、M3 调节螺栓和载台执行器。"
+      }
+    ],
+    "drawing": "partial",
+    "gap": "开放设计用于 XY 执行器。目镜转接环、调紧结构与分划刻线需重绘。仿真用可旋转分划环，另核型号的防转限制。",
+    "module": "XY 手轮驱动进给螺杆，预紧件消除部分回差。分划环绕光轴转动，止口限制轴移，两套刻线处于独立坐标系。",
+    "sequence": "先让长刻线进入视场，转动分划环使两尺平行。沿 XY 微调使指定长线与零线相合，再在远端复核另一对重合线。",
+    "precision": "试设两锚点跨距 500 μm。物方各锚点偏移 ≤3 μm，夹角 ≤0.2°。锚线编号与倍率固定，禁止任意近邻替代。",
+    "success": "两处指定交点同时满足偏差要求，刻度都可分辨。撤手后连续保持 400 ms，并从实际两锚点复算每格对应长度。",
+    "reject": "只有一端对齐、零线错一格、靠失焦遮去双线、滑动已固定的标定片或旋动整个目镜座，均失败。",
+    "test": "在物方加入 2.9、3.0、3.1 μm 偏移，改变正反向进给。若机载画面分不清临界差异，先校准屏上放大率。",
+    "scene": "暖灯勾出镀铬手轮边缘。屏中可同时看见黑色分划及蓝灰刻尺，窗侧置灰绿记录本和开口校准尺盒。",
+    "feedback": "依据独立刻线坐标合成数字目镜图像，局部放大显示两端。误差换算到物方，夹爪自身无需实现微米级直移。",
+    "arms": 1,
+    "tier": "C",
+    "pilot": false,
+    "axes": [
+      "mounting",
+      "inspection"
+    ],
+    "primary": {
+      "label": "锚点位置误差",
+      "unit": "um",
+      "upper_inclusive": 3.0
+    },
+    "coverage": "局部开放"
+  },
+  {
+    "id": 9,
+    "name": "偏光显微镜旋转调心",
+    "slug": "center-polar-stage",
+    "device": "Nikon ECLIPSE LV100N POL LED",
+    "fact": "原机具备可调心的五孔物镜转换器，圆形载台可在水平方向旋转 360°。使用十字分划检查载台转轴与光轴重合度。",
+    "sources": [
+      {
+        "label": "Nikon LV100N POL",
+        "url": "https://www.microscope.healthcare.nikon.com/products/polarizing-microscopes/eclipse-lv100n-pol-led/specifications",
+        "scope": "原机调心转换器与圆形载台规格。"
+      },
+      {
+        "label": "偏光显微镜调心原理",
+        "url": "https://www.microscopyu.com/techniques/polarized-light/polarized-light-microscopy",
+        "scope": "旋转载台与物镜光轴的同心要求。"
+      },
+      {
+        "label": "开放旋转台",
+        "url": "https://github.com/Gacp45/Low-cost-Precision-rotation-Stage-for-CAL-Project",
+        "scope": "MIT，CAL 电动台的轴承与转动支撑设计，仅作同类部件参考。"
+      }
+    ],
+    "drawing": "partial",
+    "gap": "开放台有电机及减速级。拟保留旋转支撑概念，另建中空手动环、物镜调心副及可被夹持的工具套，核验孔径和间隙。",
+    "module": "环形轴承制约径向跳动。物镜座由双调心螺杆与预载件平移。台面角、试片偏心和物镜偏移分别建模。",
+    "sequence": "旋转载台半圈观察标志轨迹，调物镜座抵消轨迹中心偏差，再移片对中。停止调节后分段拨动台缘完成一整圈复核。",
+    "precision": "复核累计同向转角 ≥359°，四象限都经过。复核圈内物方标志到视野中心距离 ≤15 μm，轴向跳动不致失焦。",
+    "success": "验证圈内调心螺钉及试片夹保持不动，各方位均能识别同一标志。转回起点后，撤手稳定 300 ms。",
+    "reject": "只测起点与终点、未实际转足一圈、边转边移片抵消漂移、转台空转而标片滑移或中途丢失标志，均失败。",
+    "test": "对载台注入 14、15、16 μm 偏心和方向相反的物镜偏移，检验起点恰好对中但半圈后偏出的反例。",
+    "scene": "旋转台的蚀刻方位线映着冷侧光，黑色镜体配乳白支架。屏幕呈真实矿物薄片色块与十字线，避免整台彩色泛光。",
+    "feedback": "依据试片位置、转轴和光轴推算标记轨迹。偏光色彩用方向响应近似，评分只依赖实际转动及几何漂移。",
+    "arms": 1,
+    "tier": "C",
+    "pilot": false,
+    "axes": [
+      "mounting",
+      "inspection"
+    ],
+    "primary": {
+      "label": "最大径向漂移",
+      "unit": "um",
+      "upper_inclusive": 15.0
+    },
+    "coverage": "同类参考"
+  },
+  {
+    "id": 10,
+    "name": "柯勒照明调校",
+    "slug": "align-kohler",
+    "device": "Nikon ECLIPSE Si 聚光照明系统",
+    "fact": "原厂指南要求升降聚光镜使视场光阑边缘清晰，调节中心旋钮令轮廓居中，再放大光阑像至刚好外接视场。",
+    "sources": [
+      {
+        "label": "Nikon ECLIPSE Si",
+        "url": "https://www.microscope.healthcare.nikon.com/guides/si/en/page/condenser.html",
+        "scope": "聚光镜升降、调心与光阑尺寸操作次序。"
+      },
+      {
+        "label": "OpenFlexure 聚光臂",
+        "url": "https://build.openflexure.org/openflexure-microscope/v7.0.0-beta6/low_cost_microscope/mount_illumination.html",
+        "scope": "CERN-OHL-S-2.0，燕尾槽和聚光镜臂结构。"
+      },
+      {
+        "label": "UC2 圆光阑",
+        "url": "https://github.com/openUC2/UC2-GIT/tree/master/CAD/ASSEMBLY_CUBE_Aperture_Circular",
+        "scope": "CERN OHL v1.2，导向环、联动销、叶片与压盖。"
+      }
+    ],
+    "drawing": "partial",
+    "gap": "开放聚光臂与光阑来自两套设备。另建 Si 式双轴调心与升降机构，标定光阑到像面的映射及叶片间隙。",
+    "module": "光阑轮带销驱动各叶片沿槽联动，压盖限制跳出。燕尾导轨限制聚光镜升降，双调心旋钮移动镜架，独立记录回差。",
+    "sequence": "调小视场光阑使轮廓入镜。升降聚光镜聚焦边缘，依次调两侧旋钮居中，再打开视场光阑至刚好外接视野。",
+    "precision": "像心偏移 ≤视场直径的 1%，边缘过渡宽度 ≤直径的 2%。终态光阑像直径为视场的 102%–105%，无裁边。",
+    "success": "缩孔期边缘清晰且居中至少 200 ms，再扩孔覆盖视场。所有叶片沿导槽运动，撤手后保持 400 ms 且无遮挡。",
+    "reject": "开场直接放至最大、调错孔径光阑、叶片卡死露缺口、调暗光源伪装边缘消失、聚光镜撞片，均失败。",
+    "test": "分别试 101.9%、102%、105%、105.1% 的直径比。注入叶片单销脱槽，验证总面积足够却局部裁边仍失败。",
+    "scene": "低位暖灯映出光阑拨环和导轨油膜，机身背面是松绿吸光板。屏中多边形亮斑随调节变清晰，桌面仅留镜头纸盒。",
+    "feedback": "按叶片实位合成孔形，聚光镜离焦控制边缘过渡。屏幕显示实际照明范围，按物理轮廓与阶段观测共同评分。",
+    "arms": 1,
+    "tier": "C",
+    "pilot": false,
+    "axes": [
+      "mounting",
+      "inspection"
+    ],
+    "primary": {
+      "label": "像心相对视场直径",
+      "unit": "%",
+      "upper_inclusive": 1
+    },
+    "coverage": "局部开放"
+  },
+  {
+    "id": 11,
+    "name": "百分表校零与复测",
+    "slug": "dial-zero",
+    "device": "Mitutoyo 2046A 百分表",
+    "fact": "量程 10 mm，分度值 0.01 mm，表圈直径 57 mm，夹持柄径 8 mm。",
+    "sources": [
+      {
+        "label": "三丰 2046A",
+        "url": "https://mitutoyo.eu/application/files/1117/7493/7849/PRE_1278_-_Spring_Promotion_2026_WEB.pdf#page=24",
+        "scope": "厂商尺寸及分度，未见开放许可。"
+      },
+      {
+        "label": "SK8 轴支架",
+        "url": "https://github.com/FreeCAD/FreeCAD-library/blob/master/Mechanical%20Parts/Fasteners/Rod/SK8%20SC8UU%208mm%20Linear%20Rail%20Shaft%20Support.FCStd",
+        "scope": "8 mm 轴支架的 FCStd 源图，用作转向安装的夹持座。"
+      },
+      {
+        "label": "FreeCAD 库许可",
+        "url": "https://github.com/FreeCAD/FreeCAD-library#license",
+        "scope": "CC BY 3.0，按提交信息署名部件作者。"
+      },
+      {
+        "label": "2046A · 第 2 页",
+        "url": "https://www.mitutoyo.co.jp/public/cms-assets/FAQ/R452_%E3%83%80%E3%82%A4%E3%83%A4%E3%83%AB%E3%82%B2%E3%83%BC%E3%82%B8%E3%83%A2%E3%83%87%E3%83%AB%E3%83%81%E3%82%A7%E3%83%B3%E3%82%B8%E3%81%AE%E3%81%94%E6%A1%88%E5%86%85.pdf#page=2",
+        "scope": "耳背款，柄 Ø8 公差 +0 / −0.009，球头 Ø3。齿轮回差和回位弹簧。"
+      }
+    ],
+    "drawing": "partial",
+    "gap": "仅夹持座有开放图。按柄径核对夹紧方向和可用长度，表圈摩擦及测杆回差需实测。",
+    "module": "球头测杆沿套筒滑动，以回簧压紧量块。齿条驱动指针，刻度圈独立转动，分开记录表圈零刻线和测杆行程。",
+    "sequence": "一臂抬起测杆，另一臂送入量块。缓降测头并旋表圈对零，再提起测头、释放复测，不再触碰表圈。",
+    "precision": "量块上预压行程 0.5–1.5 mm，零线与指针夹角 ≤1.8°，两次落点的测杆行程差 ≤0.01 mm。",
+    "success": "测杆行程与量块标高推算值相差 ≤0.02 mm。两次正面接触间抬离 ≥0.5 mm，复测撤手后保持对零 300 ms。",
+    "reject": "空行程转圈、测头落在量块倒角、隔着一整圈误判零位、复测时靠夹爪按住测杆均失败。",
+    "test": "对表圈施加 1.7°、1.8°、1.9° 偏差，另将量块换高 1 mm，验证整圈重合不能掩盖行程错误。",
+    "scene": "精研黑花岗石台上留柔和补光，刻度圈边缘有手指抛光痕，量块盒错开反射角，背后是带日期的检定签。",
+    "feedback": "用实测杆位驱动大小指针，刻线跟随表圈。相机看表盘，评分另读测杆原始位移并核对回差。",
+    "arms": 2,
+    "tier": "A",
+    "pilot": false,
+    "axes": [
+      "mounting",
+      "loosening",
+      "inspection"
+    ],
+    "primary": {
+      "label": "两次落点行程差",
+      "unit": "mm",
+      "upper_inclusive": 0.01
+    },
+    "coverage": "局部开放"
+  },
+  {
+    "id": 12,
+    "name": "外径千分尺测量",
+    "slug": "micrometer-od",
+    "device": "Mitutoyo 103-137 外径千分尺",
+    "fact": "量程 0–25 mm，分度值 0.01 mm，带棘轮止动器。选 608ZZ 轴承外圈作为圆柱测件。",
+    "sources": [
+      {
+        "label": "三丰 103 系列",
+        "url": "https://www.mitutoyo.com/webfoo/wp-content/uploads/B_section.pdf#page=12",
+        "scope": "公开外形尺寸与棘轮止动型式，未见内部零件许可。"
+      },
+      {
+        "label": "测量力规格",
+        "url": "https://www.mitutoyo.com/products/small-tool-instruments-and-data-management/micrometers/mechanical-micrometers/outside-micrometers/",
+        "scope": "103-137 产品表给出 5–10 N 测量力。"
+      },
+      {
+        "label": "608ZZ 试件",
+        "url": "https://github.com/FreeCAD/FreeCAD-library/blob/master/Mechanical%20Parts/Bearings/608ZZ_Ball_Bearing.stl",
+        "scope": "开放轴承 STL，仅用于测件外形。"
+      },
+      {
+        "label": "FreeCAD 库许可",
+        "url": "https://github.com/FreeCAD/FreeCAD-library#license",
+        "scope": "CC BY 3.0，按提交信息署名部件作者。"
+      }
+    ],
+    "drawing": "partial",
+    "gap": "开放件覆盖被测轴承。测微螺杆、止动齿和压簧需按实物重建，不能从外形图反推限扭值。",
+    "module": "固定砧与移动测杆夹外圈。棘轮主动件、弹性压紧从动件、螺杆分别计角。过载时越齿卸力，手轮仍转而测杆停进。",
+    "sequence": "尺架固定，先把两测面调至接近试件直径。一臂捏住轴承端面，另一臂转棘轮，达到测力后继续越齿再停手。",
+    "precision": "两测面各压在外圈圆柱段，轴线偏斜 ≤1°，直径误差 ≤0.03 mm，稳定测力 5–10 N。",
+    "success": "先有螺杆推进，再有双面承压和至少一次完整越齿复位。松开旋钮后测杆读数在 200 ms 内漂移 ≤0.01 mm。",
+    "reject": "仅碰倒角、尺架代替测砧受力、转空轮假装越齿、夹爪滑动冒充棘轮打滑或直接夹死试件均失败。",
+    "test": "固定轮角分别模拟真实越齿与夹爪打滑，扫描斜夹和偏心。将步长减半复核测力平台及测杆行程。",
+    "scene": "深灰毛毡托盘与窄条灯在外圈拉出连续高光，磨砂蓝尺架有细颗粒涂层，滚花和读数套筒反射分开。",
+    "feedback": "螺纹用导程约束，限扭由弹性越齿机构产生。读数来自测面间距，独立比对测件几何直径。",
+    "arms": 2,
+    "tier": "A",
+    "pilot": false,
+    "axes": [
+      "mounting",
+      "locking",
+      "inspection"
+    ],
+    "primary": {
+      "label": "直径误差",
+      "unit": "mm",
+      "upper_inclusive": 0.03
+    },
+    "coverage": "局部开放"
+  },
+  {
+    "id": 13,
+    "name": "机械测厚规测片",
+    "slug": "thickness-gauge",
+    "device": "Mitutoyo 7301 平砧测厚规",
+    "fact": "测头和砧面直径均为 10 mm，陶瓷测面，量程 0–10 mm，分度值 0.01 mm，测力上限 1.4 N。",
+    "sources": [
+      {
+        "label": "7301 尺寸图",
+        "url": "https://www.mitutoyo.com/webfoo/wp-content/uploads/F_section.pdf#page=50",
+        "scope": "厂商图及相邻页参数表，未见开源许可。"
+      },
+      {
+        "label": "PCB 尺源图",
+        "url": "https://github.com/tuxey/PCBruler",
+        "scope": "CC BY 4.0，KiCad 板图，100 × 32 × 1.6 mm。"
+      }
+    ],
+    "drawing": "partial",
+    "gap": "开放 PCB 尺作试片，按实板核对无孔测区。规体、抬杆力臂、回簧和行程限位需另测。",
+    "module": "支架固持 C 形规体，短抬杆绕销轴挑起测杆肩部，释放后弹簧复压。上测面、下砧面与试片两面分别记录接触。",
+    "sequence": "一臂压抬杆形成净空，另一臂送入试片指定实心区。缓释放并保持读数，重新抬杆抽出试片，再验空砧零位。",
+    "precision": "测面投影距孔边和板边 ≥0.5 mm，厚度误差 ≤0.03 mm，稳定测力大于 0 且 ≤1.4 N。",
+    "success": "读数稳定 250 ms 且抬杆已卸载。抽出全程不得夹拖，最终两空砧接触并持续 200 ms 回零至 ±0.01 mm。",
+    "reject": "试片只进入半个测面、测头搭孔、抬杆顶住造成虚高读数、未提起测头直接抽板均失败。",
+    "test": "扫描试片边距 0.4、0.5、0.6 mm。另使抬杆残留小行程，核对读数接近而两面未受力时会拒绝。",
+    "scene": "窄缝软光突出瓷白测面边线，蓝绿色阻焊板有局部铜色刻度，托盘后方露出同批次的两块检验片。",
+    "feedback": "以真实面间距驱动表针，独立计算测面投影覆盖与接触力。首版用刚性 PCB，接触区需避开焊盘凸起。",
+    "arms": 2,
+    "tier": "A",
+    "pilot": true,
+    "axes": [
+      "mounting",
+      "insertion",
+      "loosening",
+      "inspection"
+    ],
+    "primary": {
+      "label": "测厚误差",
+      "unit": "mm",
+      "upper_inclusive": 0.03
+    },
+    "coverage": "局部开放"
+  },
+  {
+    "id": 14,
+    "name": "涂层测厚探头校验",
+    "slug": "coating-probe",
+    "device": "Elcometer 456 / T456CF1S 直探头",
+    "fact": "直探头长 45 mm，最小操作净高 85 mm。光滑基板校准先测标准箔，再测未涂覆基板，最后复验。",
+    "sources": [
+      {
+        "label": "456 探头表",
+        "url": "https://www.elcometer.com/pub/media/contentmanager/content/456.pdf#page=15",
+        "scope": "厂商列出直探头尺寸与操作净空。"
+      },
+      {
+        "label": "光滑基板程序",
+        "url": "https://www.elcometer.com/pub/media/PDF/Video_Scripts/Smooth_Substrate_Cal_E456.pdf",
+        "scope": "厂商取样顺序、垂直放置和复验说明。"
+      },
+      {
+        "label": "MK52 钢板外形",
+        "url": "https://github.com/prusa3d/Heatbed_MK52_magnetic",
+        "scope": "steel-sheet.dxf 按 CC BY-SA 4.0 开放，仅取未覆膜钢片轮廓。"
+      }
+    ],
+    "drawing": "partial",
+    "gap": "开放设计仅覆盖基板轮廓。原厂标准箔与探头剖面未开放，基板磁性和厚度适用性待核实。",
+    "module": "探头端面设接触环和中心轴，按环面分区查贴合。标准箔固定在同一裸钢片的一侧，保留边界高度差及引线牵扯。",
+    "sequence": "依次在标准箔上取三次独立读数，再抬离移到裸板取零，最后回到箔上复验一次。仪表按键由工位程序代办。",
+    "precision": "端面法线偏角 ≤2°，中心落点误差 ≤0.5 mm，每次贴合期间切向滑移 ≤0.10 mm。",
+    "success": "按顺序完成五次有效贴合，各 ≥200 ms。相邻读次间探头抬离 ≥2 mm，每次环面四个象限均贴实。",
+    "reject": "贴箔边缘、只靠一侧落地、未抬起连续计数、从箔上横拖至基板或测错区域均失败。",
+    "test": "对倾角、箔边间隙和抬起高度分别扰动，注入同一次接触反复触发的信号，确认读次不会累加。",
+    "scene": "深蓝夹板压住裸钢片边缘，薄箔仅一角带色签。侧窗在拉丝面映出柔亮宽带，探头电缆有自然下垂。",
+    "feedback": "限定为校准取样动作，接触区与离面事件驱动仪表提示。未模拟磁感应响应，不判定仪器真实膜厚精度。",
+    "arms": 1,
+    "tier": "A",
+    "pilot": false,
+    "axes": [
+      "mounting",
+      "inspection"
+    ],
+    "primary": {
+      "label": "端面倾角",
+      "unit": "deg",
+      "upper_inclusive": 2.0
+    },
+    "coverage": "局部开放"
+  },
+  {
+    "id": 15,
+    "name": "高度尺测台阶",
+    "slug": "height-step",
+    "device": "Mitutoyo 192-130 双计数器高度尺",
+    "fact": "量程 0–300 mm，分度值 0.01 mm，双计数器与表盘可置零。NIST 试件相邻阶面的设计高差为 1 mm。",
+    "sources": [
+      {
+        "label": "三丰 192-130",
+        "url": "https://www.mitutoyo.com/webfoo/wp-content/uploads/D_section.pdf#page=42",
+        "scope": "厂商进给与计数器结构及外形尺寸。"
+      },
+      {
+        "label": "NIST 台阶件",
+        "url": "https://www.nist.gov/el/intelligent-systems-division-73500/production-systems-group/nist-additive-manufacturing-test",
+        "scope": "NIST 公开工程图、STEP 和 STL，文件明示公有领域。"
+      },
+      {
+        "label": "台阶设计说明",
+        "url": "https://nvlpubs.nist.gov/nistpubs/jres/119/jres.119.017.pdf#page=14",
+        "scope": "NIST 论文第 7.4 节给出台阶节距。"
+      }
+    ],
+    "drawing": "partial",
+    "gap": "公有领域试件有完整几何。高度尺传动与测尖底面仍须复核，基座只在平台上推移，不要求机械臂提起整机。",
+    "module": "底座沿平台滑动，手轮驱动滑架升降。测尖底面与侧刃分别建模，上下计数和表圈有独立复位状态。",
+    "sequence": "测尖落在试件基准面后置零，抬离并推移尺座，再缓降至指定阶面。回到基准面复查零位。",
+    "precision": "测尖落点距阶边 ≥0.3 mm，底座翘起 ≤0.05 mm，阶差误差 ≤0.05 mm，回零偏差 ≤0.02 mm。",
+    "success": "基准、目标阶面、回到基准三段均由测尖底面稳定接触 ≥200 ms，换位时完全抬离，测程内不重设零点。",
+    "reject": "侧刃卡台阶、落在邻阶、推移时刮过工件、尺座抬起或挪动试件以伪造高度均失败。",
+    "test": "用相邻台阶制造整圈误读，扫描触点至台阶边的距离，反向进给检查机械回差对复零的影响。",
+    "scene": "冷灰双立柱映出狭长灯带，花岗石平板有细粒散斑。金属打印试样保留层纹，台边可见纸质检验单。",
+    "feedback": "计数器和指针由滑架位移联动，接触面和测件实高单独计分。抬离和接触由弹性测尖的微位移判定。",
+    "arms": 1,
+    "tier": "A",
+    "pilot": false,
+    "axes": [
+      "mounting",
+      "inspection"
+    ],
+    "primary": {
+      "label": "阶差误差",
+      "unit": "mm",
+      "upper_inclusive": 0.05
+    },
+    "coverage": "局部开放"
+  },
+  {
+    "id": 16,
+    "name": "万用表双表笔测量",
+    "slug": "dual-probe",
+    "device": "Fluke TP175 双表笔 / KiCad 测试板",
+    "fact": "TP175 的裸露针长可在 4–19 mm 间调整。测试板选用 KiCad 库的直径 2 mm 圆形贴片测试点。",
+    "sources": [
+      {
+        "label": "Fluke TP175",
+        "url": "https://www.fluke.com/en-us/product/accessories/test-leads/tp175",
+        "scope": "厂商公开护套与可调针长。"
+      },
+      {
+        "label": "TestPoint 焊盘",
+        "url": "https://kicad.github.io/footprints/TestPoint",
+        "scope": "TestPoint_Pad_D2.0mm，提供直径系列封装。"
+      },
+      {
+        "label": "KiCad 库许可",
+        "url": "https://www.kicad.org/libraries/license/",
+        "scope": "CC BY-SA 4.0，电子设计例外与模型库再分发范围见原文。"
+      }
+    ],
+    "drawing": "partial",
+    "gap": "测试焊盘有开放封装。探针尖端半径和护套外形待测，板层厚度及露铜高度须在最终板图注明。",
+    "module": "针尖、金属侧壁及绝缘护套分别建模。目标焊盘与邻点各有独立接触面，按红黑笔身份逐物理步核对同时接触。",
+    "sequence": "双臂从笔架取笔，对准断电板上两处相隔足够远的指定焊盘。旁有密集干扰焊盘。错开腕机入场，再同时压稳。",
+    "precision": "每支针尖中心径向误差 ≤0.65 mm，接触滑移 ≤0.15 mm，每笔法向力 0.1–1.0 N。",
+    "success": "指令指定的两支笔各自只以针尖接触正确焊盘，两个有效接触窗口连续重叠 ≥250 ms，邻点全程无误触。",
+    "reject": "单笔先后接触却没有重叠、红黑互换、护套压板、针身搭桥、错点后重新找正均不通过。",
+    "test": "在邻点边缘平移针尖，插入仅一个物理子步的误触。把双笔重叠时间设为门槛前一步、恰满和后一步。",
+    "scene": "墨蓝防静电垫配雾面铝板架，金色焊盘周围露出浅色阻焊圈。细软引线从台后垂落，留出腕机视线。",
+    "feedback": "仅模拟导通拓扑和接触压力。板上两目标分开布置，邻点用于检验误触，避免把双腕净空等同于焊盘间距。",
+    "arms": 2,
+    "tier": "A",
+    "pilot": true,
+    "axes": [
+      "mounting",
+      "inspection"
+    ],
+    "primary": {
+      "label": "双针最大径向误差",
+      "unit": "mm",
+      "upper_inclusive": 0.65
+    },
+    "coverage": "局部开放"
+  },
+  {
+    "id": 17,
+    "name": "示波器探钩挂接",
+    "slug": "probe-hook",
+    "device": "Keysight N2843A / 可伸缩探钩",
+    "fact": "探钩套在探头前端。沿轴向把套环推向笔身后，金属钩外露。试板使用跨距 5.08 mm 的线桥。",
+    "sources": [
+      {
+        "label": "探钩装配图",
+        "url": "https://prc.keysight.com/Content/PDF_Files/N2840-97002.pdf#page=9",
+        "scope": "Keysight 手册第 9 页提供套环与钩尖操作图。"
+      },
+      {
+        "label": "线桥三维模型",
+        "url": "https://kicad.github.io/packages3d/TestPoint",
+        "scope": "TestPoint_Bridge_Pitch5.08mm_Drill1.3mm 的 STEP 源件。"
+      },
+      {
+        "label": "KiCad 库许可",
+        "url": "https://www.kicad.org/libraries/license/",
+        "scope": "CC BY-SA 4.0，电子设计例外与模型库再分发范围见原文。"
+      }
+    ],
+    "drawing": "partial",
+    "gap": "铜线桥有开放模型。钩喉、套口、止挡及弹簧预载须从实物复核，线桥直径需小于实测钩口。",
+    "module": "钩尖、喉底和套口分开建模，套筒受弹簧驱动并有行程止挡。记录目标线横截面越过钩尖、进入钩喉及套口封闭。",
+    "sequence": "一臂稳握笔身，另一臂推回套环。钩尖从线桥下穿过，回移使线落到底，再释放套环。双手撤离后沿脱钩方向轻拉验收。",
+    "precision": "开口净宽超出线径 ≥0.15 mm，闭合后线径减逃逸口宽 ≥0.10 mm，线桥相对钩喉滑移 ≤0.3 mm。",
+    "success": "按序露钩、越线、包络并回扣。撤手稳定 250 ms，夹具沿脱钩方向施加 0.10 N 外拉 100 ms 后仍接触且未脱出。",
+    "reject": "只用钩尖碰线、外壁搁在线桥上、卡在半开位置、钩住相邻线或借夹指支撑均失败。",
+    "test": "制造线径比开口略大的反例，分别阻挡套环最后 0.1 和 0.3 mm，再做斜向拉验，识别接触存在但未闭锁。",
+    "scene": "小型测试板立在折弯铝架上，拱形镀锡桥下留清楚的接触阴影，蓝色环标和机柜侧光勾出黑色钩尖。",
+    "feedback": "按线桥相对钩喉的截面位置、实时触点与拉验位移三路交叉判定。拉力由验收工装施加，单列记录。",
+    "arms": 2,
+    "tier": "A",
+    "pilot": false,
+    "axes": [
+      "mounting",
+      "insertion",
+      "locking",
+      "loosening"
+    ],
+    "primary": {
+      "label": "线桥相对钩喉滑移",
+      "unit": "mm",
+      "upper_inclusive": 0.3
+    },
+    "coverage": "局部开放"
+  },
+  {
+    "id": 18,
+    "name": "开尔文夹四线接合",
+    "slug": "kelvin-clip",
+    "device": "Keysight 16089B 中型开尔文夹",
+    "fact": "原套件配两只绝缘开尔文夹，可接直径 ≤7.9 mm 的端子。两夹各有电流端与电压采样端。",
+    "sources": [
+      {
+        "label": "Keysight 16089B",
+        "url": "https://www.keysight.com/zz/en/product/16089B/medium-kelvin-clip-lead.html",
+        "scope": "厂商公开夹具数量和端子上限。"
+      },
+      {
+        "label": "弹簧夹体源件",
+        "url": "https://github.com/SunboX/Programmer_Clip",
+        "scope": "CC0 1.0，OpenSCAD 和 STL 仅作弹簧夹转轴类比。"
+      },
+      {
+        "label": "16089B · 第 18 页",
+        "url": "https://www.cmc.ca/wp-content/uploads/2023/01/16047E_5965-4792.pdf#page=18",
+        "scope": "图下部为 B 型。夹头约 41，端子 ≤7.9。分离触面和实际开口曲线。"
+      }
+    ],
+    "drawing": "partial",
+    "gap": "只借鉴开放夹体的铰链和单压簧。开尔文夹分离触面、绝缘层和张开曲线需专门设计并测量。",
+    "module": "单夹后柄经转轴驱动两片绝缘夹颚。电流触片和采样触片独立判接，弹簧回位后端子须同时与两片形成导电路径。",
+    "sequence": "单臂从支架捏压第一只夹的后柄，越过端子并缓放。换抓第二只夹，依次完成低阻试件另一端的连接。",
+    "precision": "以直径 5 mm 圆柱端子试验，张开净余量 ≥0.3 mm，每片触点距端子边缘 ≥0.5 mm，夹体滑移 ≤0.3 mm。",
+    "success": "两夹均完成张开和弹簧闭合，撤手后四个触片各与指定端子连续接触 ≥300 ms，无邻端短接。",
+    "reject": "只压到单片、夹住绝缘皮、两个夹子落在同一端、第二夹拖脱第一夹或靠手持维持接触均失败。",
+    "test": "移除一片触片的接触、让一片悬空 0.1 mm，再调高线缆回拉力，验证能发现四路中任一路短暂断开。",
+    "scene": "无光黑测试底座上竖起镀镍端子，绝缘套有浅模缝。双色引线在操作区外分束，底座留出量程铭牌。",
+    "feedback": "四路触点按各自接触对计算，仅验证四线接法。先按实际触面形状校准回簧，不模拟仪表绝对电阻精度。",
+    "arms": 1,
+    "tier": "A",
+    "pilot": false,
+    "axes": [
+      "mounting",
+      "locking",
+      "loosening"
+    ],
+    "primary": {
+      "label": "夹体滑移",
+      "unit": "mm",
+      "upper_inclusive": 0.3
+    },
+    "coverage": "同类参考"
+  },
+  {
+    "id": 19,
+    "name": "滑线电桥寻零",
+    "slug": "bridge-null",
+    "device": "IIT Roorkee 米桥实验台 / 滑触探针",
+    "fact": "以一米电阻丝组成惠斯通电桥的比例臂，探针接触位置决定分压比，指针偏转方向用于寻找平衡点。",
+    "sources": [
+      {
+        "label": "IIT 米桥实验",
+        "url": "https://www.iitr.ac.in/Academics/static/Department/Physics/Preparatory/Autumn/5._Meter_bridge.pdf",
+        "scope": "大学实验资料含米桥电路图、触针与调零方法。"
+      },
+      {
+        "label": "Open Gauges",
+        "url": "https://github.com/ucl-casa-ce/Open-Gauges",
+        "scope": "UCL 原版指针外壳和表盘 CAD 采用 MIT 许可，不含另设许可的社区作品。"
+      }
+    ],
+    "drawing": "partial",
+    "gap": "可用开放指针显示部件。米桥触针柄、触头圆角及电阻丝固定座据公开原理另建，不宣称原厂整机开源。",
+    "module": "触头和等径电阻丝接触形成采样点，触头离线时断路。表头指针有阻尼和回零过程，断路与通路平衡必须分辨。",
+    "sequence": "将平衡点随机安排在中间可达区，探针分别短触两侧，观察指针偏转并缩短间距，最后在目标处稳定接触。",
+    "precision": "平衡点位于 400–600 mm 范围，触点轴向误差 ≤1 mm，指针偏离零线 ≤满偏的 2%，横向滑移 ≤0.2 mm。",
+    "success": "在平衡点两侧均有有效试触且表针偏转方向相反，最后保持闭路接触和稳定零位 ≥300 ms。",
+    "reject": "探针悬空时指针回零、碰到旁边铜条、晃动中短暂过零或未取得两侧有效样本均失败。",
+    "test": "在真实平衡点两侧各偏移 0.9、1.0、1.1 mm，另在指针回零瞬间抬针，测试开路误判。",
+    "scene": "长木质基尺略有清漆反光，拉直的电阻丝与黄铜柱平行排开。圆形检流计斜对头部相机，表盘玻璃避开窗光。",
+    "feedback": "按电阻丝有效长度计算桥臂差分电压，映射至带阻尼的指针。通过机载相机读取表针，保留整米基线。",
+    "arms": 1,
+    "tier": "B",
+    "pilot": false,
+    "axes": [
+      "mounting",
+      "inspection"
+    ],
+    "primary": {
+      "label": "轴向误差",
+      "unit": "mm",
+      "upper_inclusive": 1.0
+    },
+    "coverage": "同类参考"
+  },
+  {
+    "id": 20,
+    "name": "示波器探头补偿",
+    "slug": "probe-compensation",
+    "device": "Keysight N2843A / LF Comp 微调器",
+    "fact": "N2843A 为 10:1 无源探头。厂商指定用微调工具旋动低频补偿器，观察校准方波响应。",
+    "sources": [
+      {
+        "label": "探头补偿图",
+        "url": "https://prc.keysight.com/Content/PDF_Files/N2840-97002.pdf#page=18",
+        "scope": "厂商手册第 17–18 页给出补偿调节和过补偿、欠补偿示意。"
+      },
+      {
+        "label": "微调器三维模型",
+        "url": "https://kicad.github.io/packages3d/Capacitor_SMD",
+        "scope": "C_Trimmer_Murata_TZC3.step 作为开放同类微调件。"
+      },
+      {
+        "label": "KiCad 库许可",
+        "url": "https://www.kicad.org/libraries/license/",
+        "scope": "CC BY-SA 4.0，电子设计例外与模型库再分发范围见原文。"
+      }
+    ],
+    "drawing": "partial",
+    "gap": "没有证据表明该探头使用 TZC3。只用同类件研究槽口包络，实际槽深、工具和转角范围待复测。",
+    "module": "夹座固定探头，导向孔、槽底和两侧工作面独立。平口刀头啮合槽壁才传递扭矩，退刀后转子靠摩擦保持。",
+    "sequence": "探头补偿座已固定。夹取调节棒，沿孔轴插入补偿槽。依据方波顶部鼓起或下垂分次微调，退刀后复查波形。",
+    "precision": "刀头偏轴 ≤0.15 mm，啮合深度 ≥槽深 60%。稳态幅值归一化后，平台前后差和峰值过冲各 ≤2%。",
+    "success": "初态波形超差。工具在槽内有效带动转子，退刀后至少 5 个完整周期达标，转子在 250 ms 内回漂 ≤0.5°。",
+    "reject": "工具空转、撞槽外壳带动工装、调屏幕增益冒充补偿、信号消失、撤刀后波形反弹均失败。",
+    "test": "随机初始化过补偿和欠补偿，比较刀头半插与完整啮合。用低幅值或断信号对照验证平线不能得分。",
+    "scene": "灰白示波器带柔亮青色方波，前面板有轻微指痕和键帽投影。调节棒斜插在窄槽托架中，线缆沿机身弯落。",
+    "feedback": "简化一阶阻容响应按独立信号时钟计算，屏幕显示多个周期。只校验低频补偿，不外推全频带性能。",
+    "arms": 1,
+    "tier": "B",
+    "pilot": false,
+    "axes": [
+      "mounting",
+      "insertion",
+      "loosening",
+      "inspection"
+    ],
+    "primary": {
+      "label": "刀头偏轴",
+      "unit": "mm",
+      "upper_inclusive": 0.15
+    },
+    "coverage": "同类参考"
+  },
+  {
+    "id": 21,
+    "name": "三点弯曲装样",
+    "slug": "flexure-span",
+    "device": "Instron 2810-182 三点弯曲夹具",
+    "fact": "上压辊与两只下支辊直径均为 10 mm。下辊可自由转动，中心跨距可在 30–250 mm 内调整。",
+    "sources": [
+      {
+        "label": "Instron 2810-182",
+        "url": "https://www.instron.com/wp-content/uploads/2024/07/2810-series-flexure-fixture-2810182-1.pdf#page=2",
+        "scope": "2810-182 英文版第 2 页为准。日文版本跨距下限和上辊文字有差异，不混用。"
+      },
+      {
+        "label": "NopSCADlib 导轨",
+        "url": "https://raw.githubusercontent.com/nophead/NopSCADlib/master/vitamins/rails.scad",
+        "scope": "GPL-3.0-or-later 的 MGN 导轨参数，仅用于替代滑座。"
+      },
+      {
+        "label": "三点弯曲夹具 STL 线索",
+        "url": "https://polyzon.org/en/model/printables/pr-81216",
+        "scope": "索引标 CC BY，须核对原文件及署名，暂不复用。"
+      }
+    ],
+    "drawing": "partial",
+    "gap": "仅导向件有开源替代。按尺寸重建辊架、横梁刻度与夹紧件，锁紧行程及摩擦需实测。",
+    "module": "两独立滑座沿梁移动，锁钮经压块给导轨预紧。辊轴锁定位置后保留自转，试条下表面与两圆柱分别接触。",
+    "sequence": "单臂松锁、左右交替定距并锁回，夹取试条长边，先平放再完全撤指。上压辊停在试条上方。",
+    "precision": "跨距误差 ≤0.50 mm，跨中偏离压头轴线 ≤0.25 mm，两端外伸差 ≤1.0 mm，偏航 ≤1°。",
+    "success": "两座均有预紧，双辊各自承载，释放试条后连续 300 ms 满足几何要求，滑座相对横梁漂移 ≤0.10 mm。",
+    "reject": "总跨距正确但两座同向偏移，试条架在支座肩部，单辊受力或撤指后锁座滑移，均拒绝。",
+    "test": "分别注入等向、反向位置偏差。跨中偏移 0.24、0.25、0.26 mm，另测锁钮未压紧及辊轴卡死。",
+    "scene": "墨青实验台嵌哑黑承载梁，侧窗横光擦过磨削辊面，刻线沾少量石墨粉，后景只留试条编号袋和废件盘。",
+    "feedback": "由两辊中心、接触对及锁紧载荷验收。仅测装样，加载前结束，不模拟弯曲或断裂。",
+    "arms": 1,
+    "tier": "A",
+    "pilot": false,
+    "axes": [
+      "mounting",
+      "locking",
+      "loosening"
+    ],
+    "primary": {
+      "label": "跨中偏心",
+      "unit": "mm",
+      "upper_inclusive": 0.25
+    },
+    "coverage": "同类参考"
+  },
+  {
+    "id": 22,
+    "name": "拉伸试片双端装夹",
+    "slug": "tensile-grip",
+    "device": "Instron 2710-111 螺旋侧夹头",
+    "fact": "原厂夹紧链含旋钮、减摩垫圈、肩螺钉和钳口座。防转销嵌入导向槽，钳口座带对中刻线。",
+    "sources": [
+      {
+        "label": "Instron 2710-11x",
+        "url": "https://www.instron.com/wp-content/uploads/2024/07/2710-11x-screw-action-grips-reference-manual.pdf",
+        "scope": "原厂结构、外形尺寸、装样步骤，仅作结构依据。"
+      },
+      {
+        "label": "Open-Pull CAD",
+        "url": "https://github.com/CNCKitchen/Open-Pull",
+        "scope": "GPL-3.0 试验机 STEP、STL、Fusion 360 总装，取机架参考。"
+      },
+      {
+        "label": "开源塑料拉伸机",
+        "url": "https://github.com/diegura386/tensile-testing-machine-astm-d638",
+        "scope": "硬件 CERN-OHL-S-2.0。楔形夹头不可直接代替侧夹。"
+      },
+      {
+        "label": "2710-111 · 第 14–15 页",
+        "url": "https://www.instron.com/wp-content/uploads/2024/07/2710-11x-screw-action-grips-reference-manual.pdf#page=14",
+        "scope": "A 为 94，图 2-1 配表 2-2，另有防转销图。夹齿、肩螺钉和回程间隙。"
+      }
+    ],
+    "drawing": "partial",
+    "gap": "开放机架与实物侧夹结构不同。单独重建螺纹传动、肩螺钉回退与防转销，齿形参数待实测。",
+    "module": "旋钮推进垫圈和钳口，反转经肩螺钉牵回。防转销限制钳口自转，两端各自检查两面夹紧和试片肩部净空。",
+    "sequence": "一臂持试片直边并对准刻线，另一臂先固上端再对正下端，旋紧时允许松爪回腕。撤手后夹具施加轻微预拉。",
+    "precision": "上下夹区中心各偏 ≤0.30 mm，试片倾角 ≤0.5°，夹持深度各偏 ≤0.50 mm，预拉时滑移 ≤0.10 mm。",
+    "success": "两端四个有效工作面都承载，夹持区未侵入窄段，双臂撤离后沿轴向施加 1 N 验收载荷，持续 300 ms 无超限滑移。",
+    "reject": "单面贴靠、齿面咬住过渡肩、夹紧时扭曲、只有上端受力或靠夹爪托住，均不能通过。",
+    "test": "倾角取 0.49°、0.50°、0.51°，分别令一端缺压、导销失效、试片横移，减半步长复核滑移量。",
+    "scene": "拉丝钢立柱映出窄窗，工作面留轻微钳痕，试片有墨线和批号。烟灰透明防护板置于侧后方，控制双反射。",
+    "feedback": "夹头转角换算有效行程并保留回差，压力取实际接触。只验证装夹及防滑，刚性试片不用于推断材料强度。",
+    "arms": 2,
+    "tier": "A",
+    "pilot": false,
+    "axes": [
+      "mounting",
+      "locking"
+    ],
+    "primary": {
+      "label": "夹区中心误差",
+      "unit": "mm",
+      "upper_inclusive": 0.3
+    },
+    "coverage": "同类参考"
+  },
+  {
+    "id": 23,
+    "name": "涡流探头沿排扫查",
+    "slug": "eddy-slide",
+    "device": "Evident LTW2018-1 可调滑动探头",
+    "fact": "外形高 25.4、长 44.7、宽 25.4 mm。发射和接收线圈间可装垫片，改变适配紧固件的间距。",
+    "sources": [
+      {
+        "label": "Evident 滑动探头",
+        "url": "https://ims.evidentscientific.com/en/probes/eddy-current/sliding",
+        "scope": "原厂 LTW2018-1 外形与接口参数，非开放机械图。"
+      },
+      {
+        "label": "Evident 扫查示意",
+        "url": "https://ims.evidentscientific.com/en/applications/adjustable-slide-probes",
+        "scope": "垫片、双线圈及居中扫查方式，公开应用图。"
+      },
+      {
+        "label": "NopSCADlib 沉头件",
+        "url": "https://raw.githubusercontent.com/nophead/NopSCADlib/master/vitamins/screws.scad",
+        "scope": "GPL-3.0-or-later，M4 沉头螺钉用于标定试板。"
+      }
+    ],
+    "drawing": "partial",
+    "gap": "开源图仅覆盖试板紧固件。按原厂尺寸重建探头、垫片及两侧耐磨底面，底部轮廓须复测。",
+    "module": "一对滑靴分别贴合沉头件两侧的平面。垫片约束线圈中心间距，电缆应变消除套参与避碰，禁止以壳角代替双侧接触。",
+    "sequence": "单臂夹持探头侧面，长轴按标记定向，先落在导入区，再沿指定一排齐平螺钉连续扫过，出列后抬起。",
+    "precision": "有效段中心横偏 ≤0.50 mm，倾斜 ≤1°，有效覆盖 ≥98%，单次离面 ≤10 ms，两个滑靴均需承载。",
+    "success": "由起点依次跨过每个中心窗口且双靴均有效接触，按实际轨迹并集计算覆盖率，穿过尾标再抬离并保持 150 ms。",
+    "reject": "绕开一枚螺钉、靠单边滑靴拖行、原地往返刷时长、夹指刮擦试板或越到邻排都失败。",
+    "test": "横偏取 0.49、0.50、0.51 mm，模拟局部翘起、漏扫一孔及离面阈值前后一个子步，核对覆盖不重复。",
+    "scene": "淡灰铝合金试板上有冲点编号、齐平沉头和顺纹划痕，掠射条灯显示翘起，影子落在蓝绿防静电垫上。",
+    "feedback": "按物理步关联接触与路径位置，采集双侧触点和提离间隙。只测操作覆盖，不以机械贴合作为缺陷检出结果。",
+    "arms": 1,
+    "tier": "A",
+    "pilot": false,
+    "axes": [
+      "mounting",
+      "inspection"
+    ],
+    "primary": {
+      "label": "扫查横向偏差",
+      "unit": "mm",
+      "upper_inclusive": 0.5
+    },
+    "coverage": "局部开放"
+  },
+  {
+    "id": 24,
+    "name": "倾斜摩擦起滑检测",
+    "slug": "tilt-onset",
+    "device": "Matest A122-10 倾斜试验仪",
+    "fact": "仪器外形 270 × 175 × 265 mm，可调斜面 0–75°。缓慢倾斜至上下试样相对滑动并读取起滑角。",
+    "sources": [
+      {
+        "label": "Matest A122-10",
+        "url": "https://www.matest.com/en/product/a122-10-tilt-test",
+        "scope": "原厂外形、角度范围及操作说明。"
+      },
+      {
+        "label": "UCSB 摩擦斜面",
+        "url": "https://instructionallabgroup.com/en/Equipment/FrictionInclinedPlane",
+        "scope": "同类教学斜面，页面 CC BY-NC，仅作参考。"
+      },
+      {
+        "label": "RepRap 角度尺",
+        "url": "https://github.com/RepRapLtd/Angle-gauge",
+        "scope": "GPL-3.0 的 FreeCAD 量角器，自绘刻度贴纸。"
+      }
+    ],
+    "drawing": "partial",
+    "gap": "可借鉴开源角度尺。原厂升降传动图未公开，拟用丝杆顶举和铰轴，回差另行标定。",
+    "module": "台面绕铰轴旋转，升降丝杆通过滑动顶块承载。下块由挡肩定位，上块自由滑移，安全接盘与挡肩分开计接触。",
+    "sequence": "单臂将上试块与下块边缘对齐，松手静置后转侧把，接近起滑时减速，发现相对运动即停并撤手。",
+    "precision": "初始错边 ≤0.50 mm。末 2° 有效进给速度 0.2–1.0°/s，允许停下换抓。停止后相对起滑角超调 ≤0.30°。",
+    "success": "手离开试块后，下坡相对速度达 2 mm/s 并持续 50 ms 确认起滑，取首达时刻的角度。撤手后台角稳定 300 ms。",
+    "reject": "手推起滑、下块先动、试样被侧壁卡住、撞击抬台或利用回转抹去最大超调都失败。",
+    "test": "改变静摩擦与载荷，比较步长减半后的起滑角，扫描超调 0.29°、0.30°、0.31°，另测缓慢蠕动。",
+    "scene": "青灰台面嵌防滑脚，岩样切边呈颗粒断面，细碎粉尘仅做材质。侧窗投影落在弧形刻度和接盘内沿。",
+    "feedback": "按上下两块相对运动识别事件，使用接触摩擦近似，实际粗糙度与材料本构不作推断。",
+    "arms": 1,
+    "tier": "A",
+    "pilot": false,
+    "axes": [
+      "mounting",
+      "inspection"
+    ],
+    "primary": {
+      "label": "起滑角超调",
+      "unit": "deg",
+      "upper_inclusive": 0.3
+    },
+    "coverage": "同类参考"
+  },
+  {
+    "id": 25,
+    "name": "弹簧定载压缩",
+    "slug": "spring-load",
+    "device": "Mark-10 ES30 手轮试验台",
+    "fact": "侧置手轮每转一圈直线进给 1.27 mm，工作台可安装不同夹具与力计，用于拉伸或压缩。",
+    "sources": [
+      {
+        "label": "Mark-10 ES30",
+        "url": "https://mark-10.com/downloads/product-downloads/DataSheetES30.pdf",
+        "scope": "原厂尺寸图、进给量及配置，公开规格。"
+      },
+      {
+        "label": "DIYUTM 压缩台",
+        "url": "https://github.com/fequalsf/DIYUTM",
+        "scope": "GPL-3.0，3D 目录提供压缩台零件，原设计电机驱动。"
+      },
+      {
+        "label": "ES30 原厂 CAD",
+        "url": "https://mark-10.com/downloads/product-downloads/ES30.zip",
+        "scope": "含 STP、DWG、IGS 和 SAT。适合外形核对，未证明内部传动。"
+      }
+    ],
+    "drawing": "public",
+    "gap": "原厂公开外形 CAD 与规格表分开使用。每转进给 1.27 mm 来自规格表。侧手轮回差、压盘间隙和加装弹簧刚度待测。",
+    "module": "轮缘转动驱动压头沿导轨下行。端圈各自与压盘接触，弹簧可偏斜，轴向弹力和并圈限位分别建模。",
+    "sequence": "单臂夹起短弹簧放入压台中心，改抓手轮摇柄。边看力计边分段下压到两档目标，反转卸载并撤手。",
+    "precision": "落座偏心 ≤0.5 mm，目标 2 N 和 4 N 各允许 ±0.15 N。分档计算最大超调，切换下一档前不得超过本档目标 0.3 N。",
+    "success": "上下端圈均就位，按顺序各保载 300 ms，卸载后压头脱开，读数绝对值 ≤0.05 N 且持续 200 ms。",
+    "reject": "手压传感器、侧壁支撑代替端面、过冲后回调、弹簧脱座或并圈硬碰均拒绝。",
+    "test": "扰动偏心、弹簧刚度和回程间隙，扫描目标负载偏差 0.14、0.15、0.16 N，检查瞬时过冲与显示滞后。",
+    "scene": "低光泽蓝灰底座、抛光压盘、发蓝弹簧与侧轮磨亮手柄形成材质差。力计斜向镜头，屏幕留轻微环境倒影。",
+    "feedback": "用轴向弹簧与导向阻尼近似，不求解材料屈曲。力计面板显示量化读数，判据读取物理步载荷和峰值。",
+    "arms": 1,
+    "tier": "B",
+    "pilot": false,
+    "axes": [
+      "mounting",
+      "loosening",
+      "inspection"
+    ],
+    "primary": {
+      "label": "档位载荷绝对误差",
+      "unit": "N",
+      "upper_inclusive": 0.15
+    },
+    "coverage": "同类参考"
+  },
+  {
+    "id": 26,
+    "name": "天平五点偏载检验",
+    "slug": "balance-corners",
+    "device": "Hubbard–Pearce 开源实验室数字秤",
+    "fact": "原设计支持 TAL220 与 TAL221 单点平行梁称重传感器，秤盘和底座可打印。五点布置依据 Sartorius 偏载检验示意。",
+    "sources": [
+      {
+        "label": "称量台原始设计",
+        "url": "https://osf.io/me9a8/",
+        "scope": "作者提供的开放实验室数字秤项目，打印件 GPL-3.0。"
+      },
+      {
+        "label": "硬件设计与授权",
+        "url": "https://www.mdpi.com/2410-390X/4/3/18",
+        "scope": "原论文表 1 及打印件授权说明，传感器为外购件。"
+      },
+      {
+        "label": "Sartorius 五点检验",
+        "url": "https://www.sartorius.com/resource/blob/580748/7019104350a4de6f324df00b7500a706/balance-test-report-white-paper-en-sartorius-pdf-data.pdf#page=3",
+        "scope": "第 3 页，五点测量分布及同一载荷原则。"
+      },
+      {
+        "label": "称量台 CAD 源件",
+        "url": "https://osf.io/me9a8/files/osfstorage/5e1dd85a855d4c0130b756dd",
+        "scope": "作者的 CAD 文件夹，含 Mass Balance.FCStd。"
+      },
+      {
+        "label": "FreeCAD 原件",
+        "url": "https://osf.io/download/hdk53/?version=1",
+        "scope": "作者存档版本 1。安装件和应变传感器仍需核对。"
+      }
+    ],
+    "drawing": "open",
+    "gap": "开源 Bed.stl 的盘面存在约 8 × 23 mm 的沉槽，不能以实心平面替代。确认落点支承、传感器型号及响应。",
+    "module": "秤盘以单点梁支承，微小竖向位移和偏载倾转独立记录。带柄砝码只允许底面接触盘面，视线可见四个象限中心。",
+    "sequence": "单臂夹砝码颈部，在中心和按指令排序的四个象限依次垂直落放。每次松开、等待稳定、重新夹取并提离。",
+    "precision": "砝码底心相对各指定点偏差 ≤0.75 mm，倾斜 ≤1°，稳定期底面切向滑移 ≤0.10 mm。",
+    "success": "同一砝码完成五次独立落放，各点完全脱手且速度 ≤0.20 mm/s 持续 400 ms。换点时底面至少抬离 3 mm。",
+    "reject": "重复同点、按住盘沿、拖动换点、砝码接触外框、夹爪仍在承重或未稳定就提起，均拒绝。",
+    "test": "先核底径能跨过盘心沉槽。对比偏距 0.74、0.75、0.76 mm，另测架空倾斜、擦盘转移和未脱手。",
+    "scene": "带细白定位点的方形秤盘置于深灰花岗岩防振台。侧窗柔光强调砝码车纹，木质砝码盒和校验签放在后景。",
+    "feedback": "按位置和受力评估操作有效性，记录各点支反力。未标定传感器偏载误差时，不给出计量器具合格结论。",
+    "arms": 1,
+    "tier": "A",
+    "pilot": false,
+    "axes": [
+      "mounting",
+      "inspection"
+    ],
+    "primary": {
+      "label": "五点最大落点误差",
+      "unit": "mm",
+      "upper_inclusive": 0.75
+    },
+    "coverage": "核心开放"
+  },
+  {
+    "id": 27,
+    "name": "三梁天平调衡",
+    "slug": "triple-beam",
+    "device": "OHAUS 750-S0 三梁天平",
+    "fact": "三档分别为 500 g 梁每格 100 g、100 g 梁每格 10 g 和 10 g 梁每格 0.1 g。两粗梁有槽，细梁连续滑动。",
+    "sources": [
+      {
+        "label": "OHAUS 三梁规格",
+        "url": "https://www.transcat.com/media/pdf/33356_rlws.pdf",
+        "scope": "750-S0 量程和分度资料，厂商设备未获开放授权。"
+      },
+      {
+        "label": "SMU 操作步骤",
+        "url": "https://www.physics.smu.edu/scalise/apparatus/triplebeam/",
+        "scope": "两级入槽、前梁微调和指针对零。"
+      },
+      {
+        "label": "Eckerd 连杆示意",
+        "url": "https://3d.eckerd.edu/triple-beam-balance",
+        "scope": "同类天平连杆原理，打印文件许可未核实。"
+      },
+      {
+        "label": "STEMFIE 梁件",
+        "url": "https://get.stemfie.org/Beams%20-%20Straight%20-%20Standard%20-%20Square%20Ends/index.html",
+        "scope": "可用于连杆样机的 STEP 梁件，非商用天平原件。"
+      },
+      {
+        "label": "STEMFIE 许可",
+        "url": "https://stemfie.org/license/",
+        "scope": "官方部件文件 CERN-OHL-W-2.0。"
+      }
+    ],
+    "drawing": "partial",
+    "gap": "仅连杆样件可用开源设计。粗梁缺口、游码足和指针需独立重建，重心、阻尼和零位待标定。",
+    "module": "粗游码底足须越过槽肩再沉入槽底，细游码以静摩擦保持。梁绕支点摆动，秤盘平行连杆、指针限位与阻尼独立。",
+    "sequence": "已校零的天平上预放未知砝码。单臂提移百克和十克游码，逐次观察指针偏向，最后轻推细游码至平衡。",
+    "precision": "粗游码各自距槽底 ≤0.10 mm，指针尖离零线 ≤0.50 mm，等效读数误差 ≤0.10 g，梁角速度 ≤0.2°/s。",
+    "success": "两个粗游码各自承靠正确槽底，细码静止，撤手后指针与质量两项同时合格 500 ms，期间不接触梁端限位。",
+    "reject": "侧挂槽肩、粗码跨齿、指针甩过零线、压住横梁、移动砝码或触碰调零螺钉均失败。",
+    "test": "以整十克两侧质量测试换档，再单独垫高粗码 0.09、0.10、0.11 mm。用欠阻尼振荡验证过零不算稳定。",
+    "scene": "烤漆梁架与磨亮的不锈钢秤盘置于灰绿台面。逆光下指针有窄影，槽肩露出磨耗金属，后景留有称量记录本。",
+    "feedback": "用重力矩、支点摩擦及阻尼驱动可见指针，评分独立核验实际载荷和游码位置，策略看不到质量真值。",
+    "arms": 1,
+    "tier": "A",
+    "pilot": true,
+    "axes": [
+      "mounting",
+      "locking",
+      "inspection"
+    ],
+    "primary": {
+      "label": "指针距零线",
+      "unit": "mm",
+      "upper_inclusive": 0.5
+    },
+    "coverage": "同类参考"
+  },
+  {
+    "id": 28,
+    "name": "单摆光电门对准",
+    "slug": "pendulum-gate",
+    "device": "PASCO ME-9506 摆夹与 ME-8752 摆球",
+    "fact": "摆夹配直径不超过 12.5 mm 的支杆，配套四个同尺寸不同材料的摆球，可与光电门结合测量。",
+    "sources": [
+      {
+        "label": "PASCO 摆夹手册",
+        "url": "https://cdn.pasco.com/product_document/Pendulum-Clamp-Manual-ME-9506.pdf#page=4",
+        "scope": "摆夹、摆球和光电门的相对摆放，公开操作图。"
+      },
+      {
+        "label": "PhotogateV2",
+        "url": "https://github.com/MarcioBulla/PhotogateV2",
+        "scope": "3DModels 原创机械件 CERN-OHL-W-2.0，排除第三方和来源未明资产。"
+      }
+    ],
+    "drawing": "partial",
+    "gap": "用开放光电门替代原厂门体。摆球、夹具和支杆按实物独立建模，核对光束中心及叉口净空。",
+    "module": "可调门座沿竖杆滑动并压紧，光束连接发射孔与接收孔。摆球、悬线和两侧门臂分别识别，只有摆球遮光有效。",
+    "sequence": "单臂在自持滑座上调门高并锁紧，拉开摆球至指定角度，静止后张指释放，退出摆幅范围。",
+    "precision": "初角 10°±0.5°，末指脱离前一个物理步角速度绝对值 ≤1°/s，每次通过时光束距球心最短距离 ≤1.0 mm。",
+    "success": "释放后连续四次交替过门，每次球体完整遮断再恢复通光，门架位移 ≤0.20 mm，末次通光保持 100 ms。",
+    "reject": "悬线或夹爪假触发、给摆球额外推力、球擦门框或释放后再次触球，均拒绝。",
+    "test": "改变摆长及球重，门高偏移 0.9、1.0、1.1 mm，加入悬线遮挡和二次触球。以半步长复查过门计数。",
+    "scene": "拉丝支杆与黑色门框衬浅色背板，黄铜球有克制的长条窗影。数据线沿支柱垂落，背景悬挂不同材质备用球。",
+    "feedback": "绷紧摆线以定长约束近似，检测使用光束线段与球体相交事件。机械臂只能观察摆动和门体指示灯。",
+    "arms": 1,
+    "tier": "A",
+    "pilot": false,
+    "axes": [
+      "mounting",
+      "locking",
+      "inspection"
+    ],
+    "primary": {
+      "label": "过门偏心",
+      "unit": "mm",
+      "upper_inclusive": 1.0
+    },
+    "coverage": "局部开放"
+  },
+  {
+    "id": 29,
+    "name": "转动惯量仪配重",
+    "slug": "inertia-radii",
+    "device": "PASCO ME-3420 惯量附件与 ME-8969",
+    "fact": "杆长 380 mm、直径 8 mm、质量 28 g。配两只 75 g 黄铜重块，实验中可改变两侧重块距轴的距离。",
+    "sources": [
+      {
+        "label": "PASCO ME-3420",
+        "url": "https://www.pasco.com/products/lab-apparatus/mechanics/centripetal-force-and-rotation/me-3420",
+        "scope": "官方横杆和配重尺寸、质量及套件配置。"
+      },
+      {
+        "label": "PASCO 实验指南",
+        "url": "https://cdn.pasco.com/product_document/PASPORT-Rotary-Motion-Sensor-Experiment-Guide-PS-2120A.pdf#page=5",
+        "scope": "两质量块等半径试验及旋转轴布置。"
+      },
+      {
+        "label": "STEMFIE 轴环",
+        "url": "https://get.stemfie.org/Shaft%20Collars%20-%20Indexing/index.html",
+        "scope": "可下载轴环 STEP，供轴孔与端面样件参考。"
+      },
+      {
+        "label": "STEMFIE 许可",
+        "url": "https://stemfie.org/license/",
+        "scope": "官方部件文件 CERN-OHL-W-2.0。"
+      }
+    ],
+    "drawing": "partial",
+    "gap": "开源轴环为同类件。按杆径重建两只黄铜配重的轴孔、径向压紧机构，锁止结构及扭矩待实测。",
+    "module": "两端轴套沿圆杆独立滑移。拟以径向紧定钮压杆，靠摩擦抗滑。中央转轴允许整杆旋转，不以软件锁住滑块。",
+    "sequence": "一臂固定横杆方向，另一臂依次调整两侧重块并旋紧，换手避开中央支架。撤手后轻拨横杆作动态复查。",
+    "precision": "两块质心距轴各偏目标 ≤0.50 mm，半径差 ≤0.30 mm。自由旋转期间任一块径向滑移 ≤0.20 mm。",
+    "success": "两个紧定件都已实际承压。轻拨后双手离开，横杆自由转过至少 180°，两侧半径始终合格且不撞支座。",
+    "reject": "只对齐外缘、半径相等但目标错误、锁钮空转、转动中用手扶块或将重块抵在挡圈上均拒绝。",
+    "test": "半径差设为 0.29、0.30、0.31 mm，再令两块等距同向超差。分别松一侧，比较转动前后位置。",
+    "scene": "哑黑传感器置于窄长白尺前，黄铜配重在冷色天光下留下暖高光。备用圆环平码在毡垫，旋转区不放松散物。",
+    "feedback": "根据质量块质心与转轴距离及紧定接触验收，实际角运动验证保持。动态过程保留接触摩擦，不用预设动画。",
+    "arms": 2,
+    "tier": "A",
+    "pilot": false,
+    "axes": [
+      "mounting",
+      "locking",
+      "inspection"
+    ],
+    "primary": {
+      "label": "半径差",
+      "unit": "mm",
+      "upper_inclusive": 0.3
+    },
+    "coverage": "同类参考"
+  },
+  {
+    "id": 30,
+    "name": "分析天平调平",
+    "slug": "balance-level",
+    "device": "Sartorius CPA 系列分析天平",
+    "fact": "使用圆形水平泡与左右调平脚。手册要求用两只前脚使气泡居中，有后调平脚的型号还需按说明处理后脚。",
+    "sources": [
+      {
+        "label": "Sartorius CPA 手册",
+        "url": "https://www.uvm.edu/cosmolab/om/SartoriusCPA432S_manual.pdf#page=14",
+        "scope": "第 14 页，水平泡位置和调脚方向示意。"
+      },
+      {
+        "label": "CC0 螺旋调平脚",
+        "url": "https://pinshape.com/items/36897-3d-printed-leveling-screw-foot",
+        "scope": "SETSCREW_ASSY.stl 标为 CC0，通用螺旋脚结构。"
+      }
+    ],
+    "drawing": "partial",
+    "gap": "开源件仅作调脚原理参考。按天平重建两前脚与后支承，需测量实际螺距、脚距及气泡位移灵敏度。",
+    "module": "两只独立前脚经螺纹改变有效高度，后部设固定支承。脚底与石台真实接触，气泡随机座两轴倾角滞后移动。",
+    "sequence": "单臂根据水平泡偏向，交替小角度调节两只滚花前脚，必要时回腕重抓。调后完全撤手，等待刻度窗内气泡稳定。",
+    "precision": "气泡中心偏离标圈中心 ≤0.30 mm，机座俯仰、横滚绝对值各 ≤0.05°，机座横向移动 ≤0.50 mm。",
+    "success": "双前脚及后支承均承载，撤手后角度和气泡同时达标 500 ms，期间不触碰机身、秤盘或防风罩。",
+    "reject": "手托底座、悬空一脚、气泡回摆短暂过心、扭动整个机身或只调平一个方向均失败。",
+    "test": "初始倾斜分四象限抽样，改变脚底摩擦与回差，分别注入 0.049°、0.050°、0.051° 偏角，检查延迟回摆。",
+    "scene": "天平靠近隔振石台前缘，玻璃防风罩映出磨砂高窗，前脚有细密滚花，气泡窗避开顶灯直射，后景放干燥盒。",
+    "feedback": "用带阻尼的双色气泡近似液体响应，从机座姿态更新可视位置。最终以真实支点承载及角度交叉核验。",
+    "arms": 1,
+    "tier": "B",
+    "pilot": false,
+    "axes": [
+      "mounting",
+      "inspection"
+    ],
+    "primary": {
+      "label": "机座最大倾角",
+      "unit": "deg",
+      "upper_inclusive": 0.05
+    },
+    "coverage": "同类参考"
+  }
+]

@@ -1,0 +1,296 @@
+[
+ {
+  "key": "S01_00",
+  "station": "S01",
+  "variant": {
+   "start": 0,
+   "steps": 1
+  },
+  "params": {},
+  "seed": 0,
+  "pass": true
+ },
+ {
+  "key": "S01_01",
+  "station": "S01",
+  "variant": {
+   "start": 1,
+   "steps": -1
+  },
+  "params": {},
+  "seed": 0,
+  "pass": true
+ },
+ {
+  "key": "S01_02",
+  "station": "S01",
+  "variant": {
+   "start": 2,
+   "steps": 1
+  },
+  "params": {},
+  "seed": 0,
+  "pass": true
+ },
+ {
+  "key": "S01_03",
+  "station": "S01",
+  "variant": {
+   "start": 3,
+   "steps": -1
+  },
+  "params": {},
+  "seed": 0,
+  "pass": true
+ },
+ {
+  "key": "S01_04",
+  "station": "S01",
+  "variant": {
+   "start": 4,
+   "steps": 2
+  },
+  "params": {},
+  "seed": 0,
+  "pass": true
+ },
+ {
+  "key": "S01_05",
+  "station": "S01",
+  "variant": {
+   "start": 5,
+   "steps": -2
+  },
+  "params": {},
+  "seed": 0,
+  "pass": true
+ },
+ {
+  "key": "S01_06",
+  "station": "S01",
+  "variant": {
+   "start": 0,
+   "steps": 3
+  },
+  "params": {},
+  "seed": 0,
+  "pass": true
+ },
+ {
+  "key": "S01_reject1",
+  "station": "S01",
+  "variant": {},
+  "params": {
+   "half": true
+  },
+  "seed": 0,
+  "pass": false
+ },
+ {
+  "key": "S01_reject2",
+  "station": "S01",
+  "variant": {
+   "spring": false
+  },
+  "params": {},
+  "seed": 0,
+  "pass": false
+ },
+ {
+  "key": "S05_00",
+  "station": "S05",
+  "variant": {},
+  "params": {},
+  "seed": 0,
+  "pass": true
+ },
+ {
+  "key": "S05_01",
+  "station": "S05",
+  "variant": {},
+  "params": {},
+  "seed": 1,
+  "pass": true
+ },
+ {
+  "key": "S05_02",
+  "station": "S05",
+  "variant": {},
+  "params": {},
+  "seed": 2,
+  "pass": true
+ },
+ {
+  "key": "S05_03",
+  "station": "S05",
+  "variant": {},
+  "params": {},
+  "seed": 3,
+  "pass": true
+ },
+ {
+  "key": "S05_04",
+  "station": "S05",
+  "variant": {},
+  "params": {},
+  "seed": 4,
+  "pass": true
+ },
+ {
+  "key": "S05_05",
+  "station": "S05",
+  "variant": {},
+  "params": {},
+  "seed": 5,
+  "pass": true
+ },
+ {
+  "key": "S05_reject1",
+  "station": "S05",
+  "variant": {},
+  "params": {
+   "once": true
+  },
+  "seed": 0,
+  "pass": false
+ },
+ {
+  "key": "S11_00",
+  "station": "S11",
+  "variant": {},
+  "params": {},
+  "seed": 0,
+  "pass": true
+ },
+ {
+  "key": "S11_01",
+  "station": "S11",
+  "variant": {},
+  "params": {},
+  "seed": 1,
+  "pass": true
+ },
+ {
+  "key": "S11_02",
+  "station": "S11",
+  "variant": {},
+  "params": {},
+  "seed": 2,
+  "pass": true
+ },
+ {
+  "key": "S11_03",
+  "station": "S11",
+  "variant": {},
+  "params": {},
+  "seed": 3,
+  "pass": true
+ },
+ {
+  "key": "S11_04",
+  "station": "S11",
+  "variant": {},
+  "params": {},
+  "seed": 4,
+  "pass": true
+ },
+ {
+  "key": "S11_05",
+  "station": "S11",
+  "variant": {},
+  "params": {},
+  "seed": 5,
+  "pass": true
+ },
+ {
+  "key": "S11_reject1",
+  "station": "S11",
+  "variant": {},
+  "params": {
+   "part": 2
+  },
+  "seed": 0,
+  "pass": false
+ },
+ {
+  "key": "S11_reject2",
+  "station": "S11",
+  "variant": {
+   "tall": true
+  },
+  "params": {
+   "approach": 2.09,
+   "landing": 1.94
+  },
+  "seed": 0,
+  "pass": false
+ },
+ {
+  "key": "S26_00",
+  "station": "S26",
+  "variant": {},
+  "params": {},
+  "seed": 0,
+  "pass": true
+ },
+ {
+  "key": "S26_01",
+  "station": "S26",
+  "variant": {},
+  "params": {},
+  "seed": 2,
+  "pass": true
+ },
+ {
+  "key": "S26_02",
+  "station": "S26",
+  "variant": {},
+  "params": {},
+  "seed": 5,
+  "pass": true
+ },
+ {
+  "key": "S26_03",
+  "station": "S26",
+  "variant": {},
+  "params": {},
+  "seed": 7,
+  "pass": true
+ },
+ {
+  "key": "S26_04",
+  "station": "S26",
+  "variant": {},
+  "params": {},
+  "seed": 13,
+  "pass": true
+ },
+ {
+  "key": "S26_05",
+  "station": "S26",
+  "variant": {},
+  "params": {},
+  "seed": 31,
+  "pass": true
+ },
+ {
+  "key": "S26_reject1",
+  "station": "S26",
+  "variant": {},
+  "params": {
+   "unsafe_exit": true
+  },
+  "seed": 0,
+  "pass": false
+ },
+ {
+  "key": "S26_reject2",
+  "station": "S26",
+  "variant": {},
+  "params": {
+   "take": 4
+  },
+  "seed": 0,
+  "pass": false
+ }
+]

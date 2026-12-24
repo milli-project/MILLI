@@ -41,6 +41,7 @@ def main(args):
   .\milli.cmd eval --plan P --out DIR   Write evaluation.json, report.html and videos
   .\milli.cmd export --resume DIR       Repair missing media
   .\milli.cmd verify-export DIR         Verify the bundle
+  .\milli.cmd scientific cells    Registered Scientific workcells
   .\milli.cmd collect --help      Plan, run and verify batch collection
   .\milli.cmd life --help        Everyday workcells, mounted views and replay
   .\milli.cmd cameras KEY         Inspect RGB sensors and available action chains
@@ -65,6 +66,11 @@ def main(args):
     from milli_eval.route import episode_path
     if op in {"audit", "record-info", "frames"} and len(args) > 1:
         args[1] = str(episode_path(args[1]))
+    if op in ("scientific", "python"):
+        paths = os.environ.get("PYTHONPATH", "")
+        os.environ["PYTHONPATH"] = os.pathsep.join(v for v in (paths, str(ROOT / "engine")) if v)
+    if op == "scientific":
+        return run("-m", "engine.milli_scientific", *args[1:])
     if op == "life" and len(args) > 2 and args[1] in {"audit", "replay"}:
         args[2] = str(episode_path(args[2]))
     if op == "life":
