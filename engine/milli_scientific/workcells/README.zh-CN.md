@@ -1,6 +1,6 @@
 # MILLI Scientific · 30 个精细操作工位
 
-[任务与判据表](../../../docs/scientific/cells.zh-CN.md)列出每项的仪器、机械臂、实际采图通道、主诊断量与关键接触条件。每个工位注册一种已验证本体。14 项使用 Panda，8 项使用单台 PiPER，另有 8 项使用双 PiPER。机载相机、测量光路、仪器示值和机器人反馈都可参与闭环。Protocol v2 的 63 项原始计分目录保持不变。
+[任务与判据表](../../../docs/scientific/cells.zh-CN.md)列出每项的仪器、机械臂、实际采图通道、主诊断量与关键接触条件。下列数量按默认控制器统计，六机型的完整接入范围见[安装和随机布局](../../../docs/scientific/layouts.zh-CN.md)。14 项使用 Panda，8 项使用单台 PiPER，另有 8 项使用双 PiPER。机载相机、测量光路、仪器示值和机器人反馈都可参与闭环。Scientific 独立于 v4 的 63 项计分目录。
 
 ## 接入 MILLI 统一接口
 

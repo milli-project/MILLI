@@ -78,13 +78,26 @@ def designs():
     return validate(json.loads(SPEC.read_text(encoding="utf8")))
 
 
-def scientific():
-    """Register compatible single-platform runs separately from the frozen v2 catalog."""
+def scientific_robots():
+    """Restrict Scientific to its commissioned mounts, independent of the Everyday roster."""
     from engine.milli_scientific.workcells.registry import ROBOTS
+
+    mounts = json.loads((SPEC.parent / "workcells/installations.json").read_text(encoding="utf8"))
+    installed = {key.partition("/")[2] for key in mounts}
+    robots = tuple(robot for robot in available() if robot in installed)
+    require(robots and set(mounts) == {f"{key}/{robot}" for key in ROBOTS for robot in robots},
+            "incomplete or unregistered Scientific mounts")
+    return robots
+
+
+def scientific():
+    """Register single-platform runs separately from the 63-task public scorecard."""
+    from engine.milli_scientific.workcells.registry import ROBOTS
+    robots = scientific_robots()
     result = {}
     for row in designs():
         key = "scientific/" + row["slug"]
-        candidates = [k for k in available() if row["arms"] == 1 or MODELS[k].dual]
+        candidates = [k for k in robots if row["arms"] == 1 or MODELS[k].dual]
         workcell = f"S{row['id']:02d}"
         default_robot = ROBOTS[workcell]
         require(default_robot in candidates, "invalid workcell arm count")
@@ -98,7 +111,7 @@ def scientific():
             candidates=candidates,
             status="engineering",
             workcell=workcell,
-            scorecard=False,  # Not part of Protocol v2.
+            scorecard=False,  # Independent of the 63-task protocol.
             score_protocol=SCIENTIFIC_PROTOCOL,
             spec=row,
             spec_sha256=fingerprint(row),
@@ -121,7 +134,7 @@ def listing():
         version=DESIGN,
         legacy_sha256=protocol_v2.digest(),
         by_domain=dict(Counter(v["domain"] for v in rows.values())),
-        # Keep the P0/P1 scorecard count stable for Protocol v2 consumers.
+        # Preserve the public scorecard count.
         runnable=sum(bool(v["robots"]) for v in protocol_v2.catalog().values()),
         engineering_runnable=sum(v.get("status") == "engineering" for v in rows.values()),
         engineering_pairs=sum(len(v["robots"]) for v in rows.values() if v["domain"] == "scientific"),
@@ -139,8 +152,8 @@ def design(key):
 
 def require_runnable(key, robot):
     record = design(key)
-    if robot not in record["candidates"]:
-        raise ValueError(f"{robot} does not support the proposed arm count")
     if robot not in record["robots"]:
-        raise ValueError(f"{key}: no qualified workcell for {robot}. Registered: {record['robots']}")
+        if robot not in scientific_robots():
+            raise ValueError(f"{key}: no qualified Scientific installation for {robot}")
+        raise ValueError(f"{robot} does not support the proposed arm count")
     return record

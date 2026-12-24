@@ -1,10 +1,10 @@
 # MILLI 机器人接口
 
-`milli.robot/1` 支持 Industrial、Everyday 与 Scientific 工程工位。每台机器人只注册一个模型、关节链、驱动器、夹爪和相机配置。六款内置机器人各有一份 [HDF5 模型](../engine/milli_robots/ASSETS.zh-CN.md)。同目录的 `robot.json` 声明支持范围和模型参数。任务负责摆位、接触工具、初始物体、动作预算及判分。新计划绑定机器人摘要，修改模型后应重新生成评测计划、动作数据和策略匹配配置。
+`milli.robot/1` 支持 Industrial、Everyday 和 Scientific 工程工位。每台机器人只注册一个模型、关节链、驱动器、夹爪和相机配置。13 款内置机器人使用[独立 MJCF 模型](../assets/robots/)。`engine/milli_robots/models/<id>/robot.json` 声明支持范围和模型参数，同目录的 [HDF5 快照](../engine/milli_robots/ASSETS.zh-CN.md)用于校验。任务负责摆位、接触工具、初始物体、动作预算及判分。新计划绑定机器人摘要，修改模型后应重新生成评测计划、动作数据和策略匹配配置。
 
 ## Scientific 工程工位
 
-在根目录运行 `./milli scientific cells` 可查 30 个登记组合。使用 `environment(task_id="S17", observation="proprio")` 进入工位，按登记的 50 Hz 时钟发动作，完成后调用 `env.finish()`。固定的试拉、翻靶及仪表取数见[工程接口](../engine/milli_scientific/workcells/README.zh-CN.md)。完整示例见 [examples/scientific.py](../examples/scientific.py)。下文介绍的 Protocol v2 目录、计分配置与随机摆位规则仅覆盖 Industrial 和 Everyday。
+在根目录运行 `./milli scientific cells` 查看 30 个工位。使用 `environment(task_id="S17", observation="proprio")` 进入工位，按 50 Hz 发送动作，完成后调用 `env.finish()`。六种已适配机型、双机组合与随机布局见[安装与验收](scientific/layouts.zh-CN.md)，试拉、翻靶及仪表取数见[工程接口](../engine/milli_scientific/workcells/README.zh-CN.md)。
 
 ## 接入策略
 
@@ -27,7 +27,7 @@ for name in ("rj45", "lens"):
         print(env.report()["strict"])
 ```
 
-`task_id` 使用 [统一目录](../milli_eval/dimensions.py)中的短名。可用 `from milli_eval.protocol_v2 import catalog` 查询 `catalog()[name]["robots"]`。Industrial 支持 45 个已标定组合，Everyday 支持 180 个组合。在已有工位上添加机器人仍需验证夹具、可达范围与碰撞。开发流程见[接入新本体](../engine/milli_robots/DEVELOPING.zh-CN.md)。
+`task_id` 使用 [统一目录](../milli_eval/dimensions.py)中的短名。可用 `from milli_eval.protocol_v2 import catalog` 查询 `catalog()[name]["robots"]`。Industrial 支持 45 个已标定组合，Everyday 支持 390 个组合。在已有工位上添加机器人仍需验证夹具、可达范围与碰撞。开发流程见[接入新本体](../engine/milli_robots/DEVELOPING.zh-CN.md)。
 
 ## 复位与选臂
 
@@ -60,7 +60,7 @@ for name in ("rj45", "lens"):
 
 两个任务域的 `env.report()` 都返回由 Python 原生标量、列表和字典组成的数据。直接评测和保存为 JSON 后再评测应得到相同结论。
 
-在仓库安装的 Python 环境中运行以下检查。全量检查使用原生物理模块和源码中自带的六款机器人资产。
+在仓库安装的 Python 环境中运行以下检查。全量检查使用原生物理模块和源码中自带的 13 款机器人资产。
 
 ```bash
 python -m tools.check_grippers

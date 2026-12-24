@@ -5,10 +5,10 @@ from pathlib import Path
 import json
 
 import numpy as np
-from engine.milli_robots import available
 from engine.milli_robots.rig import add
 from engine.milli_scientific.evidence import Band, Window, Trace, assess
 from engine.milli_scientific.monitor import Contact, Surface
+from milli_eval.domains import scientific_robots
 from milli_sim import session
 
 
@@ -125,5 +125,5 @@ if __name__ == "__main__":
     args = parser.parse_args()
     directory = args.output.resolve()
     with session():
-        for robot in available():
+        for robot in scientific_robots():
             check(robot, directory)

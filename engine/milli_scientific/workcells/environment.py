@@ -1,7 +1,7 @@
 """Opt-in Scientific environments over the same measured Session as the reference controls.
 
 One public action clock drives all six platforms. The 2 kHz event history remains
-on the evaluator side. Historical Protocol v2 scorecards do not consume these reports.
+on the evaluator side. The 63-task scorecards do not consume these reports.
 """
 
 from collections.abc import Mapping
@@ -112,7 +112,7 @@ class Shot:
 
 
 def interface_for(case, proto, space, b):
-    # Keep the shared robot definitions and Protocol v2 robot fingerprints untouched.
+    # Keep the shared robot definitions and the main benchmark’s robot fingerprints untouched.
     arms = tuple(a.side for a in b.arms)
     mounted = ("left", "right") if case.paired or resolve(case.arm).dual else ("right",)
     if arms != mounted:

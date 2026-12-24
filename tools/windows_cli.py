@@ -38,10 +38,11 @@ def main(args):
     if op in ("--help", "-h"):
         print(r"""MILLI | Native Windows x64
   .\milli.cmd smoke               Check physics, capture and replay
-  .\milli.cmd eval --plan P --out DIR   Write evaluation.json (v2), report.html and videos
+  .\milli.cmd eval --plan P --out DIR   Write evaluation.json, report.html and videos
   .\milli.cmd export --resume DIR       Repair missing media
   .\milli.cmd verify-export DIR         Verify the bundle
   .\milli.cmd scientific cells    Registered Scientific workcells
+  .\milli.cmd collect --help      Plan, run and verify batch collection
   .\milli.cmd life --help        Everyday workcells, mounted views and replay
   .\milli.cmd cameras KEY         Inspect RGB sensors and available action chains
   .\milli.cmd run KEY DIR --agent POLICY  Fixed layout, optional --hand auto|left|right
@@ -60,6 +61,8 @@ def main(args):
         return run(RUNNER, "--help")
     if op in {"eval", "export", "verify-export"}:
         return run("-m", "milli_eval.cli", *args)
+    if op == "collect":
+        return run("-m", "milli_collect.cli", *args[1:])
     from milli_eval.route import episode_path
     if op in {"audit", "record-info", "frames"} and len(args) > 1:
         args[1] = str(episode_path(args[1]))

@@ -1,4 +1,4 @@
-"""Scientific 1.0 scorecard. Separate from the historical Protocol v2 registry.
+"""Scientific 1.0 scorecard. Separate from the public 63-task scorecard.
 
 Plans and aggregation use only the standard library and the robot manifests.
 Only review() imports the simulator. A certified failure is distinct from a
@@ -12,7 +12,7 @@ import multiprocessing
 from pathlib import Path
 import sys
 
-from engine.milli_robots import available, robot_digest
+from engine.milli_robots import robot_digest
 from . import domains
 from .common import ROOT, dumps, fingerprint, load, local, require, sha
 
@@ -64,7 +64,7 @@ def build_plan(tasks=None, robots=None, seeds=(0,), *, paired=False, spatial=Non
     if defaults:
         robots = list(dict.fromkeys(by_key[k]["default_robot"] for k in tasks))
     else:
-        robots = _selection(robots, available(), "robot")
+        robots = _selection(robots, domains.scientific_robots(), "robot")
     selection = dict(tasks=tasks, robots=None if defaults else robots, seeds=seeds,
                      paired=paired, spatial=spatial, defaults=defaults)
     cases, excluded = [], []
@@ -188,7 +188,7 @@ def review(path, destination=None, *, case=None):
     label = _label(ep)
     spec = domains.design(label["key"])
     require(spec["workcell"] == label["key"], "not a native workcell key")
-    require(label["robot"] in available() and
+    require(label["robot"] in domains.scientific_robots() and
             label["paired"] == (label["robot"] not in spec["robots"]),
             "ineligible robot/paired configuration")
     require(ep["observation_backend"] != "controls", "a replay is not a submitted episode")

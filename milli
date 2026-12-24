@@ -36,14 +36,18 @@ case "${1:-}" in
     exec "$py" "$root/tools/xpl.py" "$@" ;;
   eval|export|verify-export)
     exec "$py" -m milli_eval.cli "$@" ;;
+  collect)
+    shift
+    exec "$py" -m milli_collect.cli "$@" ;;
   --help|-h|'')
     cat <<'HELP'
 MILLI v1.3.0  Robotic assembly and inspection
 
   milli xpl --help                  Set up and run XPolicyLab benchmarks
-  milli eval --plan P --out DIR     Write evaluation.json (v2), report.html and videos
+  milli eval --plan P --out DIR     Write evaluation.json, report.html and videos
   milli export --resume DIR         Rebuild missing media from saved evidence
   milli verify-export DIR           Verify scores, recorded state and MP4 timelines
+  milli collect --help              Plan, run and verify batch random-layout collection
   milli smoke                       Test physics, HDF5 and replay
   milli scientific list|check|plan|show S16    Scientific design catalog
   milli scientific cells|run|inspect|certify  Scientific engineering workcells

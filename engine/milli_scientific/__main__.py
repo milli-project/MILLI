@@ -1,4 +1,4 @@
-"""Run and inspect Scientific workcells separately from the 63-task Protocol v2 scorecard."""
+"""Run and inspect Scientific workcells separately from the 63-task v4 scorecard."""
 
 import sys
 import argparse

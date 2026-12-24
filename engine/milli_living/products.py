@@ -7,7 +7,8 @@ from scipy.spatial.transform import Rotation
 
 from .finger_contact import finger_bodies
 from .modelkit import rot
-from .product_drawing import CONNECTORS, kit_for, placement, drawing
+from .product_drawing import CONNECTORS, kit_for, placement, drawing, frame, scene_root
+from engine.catalog import part
 from .roster import HANDS
 
 
@@ -168,21 +169,39 @@ class Product:
         )
 
     def assemble(self, root):
-        source = drawing(self.kit, self.bodies)
-        root.find("option").attrib.update(source.find("option").attrib)
+        # Keep the task's original names and ordering for its observers.
+        settings, _, _ = scene_root(self.category)
+        root.find("option").attrib.update(settings.find("option").attrib)
         root.find("compiler").attrib.update(usethread="false", fusestatic="false")
-        defaults = source.find("default/geom").attrib
-        root.find("asset").extend(source.find("asset"))
         world = root.find("worldbody")
-        for obj in source.find("worldbody"):
-            for geom in obj.iter("geom"):
-                for key, value in defaults.items():
-                    geom.attrib.setdefault(key, value)
-                mask = int(geom.get("conaffinity", "1"))
-                geom.set("conaffinity", str(mask | HANDS))
+        desk = part("fixtures", "product_table").find("worldbody/body/geom")
+        desk.set("pos", "0 0 -.017")
+        world.append(desk)
+        meshes = []
+        for name, row in self.bodies.items():
+            if "parent" in row:
+                continue
+            family = self.category
+            if name in ("journal", "jade", "cream", "bangle", "band", "spent"):
+                family = self.key
+            source = part("everyday", family.replace("-", "_") + "_" + name)
+            obj = source.find("worldbody/body")
+            obj.attrib.update(frame(row["p"], row["R"]))
+            if name == "plug":
+                # Cable segment lengths, inertia and geometry depend on the sampled route.
+                dynamic = drawing(self.kit, self.bodies)
+                cable = dynamic.find(".//body[@name='cord00']")
+                for geom in cable.iter("geom"):
+                    for key, value in dynamic.find("default/geom").attrib.items():
+                        geom.attrib.setdefault(key, value)
+                    geom.set("conaffinity", str(int(geom.get("conaffinity", "1")) | HANDS))
+                obj.remove(obj.find("body[@name='cord00']"))
+                obj.insert(2, cable)
             world.append(obj)
-        for constraint in source.iterfind("equality/*"):
-            root.find("equality").append(constraint)
+            meshes.extend(source.findall("asset/*"))
+            root.find("equality").extend(source.findall("equality/*"))
+        # Product drawing numbers convex meshes in original solid order.
+        root.find("asset").extend(sorted(meshes, key=lambda m: int(m.get("name")[6:])))
 
     def bind(self, m, d, arms):
         if self.category == "mac-mag":
@@ -219,6 +238,33 @@ class Product:
             self.external = ~self.tip_parts
             self.external[m.body("bud").id] = False
             self.on_contact = self._check_tip
+        else:
+            self.on_contact = self._check_handling
+
+    def _record_withdrawal(self, q, pads):
+        if pads.all(1).any():
+            if np.linalg.norm(q) < 10:
+                self.spent_pinched = True
+            if self.spent_pinched and q[0] > 77.3:
+                self.spent_free = True
+
+    def _check_handling(self, m, d):
+        # A lift or pull may finish and be released within one policy tick.
+        # Observe these events at the physics rate without granting dwell.
+        h = self.counters
+        need_part = not (h["lifted"] if self.part == "plug" else h["gripped"])
+        need_old = self.key == "jotter-change" and not self.spent_free
+        if not (need_part or need_old) or self.starts is None:
+            return
+        contact = m.geom_bodyid[d.contact.geom]
+        if need_part and self._fingers(contact, m.body(self.part).id).all(1).any():
+            h["gripped"] = True
+            if pose(d, self.part)[0][2] - self.starts[self.part][2] >= 6.0:
+                h["lifted"] = True
+        if need_old:
+            pads = self._fingers(contact, m.body("spent").id)
+            if pads.any():
+                self._record_withdrawal(sep(d, "spent", self.mate)[0], pads)
 
     def _check_opening(self, m, d):
         # An interruption shorter than an actuator sample still breaks a hold.
@@ -322,11 +368,7 @@ class Product:
                 q = sep(d, "spent", a)[0]
                 dist = np.linalg.norm(q)
                 touch_old = fingers("spent")
-                if np.any(touch_old.all(1)):
-                    if dist < 10:
-                        self.spent_pinched = True
-                    if self.spent_pinched and q[0] > 77.3:
-                        self.spent_free = True
+                self._record_withdrawal(q, touch_old)
                 old = self.spent_free and dist >= 85.0 and clear("spent", touch_old)
                 metrics.update(old_pinched=self.spent_pinched, old_pulled=self.spent_free)
                 h["old_removed"] |= bool(old)

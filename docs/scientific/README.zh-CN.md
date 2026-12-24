@@ -1,6 +1,6 @@
 # MILLI Scientific · 仪器操作基准
 
-30 个实验工位均接入 `milli.robot/1`。每项选择一款验证通过的机械臂配置。通过 [30 项仪器与判据表](cells.zh-CN.md)查找型号、控制通道、关键接触与精度上限。参阅[交互、参考策略和逐步复验](../../engine/milli_scientific/workcells/README.zh-CN.md)。
+30 个实验工位均接入 `milli.robot/1`。每项提供一个默认控制器，并支持[六种机型的安装和随机布局](layouts.zh-CN.md)。通过 [30 项仪器与判据表](cells.zh-CN.md)查找型号、控制通道、关键接触与精度上限。参阅[交互、参考策略和逐步复验](../../engine/milli_scientific/workcells/README.zh-CN.md)。
 
 ```bash
 ./milli scientific cells
@@ -8,7 +8,7 @@
 ./milli python -m unittest tools.test_scientific tools.test_scientific_measurement tools.test_scientific_meter tools.test_scientific_port
 ```
 
-候选表中 30 个组合登记为 `engineering`，其余 126 个为 `pending`。工程任务使用 50 Hz 控制、2 kHz 物理积分和独立的逐步复核。原有 63 项的 Protocol v2 目录与摘要依旧独立。工程回合不产生该榜单分数。以下基线保留 [P1 任务设计](../../engine/milli_scientific/tasks.json)与 P0 台架试验的复现方法。
+156 个单机组合已登记为 `engineering`。8 个双手工位另支持 24 个双机组合，使用两台独立单臂时须指定 `--paired`。默认控制器和关节示教分别统计，详见[评测与复核](scorecard.zh-CN.md)。工程任务使用 50 Hz 控制、2 kHz 物理积分和独立的逐步复核。原有 63 项基准使用独立的 v4 协议。工程回合不产生该榜单分数。以下基线保留 [P1 任务设计](../../engine/milli_scientific/tasks.json)与 P0 台架试验的复现方法。
 
 ## P0 与 P1 设计基线
 

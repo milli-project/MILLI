@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+from engine.milli_robots import available
 from engine.milli_scientific.workcells.registry import ROBOTS
 from milli_eval import domains, protocol_v2, scientific as sci
 from milli_eval.common import fingerprint, save
@@ -12,17 +13,32 @@ from scorecard.scientific import render
 
 
 class ScientificPlan(unittest.TestCase):
-    def test_legacy_is_frozen(self):
+    def test_public_v4_is_unchanged(self):
+        self.assertEqual(protocol_v2.VERSION, "milli-63-v4")
         self.assertEqual(len(protocol_v2.catalog()), 63)
         self.assertEqual(domains.catalog(), protocol_v2.catalog())
         self.assertEqual(protocol_v2.digest(),
-                         "73b4f09b2e586e0bc93706a0c6eab07f967a164c5439d0ef3b8d187c93ae3fc7")
+                         "a1582965606c83cb424657a666160ff8f9ca6a13de3da3b73ff023e635d6aaa8")
         self.assertEqual(domains.listing()["engineering_pairs"], 156)
         for spec in domains.scientific().values():
             self.assertEqual(spec["default_robot"], ROBOTS[spec["workcell"]])
             self.assertFalse(spec["scorecard"])
             self.assertIn(spec["default_robot"], spec["robots"])
             self.assertEqual(spec["score_protocol"], sci.VERSION)
+
+    def test_everyday_only_robots_cannot_enter_either_lane(self):
+        commissioned = {"ac", "dual_piper", "tianji", "piper", "l5", "panda"}
+        self.assertEqual(set(domains.scientific_robots()), commissioned)
+        self.assertEqual(len(available()), 13)
+        public = {r for row in domains.catalog().values() for r in row["robots"]}
+        self.assertEqual(public, set(available()))
+        for robot in public - commissioned:
+            with self.subTest(robot=robot):
+                with self.assertRaisesRegex(ValueError, "installation"):
+                    domains.require_runnable("S01", robot)
+                for paired in (False, True):
+                    with self.assertRaisesRegex(ValueError, "unknown robot"):
+                        sci.build_plan(["S17"], [robot], paired=paired)
 
     def test_coverage_and_pairing(self):
         base = sci.build_plan()
@@ -154,6 +170,13 @@ class ScientificVerdict(unittest.TestCase):
                        patch.object(sci, "_evidence", return_value={})):
             mocker.start()
             self.addCleanup(mocker.stop)
+
+    def test_uninstalled_robot_cannot_claim_paired_evidence(self):
+        self.ep["identity"]["robot"] = "ur5e"
+        self.ep["setup_options"] = {"paired": True}
+        save(self.path / "episode.json", self.ep)
+        with self.assertRaisesRegex(ValueError, "ineligible robot"):
+            sci.review(self.path, "audit")
 
     def test_primary_and_process_are_independent(self):
         self.assertEqual(sci.review(self.path, "audit")["status"], "pass")
