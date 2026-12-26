@@ -6,6 +6,26 @@ Nothing here depends on the observed image, trial identity or robot state.
 from pathlib import Path
 
 
+def prepare_room(g):
+    """Detach the inspection bay from the common millimetre-scale bench."""
+    scene = g["s"]
+    scene.world = None
+    # The old near backboard stopped all rays before they reached the room.
+    # Keep the calibrated near plane and intrinsics for the working volume.
+    g["optics"].clip_end = 12000.
+    for lamp in scene.objects:
+        if lamp.type == "LIGHT" and lamp.data.name in {
+            "Window", "Panel", "Wall", "Wall wash", "Cabinet wall bounce", "Guard reflection"
+        }:
+            lamp.hide_render = True
+    # The desktop spans X[-94,891], Y[-676,710] and Z[-25,0]. The new
+    # floor at Z=-730 exposes the underside previously hidden by the bay.
+    for x in (-44., 841.):
+        for y in (-626., 660.):
+            leg = g["block"]("Bench leg", (22., 22., 352.5), g["base"], 1.5)
+            leg.location = (x, y, -377.5)
+
+
 # Key position, key dimensions, flux in the worker's mm scale, side of the
 # reflected strip, and the fraction of the cell's dedicated inspection lamps.
 # All positions are in the workshop frame. Moving the workpiece never moves a lamp.
@@ -237,7 +257,8 @@ def enhance(G, stage):
     if stage not in ("light", "material", "realistic"):
         raise ValueError(stage)
     task = G["cfg"].get("task", "typec")
-    _light_room(G, _FAMILY.get(task, "assembly"))
+    if not G.get("replace_room"):
+        _light_room(G, _FAMILY.get(task, "assembly"))
     if stage == "light":
         return
     for mat in G["b"].data.materials:
@@ -248,5 +269,5 @@ def enhance(G, stage):
             family = _family(mat, bs)
             if family:
                 _finish(mat, bs, family)
-    if stage == "realistic":
+    if stage == "realistic" and not G.get("replace_room"):
         _backboard(G, task)

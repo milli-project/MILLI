@@ -53,13 +53,19 @@ def acquisition(b, path, samples):
             observations={0: dict(cameras=b.rig.poses(b.d), data=readings(b))},
         ),
     )
-    python = os.environ.get("MILLI_STUDIO_PYTHON", str(HERE.parents[1] / "optics/cpu/bin/python"))
+    default_python = HERE.parents[1] / "optics/cpu/bin/python"
+    windows_worker = os.name == "nt" and bool(os.environ.get("MILLI_RANDOMIZATION_FILE"))
+    if windows_worker:
+        from engine.runtime_paths import RGB_PYTHON
+        default_python = RGB_PYTHON
+    python = os.environ.get("MILLI_STUDIO_PYTHON", str(default_python))
     env = dict(os.environ)
     threads = env.get("THREADS", "4")
     env.update(PYTHONPATH=str(HERE), OMP_NUM_THREADS=threads, OPENIMAGEIO_THREADS=threads)
     if "MILLI_STUDIO_LIB" in env:
         env["LD_LIBRARY_PATH"] = env["MILLI_STUDIO_LIB"] + ":" + env.get("LD_LIBRARY_PATH", "")
-    if b.scene.key not in {"S01", "S11", "S26"}:
+    # Windows cannot pass the POSIX acknowledgement pipe to the worker.
+    if windows_worker or b.scene.key not in {"S01", "S11", "S26"}:
         from .live_optics import snapshots
 
         b.acquire = snapshots(b, ids, root, samples, python, env)

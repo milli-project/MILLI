@@ -102,9 +102,10 @@ bash milli score report runs/plan63 runs/eval63 runs/scores63 --require-complete
 ```bash
 bash milli python -m tools.scene --list
 bash milli python -m tools.scene scenes/industrial/bearing.json --task bearing-seat --steps 1
+bash milli python -m tools.scene scenes/industrial/bearing.json --randomization configs/randomization/default.yaml --seed 42 --save runs/bearing-42.json
 ```
 
-[场景示例](examples/scene.py) · [编辑场景](docs/scenes.zh-CN.md) · [机器人资产](engine/milli_robots/ASSETS.zh-CN.md) · [工业任务](docs/tasks.md) · [日常任务](docs/everyday.zh-CN.md)
+[场景示例](examples/scene.py) · [编辑场景](docs/scenes.zh-CN.md) · [环境随机化与渲染接口](docs/randomization.zh-CN.md) · [机器人资产](engine/milli_robots/ASSETS.zh-CN.md) · [工业任务](docs/tasks.md) · [日常任务](docs/everyday.zh-CN.md)
 
 </details>
 

@@ -1,0 +1,30 @@
+{
+  "wood_table_001": {
+    "texture": "engine/milli_living/maps/wood_table_001_diff_2k.jpg",
+    "normal_map": "engine/milli_living/maps/wood_table_001_nor_gl_2k.jpg",
+    "roughness_map": "engine/milli_living/maps/wood_table_001_rough_1k.jpg",
+    "texture_mean": [0.049, 0.0101, 0.00319],
+    "roughness_mean": 0.234
+  },
+  "plywood": {
+    "texture": "engine/milli_living/maps/plywood_diff_2k.jpg",
+    "normal_map": "engine/milli_living/maps/plywood_nor_gl_2k.jpg",
+    "roughness_map": "engine/milli_living/maps/plywood_rough_1k.jpg",
+    "texture_mean": [0.21, 0.12, 0.0525],
+    "roughness_mean": 0.749
+  },
+  "leather_white": {
+    "texture": "engine/milli_living/maps/leather_white_diff_2k.jpg",
+    "normal_map": "engine/milli_living/maps/leather_white_nor_gl_2k.jpg",
+    "roughness_map": "engine/milli_living/maps/leather_white_rough_1k.jpg",
+    "texture_mean": [0.303, 0.289, 0.215],
+    "roughness_mean": 0.618
+  },
+  "denim_fabric": {
+    "texture": "engine/milli_living/maps/denim_fabric_diff_2k.jpg",
+    "normal_map": "engine/milli_living/maps/denim_fabric_nor_gl_2k.jpg",
+    "roughness_map": "engine/milli_living/maps/denim_fabric_rough_1k.jpg",
+    "texture_mean": [0.0785, 0.168, 0.272],
+    "roughness_mean": 0.813
+  }
+}

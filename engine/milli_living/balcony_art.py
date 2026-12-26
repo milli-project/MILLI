@@ -146,7 +146,7 @@ def _daylight(cfg):
     key = put(bpy.data.objects.new("Sun through balcony", direct), None)
     # Keep a fixed sky for every frame and all robot cameras in an episode.
     # The aperture shades the ground while leaving the working area in sunlight.
-    rng = np.random.default_rng(int(cfg.get("seed", 0)))
+    rng = np.random.default_rng(int(cfg.get("lighting_seed", cfg.get("seed", 0))))
     ray = Vector((-1.0, -rng.uniform(0.51, 0.68), -rng.uniform(1.41, 1.57)))
     key.rotation_euler = ray.to_track_quat("-Z", "Y").to_euler()
     area(
@@ -154,7 +154,8 @@ def _daylight(cfg):
     )
 
 
-def build(cfg):
+def build(cfg, *, furnished=True):
     _floor()
-    _boundary()
+    if furnished:
+        _boundary()
     _daylight(cfg)

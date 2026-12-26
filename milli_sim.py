@@ -16,6 +16,9 @@ def __getattr__(name):
     if name == "Scene":
         from engine.scene import Scene
         return Scene
+    if name == "RandomizationManager":
+        from engine.randomization import RandomizationManager
+        return RandomizationManager
     if name == "open_task":
         from engine.task_scene import open_task
         return open_task
@@ -45,7 +48,7 @@ def session():
 
 @contextmanager
 def environment(key=None, *, task_id=None, robot=None, number=None, arm=None,
-                interface=INTERFACE_VERSION, on_demand=False, **settings):
+                interface=INTERFACE_VERSION, on_demand=False, randomization=None, **settings):
     """Open one registered task with a milli.robot/1 controller.
 
     Use task_id="rj45" or "lens" and robot="ac" for a fresh layout. Native
@@ -56,7 +59,14 @@ def environment(key=None, *, task_id=None, robot=None, number=None, arm=None,
     With on_demand=True, access lazy RGB images before reset or close.
     S01 through S30 and scientific/<slug> select the 50 Hz engineering track.
     Use env.finish() to grade a complete sequence before the horizon.
+    Optional randomization accepts a manager, a mapping or a YAML/JSON path.
+    Its visual settings are applied in the RGB worker before first exposure.
     """
+    if randomization is not None:
+        from engine.randomization import RandomizationManager
+        randomization = RandomizationManager.load(randomization)
+        if not randomization.enabled:
+            randomization = None
     if interface != INTERFACE_VERSION:
         raise ValueError("expected milli.robot/1")
     if robot is not None:
@@ -84,11 +94,8 @@ def environment(key=None, *, task_id=None, robot=None, number=None, arm=None,
         with session():
             from engine.milli_scientific.workcells.environment import Case
             case = Case(record["workcell"], record["task"], arm, record["zh"], paired=paired)
-            env = case.open(on_demand=on_demand, **settings)
-            try:
+            with _episode(case, dict(settings, on_demand=on_demand), randomization) as env:
                 yield case, env
-            finally:
-                env.close()
         return
     if task_id is not None:
         if key is not None or number is not None:
@@ -119,11 +126,25 @@ def environment(key=None, *, task_id=None, robot=None, number=None, arm=None,
         if settings.get('observation', 'rgb_proprio').startswith('rgb'):
             if not RGB_PYTHON.is_file():
                 raise RuntimeError('Run install.cmd on Windows or bash install.sh on Linux/macOS for camera support.')
-        env = case.open(**settings)
-        try:
-            if on_demand:
-                from demand import Episode
-                env = Episode(env)
+        with _episode(case, settings, randomization, on_demand) as env:
             yield case, env
-        finally:
-            env.close()
+
+
+@contextmanager
+def _episode(case, settings, randomization, lazy=False):
+    def create():
+        env = case.open(**settings)
+        if lazy:
+            from demand import Episode
+            return Episode(env)
+        return env
+
+    if randomization is not None:
+        from engine.randomization.episode import RandomizedEpisode
+        env = RandomizedEpisode(case, create, randomization, settings)
+    else:
+        env = create()
+    try:
+        yield env
+    finally:
+        env.close()

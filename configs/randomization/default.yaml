@@ -1,0 +1,25 @@
+# Editor example. Distances in metres, yaw in degrees.
+randomization:
+  seed: 42
+  max_attempts: 32
+  layout:
+    position_range: 0.02
+    rotation_range: 15
+    collision_check: true
+  lighting:
+    count: [2, 4]
+    types: [area, point, spot, sun]
+    temperature: [3700, 7100]
+    intensity: [0.72, 1.25]
+  background:
+    type: room
+    categories: [factory, laboratory, office, home]
+  materials:
+    targets: [table]
+    presets: true
+  distractors:
+    enabled: false
+    assets: [bearing]
+    count: [1, 2]
+    bounds: [[0.28, -0.2, 0.06], [0.52, 0.2, 0.06]]
+    min_distance: 0.06

@@ -24,7 +24,7 @@ def compare_template(layout, native):
                  "tolerance", "ccd_iterations", "ccd_tolerance", "disableflags", "enableflags"):
         assert getattr(model.opt, attr) == getattr(ref.opt, attr), attr
     for attr in ("jnt_type", "jnt_range", "dof_damping", "actuator_trnid",
-                 "actuator_gainprm", "actuator_biasprm", "cam_fovy"):
+                 "actuator_gainprm", "actuator_biasprm", "cam_fovy", "cam_pos", "cam_quat"):
         np.testing.assert_allclose(getattr(model, attr), getattr(ref, attr), atol=1e-13, err_msg=attr)
     np.testing.assert_allclose(data.ctrl, native.data.ctrl, atol=1e-12)
     if layout.tasks[0].startswith(("seal", "bearing", "rj45")):

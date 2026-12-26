@@ -129,6 +129,11 @@ for n,p,target,power,sx,sy,c in [
     light(n,p,target,power*cfg['light'],sx,sy,[u*v for u,v in zip(c,(1+t,1,1-t))])
 desk()
 
+visual = {}
+if os.environ.get("MILLI_RANDOMIZATION_FILE"):
+    from rendering.blender import apply_from_environment, visual_from_environment
+    visual = visual_from_environment()
+replace_room = visual.get("background", {}).get("room_version") == 1
 from ray_site import setup, near_clip_mm
 setup(globals())
 from hardware import collect
@@ -143,6 +148,12 @@ if os.environ.get('MILLI_VISUAL_PROFILE', 'legacy') != 'legacy':
     from visual_profile import configure
     from ethernet.realism import enhance
     configure(s, enhance, globals())
+if replace_room:
+    from workcell_finish import prepare_room
+    prepare_room(globals())
+if visual:
+    apply_from_environment(s, visual=visual, units_per_meter=1000,
+                           instances={name: [obj for obj, _ in parts] for name, parts in graph.items()})
 def render(x):
     t=time.perf_counter()
     for n,objects in graph.items():

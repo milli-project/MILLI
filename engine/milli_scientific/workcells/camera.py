@@ -1,6 +1,8 @@
 """RGB on the actual robot. No segmentation IDs, depth buffer, or movable cameras."""
 
+import os
 from pathlib import Path
+import warnings
 import numpy as np
 import mujoco as mj
 from PIL import Image
@@ -15,6 +17,10 @@ def project(lens, xyz_mm):
 
 
 def render(m, d, cameras, shape=(640, 480), *, lit=None):
+    filename = os.environ.get("MILLI_RANDOMIZATION_FILE")
+    if filename:
+        from engine.rendering.preview import PreviewRenderer, load_visual
+        visual = load_visual(filename)
     w, h = shape
     opts = mj.MjvOption()
     opts.geomgroup[3:] = False
@@ -27,8 +33,13 @@ def render(m, d, cameras, shape=(640, 480), *, lit=None):
         m.vis.global_.offheight = max(oldh, h)
         with mj.Renderer(m, h, w, max_geom=max(5000, m.ngeom * 2)) as viewer:
             ans = {}
+            if filename:
+                preview = PreviewRenderer.from_viewer(viewer)
             for name in cameras:
                 viewer.update_scene(d, camera=name, scene_option=opts)
+                if filename:
+                    for issue in preview.apply_randomization(visual):
+                        warnings.warn(issue, stacklevel=2)
                 if "instrument/jointpos/z" in (m.sensor(k).name for k in range(m.nsensor)):
                     from .studio.lcd import segments
 

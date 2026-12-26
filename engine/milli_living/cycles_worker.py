@@ -73,16 +73,25 @@ s.view_settings.view_transform = "AgX"
 s.view_settings.look = "AgX - Medium High Contrast"
 s.view_settings.exposure = -.3
 artkit.MAST_CUTOUT = cfg["platform"] == "tianji"
+visual = {}
+if os.environ.get("MILLI_RANDOMIZATION_FILE"):
+    sys.path.insert(0, str(DIR.parent))
+    from rendering.blender import apply_from_environment, visual_from_environment
+    visual = visual_from_environment()
+    for channel in ("background", "lighting"):
+        if channel in visual and channel in visual.get("seeds", {}):
+            cfg[channel + "_seed"] = visual["seeds"][channel]
 palette()
+replace_room = visual.get("background", {}).get("room_version") == 1
 if cfg["category"] == "yellow_leaf":
     from balcony_art import build as balcony
-    balcony(cfg)
+    balcony(cfg, furnished=not replace_room)
     s.view_settings.exposure = -.11
 elif "objects" in cfg["layout"] or "product" in cfg:
     from rooms_art import build as room
-    room(cfg)
+    room(cfg, furnished=not replace_room, room_category=visual.get("background", {}).get("category"))
 else:
-    interior(cfg)
+    interior(cfg, furnished=not replace_room)
 attach_robot(cfg, folder)
 if "product" in cfg:
     from product_art import build as product
@@ -110,6 +119,11 @@ if os.environ.get("MILLI_VISUAL_PROFILE", "legacy") != "legacy":
     from visual_profile import configure
     from realism import enhance
     configure(s, enhance, cfg)
+if visual:
+    # Door and balcony tasks use a ground-level datum instead of a table top.
+    ground = cfg["category"] in ("door_key", "yellow_leaf")
+    apply_from_environment(s, visual=visual, instances={key: [obj] for key, obj in ROOTS.items()},
+                           room_offset=.73 if ground else 0.)
 opt = bpy.data.cameras.new("Calibrated sensor")
 opt.sensor_width = 36.
 opt.sensor_fit = "HORIZONTAL"

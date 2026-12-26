@@ -127,7 +127,8 @@ def _finishes(g):
     # even where their diffuse values are close.
     _surface(mats["Measured desktop"], .46, .20, (.043, .315, .11), .215, .083)
     _surface(mats["EMC enamel"], .41, .085, (.62, .63, .62), .073, .023)
-    _surface(mats["Powder satin"], .43, .10, (.55, .26, .48), .12, .024)
+    if not g.get("replace_room"):
+        _surface(mats["Powder satin"], .43, .10, (.55, .26, .48), .12, .024)
     pvc = mats["Cat 6 UTP PVC"]
     _surface(pvc, .318, .086, (.22, .22, .22))
     pvc.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (
@@ -141,6 +142,8 @@ def _finishes(g):
             ("CNC aluminium", (.041, 1.24, .93), .31),
             ("Zinc plate", (.046, .88, .77), .36),
             ("Brushed extrusion", (1.7, 1.7, .043), .315)):
+        if g.get("replace_room") and name == "Brushed extrusion":
+            continue
         material = mats[name]
         _surface(material, roughness, .125, direction, .095, .008)
         inputs = material.node_tree.nodes["Principled BSDF"].inputs
@@ -218,8 +221,9 @@ def enhance(G, stage):
     """Apply a cumulative visual profile after assembly, before the first frame."""
     if stage not in ("light", "material", "realistic"):
         raise ValueError(f"Unknown network bench visual profile: {stage!r}")
-    _lighting(G)
+    if not G.get("replace_room"):
+        _lighting(G)
     if stage != "light":
         _finishes(G)
-    if stage == "realistic":
+    if stage == "realistic" and not G.get("replace_room"):
         _backplane(G)

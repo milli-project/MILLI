@@ -173,11 +173,12 @@ def worktop(key):
     box((0, 34, -9.0), (155.2, 148.2, 0.27), shadow, 0.07)
 
 
-def bench():
+def bench(*, replace_room=False):
     # Continuous return at the service wall, levelling feet, slide pulls and lock details.
-    box((0, 6, -99.8), (490, 490, 3.0), floor, 0.03)
-    box((0, 101, 30), (380, 3.5, 296), wall, 0.15)
-    box((0, 99.0, 22), (360, 1.8, 64), pine, 0.18)
+    if not replace_room:
+        box((0, 6, -99.8), (490, 490, 3.0), floor, 0.03)
+        box((0, 101, 30), (380, 3.5, 296), wall, 0.15)
+        box((0, 99.0, 22), (360, 1.8, 64), pine, 0.18)
     for x in (-67, 67):
         for y in (-34.4, 91):
             box((x, y, -49), (5.0, 5.0, 80.0), fjord, 0.19)
@@ -198,6 +199,10 @@ def bench():
             if j == 0:
                 cyl((x + 15.3, -35.94, z + 2), 0.99, 0.54, steel2, X)
                 box((x + 15.3, -36.23, z + 2), (0.78, 0.08, 0.22), void)
+    if replace_room:
+        # Keep the cable sockets at the back edge of the instrument bench.
+        box((0, 99.0, -1.0), (125, 1.8, 13), pine, 0.18)
+        return
     for x in (-129.0, 129.0):
         box((x, 33.0, -7.65), (102.0, 148.0, 3.6), ash, 0.29)
         box((x, 34.0, -9.0), (102.0, 148.0, 0.26), shadow, 0.052)
@@ -399,7 +404,7 @@ def lights(key):
     area((0, -48, 69), (0, 8, 31), (40, 42), 11400, "FFD4B5")
 
 
-def room(key):
+def room(key, *, replace_room=False):
     original = key
     from .cards import lab, CARDS
 
@@ -410,7 +415,12 @@ def room(key):
     area((11.0, 23.0, 30.0), (1, 36, 11), (2.34, 27.0), 2200, "FFE2BF")
     area((-30.0, 21.0, 19.0), (1, 36, 14), (1.79, 16.0), 1610, "C6E1F8")
     worktop(original)
-    bench()
+    bench(replace_room=replace_room)
+    if replace_room:
+        # Keep the local task emitters above the instrument and the worktop.
+        # The room renderer supplies windows, cabinets and ambient light.
+        area((-11, 36, 119), (-5, 37, 3), (104, 19), 33400 if key == "S05" else 50800, "F0F7FF")
+        return
     if original in CARDS:
         from .aloft import service_library, cupboard, tint
 

@@ -28,7 +28,9 @@ def collect(G):
     smoke=plain('Black aperture',(.0028,.003,.003),.811,0.)
     rail();enclosure()
     if cfg.get('leads',True):patches()
-    supply();lab()
+    supply()
+    if not G.get("replace_room"):
+        lab()
 def loc(p,xyz,a=(0.,0.,0.)):return p@transform(xyz,a)
 def box(p,n,xyz,dim,mat,r=0.,a=(0.,0.,0.)):
     return link(block(n,[u*.5 for u in dim],mat,r),None,loc(p,xyz,a))

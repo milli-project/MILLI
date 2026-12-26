@@ -20,12 +20,30 @@ from hashlib import sha256
 class Optics:
     def __init__(self, root, out, samples):
         self.rig = Rig(root)
-        dress(self.rig)
+        visual = {}
+        if os.environ.get("MILLI_RANDOMIZATION_FILE"):
+            sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+            from rendering.blender import apply_from_environment, visual_from_environment
+            visual = visual_from_environment()
+        replace_room = visual.get("background", {}).get("room_version") == 1
+        dress(self.rig, replace_room=replace_room)
+        if replace_room:
+            s.world = None
+        if visual:
+            instances = {}
+            for col, obj in self.rig.items.items():
+                geom = self.rig.catalog[str(self.rig.ids[col])]
+                for key in ("body", "name"):
+                    instances.setdefault(geom[key], []).append(obj)
+            # The metrology bench has a 98.3 cm working height. WORLD maps
+            # MuJoCo +X (forward) onto Blender +Y, just as for the camera.
+            apply_from_environment(s, visual=visual, units_per_meter=100, basis=WORLD,
+                                   instances=instances, room_offset=-.253 if replace_room else 0.)
         self.out = out
         out.mkdir(exist_ok=True, parents=True)
         c = b.data.cameras.new("Calibrated camera")
         c.clip_start = 0.3
-        c.clip_end = 800
+        c.clip_end = 1200 if replace_room else 800
         c.sensor_fit = "HORIZONTAL"
         c.sensor_width = 36
         c.dof.use_dof = False

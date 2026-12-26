@@ -82,9 +82,10 @@ def bake(rig, channel):
         channel(obj, k, v, h)
 
 
-def placards(key):
-    thermostat(55.8 if lab(key) != 1 else 48.7)
-    wallchart((-32.0, -21.0, -6.0, -10.0, -24.0, -12.0)[lab(key)], key)
+def placards(key, replace_room=False):
+    if not replace_room:
+        thermostat(55.8 if lab(key) != 1 else 48.7)
+        wallchart((-32.0, -21.0, -6.0, -10.0, -24.0, -12.0)[lab(key)], key)
     bench_tag(key)
 
 
@@ -164,7 +165,7 @@ def parts(rig):
         return {"S02": compartment, "S03": pillar}[rig.key](rig)
 
 
-def full(rig):
+def full(rig, *, replace_room=False):
     prepare(rig)
     install("machine", parts, rig)
     from .flex import project
@@ -178,14 +179,14 @@ def full(rig):
     install("register", paperwork, rig.key)
     install("mount", camera_support, rig)
     install("mount", bench_drives, rig)
-    install("station", placards, rig.key)
+    install("station", placards, rig.key, replace_room)
     from .readers import controller
 
     install("station", controller, rig)
     from .accessories import accessories
 
     install("case", accessories, rig)
-    room(rig.key)
+    room(rig.key, replace_room=replace_room)
     finish_scene()
     rig.aux.append(sync)
     sync(rig)

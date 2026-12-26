@@ -1,0 +1,25 @@
+{
+  "image": ["engine/milli_living/maps/tetons.jpg"],
+  "rooms": {
+    "laboratory": {
+      "wall": "D5E4E8", "floor": "9CB4BB", "trim": "EDF4F8", "accent": "178B96",
+      "width_mm": 4500, "depth_mm": 4350, "ceiling_mm": 2170,
+      "daylight": "E1F5FF", "floor_finish": "stone"
+    },
+    "factory": {
+      "wall": "7E8C91", "floor": "666F76", "trim": "32404C", "accent": "F8AB25",
+      "width_mm": 4900, "depth_mm": 4550, "ceiling_mm": 2490,
+      "daylight": "ECF4FF", "floor_finish": "concrete"
+    },
+    "office": {
+      "wall": "AAB8AA", "floor": "636E79", "trim": "36464D", "accent": "CA693C",
+      "width_mm": 4550, "depth_mm": 4240, "ceiling_mm": 2030,
+      "daylight": "FFF6E7", "floor_finish": "fabric"
+    },
+    "home": {
+      "wall": "EEDCC5", "floor": "A67F59", "trim": "F0E7D9", "accent": "BD592F",
+      "width_mm": 4400, "depth_mm": 4100, "ceiling_mm": 1960,
+      "daylight": "FFF0D9", "floor_finish": "wood"
+    }
+  }
+}
