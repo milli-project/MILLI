@@ -1,4 +1,5 @@
 """Editable MuJoCo scenes. Positions are metres, quaternions are wxyz."""
+from copy import copy, deepcopy
 from dataclasses import asdict, dataclass
 import hashlib
 import json
@@ -24,6 +25,14 @@ class Instance:
     fixed: bool
     initial: tuple = ()
     controls: tuple = ()
+
+    def row(self):
+        row = asdict(self)
+        for field in ("initial", "controls"):
+            values = row.pop(field)
+            if values:
+                row[field] = dict(values)
+        return row
 
 
 def _vector(value, n):
@@ -141,11 +150,49 @@ class Scene:
         self._mount = None
         self._physics = None
         self._items = {}
+        self._base_items = self._randomization = None
+        self.renderer_diagnostics = ()
         self.spec = self.model = self.data = None
 
     @property
     def instances(self):
         return tuple(self._items.values())
+
+    @property
+    def randomization(self):
+        """Resolved episode record, including current and unperturbed placements."""
+        if self._randomization is None:
+            return None
+        return dict(deepcopy(self._randomization),
+                    instances=[i.row() for i in self.instances],
+                    base_instances=[i.row() for i in self._base_items.values()],
+                    renderer_diagnostics=list(self.renderer_diagnostics))
+
+    def _baseline(self):
+        result = copy(self)
+        result.option = deepcopy(self.option)
+        result._items = (self._items if self._base_items is None else self._base_items).copy()
+        result.spec = result.model = result.data = result._physics = None
+        result._randomization = result._base_items = None
+        result.renderer_diagnostics = ()
+        return result
+
+    def randomize(self, config, *, seed=None, validator=None):
+        """Begin an episode from the baseline. A failed proposal leaves this scene intact."""
+        from .randomization import RandomizationManager
+        return RandomizationManager.load(config).apply(self, seed=seed, validator=validator)
+
+    def clear_randomization(self):
+        if self._randomization is not None:
+            baseline = self._baseline()
+            baseline.compile()
+            self.__dict__.update(baseline.__dict__)
+
+    def configure_renderer(self, renderer):
+        """Apply the current visual plan to a fresh external renderer."""
+        if self._randomization is None or not self._randomization["visual"]:
+            return []
+        return renderer.apply_randomization(deepcopy(self._randomization["visual"]))
 
     def add(self, asset, *, name=None, position=(0, 0, 0), quat=(1, 0, 0, 0), fixed=False,
             initial=None, controls=None):
@@ -178,6 +225,12 @@ class Scene:
     def _replace(self, items):
         if self.model is not None:
             self._build(items)
+        if self._base_items is not None:
+            # Keep explicit edits across resets. Generated distractors are per episode.
+            for name in self._items.keys() - items.keys():
+                self._base_items.pop(name, None)
+            for name in items.keys() - self._items.keys():
+                self._base_items[name] = items[name]
         self._items = items
 
     def _build(self, items):
@@ -189,6 +242,11 @@ class Scene:
             child = _child(self.assets[item.asset], item.fixed)
             frame = spec.worldbody.add_frame(pos=item.position, quat=item.quat)
             spec.attach(child, prefix=item.name + "/", frame=frame)
+        diagnostics = ()
+        if self._randomization and self._randomization["visual"]:
+            from .rendering.mujoco import MujocoRenderer
+            renderer = MujocoRenderer(spec, {k: item.asset for k, item in items.items()})
+            diagnostics = tuple(self.configure_renderer(renderer))
         model = spec.compile()
         data = mj.MjData(model)
         _initialize(model, data, items)
@@ -198,6 +256,7 @@ class Scene:
         from .scene_physics import bind
         self._physics = bind(model, items)
         self.spec, self.model, self.data = spec, model, data
+        self.renderer_diagnostics = diagnostics
 
     def compile(self):
         if self.model is None:
@@ -221,16 +280,12 @@ class Scene:
         return (self.timestep, json.dumps(self.option, sort_keys=True), self.tasks, self.instances)
 
     def _layout(self):
-        rows = []
-        for item in self.instances:
-            row = asdict(item)
-            for field in ("initial", "controls"):
-                values = row.pop(field)
-                if values:
-                    row[field] = dict(values)
-            rows.append(row)
+        rows = [item.row() for item in self.instances]
         layout = dict(version=1, timestep=self.timestep, option=self.option,
                       tasks=self.tasks, instances=rows)
+        if self._randomization is not None:
+            layout["randomization"] = self._randomization
+            layout["base_instances"] = [i.row() for i in self._base_items.values()]
         if rows and self._mount is not None and self.instances[0] == self._mount:
             mount = rows.pop(0)
             for attr in ("position", "quat", "fixed"):
@@ -243,7 +298,7 @@ class Scene:
         from .task_scene import open_task
         if not self.tasks or self._template is None:
             raise ValueError("a registered layout is required")
-        if self._signature() != self._template:
+        if self._signature() != self._template or self._randomization is not None:
             raise ValueError("edited layouts cannot be scored as registered tasks")
         task_id = self.tasks[0] if task_id is None else task_id
         if task_id not in self.tasks:
@@ -253,7 +308,7 @@ class Scene:
     def save(self, path):
         """Save the editable layout, not a checkpoint of the running dynamics."""
         obj = self._layout()
-        if self._template != self._signature():
+        if self._template != self._signature() or self._randomization is not None:
             obj["tasks"] = ()
         Path(path).write_text(json.dumps(obj, indent=2, allow_nan=False) + "\n", encoding="utf8")
 
@@ -269,6 +324,16 @@ class Scene:
             scene._mount = scene.instances[0]
         for row in obj["instances"]:
             scene.add(**row)
+        if "randomization" in obj:
+            from .randomization.manager import check_record
+            check_record(obj["randomization"])
+            base = copy(scene)
+            base._items = {}
+            for row in obj["base_instances"]:
+                if mounted or row["name"] != obj.get("mount", {}).get("name"):
+                    base.add(**row)
+            scene._base_items = base._items
+            scene._randomization = obj["randomization"]
         if scene.tasks and mounted and Path(directory).resolve() == ROOT:
             # The evaluator samples a fresh layout, so only an unchanged
             # registered template may select it. Also check in-place file edits.
@@ -302,15 +367,22 @@ class Scene:
         with TemporaryDirectory(dir=path.parent) as tmp:
             folder = Path(tmp)
             files = folder / resources
+            visual = self._randomization["visual"] if self._randomization else {}
+            if visual:
+                from .rendering.mujoco import apply_xml, apply_child_xml
+                apply_xml(root, visual, files)
             copied = {}
             models = {}
             for item in self.instances:
-                key = (item.asset, item.fixed)
+                key = (item.asset, item.fixed, item.name if visual.get("materials") else None)
                 if key not in models:
                     files.mkdir(exist_ok=True)
                     tag = f"part{len(models)}"
                     models[key] = tag
                     child = _source(self.assets[item.asset], item.fixed)
+                    if visual:
+                        apply_child_xml(child, item.name, item.asset, visual.get("materials", []),
+                                        replace_lights="lighting" in visual, folder=folder)
                     for node in child.findall("asset/*[@file]"):
                         source = Path(node.get("file"))
                         if source not in copied:
@@ -334,7 +406,7 @@ class Scene:
             output = folder / path.name
             ET.ElementTree(root).write(output, encoding="utf-8")
             mj.MjModel.from_xml_path(str(output))
-            if models:
+            if files.exists():
                 files.rename(path.parent / resources)
             output.rename(path)
         return path

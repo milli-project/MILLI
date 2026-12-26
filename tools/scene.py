@@ -13,11 +13,17 @@ def run_task(scene, args):
     observation = "rgb_proprio" if images else "proprio"
     # Several controllers seal their score until the final command.
     horizon = args.steps if args.steps and not args.view else None
-    with scene.open_task(task, robot=args.robot, observation=observation, horizon=horizon) as episode:
+    with scene.open_task(task, robot=args.robot, observation=observation, horizon=horizon,
+                         randomization=args.randomization) as episode:
         from precisionbench.catalog import hold
         obs, _ = episode.reset(seed=args.seed)
+        record = episode.randomization
+        if args.record_randomization:
+            from engine.randomization.manager import save_record
+            save_record(args.record_randomization, record)
         port = episode.interface()
-        print(f"{port.task_id} {port.robot} seed={args.seed}, "
+        seed = record["native"]["seed"] if record else args.seed
+        print(f"{port.task_id} {port.robot} seed={seed}, "
               f"{episode.model.nu} drives, {episode.model.ncam} cameras")
         if images:
             from PIL import Image
@@ -56,7 +62,9 @@ def main():
     parser.add_argument("--unmounted", action="store_true", help="omit the reference arm")
     parser.add_argument("--task", nargs="?", const="auto", help="run a native task from this layout")
     parser.add_argument("--robot", help="registered robot for --task")
-    parser.add_argument("--seed", type=int, help="layout seed for --task (default 17)")
+    parser.add_argument("--randomization", type=Path, help="opt-in YAML/JSON configuration")
+    parser.add_argument("--record-randomization", type=Path, help="save sampled parameters to new JSON")
+    parser.add_argument("--seed", type=int, help="override the root seed (plain --task defaults to 17)")
     parser.add_argument("--rgb", type=Path, help="save the initial native camera images in a new directory")
     args = parser.parse_args()
     if args.list:
@@ -66,20 +74,40 @@ def main():
         return
     if args.steps < 0:
         parser.error("--steps must be nonnegative")
+    if args.randomization:
+        from engine.randomization import RandomizationManager
+        args.randomization = RandomizationManager.load(args.randomization)
+        if not args.randomization.enabled:
+            args.randomization = None
+    if args.record_randomization:
+        args.record_randomization = args.record_randomization.resolve()
+        if not args.randomization:
+            parser.error("--record-randomization requires enabled --randomization")
+    if args.seed is not None and not args.task and not args.randomization:
+        parser.error("--seed requires --task or --randomization")
     if args.task:
         if not args.layout or args.add or args.remove or args.save or args.export or args.unmounted:
             parser.error("--task needs an unmodified layout without editor options")
         args.robot = args.robot or "ac"
-        args.seed = 17 if args.seed is None else args.seed
+        if args.seed is None and not args.randomization:
+            args.seed = 17
         return run_task(Scene.load(args.layout), args)
-    if args.robot or args.seed is not None or args.rgb:
-        parser.error("--robot, --seed and --rgb require --task")
+    if args.robot or args.rgb:
+        parser.error("--robot and --rgb require --task")
     scene = Scene.load(args.layout, mounted=not args.unmounted) if args.layout else Scene()
     for name in args.remove:
         scene.remove(name)
     for asset, name, x, y, z in args.add:
         scene.add(asset, name=name, position=(float(x), float(y), float(z)))
+    if args.randomization:
+        record = scene.randomize(args.randomization, seed=args.seed)
+        print(f"seed={record['seed']}, attempt={record['attempt']}")
+        if args.record_randomization:
+            from engine.randomization.manager import save_record
+            save_record(args.record_randomization, record)
     m, d = scene.compile()
+    for message in scene.renderer_diagnostics:
+        print(f"MuJoCo: {message}")
     if args.steps:
         scene.step(args.steps)
     print(f"{len(scene.instances)} instances, {m.nbody} bodies, {m.njnt} joints, t={d.time:.6g}")

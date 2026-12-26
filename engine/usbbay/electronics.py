@@ -38,7 +38,8 @@ def collect(G):
         else:from usbbay.frontpanel import create
         create(globals())
     else:raise ValueError(task)
-    lab()
+    if not G.get("replace_room"):
+        lab()
     s.view_settings.exposure=.68
     light('ESD lamp',(225.,24.,207.),cfg['C'],224000,155,115,(.93,.977,1.))
     light('Side lamp',(335.,-223.,124.),cfg['C'],142000,211,45,(.99,.944,.87))

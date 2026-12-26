@@ -1,0 +1,9 @@
+# Small perturbations for tight-fitting assemblies such as gauge and slide.
+randomization:
+  seed: 42
+  layout:
+    position_range: 0.0001
+    rotation_range: 0.1
+    collision_check: true
+  lighting: true
+  background: true

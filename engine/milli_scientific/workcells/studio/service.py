@@ -203,9 +203,10 @@ def bench_tag(key):
     group(g, (x, y, 0), (0, 0, radians(4.6)))
 
 
-def stations(key):
-    thermostat(57.7 if key != "S26" else 46.5)
-    wallchart({"S01": -42.5, "S05": -22.3, "S11": -11.0, "S26": -17.42}[key], key)
+def stations(key, replace_room=False):
+    if not replace_room:
+        thermostat(57.7 if key != "S26" else 46.5)
+        wallchart({"S01": -42.5, "S05": -22.3, "S11": -11.0, "S26": -17.42}[key], key)
     bench_tag(key)
     if key in ("S01", "S05"):
         sockets(key)

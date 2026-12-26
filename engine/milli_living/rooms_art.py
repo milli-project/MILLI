@@ -27,7 +27,7 @@ from interior import area
 from mathutils import Vector
 
 
-def daylight(seed, side, kitchen):
+def daylight(seed, side, kitchen, *, furnished=True):
     rng = np.random.default_rng(seed)
     w = bpy.data.worlds.new("Overcast exterior")
     SCENE.world = w
@@ -55,6 +55,8 @@ def daylight(seed, side, kitchen):
     sun.angle = radians(rng.uniform(3.0, 5.0))
     light = put(bpy.data.objects.new("Late morning", sun), None)
     light.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
+    if not furnished:
+        return
     # Real mullions cast broken angled shadows from outside the work zone.
     span = 831.0
     for j in range(-3, 5):
@@ -240,7 +242,7 @@ def backsplash(rng):
         bead(p, metal, (0.0, 0.0, h - 2.0), 27.8, 0.73)
 
 
-def kitchen(rng):
+def kitchen(rng, *, furnished=True):
     # Warm, speckled quartz and individual satin subway tiles.
     from balcony_art import _porcelain
 
@@ -248,6 +250,10 @@ def kitchen(rng):
     bs = material.node_tree.nodes.get("Principled BSDF")
     bs.inputs["Coat Weight"].default_value = 0.29
     bs.inputs["Coat Roughness"].default_value = 0.221
+    if not furnished:
+        slab(None, "balcony/stone", (348.0, 0.0, -17.0), (1046.0, 1260.0, 34.0), 8.0, 2.0)
+        slab(None, "balcony/stone", (854.0, 0.0, 26.0), (32.0, 1260.0, 52.0), 2.0, 1.8)
+        return
     for i, col in enumerate(("688078", "596e68", "687f78", "657971", "62776e")):
         paint("tile" + str(i), col, 0.32, grain=0.013, scale=5.8, coat=0.37)
     paint("grout", "cac3b5", 0.79, grain=0.14, scale=0.74)
@@ -383,7 +389,7 @@ def dressing_room(rng, side):
             z += 2 * h - 0.34
 
 
-def entryway():
+def entryway(*, furnished=True):
     from balcony_art import _porcelain
 
     _porcelain()
@@ -399,6 +405,8 @@ def entryway():
                 0.94,
                 0.57,
             )
+    if not furnished:
+        return
     slab(None, "plaster", (981.0, 0.0, 955.0), (90.0, 3200.0, 2060.0))
     slab(None, "enamel", (923.0, 0.0, 47.0), (32.0, 3200.0, 94.0), 2.7, 1.64)
     slab(None, "enamel", (919.0, 0.0, 94.0), (32.0, 3200.0, 9.0), 2.7, 2.2)
@@ -406,8 +414,8 @@ def entryway():
         slab(None, "enamel", (913.0, s * 724.0, 1041.0), (46.0, 67.0, 2082.0), 3.4, 1.71)
 
 
-def build(cfg):
-    rng = np.random.default_rng(1013 + int(cfg["seed"]))
+def build(cfg, *, furnished=True, room_category=None):
+    rng = np.random.default_rng(1013 + int(cfg.get("background_seed", cfg["seed"])))
     side = int(rng.choice((-1, 1)))
     cat = cfg["category"]
     cooking = cat in ("bottle", "zip_bag")
@@ -421,12 +429,18 @@ def build(cfg):
         texture="wood_table_001",
     )
     paint("plaster", "d6d0c5", 0.83, grain=0.063, scale=2.41)
-    daylight(cfg["seed"], side, cooking)
+    daylight(cfg.get("lighting_seed", cfg["seed"]), side, cooking, furnished=furnished)
     if cat == "door_key":
-        entryway()
+        entryway(furnished=furnished)
         return
     if cooking:
-        kitchen(rng)
+        kitchen(rng, furnished=furnished)
+    elif not furnished and cat in ("remote", "ear_tip"):
+        slab(None, "smoke wood", (348, 0, -17), (1046, 1260, 34), 24, 4.6)
+    elif not furnished:
+        surface = "smoke wood" if cat == "lockbox" else "oak"
+        edge = (14., 3.) if cat == "shirt" else (12., 2.5)
+        slab(None, surface, (348, 0, -16), (1046, 1260, 32), *edge)
     elif cat == "shirt":
         dressing_room(rng, side)
     elif cat in ("remote", "ear_tip"):
@@ -435,6 +449,10 @@ def build(cfg):
         wall_shelf(rng, side)
         surface = "smoke wood" if cat == "lockbox" else "oak"
         slab(None, surface, (348.0, 0.0, -16.0), (1046.0, 1260.0, 32.0), 12.0, 2.5)
+    leg = "oak"
+    if not furnished and room_category in ("laboratory", "factory", "office"):
+        leg = "powder coated frame"
+        paint(leg, "afc0c8" if room_category == "laboratory" else "303945", .41)
     for x in (-54.0, 796.0):
         for y in (-549.0, 549.0):
-            slab(None, "oak", (x, y, -371.0), (66.0, 66.0, 701.0), 6.0, 2.0)
+            slab(None, leg, (x, y, -371.0), (66.0, 66.0, 701.0), 6.0, 2.0)

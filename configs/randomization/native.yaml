@@ -1,0 +1,13 @@
+# Preserve each registered task's calibrated physical sampler.
+randomization:
+  seed: 17
+  layout: true
+  lighting:
+    count: [2, 4]
+    types: [area]
+  background:
+    type: room
+    categories: [factory, office, laboratory, home]
+  materials:
+    targets: [table]
+    presets: true

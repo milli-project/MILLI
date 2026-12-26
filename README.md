@@ -102,9 +102,10 @@ Browse [210 assets](assets/), [45 editable layouts](scenes/) and [13 robot model
 ```bash
 bash milli python -m tools.scene --list
 bash milli python -m tools.scene scenes/industrial/bearing.json --task bearing-seat --steps 1
+bash milli python -m tools.scene scenes/industrial/bearing.json --randomization configs/randomization/default.yaml --seed 42 --save runs/bearing-42.json
 ```
 
-[Scene example](examples/scene.py) · [Scene editing](docs/scenes.zh-CN.md) · [Robot assets](engine/milli_robots/ASSETS.zh-CN.md) · [Industrial tasks](docs/tasks.md) · [Everyday tasks](docs/everyday.md)
+[Scene example](examples/scene.py) · [Scene editing](docs/scenes.zh-CN.md) · [Environment randomization and renderer API (Chinese)](docs/randomization.zh-CN.md) · [Robot assets](engine/milli_robots/ASSETS.zh-CN.md) · [Industrial tasks](docs/tasks.md) · [Everyday tasks](docs/everyday.md)
 
 </details>
 

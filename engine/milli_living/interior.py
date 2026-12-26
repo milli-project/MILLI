@@ -125,7 +125,7 @@ def area(name, p, target, watts, width, depth, color):
     return ob
 
 
-def interior(cfg):
+def interior(cfg, *, furnished=True):
     photo = cfg["category"] == "photo"
     desk = cfg["category"] in ("desk", "stapler")
     w = bpy.data.worlds.new("Daylight")
@@ -138,8 +138,9 @@ def interior(cfg):
     net.links.new(hdr.outputs[0], bg.inputs["Color"])
     bg.inputs["Strength"].default_value = .30 if photo else .39
     # Camera faces a short wall of the working nook, without room-scale vistas.
-    slab(None, "room", (835, 0, 415), (25, 4000, 2530), edge=1.0)
-    slab(None, "room", (0, -892, 370), (2200, 20, 2400))
+    if furnished:
+        slab(None, "room", (835, 0, 415), (25, 4000, 2530), edge=1.0)
+        slab(None, "room", (0, -892, 370), (2200, 20, 2400))
     if desk:
         paint("maple", (1.07, 1.01, .875), .44, grain=.027, scale=868., texture="plywood")
     wood = "maple" if desk else "walnut" if photo else "ash"
@@ -147,6 +148,10 @@ def interior(cfg):
     if cfg["category"] != "laundry":
         slab(None, wood, (322, 0, z-16), (985, 1530, 32), 19, 2.8)
         slab(None, wood, (785, 0, 28), (41, 1530, 79), 2, 1.4)
+        if not furnished:
+            for x in (-90, 740):
+                for y in (-688, 688):
+                    slab(None, wood, (x, y, -381+z/2), (65, 65, 698+z), 5, 1)
     # Broad lateral window, warm wall bounce and a narrow white reflector.
     target = (360, -5, 25)
     side = 1 if photo or not desk else -1

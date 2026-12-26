@@ -17,11 +17,11 @@ def install(group, fn, *args):
             o["assembly"] = group
 
 
-def dress(rig):
+def dress(rig, *, replace_room=False):
     if rig.key not in ("S01", "S05", "S11", "S26"):
         from .edition import full
 
-        return full(rig)
+        return full(rig, replace_room=replace_room)
     install("machine", fittings, rig)
     if rig.key in ("S11", "S26"):
         install("case", case, rig.key)
@@ -30,8 +30,8 @@ def dress(rig):
     install("register", paperwork, rig.key)
     install("mount", camera_support, rig)
     install("mount", bench_drives, rig)
-    install("station", stations, rig.key)
-    room(rig.key)
+    install("station", stations, rig.key, replace_room)
+    room(rig.key, replace_room=replace_room)
     from .finishing import finish_scene
 
     finish_scene()

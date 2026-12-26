@@ -6,6 +6,8 @@ sample, controller request or scoring result is available to this process.
 """
 
 import json
+import os
+import shutil
 import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -87,7 +89,11 @@ def snapshots(trial, ids, store, samples, python, environment):
         with TemporaryDirectory(dir=store, prefix="current-") as temp:
             src = Path(temp)
             for p in ("geometry.json", "meshes.npz"):
-                (src / p).hardlink_to(store / p)
+                if os.name == "nt" and environment.get("MILLI_RANDOMIZATION_FILE"):
+                    # The Windows worker can run on volumes without hard links.
+                    shutil.copyfile(store / p, src / p)
+                else:
+                    (src / p).hardlink_to(store / p)
             receipt = rows(trial, ids, src, lens)
             event = f"{name}={tick}"
             with (store / "studio.log").open("ab") as log:

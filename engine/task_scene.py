@@ -13,7 +13,7 @@ class TaskScene:
 
     def _assembly(self):
         # Random industrial episodes replace their native assembly on reset.
-        native = getattr(self.env, "native", self.env)
+        native = getattr(self.env, "_trial", getattr(self.env, "native", self.env))
         if native is None:
             raise RuntimeError("reset the task before accessing the model")
         return getattr(native, "a", native)
@@ -25,6 +25,16 @@ class TaskScene:
     @property
     def data(self):
         return self._assembly().d
+
+    @property
+    def randomization(self):
+        return getattr(self.env, "randomization", None)
+
+    def configure_renderer(self, renderer):
+        plan = self.randomization
+        if plan and plan["visual"]:
+            return renderer.apply_randomization(plan["visual"])
+        return []
 
     def reset(self, *, seed=None):
         return self.env.reset(seed=seed)

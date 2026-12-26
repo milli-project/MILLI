@@ -46,7 +46,8 @@ def create(G):
     tools.letter,tools.contact,tools.deep,tools.alloy2,tools.led=stamp,steel,night,black,steel
     Group=tools.Group
     worktop()
-    backboard()
+    if not G.get("replace_room"):
+        backboard()
     spindle()
     bearing()
     carriers()
