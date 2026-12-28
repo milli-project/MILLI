@@ -1,0 +1,64 @@
+{
+  "parts": {
+    "Mould rib": 12,
+    "Thumb surface": 8,
+    "Journal web": 2,
+    "Cheek web": 2
+  },
+  "old_highest_rib_corner_mm": -0.04073720323702745,
+  "new_vertical_offsets_mm": [
+    -0.018276989881096495,
+    0.018276960196432712
+  ],
+  "min_web_overlap_mm": 0.06624507866387545,
+  "motion": [
+    {
+      "step_us": 20,
+      "sample_us": 300,
+      "samples": 2466,
+      "max_open_deg": 95.30084828286115,
+      "end_deg": -0.05114752917648462,
+      "rejected_full_width_gap_upper_bound_mm": -0.015597615220668354,
+      "tool_gap_lower_bound_mm": {
+        "Mould rib": 0.7679297530580995,
+        "Thumb surface": 0.12035747007560366,
+        "Journal web": 2.297771837872225,
+        "Cheek web": 0.6277776965623938
+      }
+    },
+    {
+      "step_us": 10,
+      "sample_us": 300,
+      "samples": 2466,
+      "max_open_deg": 95.04424022343794,
+      "end_deg": -0.05114777459343573,
+      "rejected_full_width_gap_upper_bound_mm": -0.015563356216551805,
+      "tool_gap_lower_bound_mm": {
+        "Mould rib": 0.7679270621718548,
+        "Thumb surface": 0.12134050777643729,
+        "Journal web": 2.297770448216717,
+        "Cheek web": 0.6298333169852188
+      }
+    },
+    {
+      "step_us": 5,
+      "sample_us": 300,
+      "samples": 2466,
+      "max_open_deg": 94.844700355157,
+      "end_deg": -0.051147868410848465,
+      "rejected_full_width_gap_upper_bound_mm": -0.015516958938340042,
+      "tool_gap_lower_bound_mm": {
+        "Mould rib": 0.7679257317143471,
+        "Thumb surface": 0.12136377331400217,
+        "Journal web": 2.2977699010496537,
+        "Cheek web": 0.6303987795284611
+      }
+    }
+  ],
+  "handoff": {
+    "state_sha256": "006968f8a4aee0033a675d9b9e7c9401c36496f825d7d67b0bb40120981602bc",
+    "presteps": 252900,
+    "seed": 6,
+    "samples": 8
+  }
+}

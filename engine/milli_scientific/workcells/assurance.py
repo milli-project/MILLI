@@ -8,8 +8,9 @@ from hashlib import sha256
 import numpy as np
 from PIL import Image
 from .benchtest import dump, WORK
-from .verification import TASKS, verify_pack, ensure
+from .verification import TASKS, check_evaluation, verify_pack, ensure
 from .grading import load
+from .recording import check_optics
 from engine.milli_robots.signals import plain
 
 
@@ -83,6 +84,7 @@ def instrument_checks(p, ep):
 
 
 def capture_checks(p, ep):
+    check_optics(p, ep)
     seen = set()
     errors = []
     for capture in ep["captures"]:
@@ -101,8 +103,11 @@ def capture_checks(p, ep):
             exp = read(raw.with_suffix(".json"))
             same(exp["tick"], capture["tick"], "exposure timing")
             same(exp["lens"], capture["lens"], "calibration")
+            same(exp["samples"], ep["samples"], "Cycles sample budget")
+            if "visual_profile" in exp:
+                same(exp["visual_profile"], ep.get("visual_profile"), "Cycles appearance")
             same(exp["sha256"], sha256(raw.read_bytes()).hexdigest(), "frame digest")
-            ensure(exp["max_projection_error_px"] < 0.002, "extrinsics")
+            ensure(0 <= exp["max_projection_error_px"] < 0.002, "extrinsics")
             with Image.open(raw) as f:
                 ensure(np.array_equal(pix, np.asarray(f.convert("RGB"))), "exposure changed")
             errors.append(exp["max_projection_error_px"])
@@ -153,7 +158,7 @@ def validate(root, replay, verify, *, raw=True):
 
         fresh, _ = reopen(path)
         verdict = plain(module.score(tr, fresh.scene))
-        same(verdict, ep["evaluation"], "changed verdict")
+        check_evaluation(ep, verdict)
         same(verdict["pass_task"], spec["pass"], "expected outcome")
         if spec["key"].endswith("_00"):
             tests[station] = controls(ep, verify)

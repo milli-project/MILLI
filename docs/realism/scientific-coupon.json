@@ -1,0 +1,386 @@
+{
+  "mujoco": "3.16.0",
+  "historical_box": {
+    "impulse": {
+      "source_sha256": "de24aa36f22954d777601e2c7b35aa69faa631c15297399a916e5c03bfabfb27",
+      "mass_g": 4.7,
+      "volume_mm3": 3896.541946863521,
+      "size_mm": [
+        11.934004,
+        4.0,
+        110.0
+      ],
+      "source_kg_m2": [
+        6.0507906050197e-06,
+        6.086989621687034e-06,
+        4.8732350000668496e-08
+      ],
+      "compiled_kg_m2": [
+        4.745433333333e-06,
+        4.770891666667e-06,
+        3.799166666667e-08
+      ],
+      "inertia_relative_error": [
+        -0.2157333407974461,
+        -0.21621491686645467,
+        -0.22040150606016662
+      ],
+      "torque_Nm": 1e-05,
+      "duration_s": 0.02,
+      "reference_rad_s": [
+        0.033053531853189766,
+        0.032856964185946684,
+        4.104049979064348
+      ],
+      "speed_rad_s": [
+        0.042145782260843194,
+        0.041920884810139135,
+        5.264312349198926
+      ],
+      "speed_relative_error": [
+        0.27507651672557953,
+        0.2758599538562725,
+        0.28271155957001737
+      ],
+      "max_cross_axis_rad_s": 0.0
+    },
+    "tray": [
+      {
+        "tilt_deg": -1.0,
+        "first_contact_ms": 9.000000000000002,
+        "first_load_N": 0.9104123543208815,
+        "first_torque_Nm": 0.001142920151519278,
+        "first_speed_rad_s": 0.11978056004756601,
+        "inferred_kg_m2": 4.770891666667001e-06,
+        "inertia_relative_error": -0.21621491686645455,
+        "peak_200ms_rad_s": 0.6900682780959846
+      },
+      {
+        "tilt_deg": -0.5,
+        "first_contact_ms": 9.5,
+        "first_load_N": 0.9576349180754123,
+        "first_torque_Nm": 0.0013192381974428099,
+        "first_speed_rad_s": 0.138259081280339,
+        "inferred_kg_m2": 4.7708916666670016e-06,
+        "inertia_relative_error": -0.21621491686645433,
+        "peak_200ms_rad_s": 0.508184406786473
+      },
+      {
+        "tilt_deg": -0.25,
+        "first_contact_ms": 10.0,
+        "first_load_N": 1.0824045610094852,
+        "first_torque_Nm": 0.0015573654245301639,
+        "first_speed_rad_s": 0.1632153414225561,
+        "inferred_kg_m2": 4.770891666666999e-06,
+        "inertia_relative_error": -0.21621491686645478,
+        "peak_200ms_rad_s": 0.3763686434500124
+      },
+      {
+        "tilt_deg": 0.25,
+        "first_contact_ms": 10.0,
+        "first_load_N": 1.0824045610094852,
+        "first_torque_Nm": -0.0015573654245301639,
+        "first_speed_rad_s": -0.1632153414225561,
+        "inferred_kg_m2": 4.770891666666999e-06,
+        "inertia_relative_error": -0.21621491686645478,
+        "peak_200ms_rad_s": 0.3763686434500124
+      },
+      {
+        "tilt_deg": 0.5,
+        "first_contact_ms": 9.5,
+        "first_load_N": 0.9576349180754123,
+        "first_torque_Nm": -0.0013192381974428099,
+        "first_speed_rad_s": -0.138259081280339,
+        "inferred_kg_m2": 4.7708916666670016e-06,
+        "inertia_relative_error": -0.21621491686645433,
+        "peak_200ms_rad_s": 0.508184406786473
+      },
+      {
+        "tilt_deg": 1.0,
+        "first_contact_ms": 9.000000000000002,
+        "first_load_N": 0.9104123543208815,
+        "first_torque_Nm": -0.001142920151519278,
+        "first_speed_rad_s": -0.11978056004756601,
+        "inferred_kg_m2": 4.770891666667001e-06,
+        "inertia_relative_error": -0.21621491686645455,
+        "peak_200ms_rad_s": 0.6900682780959846
+      }
+    ],
+    "replay": {
+      "source_model": "66b326cfc3bab12adde8eeeaf79a3515a4ce7a70ab66746be940da5a48dac915",
+      "source_states": "b037eb3a5a849b1b7c1576ae97e4a4c501a7f46b8f6e617b8a655351dfa2dd88",
+      "model": "66b326cfc3bab12adde8eeeaf79a3515a4ce7a70ab66746be940da5a48dac915",
+      "states": "b037eb3a5a849b1b7c1576ae97e4a4c501a7f46b8f6e617b8a655351dfa2dd88",
+      "actions": "b21a6b8b65e97157eee2ccd9647735936684731ff8167dd55bef92bbeef5140e",
+      "same_model": true,
+      "same_states": true,
+      "steps": 48640,
+      "strict": true,
+      "score": {
+        "pass_task": true,
+        "failures": [],
+        "robot_penetration_mm": 0.01935955430891889,
+        "mechanism_penetration_mm": 0.0357831214557406,
+        "peak_grip_N": 20.01637733087475,
+        "primary": 0.008580335616414914,
+        "hold_ms": 440.0,
+        "N": [
+          2.4748385818200482,
+          2.4708460781608754,
+          2.5980043629375493,
+          2.60199699541707
+        ],
+        "maximum_x_mm": 0.005701379506917342,
+        "proof_N": 1.0,
+        "tilt_deg": 0.0026318126244816334,
+        "depth_mm": [
+          -0.03898356657109758,
+          -0.021421408300760447
+        ],
+        "travel_mm": [
+          0.195451637646478,
+          0.1959473365352437
+        ],
+        "proof_ms": 320.0
+      },
+      "proof": {
+        "plateau_steps": 640,
+        "load_N": 1.0,
+        "weight_N": 0.046107,
+        "upper_range_N": [
+          0.9927860891464706,
+          0.9994465808746004
+        ],
+        "lower_range_N": [
+          -0.9533395780794178,
+          -0.9466362556825428
+        ],
+        "upper_last100ms_mean_N": 0.9992185150947525,
+        "lower_last100ms_mean_N": -0.9531115151308294,
+        "max_imbalance_N": 2.2053817105849305e-12
+      }
+    }
+  },
+  "current": {
+    "impulse": {
+      "source_sha256": "de24aa36f22954d777601e2c7b35aa69faa631c15297399a916e5c03bfabfb27",
+      "mass_g": 4.7,
+      "volume_mm3": 3896.541946863521,
+      "size_mm": [
+        11.934004,
+        4.0,
+        110.0
+      ],
+      "source_kg_m2": [
+        6.0507906050197e-06,
+        6.086989621687034e-06,
+        4.8732350000668496e-08
+      ],
+      "compiled_kg_m2": [
+        6.05079060502e-06,
+        6.086989621687e-06,
+        4.873235000067e-08
+      ],
+      "inertia_relative_error": [
+        4.973799150320701e-14,
+        -5.551115123125783e-15,
+        3.086420008457935e-14
+      ],
+      "torque_Nm": 1e-05,
+      "duration_s": 0.02,
+      "reference_rad_s": [
+        0.033053531853189766,
+        0.032856964185946684,
+        4.104049979064348
+      ],
+      "speed_rad_s": [
+        0.033053531853188135,
+        0.03285696418594688,
+        4.104049979064221
+      ],
+      "speed_relative_error": [
+        -4.929390229335695e-14,
+        5.995204332975845e-15,
+        -3.097522238704187e-14
+      ],
+      "max_cross_axis_rad_s": 0.0
+    },
+    "tray": [
+      {
+        "tilt_deg": -1.0,
+        "first_contact_ms": 9.000000000000002,
+        "first_load_N": 0.9107723150322129,
+        "first_torque_Nm": 0.0013643985684353285,
+        "first_speed_rad_s": 0.1120749872460919,
+        "inferred_kg_m2": 6.0869896216869995e-06,
+        "inertia_relative_error": -5.662137425588298e-15,
+        "peak_200ms_rad_s": 0.6633548091487068
+      },
+      {
+        "tilt_deg": -0.5,
+        "first_contact_ms": 9.5,
+        "first_load_N": 0.9580904853180313,
+        "first_torque_Nm": 0.0015748850828230724,
+        "first_speed_rad_s": 0.12936485690824912,
+        "inferred_kg_m2": 6.086989621687001e-06,
+        "inertia_relative_error": -5.440092820663267e-15,
+        "peak_200ms_rad_s": 0.48813591435966464
+      },
+      {
+        "tilt_deg": -0.25,
+        "first_contact_ms": 10.0,
+        "first_load_N": 1.0829691867119775,
+        "first_torque_Nm": 0.0018591669214618172,
+        "first_speed_rad_s": 0.15271645238542,
+        "inferred_kg_m2": 6.086989621687001e-06,
+        "inertia_relative_error": -5.440092820663267e-15,
+        "peak_200ms_rad_s": 0.35862285678455236
+      },
+      {
+        "tilt_deg": 0.25,
+        "first_contact_ms": 10.0,
+        "first_load_N": 1.0829691867119775,
+        "first_torque_Nm": -0.0018591669214618172,
+        "first_speed_rad_s": -0.15271645238542,
+        "inferred_kg_m2": 6.086989621687001e-06,
+        "inertia_relative_error": -5.440092820663267e-15,
+        "peak_200ms_rad_s": 0.35862285678455236
+      },
+      {
+        "tilt_deg": 0.5,
+        "first_contact_ms": 9.5,
+        "first_load_N": 0.9580904853180313,
+        "first_torque_Nm": -0.0015748850828230724,
+        "first_speed_rad_s": -0.12936485690824912,
+        "inferred_kg_m2": 6.086989621687001e-06,
+        "inertia_relative_error": -5.440092820663267e-15,
+        "peak_200ms_rad_s": 0.48813591435966464
+      },
+      {
+        "tilt_deg": 1.0,
+        "first_contact_ms": 9.000000000000002,
+        "first_load_N": 0.9107723150322129,
+        "first_torque_Nm": -0.0013643985684353285,
+        "first_speed_rad_s": -0.1120749872460919,
+        "inferred_kg_m2": 6.0869896216869995e-06,
+        "inertia_relative_error": -5.662137425588298e-15,
+        "peak_200ms_rad_s": 0.6633548091487068
+      }
+    ],
+    "replay": {
+      "source_model": "66b326cfc3bab12adde8eeeaf79a3515a4ce7a70ab66746be940da5a48dac915",
+      "source_states": "b037eb3a5a849b1b7c1576ae97e4a4c501a7f46b8f6e617b8a655351dfa2dd88",
+      "model": "cdcb519f829ff662a9ec46570bb2650280125320981321e31a8bfacc43c0d37e",
+      "states": "e8d4676d0f7aa9b1ab7a201c395d5daa47399d7e6c7cf72dd9e786d492e0ca8f",
+      "actions": "b21a6b8b65e97157eee2ccd9647735936684731ff8167dd55bef92bbeef5140e",
+      "same_model": false,
+      "same_states": false,
+      "steps": 48640,
+      "strict": true,
+      "score": {
+        "pass_task": true,
+        "failures": [],
+        "robot_penetration_mm": 0.019359464124968456,
+        "mechanism_penetration_mm": 0.035786328805934194,
+        "peak_grip_N": 20.016377328215135,
+        "primary": 0.008580336428138935,
+        "hold_ms": 440.0,
+        "N": [
+          2.4748380147059548,
+          2.4708454906320547,
+          2.598004456199794,
+          2.6019971090947904
+        ],
+        "maximum_x_mm": 0.005693538277895287,
+        "proof_N": 1.0,
+        "tilt_deg": 0.002632347673415182,
+        "depth_mm": [
+          -0.03897311715405749,
+          -0.021410958670571745
+        ],
+        "travel_mm": [
+          0.19545163517679517,
+          0.1959473369715769
+        ],
+        "proof_ms": 320.0
+      },
+      "proof": {
+        "plateau_steps": 640,
+        "load_N": 1.0,
+        "weight_N": 0.046107,
+        "upper_range_N": [
+          0.9927860890963719,
+          0.9994465808699713
+        ],
+        "lower_range_N": [
+          -0.953339578074789,
+          -0.9466362556325975
+        ],
+        "upper_last100ms_mean_N": 0.9992185150882404,
+        "lower_last100ms_mean_N": -0.9531115151243174,
+        "max_imbalance_N": 2.8757343728536e-12
+      }
+    }
+  },
+  "closed_loop_native": {
+    "physical_model": "cdcb519f829ff662a9ec46570bb2650280125320981321e31a8bfacc43c0d37e",
+    "states": "27091845b08fa281b040a1f1782d70146cb90a8a53856892a272d7d439343216",
+    "actions": "1213fe02ad9f4c592d417f6bc7f391f6261ec26d7fc1230b333515b2fce2eaf1",
+    "steps": 48640,
+    "engineering_sha256": "034cd9a83d047163cecb6b692bd09706ab4744f051c7db71b218b12b5652d49d",
+    "strict": true,
+    "captures": [
+      [
+        0,
+        "head"
+      ],
+      [
+        375,
+        "marks"
+      ],
+      [
+        752,
+        "marks"
+      ],
+      [
+        1085,
+        "marks"
+      ],
+      [
+        1216,
+        "head"
+      ],
+      [
+        1216,
+        "marks"
+      ]
+    ],
+    "grade": {
+      "pass_task": true,
+      "failures": [],
+      "robot_penetration_mm": 0.01935991594406938,
+      "mechanism_penetration_mm": 0.03578628246179213,
+      "peak_grip_N": 20.016377328764666,
+      "primary": 0.008580336297207225,
+      "hold_ms": 440.0,
+      "N": [
+        2.474837741440193,
+        2.4708452088227832,
+        2.5980044040710344,
+        2.6019970655098086
+      ],
+      "maximum_x_mm": 0.005694972738385842,
+      "proof_N": 1.0,
+      "tilt_deg": 0.002632070746552178,
+      "depth_mm": [
+        -0.038962096803530244,
+        -0.021399938296539744
+      ],
+      "travel_mm": [
+        0.19545163398960752,
+        0.19594733677016765
+      ],
+      "proof_ms": 320.0
+    }
+  }
+}

@@ -201,6 +201,15 @@ def rail():
     for side in (-1,1):
         y=side*(half-7.5)
         fast(g,0.,y,-C['rise']+C['steel']+2.4,3.962,.48+side,1)
+    from visual_profile import reference_pass
+    if reference_pass()==2:
+        # Press impressions in the DIN web, on a fixed 25 mm pitch.
+        top=-C['rise']+C['steel']
+        for centre in range(-50,51,25):
+            for material,r,dz in ((rim,3.09,.004),(deep,2.73,.012)):
+                g.part('Web slot land',(0.,centre,top+dz),(2*r,9.,.009),material)
+                for end in (-4.5,4.5):
+                    g.disc('Web slot end',(0.,centre+end,top+dz+.001),r,.009,material,n=36)
     g.mark('NS 35  /  7.5     Zn     EN',(-8.16,0.,-C['rise']+C['steel']+.017),2.188,relief,(0.,0.,-pi/2))
     y=C['bay']
     # A datum marked on the mounting plate and a stamped index in the channel.
@@ -213,7 +222,19 @@ def rail():
         g.part('Locator print',(side*45.3,y,-C['rise']+.921),(12.77,21.75,.244),ivory,.06)
         g.mark('-K05',(side*45.3,y,-C['rise']+1.05),5.352,letter,(0.,0.,pi/2*side),True)
         g.part('Service mark',(side*39.47,y,-C['rise']+1.05),(.714,21.,.055),slide)
+def terminal_sections(detail):
+    # center height, outer radius, length, bore radius and segment count.
+    if not detail:
+        return ((29.23,2.083,2.6,1.64,32),(28.43,1.86,.81,0.,24))
+    # Seat both pieces on the bottom of Group.form's blind bore.
+    bottom=31.-.7-2.56
+    shoulder=28.87-.085*.5
+    return (((bottom+30.53)*.5,2.083,30.53-bottom,1.64,32),
+            ((bottom+shoulder)*.5,1.57,shoulder-bottom,0.,24),
+            (28.87,1.585,.085,0.,48))
 def terminal(g,index):
+    from visual_profile import reference_pass
+    detail = reference_pass() == 2
     # Separate terminal row with marker strip, release buttons and two recessed entries.
     y=3.03
     prof=[(-25.4,1.1),(-25.4,21.),(-21.1,24.6),(-20.11,31.),(-12.42,31.),(-9.82,35.02),(-4.5,35.02),
@@ -223,8 +244,12 @@ def terminal(g,index):
     g.form('Through terminal',prof,-y,y,m,.212,[(-16.18,31.),(16.18,31.)])
     for side in (-1,1):
         x=side*16.18
-        g.disc('Screw well',(x,0,29.23),2.083,2.6,armature,.113,1.64,n=32)
-        g.disc('Clamp',(x,0,28.43),1.86,.81,deep,n=24)
+        finishes=(('Screw well',armature,.113),('Clamp',deep,0.),('Clamp screw face',alloy2,.013))
+        for (name,material,w),(z,ro,h,ri,n) in zip(finishes,terminal_sections(detail)):
+            g.disc(name,(x,0,z),ro,h,material,w,ri=ri,n=n)
+        if detail:
+            g.part('Slot recess',(x,0.,28.914),(2.72,.413,.024),relief,.009,
+                   (0.,0.,.61*index+side*.47))
         g.part('Push button',(side*7.26,0.,35.18),(4.15,4.7,.61),slide,.228)
         g.part('Screwdriver slot',(side*7.26,0.,35.49),(.84,3.26,.036),relief,.015)
         g.part('Latch',(side*20.62,0.,-2.71),(8.27,4.63,1.32),m,.12)

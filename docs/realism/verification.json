@@ -1,0 +1,5669 @@
+{
+  "counts": {
+    "cells": 75,
+    "tasks": 93,
+    "domains": {
+      "industrial": 15,
+      "everyday": 30,
+      "scientific": 30
+    },
+    "frames": 495,
+    "references": 346,
+    "urls": 314,
+    "max_depth_mm": 0.014608696092598648,
+    "max_projection_error_px": 6.720312682205434e-05
+  },
+  "profiles": [
+    "realistic",
+    "reference-r1",
+    "reference"
+  ],
+  "comparison_pairs": [
+    [
+      "realistic",
+      "reference-r1"
+    ],
+    [
+      "reference-r1",
+      "reference"
+    ],
+    [
+      "realistic",
+      "reference"
+    ]
+  ],
+  "changes_units": [
+    "pixels_any",
+    "pixels_max_abs_rgb_gt_5"
+  ],
+  "rows": [
+    {
+      "id": "01",
+      "domain": "industrial",
+      "path": "industrial/01",
+      "seed": 6452900,
+      "state": "4f9dc70fed3ee3a50be70a07e6a13ef472c7db0242b2c5c3c403aa1d7c028682",
+      "samples": 4,
+      "threads": [
+        4,
+        4,
+        4
+      ],
+      "hashes": [
+        {
+          "head": "c27343dd73254ebb8225410d6eafc75fca9b419a2cf06ec19513c7afbb3dfe03",
+          "left_wrist": "345f3c93f6e73697224282a3e416704fcfa3974acdffff972c28f4bd0e01259a",
+          "right_wrist": "bfb04c482956695cab344501e9174d75b2fc509794fb8dc893e6baccf5b50405"
+        },
+        {
+          "head": "1535b9796cfdca07f72ef7e05212e6dd15138d6cba8b6f538c82bb689024a755",
+          "left_wrist": "78ee99fe6226d102c781eb2a191dc90078514fca3b3824759eb3a55ac4dc6acf",
+          "right_wrist": "4797d5857bc867b7ed10f0fa52d0b33586d3a5ce0d39a22048106b4c91acf17e"
+        },
+        {
+          "head": "b7631c74785eaabab1c50bb7b2286a40801dfd4cf0ac20abdbfc65ea95b8af41",
+          "left_wrist": "4a867f2ab4b9c40d499638462b39c51edbc0192366fda5da9a187e7b9f7bf0e9",
+          "right_wrist": "d6693741bc3029b36ef7eac3d76aa2ebf2f6fa8f77dcaac7950251977902e398"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            62030,
+            16282
+          ],
+          [
+            4624,
+            219
+          ],
+          [
+            62462,
+            16541
+          ]
+        ],
+        "left_wrist": [
+          [
+            48041,
+            1141
+          ],
+          [
+            88,
+            0
+          ],
+          [
+            48052,
+            1141
+          ]
+        ],
+        "right_wrist": [
+          [
+            65003,
+            3618
+          ],
+          [
+            3753,
+            43
+          ],
+          [
+            66202,
+            3685
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "654ec9a633606fae57efae97e85bc8a385ed7aa539780bde54c504c3f7712830",
+        "hz": 20,
+        "max_depth_mm": 1.0644716619875177e-05,
+        "max_normal_N": 0.05280171674274597
+      }
+    },
+    {
+      "id": "02",
+      "domain": "industrial",
+      "path": "industrial/02",
+      "seed": 6453000,
+      "state": "2ee10d057076de2848fcb299f3c4e751c1844b3dac20fad4771a00b8b80a0d28",
+      "samples": 4,
+      "threads": [
+        4,
+        4,
+        4
+      ],
+      "hashes": [
+        {
+          "head": "c38e5ae457efde8c992a8f9492d2fe7cd56d49ad794b192d9d5a5e6315a802f8",
+          "left_wrist": "b9d843b3b144bf25e1b108330b04727bf26443bdbe8693a23dc2901337c51589",
+          "right_wrist": "cd1b90f0266b598ea0ad97cfc7e69b3917a1910524a2f185dcc78b364fd3d893"
+        },
+        {
+          "head": "9abf49a7b62fc8ae719e3485edf3a912cebbcc82e344ad2f2cf5822f0044235c",
+          "left_wrist": "a0471114d97841aae6fe78118a80058cb33ec698d9f3a9008bdf2b3eadef3c34",
+          "right_wrist": "49252fdc24827fe8fe641d9aebcabdb4288fce2e85268dabe65ec109220a06cf"
+        },
+        {
+          "head": "0b4e53af8af0596a9ff5a1b1eec856fdeb2c36266fb2e73412d73c4f68a9c969",
+          "left_wrist": "3918ee5c6765d9114a50d62d2bcc6264030df6262c83a0abf5b6e35a80105931",
+          "right_wrist": "4c66dcff391553bca9d47dbb4044b49b3058e2432638954bc632ac54e4f521d5"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            18862,
+            409
+          ],
+          [
+            2512,
+            73
+          ],
+          [
+            18990,
+            408
+          ]
+        ],
+        "left_wrist": [
+          [
+            16605,
+            220
+          ],
+          [
+            484,
+            1
+          ],
+          [
+            16675,
+            221
+          ]
+        ],
+        "right_wrist": [
+          [
+            16947,
+            116
+          ],
+          [
+            547,
+            0
+          ],
+          [
+            16915,
+            116
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "4cd6e9f52b24c1ac52008eb446cdcb96a40fc6afc802c793ad4d5cbdd992d040",
+        "hz": 20,
+        "max_depth_mm": 6.9410825403321e-06,
+        "max_normal_N": 0.03449983266240163
+      }
+    },
+    {
+      "id": "03",
+      "domain": "industrial",
+      "path": "industrial/03",
+      "seed": 6453100,
+      "state": "b2d4a94f59cae5e823878c895307adfb91aed896c3c7282a6d3f14705e18c78e",
+      "samples": 4,
+      "threads": [
+        4,
+        4,
+        4
+      ],
+      "hashes": [
+        {
+          "head": "64b368d341be623708096831f2b949174e413fc241497da8e3484ad28ea85e97",
+          "left_wrist": "90385d4bbec468430422768b5f7dddcca826c91aa5b573b5751b7406cd0371a6",
+          "right_wrist": "df90056e5a36e7739f4e33714e74077ed232798be2995d814a91cfb677dcf771"
+        },
+        {
+          "head": "166b1fdfd87e551dddd4597897790f5dda171ae72b69e1070b6bbe449fda2780",
+          "left_wrist": "a5b0adf95e165c13b1de641fea4a1d8e35dea37f91fd257c1a39ea0720e191e5",
+          "right_wrist": "6960be71a61f86d1f5ee87c6e52381d621bcbaec8df3042315bc6281b274f073"
+        },
+        {
+          "head": "8b9867a7a5e71ebbc9cad0ce47b4316e2fa629a134e7c2aee526d0ca47fd087e",
+          "left_wrist": "753a705deef0586580bef57c909a76f546f4eb28c3cad89407945dadeca36c4a",
+          "right_wrist": "4098293116b70cbd2c5d824f242f48d379eed404301153a75a7425869f461f4a"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            39023,
+            1146
+          ],
+          [
+            16383,
+            1128
+          ],
+          [
+            42115,
+            2896
+          ]
+        ],
+        "left_wrist": [
+          [
+            27897,
+            548
+          ],
+          [
+            2728,
+            0
+          ],
+          [
+            28306,
+            548
+          ]
+        ],
+        "right_wrist": [
+          [
+            39768,
+            1998
+          ],
+          [
+            7255,
+            0
+          ],
+          [
+            41177,
+            1995
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "962442a5858659da43af24ae19e7b615c010c8c66c99e8d9c4c5aba6504ecd22",
+        "hz": 20,
+        "max_depth_mm": 7.949607883431242e-06,
+        "max_normal_N": 0.03378703974440468
+      }
+    },
+    {
+      "id": "04",
+      "domain": "industrial",
+      "path": "industrial/04",
+      "seed": 6453200,
+      "state": "0d7e1e2d6237c0cb8c1576d7cd873aeba5a4c58ac3d05f8ba5dca54b4fbf7af7",
+      "samples": 4,
+      "threads": [
+        4,
+        4,
+        4
+      ],
+      "hashes": [
+        {
+          "head": "5cfdac0e5d4dd2ebd95652179516171dcc467b1b415d76cff4bf7b81c78a5244",
+          "left_wrist": "2ff5b7b3b3cc54096cc5f38ec663ae17dd1fb5f424195ba29928f47fe43ea111",
+          "right_wrist": "7d985d3a00af295744744d34ab2f7231932244d32199ea6e62ad8013d626eae2"
+        },
+        {
+          "head": "df423f1270f97d010b5ce56b1a04ab1e016b1e232c85bb00db2ba03e303bcdca",
+          "left_wrist": "c95da4dabe510dfc45ff7b9bdfad7671bb2bdab2e8dce935d68477d69e9aaa1f",
+          "right_wrist": "00003a1fdcb4c71283e84f4941c017aedcd066025415226cc1b6f8022523c20a"
+        },
+        {
+          "head": "538e2e327fbca5cfaa2cf3bdeb508d5a4b78f756454b355ea9ae69c299f602b8",
+          "left_wrist": "8d756d27f831d2e88ee830d8a1e20c6de2bec303f289c2f0f00f98b29a1cea8f",
+          "right_wrist": "6c2651c77653ce1a13715468937490c1dbf9c98962a29a5d7fc7fa916b3d602e"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            36231,
+            3000
+          ],
+          [
+            75488,
+            938
+          ],
+          [
+            79226,
+            4067
+          ]
+        ],
+        "left_wrist": [
+          [
+            26343,
+            3860
+          ],
+          [
+            79029,
+            2314
+          ],
+          [
+            78452,
+            4049
+          ]
+        ],
+        "right_wrist": [
+          [
+            55530,
+            7355
+          ],
+          [
+            84776,
+            367
+          ],
+          [
+            96015,
+            7849
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "e8a78200f1f8675275170e747529f7a408e21a1886c03f6563439ef517916a83",
+        "hz": 20,
+        "max_depth_mm": 8.197412314896136e-06,
+        "max_normal_N": 0.0022399836321179136
+      }
+    },
+    {
+      "id": "09",
+      "domain": "industrial",
+      "path": "industrial/09",
+      "seed": 6453300,
+      "state": "ed5eeb45df61b9463881cdcad7095ab4ad866640bba702070bc11c575b1ab65d",
+      "samples": 4,
+      "threads": [
+        4,
+        4,
+        4
+      ],
+      "hashes": [
+        {
+          "head": "709a473e4b322e0c6febe36db09eb5008e675b76ad29420e65cc1435e63d56c9",
+          "left_wrist": "a9580a782cdaabe106cee1a8452f9cf9e831a99bc30a9b1c67f935a6d410b29d",
+          "right_wrist": "4218bff449d7c4c221719cd72e92334f10eda407af7a1c80bac9d1f666080d4b"
+        },
+        {
+          "head": "df4c6f440dc7430fe10179b49327e8a719e658d5045bc40570d1b16b1a6bd205",
+          "left_wrist": "7e14e9b3d64e055c56f03835e9c26a07478ce451f20eba7045a3ef3abb5f18d6",
+          "right_wrist": "579f6a8c03b81268ec8669ae6ab1a9b7b95af4b4a6a0d9903c41db5b58496e40"
+        },
+        {
+          "head": "6d9869e72aa00f0839df84e5e48d90ce63ca9995c2ff8417c74068e5e0f714d9",
+          "left_wrist": "4f6691408f2bb17279e1989645f68bb8e02afe035a9a46f81d18c59498707409",
+          "right_wrist": "ec98f9282602c7d516e98cb24544010e6ba0fd979c832eb1526378b56047fa37"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            31141,
+            530
+          ],
+          [
+            7404,
+            556
+          ],
+          [
+            32938,
+            1098
+          ]
+        ],
+        "left_wrist": [
+          [
+            26359,
+            124
+          ],
+          [
+            17150,
+            2669
+          ],
+          [
+            33540,
+            2669
+          ]
+        ],
+        "right_wrist": [
+          [
+            31837,
+            1927
+          ],
+          [
+            563,
+            0
+          ],
+          [
+            31899,
+            1927
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "29713d6291183b8355638e5556611406829270104421ac60ba17a497951a4fc3",
+        "hz": 20,
+        "max_depth_mm": 6.261824808673211e-07,
+        "max_normal_N": 0.00014492670458178552
+      }
+    },
+    {
+      "id": "10",
+      "domain": "industrial",
+      "path": "industrial/10",
+      "seed": 6453400,
+      "state": "f637fad3c845a8189d85d15cab4bd14b60edf07e33364a9e0d09238425b6a6ed",
+      "samples": 4,
+      "threads": [
+        4,
+        4,
+        3
+      ],
+      "hashes": [
+        {
+          "head": "758ee941d02f79ad83085570345b6038b9956c5e7f2cfc49ed99ba203c271dfb",
+          "left_wrist": "dc7d2b4ebe606fd6ed88c03af1229d9394620d54b5b1164ccd04ef39b4109e8b",
+          "right_wrist": "d62e665155cff3911ca38f4b6beed56556bed623f0059c2f947e2c2b7cbd1182"
+        },
+        {
+          "head": "d094a65e3e5ec85d6facf32a07a9e9def53f4d32f0cb1b2c65f3964a0568feb6",
+          "left_wrist": "98fc1f261cca9b51e7f6fd9dc84133e35564b8cc48c654a84b03c09fe1314d02",
+          "right_wrist": "2c7c4d59b730108ee379bf3411641d0496b7487b1481682e1c4c970776449754"
+        },
+        {
+          "head": "d66437361fef735499436c694acbeb2c9638903be8e3c1391e833e483e590c83",
+          "left_wrist": "68314c7e8b6194c59a1d5fd383979a580051e52fd1c4944a018840a2fa6f8aa9",
+          "right_wrist": "1698fdd7d699a3c933225dff7c8b5416b6e6988183d2e59137807df2f5e2e9f1"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            10750,
+            6
+          ],
+          [
+            2946,
+            97
+          ],
+          [
+            12018,
+            101
+          ]
+        ],
+        "left_wrist": [
+          [
+            12342,
+            0
+          ],
+          [
+            538,
+            0
+          ],
+          [
+            12431,
+            0
+          ]
+        ],
+        "right_wrist": [
+          [
+            9179,
+            0
+          ],
+          [
+            2712,
+            0
+          ],
+          [
+            10335,
+            4
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "0d81a5e6934bfb9ee866178152144726fc9008184f291079fd7b653b4a2d9c54",
+        "hz": 20,
+        "max_depth_mm": 3.6121554921038467e-07,
+        "max_normal_N": 0.00019512595128449444
+      }
+    },
+    {
+      "id": "11",
+      "domain": "industrial",
+      "path": "industrial/11",
+      "seed": 6453500,
+      "state": "e542789b68e56a450cb43012d50f47777472869169bc9451274b3877bb0013a6",
+      "samples": 4,
+      "threads": [
+        4,
+        4,
+        4
+      ],
+      "hashes": [
+        {
+          "head": "bc5ffec9963974b9c6d8fdf7a8e02d5496ec099f05d14446cc7dd62efbcfeaaf",
+          "left_wrist": "ff2fa1b055fbfeb5b027ac1520c13bf1d3e5c48945fc6483c82f63b539f9c94a",
+          "right_wrist": "ad0b0b4fcacb93c9490ca1fb8fbc99de9574b0e36cbcb1379df4f35754f9615b"
+        },
+        {
+          "head": "28a96c0d6a230a0959ff0a66d3a8daeda17036b4931e15fd27e94cc303e3c194",
+          "left_wrist": "5aff45c6c7948a1af313bbbb2df270ba35bd2a86d3072b25a1feb0bb7c021887",
+          "right_wrist": "ecc3a78a345df6100305778cab7a79f309945e29f71cb685134a85b8f9fd7097"
+        },
+        {
+          "head": "c4a2ced0899e4ad320fc47fdb8f88a961e050af9421ea1b455ab8c2cb03a2125",
+          "left_wrist": "4797017981d5d4a0cbece22f1cb823a990735243c0b736c1cc2203e1bd579f10",
+          "right_wrist": "9e02573fb40681a3815b6175b6561d385be74fe708505cde251bc3f171eb0544"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            19098,
+            284
+          ],
+          [
+            15252,
+            2182
+          ],
+          [
+            24934,
+            2416
+          ]
+        ],
+        "left_wrist": [
+          [
+            15491,
+            0
+          ],
+          [
+            14604,
+            669
+          ],
+          [
+            25173,
+            675
+          ]
+        ],
+        "right_wrist": [
+          [
+            20357,
+            12
+          ],
+          [
+            10031,
+            0
+          ],
+          [
+            26971,
+            10
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "ab7c0f1de6bc113b8b223a93d58960db0cca15f9a4a5a72a82047a7da6d8e32e",
+        "hz": 20,
+        "max_depth_mm": 2.499673176288084e-07,
+        "max_normal_N": 0.0037366822375993207
+      }
+    },
+    {
+      "id": "12",
+      "domain": "industrial",
+      "path": "industrial/12",
+      "seed": 6453600,
+      "state": "2518e35140375c95e64425350e1ec4add6407333fb2de78ca035577ec5ef55fb",
+      "samples": 4,
+      "threads": [
+        4,
+        4,
+        2
+      ],
+      "hashes": [
+        {
+          "head": "de7a7e605f55c422346c71b11d8544b2c612022a2eeb1865c5670cdb32cc614f",
+          "left_wrist": "51bc0707eebca7f70f78ec9da2e7b859a8c78864fe3761e097b2727fdfb95097",
+          "right_wrist": "7049c4a00e4d8a9904867f5c606916ee386139c4ced4720776446901cad7ad29"
+        },
+        {
+          "head": "2e4a5fe5fbe47a24e20398b1689c8c213fbe0891bf9663b8fd8c90f8a354c847",
+          "left_wrist": "68677d248b63859fe012c7bec04cd6c45e36a5f674be296b25b0e2e2fb6c1f94",
+          "right_wrist": "7985928dc3cdfe4a7082d5e028cdfee796c1f3cfd06aa9648da282f608a31c0e"
+        },
+        {
+          "head": "6f397d7433cbb45300c3682190a66457f62539a2299d182cd69d3894e7755ad0",
+          "left_wrist": "6781b60f9180dfccb16d699859bc900bdff5c51dddcc3031f4bd6319cce1bcdf",
+          "right_wrist": "b49be7bd19ce31d57b57f4184361b8f04b675c729dc9f8f8280fb4dfa35da96d"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            62393,
+            547
+          ],
+          [
+            4861,
+            51
+          ],
+          [
+            62506,
+            556
+          ]
+        ],
+        "left_wrist": [
+          [
+            70600,
+            1
+          ],
+          [
+            96,
+            0
+          ],
+          [
+            70599,
+            1
+          ]
+        ],
+        "right_wrist": [
+          [
+            46688,
+            4
+          ],
+          [
+            109,
+            0
+          ],
+          [
+            46686,
+            4
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "cfe2298edba717a2d883f9b8349e93f050510f0ef5da95fcaf933eb20429543f",
+        "hz": 20,
+        "max_depth_mm": 2.4715595035728237e-06,
+        "max_normal_N": 0.04770711830117629
+      }
+    },
+    {
+      "id": "13",
+      "domain": "industrial",
+      "path": "industrial/13",
+      "seed": 6453700,
+      "state": "770520b4ee3a9f977352dacc77a73e40d5b18b59ddc946fef92f071ce01f970b",
+      "samples": 4,
+      "threads": [
+        4,
+        4,
+        4
+      ],
+      "hashes": [
+        {
+          "head": "2639a6232bb08c4ce36d48911b56337334ef80535d89a4c7687a6f40fcb58a6b",
+          "left_wrist": "c1644b0927194e7a338137d0fdf64c8545b950cc5c54937f3b197ef0d246d24b",
+          "right_wrist": "c0479670463d04e2ba4e475e5695fc192b526dad1c2c8b38afa62e7b9e109726"
+        },
+        {
+          "head": "3c7f5b00903052f4afab74851b1c98a6fb63950c4206e23e4d439628d5dbbdd8",
+          "left_wrist": "cdae7c56056e478014f1d31fda034e9c3eb1a537d50883e4e112f2ca01fd239b",
+          "right_wrist": "fc36d4838ef1acd8025115870cc3df1d651ae75dbab2bfce1c32d9939fb38aa4"
+        },
+        {
+          "head": "92a3d3f9fcc191a242c2da9ca5dbe53110d5d555e33ce95a3212745dc1ae8ab9",
+          "left_wrist": "95ef952a482dd6592c4f9f60d25b6b11afd6dd4b97fd6d24d4596280bbc09ce4",
+          "right_wrist": "429151d97b2fc13c1b88459379461cc1c80f536cd8965cf5bd8197deba1a56ad"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            61716,
+            830
+          ],
+          [
+            2701,
+            34
+          ],
+          [
+            62102,
+            861
+          ]
+        ],
+        "left_wrist": [
+          [
+            65507,
+            71
+          ],
+          [
+            640,
+            0
+          ],
+          [
+            65511,
+            71
+          ]
+        ],
+        "right_wrist": [
+          [
+            72985,
+            905
+          ],
+          [
+            3250,
+            58
+          ],
+          [
+            73212,
+            958
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "7b9f3f87977fdb36ee790f08d8b550ffaabf412c488ce144c2e9fe04f352e426",
+        "hz": 20,
+        "max_depth_mm": 3.353645279125755e-05,
+        "max_normal_N": 0.026604962890742177
+      }
+    },
+    {
+      "id": "15",
+      "domain": "industrial",
+      "path": "industrial/15",
+      "seed": 6453800,
+      "state": "ee54296c50c9a07d43456d9b4824df505e7b3cc74c102d9916a5dcfdde522cda",
+      "samples": 4,
+      "threads": [
+        4,
+        4,
+        4
+      ],
+      "hashes": [
+        {
+          "head": "922b7b65c2fb65dfec895bc72662f79550cef69ea943f2c1bf5e1379d0fac13e",
+          "left_wrist": "e9273550be364c03ca0394ea86896667c394a8df9a0d9851a602128e7dca38cc",
+          "right_wrist": "7bd3844ece176a8741e9772afae4e809a4175e56a7b9e646dd677162b0731902"
+        },
+        {
+          "head": "1fc2752c1a8f97eba8327634e4e529abd2096a02322820c06594aceacb15867d",
+          "left_wrist": "de0ed3dc0b561af3764af8dc817f140efb20770f7a84e85a9d961b1458c18f03",
+          "right_wrist": "f4206c10c09636979568d0cee62f37df368462c28792b3bc6f53b0883c420bc5"
+        },
+        {
+          "head": "e8489525a3ddc345a2dcdefb126a102f0fd77ff5f15c4ec1070bfe9448c54289",
+          "left_wrist": "6641a65fd4eefccb14ac4f181096cdbccdb82998465b223ee64eab448c84458b",
+          "right_wrist": "bf0a63beb9e4d69775f8f8140a257976c54e694bdcc6bce6ee59078acbe2e3f5"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            63230,
+            2673
+          ],
+          [
+            2280,
+            23
+          ],
+          [
+            63251,
+            2693
+          ]
+        ],
+        "left_wrist": [
+          [
+            54067,
+            2988
+          ],
+          [
+            2898,
+            21
+          ],
+          [
+            54067,
+            3116
+          ]
+        ],
+        "right_wrist": [
+          [
+            65677,
+            3272
+          ],
+          [
+            1253,
+            0
+          ],
+          [
+            65677,
+            3274
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "1d1cdbcfc137dcb0449d7eeee9f0505155ccf2894993e29869036270fc96feee",
+        "hz": 20,
+        "max_depth_mm": 2.3242661319894387e-06,
+        "max_normal_N": 0.22563000005080389
+      }
+    },
+    {
+      "id": "18",
+      "domain": "industrial",
+      "path": "industrial/18",
+      "seed": 6453900,
+      "state": "161f27f2185a3282088476ac8b650b70fe955d09d9c4b6fe5224c68cd96b7698",
+      "samples": 4,
+      "threads": [
+        4,
+        4,
+        4
+      ],
+      "hashes": [
+        {
+          "head": "15d3fbb39e8e3e8845d3a4dfd65bea4a112b38a034b993d523017abfd0d138c2",
+          "left_wrist": "417ef1bd12a4c87c2a67707d564ef3272788d3b338b1fdd96a3d1240ddb9000b",
+          "right_wrist": "9b4e92395b360f4e1bb691bbec1d388115d337bf9e2586aad0f8d9e2e183c8fd"
+        },
+        {
+          "head": "47774f6113700b65169b884141a6c7870751642c2b68d0dab0b9c139958dbead",
+          "left_wrist": "5ae6cfe185d5aaefe8338d4be29325cea555459b96320fc1e7af887ecc07f55f",
+          "right_wrist": "516a92e6cb71a81a0ba5145cbce55c6121e559662f440e6ead5c2f5b42ed7247"
+        },
+        {
+          "head": "7ec4049394037b60619a5d6893fe6bd6bc8c61893940de286c29f7e3be96b454",
+          "left_wrist": "14c5da2ae83a8207ac430a8bd33729a522ca3e63c8acb2b4e7636ff1022932ea",
+          "right_wrist": "3382eacb1d7f162f40bedb468b5be3cdf2f505680c48010da7826d9ee161f59b"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            61414,
+            1014
+          ],
+          [
+            8286,
+            508
+          ],
+          [
+            61734,
+            1518
+          ]
+        ],
+        "left_wrist": [
+          [
+            57911,
+            492
+          ],
+          [
+            25008,
+            4278
+          ],
+          [
+            62683,
+            4878
+          ]
+        ],
+        "right_wrist": [
+          [
+            68020,
+            568
+          ],
+          [
+            8858,
+            1041
+          ],
+          [
+            69004,
+            1569
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "a862b3c8db73f614b756b76fa3757d9130554ca22ae9c3fa190b2a0636ba58b0",
+        "hz": 20,
+        "max_depth_mm": 9.20807333160134e-07,
+        "max_normal_N": 2.3068112207455685e-05
+      }
+    },
+    {
+      "id": "21",
+      "domain": "industrial",
+      "path": "industrial/21",
+      "seed": 6454000,
+      "state": "54b07e54605cc7993626c18f6ad728c344f66bc36e16fcbbf7b333a3989f42cd",
+      "samples": 4,
+      "threads": [
+        4,
+        4,
+        4
+      ],
+      "hashes": [
+        {
+          "head": "d91b56393ef0efad2f095783c8620b639423118a8849c30a67094c1d3dd4983d",
+          "left_wrist": "65340fa76348ab8e0e05d6545883521aaaa6f3cd7089aa2c12a2f40e206133bd",
+          "right_wrist": "f1f29cc228ca662695e3339bcf4faa7b6b2c25e68fdafa921b902ce17bca8d99"
+        },
+        {
+          "head": "a7b67bc9e7bceddb92ed1e852e50595e052ccb3879ecb525f3c74cb2c47b49b3",
+          "left_wrist": "27a6e3ab82936d9e039e0900adbd4c38aaa6122302892e3431dfa34a0ebb9a51",
+          "right_wrist": "c3209279e127fe6817fdc387b2553e2956726ec906880d7b3553c2333d4cf140"
+        },
+        {
+          "head": "e1a7fd8e398cef37fefb194c5df97a170ac322dbfa6956a69fcb09390449e70e",
+          "left_wrist": "053f99f7502e316f9baba6c3138f8c704b51294440e3f7a61b8b744d5f2b5a26",
+          "right_wrist": "a143fc3287f8765ea59b68d12690e9adf77510cd4101da4a23e9f3a04d3f3308"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            86520,
+            26749
+          ],
+          [
+            17193,
+            457
+          ],
+          [
+            86403,
+            27019
+          ]
+        ],
+        "left_wrist": [
+          [
+            102595,
+            11979
+          ],
+          [
+            7233,
+            13
+          ],
+          [
+            102109,
+            11997
+          ]
+        ],
+        "right_wrist": [
+          [
+            102428,
+            13703
+          ],
+          [
+            6066,
+            33
+          ],
+          [
+            102382,
+            13731
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "087294a8738dc9607118f720bddc09bd07631ae651b4c011b192f91f6744a76a",
+        "hz": 20,
+        "max_depth_mm": 3.4913136730610472e-06,
+        "max_normal_N": 0.011576258003880787
+      }
+    },
+    {
+      "id": "23",
+      "domain": "industrial",
+      "path": "industrial/23",
+      "seed": 6454100,
+      "state": "715a16e6efea8f855e99f4ed0603bcb09ecd0f356974f7b5b0d18733d6f213c8",
+      "samples": 4,
+      "threads": [
+        4,
+        4,
+        4
+      ],
+      "hashes": [
+        {
+          "head": "af3f6c2554a426822eb7a2832b07ae4dca2928e637aa30baedcfcfac42beea4e",
+          "left_wrist": "73a88df4e4af7914539879bed1c6792a07e1c9b1e9dbd11a37427b5ab2d00a5e",
+          "right_wrist": "1c7da682c177eac5709565d74e1fd5f778bd94cd0fb35b221968d52912dd9215"
+        },
+        {
+          "head": "9fcdaf27672f2bc0b04361faeba4f7371ef0b00bed612f5c017f5518d02772a0",
+          "left_wrist": "f0e6ce88af79ea6cb1e0252f2e918fb381613b06f23a0afefba3c8db9b45e2fd",
+          "right_wrist": "6cda079f78aa179cc567e31cf81a9df8ee2313713c89f3ffccc22c6244cd1390"
+        },
+        {
+          "head": "9191f404edfff7d37fbbb7cf70c9382af38f46cdef391adc372868263308460f",
+          "left_wrist": "c000520bf07d6e66080d5c8bf346fcdb065012218ab395c29a05c26f7406d741",
+          "right_wrist": "515214f6eb26a4795d130d298659a72db0e19ccacc21492ac31f3a822fb3f63c"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            54029,
+            998
+          ],
+          [
+            12385,
+            125
+          ],
+          [
+            58573,
+            1112
+          ]
+        ],
+        "left_wrist": [
+          [
+            59204,
+            259
+          ],
+          [
+            1445,
+            0
+          ],
+          [
+            59265,
+            258
+          ]
+        ],
+        "right_wrist": [
+          [
+            59040,
+            384
+          ],
+          [
+            1472,
+            0
+          ],
+          [
+            59095,
+            384
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "8f098a9724cdd8dc1e7b3001fba03b440722c42be96ac96a0df93eac24194f24",
+        "hz": 20,
+        "max_depth_mm": 0.0002263644583674375,
+        "max_normal_N": 0.015908905232349523
+      }
+    },
+    {
+      "id": "26",
+      "domain": "industrial",
+      "path": "industrial/26",
+      "seed": 6454200,
+      "state": "110db6399e886b3d7bf10d85e0625f708218e48bd6b82bef72e3d73e04f74a41",
+      "samples": 4,
+      "threads": [
+        4,
+        4,
+        4
+      ],
+      "hashes": [
+        {
+          "head": "1d2ef76f9ced369c535ad05790af5264e788c94e56ff289d81191757df2e48f1",
+          "left_wrist": "bd85a7457a6124e5ae5c300a6417ccd372a48f821d4279aedc1790f7b4533f21",
+          "right_wrist": "58c4db898552cfd06028bc69f1e74c3ff7edcbfc81b5261d07caf4bc76e188ae"
+        },
+        {
+          "head": "ef8c17e3466fa0b8a197c3b3304791399e333214c0aced4801310d44d226953c",
+          "left_wrist": "d33b0e0df11c91d9c08bff1185d06a6e75140ac94a757b4721f02aca6478f5c5",
+          "right_wrist": "409de495c40b9d13357974fe747d0594b7bd57975d979bccf32f920b8213b834"
+        },
+        {
+          "head": "945e79239af8cf4155d1ea512b2263cd5636cbc1cc957f3be2700204687846e4",
+          "left_wrist": "af11b32a60d32f51790524016997e08c57ae33290605b834dfe656f51a24eb89",
+          "right_wrist": "4a7effcd52f048a1def23d41353733d5ffe391500c996a50d25bc3620bdc55d3"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            59764,
+            1735
+          ],
+          [
+            3423,
+            91
+          ],
+          [
+            59971,
+            1850
+          ]
+        ],
+        "left_wrist": [
+          [
+            46964,
+            1729
+          ],
+          [
+            14208,
+            493
+          ],
+          [
+            47833,
+            2107
+          ]
+        ],
+        "right_wrist": [
+          [
+            33950,
+            481
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            33950,
+            481
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "2798f2cf775fa04f19fd47875a9a59e06576ce6855e97462d368701a66db91ce",
+        "hz": 20,
+        "max_depth_mm": 1.7159966877531502e-05,
+        "max_normal_N": 0.006057675000640388
+      }
+    },
+    {
+      "id": "30",
+      "domain": "industrial",
+      "path": "industrial/30",
+      "seed": 6454300,
+      "state": "a95106b33694a7b70d106088f8141204028895ca12717c36e1d1ca5623379ee7",
+      "samples": 4,
+      "threads": [
+        4,
+        4,
+        4
+      ],
+      "hashes": [
+        {
+          "head": "4381876fc6674455c4e84d35aaa5f44a9f154205d4ce3716e5d0b7318d248b5b",
+          "left_wrist": "92cbb9cd325ba2b80215659d2c3d3c4d6e4e62e19505f53e00374f59aa943e7f",
+          "right_wrist": "657301a8e0961afe349c9c574963bba3f92dff877a8533f2daa431a25873208f"
+        },
+        {
+          "head": "e1de8e8fe88fb07290658595dadcc23978737993ad0d5d5c867260babb840d2a",
+          "left_wrist": "7c87e5e56d790c7df233b80c888f201810eaff4feb3d925ea87ac0022ffebcb2",
+          "right_wrist": "da5b8c9bb62852eadefa378290042ff0403d4599b3e6200d8cc77b9594ce1670"
+        },
+        {
+          "head": "9937771c7705aeac021eedbe6549ec611c727f443bc73c19dfa6f8fc747a0d0f",
+          "left_wrist": "b03bafac037a944edb45d9e5f15e8484d201c31ea3956eed473960f1cfb27da9",
+          "right_wrist": "f188cab7928fdb720306663c61f634ca289349f06d06d1b3eec252de5324abcc"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            54247,
+            3673
+          ],
+          [
+            35682,
+            827
+          ],
+          [
+            64379,
+            4638
+          ]
+        ],
+        "left_wrist": [
+          [
+            51948,
+            7223
+          ],
+          [
+            30951,
+            609
+          ],
+          [
+            62996,
+            7857
+          ]
+        ],
+        "right_wrist": [
+          [
+            39267,
+            38
+          ],
+          [
+            40870,
+            977
+          ],
+          [
+            57061,
+            1023
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "26f33094675ef0c0226e074fa2c26ae66a0754ca28c40d0a7dee6e4557ce3d0a",
+        "hz": 20,
+        "max_depth_mm": 2.784549487768355e-05,
+        "max_normal_N": 0.15878884684568556
+      }
+    },
+    {
+      "id": "binder",
+      "domain": "everyday",
+      "path": "everyday/binder",
+      "seed": 4,
+      "state": "74b8df3b01678b84400f750ff60c0d65e34209f7ab4abad38955563734cfc966",
+      "samples": 4,
+      "threads": [
+        4,
+        3,
+        3
+      ],
+      "hashes": [
+        {
+          "head": "03bf2053789f71c385fe74bc65caf8c9867e938df8bb501f4a6eb66c93059b63",
+          "left_wrist": "4e00f184cc21f48f0261a1da370c1cf9fbce842d432cc4d814ebc94730461b4a",
+          "right_wrist": "4170c7ec7544999951700bdbcd5a9f41cd5f4ff0553cdd77f80e0e28a08863c3"
+        },
+        {
+          "head": "d5270b7ed9c89b5d4a6c6e1320e1282a0dffc6e19e07bdfaaf99c56082b196d6",
+          "left_wrist": "1a6400d0796486189d33c5972e9a5b859aebb58e1e67825767764835acb80678",
+          "right_wrist": "e72e104d2d353c3a6551212df481dbe91b81f39e5f0cc6328c5393196df41aaa"
+        },
+        {
+          "head": "88c3aa679015a673c5ff24107bfc58e6ada23791b4f90d82cfaf90acf3a6b89b",
+          "left_wrist": "dd67612447e4d2dad54770f5e31031b43d6c278a9b10b3b8f3875c10a90b3786",
+          "right_wrist": "5921b3486ed2d76a136c2240a07ecee2370b94a5584a8806fc8fc437d2d8628e"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            20720,
+            3333
+          ],
+          [
+            67303,
+            22796
+          ],
+          [
+            70154,
+            26020
+          ]
+        ],
+        "left_wrist": [
+          [
+            11748,
+            1700
+          ],
+          [
+            94854,
+            44955
+          ],
+          [
+            95048,
+            46512
+          ]
+        ],
+        "right_wrist": [
+          [
+            9913,
+            650
+          ],
+          [
+            96332,
+            47825
+          ],
+          [
+            96168,
+            48414
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "8368d8a4f2f3d96ff36900d30f95116faad2fa4a38eb54740cd541de930d150d",
+        "hz": 20,
+        "max_depth_mm": 0.000581178034950365,
+        "max_normal_N": 0.0740654828447805
+      }
+    },
+    {
+      "id": "bottle",
+      "domain": "everyday",
+      "path": "everyday/bottle",
+      "seed": 4,
+      "state": "96f70b7a59c8093d9361f8d11ebceac57787e92b31313ebe51ed402bb23538d7",
+      "samples": 4,
+      "threads": [
+        4,
+        3,
+        3
+      ],
+      "hashes": [
+        {
+          "head": "5814c34e5f4f671fb10d6798b93ff7b6796664acbe518ded1c204bc93923cbef",
+          "left_wrist": "86d193f62d66c0763b0fec17898fd7c4565103b5d6172c0e09f79cfb00b6b1f3",
+          "right_wrist": "3c60c3d5b892e7c239b34da1ec9b2c289481a3202fc3482e5da0edd243cf0483"
+        },
+        {
+          "head": "a8c7c16d20707fae5fdc6c884798d1b57640d61c55fee901da3052638fc4c9dd",
+          "left_wrist": "ca5681d959635348aa418665b12526e1b051f3882bae0e87e1182356aea1e142",
+          "right_wrist": "a4038ae01570414b2a33ff218df94bc3e90e8660329d904f2d0e1a3f26852e2d"
+        },
+        {
+          "head": "cd08ef9eb945eb4c6292ffe7d05e214cf66bee5f8af869ef02cdbfa8502028be",
+          "left_wrist": "5dab2c7220174e2f3cb092a62a1d609886701e0860b6d1296f1ea2f1c384a800",
+          "right_wrist": "3a3a5c39a2a6674a9af53006307e7ceb3e608e1c7fbf6ce77073930663d52db6"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            18180,
+            1737
+          ],
+          [
+            105837,
+            8907
+          ],
+          [
+            106056,
+            10392
+          ]
+        ],
+        "left_wrist": [
+          [
+            6858,
+            0
+          ],
+          [
+            106026,
+            41673
+          ],
+          [
+            106217,
+            41639
+          ]
+        ],
+        "right_wrist": [
+          [
+            9813,
+            0
+          ],
+          [
+            100348,
+            3283
+          ],
+          [
+            100279,
+            3430
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "35815917b3bec35d6ad1948f661c03e1277842123d82d529fcbd80c5c0eebe92",
+        "hz": 20,
+        "max_depth_mm": 6.749308928500033e-05,
+        "max_normal_N": 0.011384746750565455
+      }
+    },
+    {
+      "id": "cabinet",
+      "domain": "everyday",
+      "path": "everyday/cabinet",
+      "seed": 4,
+      "state": "7bfeef2c9618951196159b19c4ed3f33b6dc92268598ab18df34a31d8f6a619e",
+      "samples": 4,
+      "threads": [
+        4,
+        3,
+        3
+      ],
+      "hashes": [
+        {
+          "head": "d35e839b25c860b5ac8cac4150baafa3a01cc67896fe980b1daefd5b62dacbc9",
+          "left_wrist": "1b223fbbb7d74d9de40622827d83080998fff416c1c3f4fc5f632706ad68ae68",
+          "right_wrist": "2a5af1847da569619aafc4e33d7a4204165747890cb37252a5dd04c2a9bf1f79"
+        },
+        {
+          "head": "90e77be385c9058f6aadd2ae9eac1b0c1404cefd687f0c2425cdbed25d6366fe",
+          "left_wrist": "901e5a960fc207afce0bfcc39af9f55b64cf92095f8cd190ad680054aa0c0c18",
+          "right_wrist": "24d08194d6e48909613e706b238b9c0bbb2e4c8da3a694b70ad8b40495196052"
+        },
+        {
+          "head": "af304b51f8ad0d825b8e6aa5d81d43fbfd1793510ed7af04e358bedf94d16e9f",
+          "left_wrist": "96c915ae7743bb2885c993b1e6cd536dbf6e392f6be70d623c50ff26a9af5e16",
+          "right_wrist": "3973178e08841181ce7d17936a745d974774a38ca5b30272ed722e1219bc3208"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            35646,
+            216
+          ],
+          [
+            110109,
+            63235
+          ],
+          [
+            110044,
+            62610
+          ]
+        ],
+        "left_wrist": [
+          [
+            5449,
+            0
+          ],
+          [
+            109861,
+            91101
+          ],
+          [
+            109869,
+            91099
+          ]
+        ],
+        "right_wrist": [
+          [
+            5325,
+            0
+          ],
+          [
+            107468,
+            84890
+          ],
+          [
+            107471,
+            84879
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "d9da00be78fc829677435aee5321589cc90d24362527211609529e1425b10c7f",
+        "hz": 20,
+        "max_depth_mm": 0.0005500729554138804,
+        "max_normal_N": 25.585118093432303
+      }
+    },
+    {
+      "id": "cabinet-stocked",
+      "domain": "everyday",
+      "path": "everyday/cabinet-stocked",
+      "seed": 4,
+      "state": "d12a71f07a7540c990140d78303973ccbeaf28166a34bd62d59cd45a8d0456cd",
+      "samples": 4,
+      "threads": [
+        4,
+        3,
+        3
+      ],
+      "hashes": [
+        {
+          "head": "016bb98a3d25da5a3cde8398a173b00c903f86d4d9949d03937821ffce823dce",
+          "left_wrist": "8080f5614284a079b68e32f3dba026dc19db6b5cb458a124132c6cbc08c60a6f",
+          "right_wrist": "d6f83cdaf3000805dd8ac08c92ed40e77fe7e729a724f889d900a17fbd79cc9b"
+        },
+        {
+          "head": "d1a5765033361995bf1b15fa80a6d9dd5d20d443c8c13eeed3785aeeec096a14",
+          "left_wrist": "b824a38aa87771cc861aec3f7d698ee960e664ebb15b59bcd079dfeaecc33a69",
+          "right_wrist": "cf183f63d9a0c2d8302cb43880ff0997f53dc4c5305509e943da8de42be1c693"
+        },
+        {
+          "head": "1c8e0152c33f232df139341544ab990384f76949bc38b2578b63bbe9e8704ebd",
+          "left_wrist": "d72cd32c8df225b7ad93bc26dfe4b71ddcfae1e515d03701cc73e3118bbb71eb",
+          "right_wrist": "7183fb8bd2dcf4deaf3c488809f4805edebc14b04fcfae8515baeebfb09a13dd"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            35666,
+            214
+          ],
+          [
+            110109,
+            63243
+          ],
+          [
+            110041,
+            62568
+          ]
+        ],
+        "left_wrist": [
+          [
+            5422,
+            0
+          ],
+          [
+            109861,
+            91100
+          ],
+          [
+            109869,
+            91099
+          ]
+        ],
+        "right_wrist": [
+          [
+            5432,
+            0
+          ],
+          [
+            107469,
+            84896
+          ],
+          [
+            107471,
+            84883
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "8fe0980a06af611b178fd8c5122200a03baf0ffe10a9cf0d609d8779c98eeb2c",
+        "hz": 20,
+        "max_depth_mm": 0.0005500729554166812,
+        "max_normal_N": 27.796163767463717
+      }
+    },
+    {
+      "id": "change-refill",
+      "domain": "everyday",
+      "path": "everyday/change-refill",
+      "seed": 4,
+      "state": "fd683be879573c81528ea360bea62544f117938da5111983ab5cca230839a73a",
+      "samples": 4,
+      "threads": [
+        4,
+        3,
+        3
+      ],
+      "hashes": [
+        {
+          "head": "90808556c303c06a26d245eb324a69f36f736d333c1ed4ca660f8d1edc0537b5",
+          "left_wrist": "6f5f70de25f628a850234ce248b7f18dd343979ba44b766e90d44905e31a0934",
+          "right_wrist": "b2e55a5e66fba9a5d4b2bd698630544f5e263edc71658bfd97c5bf823f2680fb"
+        },
+        {
+          "head": "65f0b31912451bffa5e8f62160da03d9711b0608fe1ee5c287042c08a4b0b828",
+          "left_wrist": "439bee092fd01b9cb536ff7f2c40ee4dc3af0b9037d133797139fda1d1dffd99",
+          "right_wrist": "d78676af5f8e19324f05c874531569ad17541347564372b6c6d3b1b8346d263b"
+        },
+        {
+          "head": "727e90692a8497f30ff79b578f88c554e58e6bfc73a812badf993766b84585f2",
+          "left_wrist": "6c575a3615f36c532e589a4eb9def648ad40fa2519b4f352f2089b9393f904b6",
+          "right_wrist": "9ae5ab201840d5f4625dc2802e4457e07d21616b622a788bbe5e4d8035fd305e"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            3155,
+            38
+          ],
+          [
+            107846,
+            61334
+          ],
+          [
+            107857,
+            61344
+          ]
+        ],
+        "left_wrist": [
+          [
+            172,
+            0
+          ],
+          [
+            107505,
+            60872
+          ],
+          [
+            107504,
+            60873
+          ]
+        ],
+        "right_wrist": [
+          [
+            149,
+            0
+          ],
+          [
+            104882,
+            59030
+          ],
+          [
+            104875,
+            59030
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "678e01ce3d0612dc5c32feb142d66412ad4bcb5a47446d708d355cb2538ed9c7",
+        "hz": 20,
+        "max_depth_mm": 0.000990086677534266,
+        "max_normal_N": 0.008001201632264112
+      }
+    },
+    {
+      "id": "chest",
+      "domain": "everyday",
+      "path": "everyday/chest",
+      "seed": 4,
+      "state": "52b124f07ae598b53992f4448dac4fd465d352693fd93362152dfd66311f94f6",
+      "samples": 4,
+      "threads": [
+        4,
+        3,
+        3
+      ],
+      "hashes": [
+        {
+          "head": "338803b20076211adbc5c9bbdf662abfdcb69bc6b427db5c152863a47176ea24",
+          "left_wrist": "e1a6df5a30f6c01d3d1038d59958fe6a222ffab40e3ba682db8807fc773949b0",
+          "right_wrist": "72a5a24ad17510d607dba01957ddcefc8b95e81455528665d60209ee9dc63799"
+        },
+        {
+          "head": "0131e4999e82afae60848e4192b6ac78478e8a953b636af4f03a9229e7e51e08",
+          "left_wrist": "9f9083c9e0ae1a602f2c69ac486c73c38f346bbc4d66de007e334f6237774cc1",
+          "right_wrist": "7175816694b78b051b86458a67dd0ba209489a79ed89889feb67cf4c7bf53ccc"
+        },
+        {
+          "head": "fede7df2886619cace610639b84c97a96600986074286c504d308cc31cf1e80f",
+          "left_wrist": "f53b0c2face2e603a8f398b624997dec4401da56dd182ad801a38f12c37bfc60",
+          "right_wrist": "8462aef9e0fba4985ce028937e43dce1287fac86eaa65870bd5a72e92d3c71bb"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            22296,
+            223
+          ],
+          [
+            107408,
+            51809
+          ],
+          [
+            107572,
+            53588
+          ]
+        ],
+        "left_wrist": [
+          [
+            3655,
+            62
+          ],
+          [
+            107318,
+            61499
+          ],
+          [
+            107303,
+            61561
+          ]
+        ],
+        "right_wrist": [
+          [
+            2037,
+            0
+          ],
+          [
+            103880,
+            59405
+          ],
+          [
+            103877,
+            59421
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "f9b994e406f2c76dc0ec82ecc4d27998a5193a6ff66981a24a1fb4b6a6e869e3",
+        "hz": 20,
+        "max_depth_mm": 0.0005915443288622819,
+        "max_normal_N": 4.026855326514424
+      }
+    },
+    {
+      "id": "chest-stocked",
+      "domain": "everyday",
+      "path": "everyday/chest-stocked",
+      "seed": 4,
+      "state": "9c5022e06f928afcadd019b1672bd1179b3974fc1cafe10a3318a9a55fcb9935",
+      "samples": 4,
+      "threads": [
+        4,
+        3,
+        3
+      ],
+      "hashes": [
+        {
+          "head": "e49b8ab81430243d0d070c1579565d7a777e268f8664cdc7a1ad2cae8b624c7f",
+          "left_wrist": "51cd6c5e07c5a859cbedb837fde0d7db677773207c4f4048169cdf0821ab131f",
+          "right_wrist": "4c773ddc1392d3961e76188e811cf8110d5f47db6088c46b64059cd545ecd997"
+        },
+        {
+          "head": "a7958427f8e92d2ca50975ead5a11fcb3fe352be03695dc6f2881121386ad927",
+          "left_wrist": "ab92a34f8113acf625eabd0896c6249549b16775d66f7878b283a31b87ebc884",
+          "right_wrist": "237ade74621da8c386f952fdf57b82e037d4f9c573dd485a02ff7ad1e4a99909"
+        },
+        {
+          "head": "499bde31fd1087b3f0894dbaadff400b55a458ec922c04a16a9b795070fb5327",
+          "left_wrist": "b712efc330d07aa2935d1b5bbe31de3086a736fe49976fa3c9ab2f19bd9020a8",
+          "right_wrist": "fabe9f6fcd3f24b1c14a288353198bbe45ab64ff27cdfbfac3a789b44ba4b26c"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            22333,
+            222
+          ],
+          [
+            107391,
+            51843
+          ],
+          [
+            107564,
+            53600
+          ]
+        ],
+        "left_wrist": [
+          [
+            3655,
+            62
+          ],
+          [
+            107318,
+            61499
+          ],
+          [
+            107304,
+            61561
+          ]
+        ],
+        "right_wrist": [
+          [
+            2060,
+            0
+          ],
+          [
+            103883,
+            59406
+          ],
+          [
+            103878,
+            59420
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "2319cfc1c79a7eb25a7b7c2efb9b6addbcb708b41532a873efe013496a913863",
+        "hz": 20,
+        "max_depth_mm": 0.0005915443288665845,
+        "max_normal_N": 4.13132707584764
+      }
+    },
+    {
+      "id": "door-key",
+      "domain": "everyday",
+      "path": "everyday/door-key",
+      "seed": 4,
+      "state": "4120373a5b49521353697763963ea3a5cbb6fe044be3a71d7ae432c0f846167d",
+      "samples": 4,
+      "threads": [
+        4,
+        3,
+        3
+      ],
+      "hashes": [
+        {
+          "head": "afe57ffd42ef6737f89cc2cc1a62febf1bf8ce82c432d2415645044a3a2311f4",
+          "left_wrist": "c8a1759688b1d646708d5309868f06392fe679e47546c8900cfd7632bc34925f",
+          "right_wrist": "916c5e7b985597dce91b12cc327fb98b2b352f6f62c15b7f633517cb0b8961b4"
+        },
+        {
+          "head": "e79979dabbd23b60629e2dba970dec549c96bc81411eb47e291df71c692d34cc",
+          "left_wrist": "633e34b4c1240ea3c823b2ff1b0bd1c4605983e7d1ceaa9ec9a9fe8775b8e9eb",
+          "right_wrist": "be34336f0aedee4d0a4536896182c50b3390524763dfa115bccc784b5c45994d"
+        },
+        {
+          "head": "979400c466a639cd60df5cc464c210b279cb064a31a61ff4f2e28c3cd99309d8",
+          "left_wrist": "1436c02ee6b4ee055ef93cf68554d808a7dddf1d14fbd1995be7bfb686bb9a1b",
+          "right_wrist": "6c359559973ca5ca591009d0fbc084b93e753b06a9b10891a3dbb451f6dd50a4"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            48308,
+            6624
+          ],
+          [
+            104835,
+            16432
+          ],
+          [
+            104860,
+            21174
+          ]
+        ],
+        "left_wrist": [
+          [
+            5227,
+            0
+          ],
+          [
+            106301,
+            48343
+          ],
+          [
+            106296,
+            48259
+          ]
+        ],
+        "right_wrist": [
+          [
+            5155,
+            0
+          ],
+          [
+            102604,
+            2384
+          ],
+          [
+            102545,
+            2387
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "8e5ba3334fb3d1d93ac93b6988c37c702ce01075e0a1aa8c728557bf94b0a30c",
+        "hz": 20,
+        "max_depth_mm": 0.00019059507715205355,
+        "max_normal_N": 6.592526234274837
+      }
+    },
+    {
+      "id": "ear-tip",
+      "domain": "everyday",
+      "path": "everyday/ear-tip",
+      "seed": 4,
+      "state": "d9aa557ec497a4852ddfb886ed3b26739a0d981c6fa67e1a2439a40d9a1da9b8",
+      "samples": 4,
+      "threads": [
+        4,
+        3,
+        3
+      ],
+      "hashes": [
+        {
+          "head": "d9639d7d9e9725b81a1809caa3e55a50b1b572c373a02acb86c20eccaf9a3c61",
+          "left_wrist": "8a254e95a3c7b1e88ed3223e9909d774325a50ef999a162318177baff997a9a7",
+          "right_wrist": "ba559a408a0708396c985bb1d176e1616ea58a132c98c12d98bd38f930ae3eb3"
+        },
+        {
+          "head": "b2a4b66e27e5b20328145acd64e8de34bc5b86d3a1dd2c59bbfa75af9b78949e",
+          "left_wrist": "99f88a32320d44cf49843d3b8a4eb919c573d66b74fc03e7084c030c7d294d54",
+          "right_wrist": "2c8d9927c02e19cd857f6074cd393a48286e347fd6bf0515d052955163626812"
+        },
+        {
+          "head": "f08666f40521393af38550be3261150ad6ea517f8f1352b00eb144983ad12ec1",
+          "left_wrist": "a60dec7ffc2bb4e4ba19ad8f09b1d85ee9801ab53827df845bf5abc978e1920d",
+          "right_wrist": "ecdd93cea4fb78188eaedcc732e0b21d2a78a94e12ef465d45bc249d0a8ca847"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            1269,
+            15
+          ],
+          [
+            110050,
+            92551
+          ],
+          [
+            110050,
+            92546
+          ]
+        ],
+        "left_wrist": [
+          [
+            244,
+            0
+          ],
+          [
+            106456,
+            66534
+          ],
+          [
+            106443,
+            66540
+          ]
+        ],
+        "right_wrist": [
+          [
+            2108,
+            0
+          ],
+          [
+            102165,
+            64863
+          ],
+          [
+            102100,
+            64871
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "a4b91b44d7d8884b4050856c918bb93cb64a4e12437f7fa2db7d47656e5a8ed0",
+        "hz": 20,
+        "max_depth_mm": 0.00036570646741826695,
+        "max_normal_N": 0.031671163572571374
+      }
+    },
+    {
+      "id": "earbuds",
+      "domain": "everyday",
+      "path": "everyday/earbuds",
+      "seed": 4,
+      "state": "31219e33b6d7abcb872feb4e087d56a17e37fcfc503cd1e9a9b7f6d79b9496b3",
+      "samples": 4,
+      "threads": [
+        4,
+        3,
+        3
+      ],
+      "hashes": [
+        {
+          "head": "7a036e8b994862736cf08445fe4496646cbe82c5ff602e37eaf4e5e50b1093cc",
+          "left_wrist": "65d34dd334ccaf047a9f0e2c16f4a85bab3c001cf2bea9285addfbb14a81d88f",
+          "right_wrist": "c8c9e824c2dbcf85c1a2ff65b8fef9e763b931b46689784e5e7debf0c9291120"
+        },
+        {
+          "head": "8cf5713aeec50270d4a658a1aaf379e4911965c679e88c26a16339b73db59f3a",
+          "left_wrist": "14f6accf02877875a5bbe76727d38049ad8eaf330c6f28e81c16ba0284e4f8a4",
+          "right_wrist": "cc087dc6b5f80cb159c800a2e8255184aa5967acccaf49ef9dc526c770e56754"
+        },
+        {
+          "head": "c3f12e5ca96e5d20167f925f46aae6adc0d8541e77c3d2653856617324f06aef",
+          "left_wrist": "ba00a03e001a2dcc18d39a6e8d00e1feaffe6597aca31ad855d0d18af01014a0",
+          "right_wrist": "d48fe3895768f3fc573020bff119289bcb8f6e39a89a3ffe9f40186ea9f2128a"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            4662,
+            58
+          ],
+          [
+            74350,
+            40249
+          ],
+          [
+            74382,
+            40300
+          ]
+        ],
+        "left_wrist": [
+          [
+            918,
+            0
+          ],
+          [
+            97924,
+            65049
+          ],
+          [
+            97949,
+            65049
+          ]
+        ],
+        "right_wrist": [
+          [
+            1531,
+            0
+          ],
+          [
+            88865,
+            60342
+          ],
+          [
+            88895,
+            60336
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "57a494dc9fef3c69b149587f317d50f2958566340abc6b7632c5c67d9f0dfb1c",
+        "hz": 20,
+        "max_depth_mm": 0.0006710223669852649,
+        "max_normal_N": 0.035902060189401515
+      }
+    },
+    {
+      "id": "jotter",
+      "domain": "everyday",
+      "path": "everyday/jotter",
+      "seed": 4,
+      "state": "15abcbc014c24d13f390a97eea07d7cc44f3259da2e723faa11ed7ef6eedec9c",
+      "samples": 4,
+      "threads": [
+        4,
+        3,
+        3
+      ],
+      "hashes": [
+        {
+          "head": "f3194fbf01025f927d5374f6b91381a06424a2405c2e43d1c33d3a96bfda02f6",
+          "left_wrist": "231c6b40f1759e98c1772ca2430878282f551e723b42ff246550d8e24ba13b50",
+          "right_wrist": "18a89a00b242dcd426496929c2905b7522931de4a96b2a036a90a48a69ef04d9"
+        },
+        {
+          "head": "42a4fa982550bd2768a4880848592b3c87e63c509384ab518b2c8254844f4e6b",
+          "left_wrist": "d162a0359238b8158bbe0ce009bce788c9e78d7d71b28ece7ce8d831c22c1775",
+          "right_wrist": "138366bdb7ab5c3043c1d106cba40560f13753eb4671560f55e84bdd86fd5c7b"
+        },
+        {
+          "head": "42d9a03edd55420ce66c55736e7bd5380fffba5b1084b7ef0cf525599cdd6324",
+          "left_wrist": "636b4b1918ec4762da9e9602259386fb312e33b36c69418e84683227313fa0e9",
+          "right_wrist": "c21541ebc3a326da0b31658495e10bade813a78da9f1a041e24db00ba375601e"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            4399,
+            314
+          ],
+          [
+            110047,
+            77030
+          ],
+          [
+            110051,
+            77062
+          ]
+        ],
+        "left_wrist": [
+          [
+            1385,
+            0
+          ],
+          [
+            109923,
+            90586
+          ],
+          [
+            109924,
+            90587
+          ]
+        ],
+        "right_wrist": [
+          [
+            2044,
+            0
+          ],
+          [
+            107504,
+            84520
+          ],
+          [
+            107504,
+            84529
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "3afff20630b5a6e449dc2d6bb3e08d9f70c89b532c24f193bf7492e51cb6ffb6",
+        "hz": 20,
+        "max_depth_mm": 0.0009298338750646923,
+        "max_normal_N": 0.029445997271890737
+      }
+    },
+    {
+      "id": "jotter-change",
+      "domain": "everyday",
+      "path": "everyday/jotter-change",
+      "seed": 4,
+      "state": "0b48b90d7d24d7e013d0a9e95dd2deedce7773ed9d2d3255896fd04b73fc97eb",
+      "samples": 4,
+      "threads": [
+        4,
+        3,
+        3
+      ],
+      "hashes": [
+        {
+          "head": "de8265e7762b5dd0903b0883bd56df6c9d8d4e67a02c7c6cf7dd93036fc5cbc6",
+          "left_wrist": "67b6237a4a14cd85b78d71c15edde694c149ff3d7ad00c00c080240d9579c702",
+          "right_wrist": "4810e2d0e55d0aa099412228f6e69e67e8e96110b8b77353220e847f9721d40d"
+        },
+        {
+          "head": "ecd06f2e15bfbbbfa5b1a3510091eda182247c8bf9f792c17b19c87386755a13",
+          "left_wrist": "091733ce48d7edcffd251bf58dda8d81e2a291b19275c910bde18cc4e399c741",
+          "right_wrist": "4af13ba7efeb14b436dd77707014cd2404d37b7b2dbebc61875a90c325b94a0a"
+        },
+        {
+          "head": "42bbff6f626c0dddc14d7a425c1a9cb7cf628edf4f589897733a4af46c14e2a1",
+          "left_wrist": "fd640bff7188bb698cd211470b020fe86f7acd0baae2e6d17ce0deb09177904c",
+          "right_wrist": "e1fb3b248190f3a28f365f17b8a3dd804aca2e191d5a35c19eaea909449a64c7"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            4476,
+            363
+          ],
+          [
+            110049,
+            76971
+          ],
+          [
+            110054,
+            77024
+          ]
+        ],
+        "left_wrist": [
+          [
+            1371,
+            0
+          ],
+          [
+            109923,
+            90585
+          ],
+          [
+            109924,
+            90581
+          ]
+        ],
+        "right_wrist": [
+          [
+            2117,
+            0
+          ],
+          [
+            107500,
+            84552
+          ],
+          [
+            107500,
+            84556
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "de37f11578f92512634c0e4112100e3ac867b95dc3d443e16435726b23083def",
+        "hz": 20,
+        "max_depth_mm": 0.0009298338714443244,
+        "max_normal_N": 0.029445997164451846
+      }
+    },
+    {
+      "id": "keycap",
+      "domain": "everyday",
+      "path": "everyday/keycap",
+      "seed": 4,
+      "state": "6f89f3c599566d877f9981369d5aa13b20e6d051c18715ac133f802341c4995c",
+      "samples": 4,
+      "threads": [
+        4,
+        3,
+        3
+      ],
+      "hashes": [
+        {
+          "head": "1b8a637496669fe8869491f9d46ad74457c07bc6ee84491efbec3355d3b6b78b",
+          "left_wrist": "ffc70152a62040269a7f86545f2fab77a5b41885420506b110fa69b3a75ff9b2",
+          "right_wrist": "d9dcfb09c7b93a31091006cb9b13ac5fc3c94c0e36a8a79d3269321ad824cdfc"
+        },
+        {
+          "head": "f4cbef57c298a72c1e5a63f204f44817510834e0736c6fc3baf54a5abfc3896c",
+          "left_wrist": "964c329bc0d0535143389cbc95856413f14cca370411195bc1165d557f656a89",
+          "right_wrist": "31b1a4aafa522396a8528f29ea72c7fb584295d325604c26bdbed168fbf9eca1"
+        },
+        {
+          "head": "3e17786a4842ced36575302c3afe1f3843dad8ebf8f2d5ea0caa69d79a6d7db6",
+          "left_wrist": "11f9ad0dd93257e9eef77b1d7701924a72f102257cda19da89cf0fb218ad9532",
+          "right_wrist": "1f19d0cad76d9390e60717e4edaddb7e7864ff2a2c7027b4f5f561ae344cd204"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            48095,
+            8206
+          ],
+          [
+            31571,
+            4564
+          ],
+          [
+            53833,
+            10659
+          ]
+        ],
+        "left_wrist": [
+          [
+            21289,
+            1607
+          ],
+          [
+            9659,
+            1
+          ],
+          [
+            23043,
+            1800
+          ]
+        ],
+        "right_wrist": [
+          [
+            26438,
+            1282
+          ],
+          [
+            13486,
+            3
+          ],
+          [
+            28963,
+            1355
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "e6f37526c10b5aabf299daac5a86f5339fb19cf620c9b086637226ace0b8e2f2",
+        "hz": 20,
+        "max_depth_mm": 0.00032554949333122836,
+        "max_normal_N": 1.7075887951237396
+      }
+    },
+    {
+      "id": "laptop-power",
+      "domain": "everyday",
+      "path": "everyday/laptop-power",
+      "seed": 4,
+      "state": "313f388d4123caf7ae24895cf9bec9e2af7f18fa0e4697ed38dec75e6ea5c105",
+      "samples": 4,
+      "threads": [
+        4,
+        3,
+        3
+      ],
+      "hashes": [
+        {
+          "head": "a08396fbc467b3d632d88cd98107df07d0247059026adb8a631ae77f4bdec61d",
+          "left_wrist": "25240b1e3f8a50778767addf24514b17677303a22a2aad1f3c8ac9eb0a34516f",
+          "right_wrist": "ca2417136aff4e7aec2c6e4e0c5af545adc1e5f1ce34524e0de6cea37a28a028"
+        },
+        {
+          "head": "70caf3359d343b312b1c47a976640b29a493f12480fad77eb24feceba1eb6809",
+          "left_wrist": "3abbf0095ab6b65c099cfde21ae6cd5706e5eb71700e767f84fe5de66306835f",
+          "right_wrist": "2781b4d6db9d64c68ffcbb80dc4228019c59a20f18c6c0e2629f5691aab2d809"
+        },
+        {
+          "head": "e708735cc9e628db6fd93714dc5b0378f87a015935475e249d9c65d0fd2dd88a",
+          "left_wrist": "0c3f52326b85e3cf22df90b4115128ee50889dbd23a107fbd130512bd2a799e3",
+          "right_wrist": "0601c418390b331beba4789b76b7ff5a167864b27d39ceda72cb4fbd69286d6c"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            14600,
+            159
+          ],
+          [
+            107130,
+            52668
+          ],
+          [
+            107338,
+            52639
+          ]
+        ],
+        "left_wrist": [
+          [
+            515,
+            0
+          ],
+          [
+            107283,
+            60687
+          ],
+          [
+            107281,
+            60689
+          ]
+        ],
+        "right_wrist": [
+          [
+            1064,
+            0
+          ],
+          [
+            104004,
+            57263
+          ],
+          [
+            103994,
+            57262
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "0bc1f12881267aadc0f6ced3cf4101540012b7845e9c1c00fba7742c98aaaaa6",
+        "hz": 20,
+        "max_depth_mm": 0.008154218048174802,
+        "max_normal_N": 1.6025000725713607
+      }
+    },
+    {
+      "id": "laptop-usbc",
+      "domain": "everyday",
+      "path": "everyday/laptop-usbc",
+      "seed": 4,
+      "state": "918ecb1ee1c384e7ab8baab60ad163646bbf392d89237a178b053e798a3d960e",
+      "samples": 4,
+      "threads": [
+        4,
+        3,
+        3
+      ],
+      "hashes": [
+        {
+          "head": "e09587a6f799f07e9aeb0df1608c82a38db31e3488f187014a7747c9f3fb4594",
+          "left_wrist": "fc27e088c1fa94dd277fd45176e2972d1c6540ff8a14546c0775e95fea87ecc8",
+          "right_wrist": "f973a07c7b226c912643e8c8caa2409f776756d0caf4c47a30837e7888b4e0b6"
+        },
+        {
+          "head": "bf645446f417da19a1969585b2db44abd6ec76699bfe789b52a850172b96fb88",
+          "left_wrist": "2cf15d78e14a1fe1a34bfe83575b65c9784081f12040afd978ad50cbd4a6a9c2",
+          "right_wrist": "04e0ceb3f7c1ab059c9e83fccaa6b0de550d666e8525a1d94838e00705b4ef2b"
+        },
+        {
+          "head": "463f92fc7f4f0d1f76c94848a8cce0bc816b30adc0dbdb581fc65e3d73279377",
+          "left_wrist": "7e9b2d7e69c3946011ae682e70095111f0ff908bdd9723f25ec5c2405eb28d97",
+          "right_wrist": "e5c64dd6b72418a6b5d71c7494090a6de32a29735182d487b2b385ce05391d1d"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            14463,
+            84
+          ],
+          [
+            107519,
+            62216
+          ],
+          [
+            107774,
+            62298
+          ]
+        ],
+        "left_wrist": [
+          [
+            470,
+            0
+          ],
+          [
+            107889,
+            69158
+          ],
+          [
+            107886,
+            69163
+          ]
+        ],
+        "right_wrist": [
+          [
+            1588,
+            0
+          ],
+          [
+            105040,
+            63471
+          ],
+          [
+            105039,
+            63461
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "d84da9949ef14252f0748bafa400aa42cbeea33555e8590bc06085ef886c74a3",
+        "hz": 20,
+        "max_depth_mm": 0.007110347091152536,
+        "max_normal_N": 1.5969300047604003
+      }
+    },
+    {
+      "id": "lens",
+      "domain": "everyday",
+      "path": "everyday/lens",
+      "seed": 4,
+      "state": "32535ae69541bc34251f48cfc97318265b8f656b208429fe3f14ac2169fe6a89",
+      "samples": 4,
+      "threads": [
+        4,
+        3,
+        3
+      ],
+      "hashes": [
+        {
+          "head": "76b18a2ad2c63a479579fd592577409d510ded0f2efcf0b4cbeff3c4bcc06515",
+          "left_wrist": "dc78b2a7d73b1e9cc93fb9a3ed6fd1681804170c583f588b8ebb1e3be1fca6fc",
+          "right_wrist": "e262cdb96fc47b2c5882ab85cbeab2f703b21e6fd209f653bf1ddfb4dd4723ec"
+        },
+        {
+          "head": "e42290306d5fdbfbae4460bf99754bb5b2eeccfd26d6f21d10d5d49090556a83",
+          "left_wrist": "0e75a08cf8afa070908b521214d26cc7272959f104efbc37c911aff30965dce5",
+          "right_wrist": "8e238fd69c7c8b46f3610921db8e8e9d9bc7ff26ec8ac1373ada74db09d16de0"
+        },
+        {
+          "head": "81fdeed748ea20e42524ec29d913293a757404e92819739b46fbef368d53f1c6",
+          "left_wrist": "932a121a37c04935cff74bc4d660e2f76d21571db15b5ef8b420a0b54c875ef4",
+          "right_wrist": "9544104d932c7785913bdfae52e676fc800917cc79b612133135755fda2814ee"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            18261,
+            2092
+          ],
+          [
+            53854,
+            24584
+          ],
+          [
+            57714,
+            26707
+          ]
+        ],
+        "left_wrist": [
+          [
+            3126,
+            0
+          ],
+          [
+            62363,
+            39120
+          ],
+          [
+            62754,
+            39119
+          ]
+        ],
+        "right_wrist": [
+          [
+            4122,
+            3
+          ],
+          [
+            73871,
+            36565
+          ],
+          [
+            73497,
+            36570
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "bdf2e6bc66d168b876e772a2a1419d3f930dbc777486465f05d0e8767191a4d8",
+        "hz": 20,
+        "max_depth_mm": 0.000376297226626637,
+        "max_normal_N": 0.46431327446247417
+      }
+    },
+    {
+      "id": "lint-filter",
+      "domain": "everyday",
+      "path": "everyday/lint-filter",
+      "seed": 4,
+      "state": "7781e42fc15fc4551628f85a1688c50f482f26ec7d7a41fc2905479857126082",
+      "samples": 4,
+      "threads": [
+        4,
+        3,
+        3
+      ],
+      "hashes": [
+        {
+          "head": "467926e3a8539b9674c929e6e8d32415fac9192ac841ce6b787b5299e3ed36f2",
+          "left_wrist": "20d293409223aa59cd68d504613f62683df30392f778f1a7a8158abc71b0bfb6",
+          "right_wrist": "3c195830ef4def34228fecd1591036b50f4cf4d05680aa3b3cf2750dd576cc07"
+        },
+        {
+          "head": "c6ed7534c303aff40e78cfa2e7bd543493c6cfb73d16ea3b4ad7bc07a1ead333",
+          "left_wrist": "9f409c0160e00c348b668ab620d85b012f551697710440fc105d3150e4a26f66",
+          "right_wrist": "90eb400891db1b0e9b078fae209590cf9042f714921ae41c14328a8d22857bac"
+        },
+        {
+          "head": "4c2fc8657ee7bb279f8e6ad8714496f0d144d763b4794fe37dbdd9e7bf5f752e",
+          "left_wrist": "b229853246d980c920a6e8cbe918663ba8ff512338e4b1bc15913cb5b66fdff4",
+          "right_wrist": "c496cd252d6fd8efbc0b8fabb10c62f62a94f06fe409ae67134de954f48a4452"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            41958,
+            487
+          ],
+          [
+            71730,
+            10295
+          ],
+          [
+            84960,
+            10703
+          ]
+        ],
+        "left_wrist": [
+          [
+            22938,
+            10
+          ],
+          [
+            90886,
+            62342
+          ],
+          [
+            99219,
+            62247
+          ]
+        ],
+        "right_wrist": [
+          [
+            6566,
+            0
+          ],
+          [
+            98616,
+            60843
+          ],
+          [
+            98554,
+            60870
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "033efa93959f3819cf02c00821c22c973b380a10bb3f40f615892d776c27fc84",
+        "hz": 20,
+        "max_depth_mm": 6.119417441413504e-05,
+        "max_normal_N": 0.030138422298495705
+      }
+    },
+    {
+      "id": "lockbox",
+      "domain": "everyday",
+      "path": "everyday/lockbox",
+      "seed": 4,
+      "state": "3d4e4a5e94358708d22cb9f8ed6933c62a425e63a6048288a8446e05229f1209",
+      "samples": 4,
+      "threads": [
+        4,
+        3,
+        3
+      ],
+      "hashes": [
+        {
+          "head": "11247275eb0e121cffc56910b8190af1112caa2f658a26297b120ff6b3464cab",
+          "left_wrist": "b1bd2e44252e46eed2b6b0355c7e615bcd48c4c347ce6b7f4611e97de4bf9629",
+          "right_wrist": "0e9f2f9e6f107ff42be05acf55e636a69f7121a9ea238f80252aace7a389597b"
+        },
+        {
+          "head": "6d731955cba04453be36725e534441de579a37eabffe5052ef3393bbef766ef3",
+          "left_wrist": "d5026e74d64c6a925a1fe73b972cbe6fc76483094b1c02cd532934bd880d2863",
+          "right_wrist": "af9b18b0085b69ea8c496e12771fe78590e58e5fad0706788111c6eb0ad78016"
+        },
+        {
+          "head": "f58276a03289400b75d9a1b8a3cdbbe3d9c4c1fcb318ff5c29db91d424ae120c",
+          "left_wrist": "5e4b062f59691f3ecef901c33f3ebdf615333c021f03f71360a04b057bf4bae1",
+          "right_wrist": "fa2dcd5a85f318b549e9594288aa347af9c301fc761a2e106dc0d3bef07f7c45"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            10818,
+            438
+          ],
+          [
+            109761,
+            74595
+          ],
+          [
+            109763,
+            74778
+          ]
+        ],
+        "left_wrist": [
+          [
+            1354,
+            0
+          ],
+          [
+            109531,
+            87917
+          ],
+          [
+            109534,
+            87918
+          ]
+        ],
+        "right_wrist": [
+          [
+            2278,
+            0
+          ],
+          [
+            106662,
+            87746
+          ],
+          [
+            106666,
+            87740
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "c83b70209f9f7cebf5ff64d169f2f0ce0fd08d1901e56cd476834280ff775c00",
+        "hz": 20,
+        "max_depth_mm": 0.0006851779180707361,
+        "max_normal_N": 0.7013485014137415
+      }
+    },
+    {
+      "id": "mac-mag",
+      "domain": "everyday",
+      "path": "everyday/mac-mag",
+      "seed": 4,
+      "state": "0b68a7639cd5a126462d57baef3856ac82f3d27d59164241b716f82b7d4e0851",
+      "samples": 4,
+      "threads": [
+        4,
+        3,
+        3
+      ],
+      "hashes": [
+        {
+          "head": "6f265772f5e63a0d832f44bc1e51e48ecdf6f4bc846cddb9e72bcca43e3baf3d",
+          "left_wrist": "d7a638ee7105f76c5c78bc5d4770b8278f467ef041edb6e844fa7626dc69b16f",
+          "right_wrist": "f8899ecba34fa5ca74cf128204db01f1f9c779be1f2de5ad425e6a2e4bfce098"
+        },
+        {
+          "head": "494550c4dcf073ba340bce0862ec6fa2b50e9709a4d640440d0cc232a5ab3942",
+          "left_wrist": "a9446df27b1d7a6c3471873435de6b188fa0b721e25df3fc5e32976cb8f15051",
+          "right_wrist": "31fa92ccb05fcb01812c99db166733978315a48811d0817141dc1a246bebdc56"
+        },
+        {
+          "head": "513fe8d85098f205363347c20d9dbab919614b002a30c5a4933dd22abf4848ed",
+          "left_wrist": "1fc8ecb06041528de69377f363bfdcf1829bca674ffed4a139b59a0530a8270d",
+          "right_wrist": "b2e3622a0b93d276c0e7cee378a7d325b2e63cfeae33e6dd6ffe4c0568ae8f36"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            20926,
+            3821
+          ],
+          [
+            109785,
+            72147
+          ],
+          [
+            109832,
+            74524
+          ]
+        ],
+        "left_wrist": [
+          [
+            10438,
+            181
+          ],
+          [
+            109862,
+            90146
+          ],
+          [
+            109881,
+            90221
+          ]
+        ],
+        "right_wrist": [
+          [
+            6092,
+            100
+          ],
+          [
+            107487,
+            84657
+          ],
+          [
+            107478,
+            84606
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "ac85de528cd61b6263294586967dad40b0b28608b9e747151a07b3c55a575cb9",
+        "hz": 20,
+        "max_depth_mm": 0.0004936881575490215,
+        "max_normal_N": 0.9974170115258248
+      }
+    },
+    {
+      "id": "mac-usb",
+      "domain": "everyday",
+      "path": "everyday/mac-usb",
+      "seed": 4,
+      "state": "d38551a758145586ebd7f00047887276d8413bfa8b69ec3cd3ef0751e8ad89bb",
+      "samples": 4,
+      "threads": [
+        4,
+        3,
+        3
+      ],
+      "hashes": [
+        {
+          "head": "46dd0cbad95510480cfb6169d91e96d6893237e801b02e81477fe2e85506f0e1",
+          "left_wrist": "add6a89ed464129dfb8f85ce2e5860ea430a3fa97b0b924ca9c86b7d55f6e474",
+          "right_wrist": "64e0c883afd289eb1d95977fe60fece2809c3443340065a3c0e1b99bf87e198c"
+        },
+        {
+          "head": "7f75c0bf73d00768cc587819945f463ff8124448658b08c967feb679d99acf91",
+          "left_wrist": "18bdb43acfec7df5458e4e892b4434ef0798169bab4b5b22788ac5822f842741",
+          "right_wrist": "439d5e18cc7e12c19cd649bbbf4a9023f2befd57920d423a53d2628649fa9082"
+        },
+        {
+          "head": "3eaa1847b317a3a68f0c5edc3612e9d47c1415a70179e6bdc55fbba88da2737c",
+          "left_wrist": "a3ce5f307c7541c5c1aca70d23d589471ed0b2d8759f6d97562747a720267bf5",
+          "right_wrist": "5948454242a4fe11d1453f1bc2ed0dfdb919dc0926a0612c78a743ee7f244cd1"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            20317,
+            2176
+          ],
+          [
+            109812,
+            71578
+          ],
+          [
+            109800,
+            71781
+          ]
+        ],
+        "left_wrist": [
+          [
+            9845,
+            57
+          ],
+          [
+            109887,
+            90389
+          ],
+          [
+            109888,
+            90410
+          ]
+        ],
+        "right_wrist": [
+          [
+            4027,
+            29
+          ],
+          [
+            107437,
+            84823
+          ],
+          [
+            107444,
+            84809
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "297df06d3285abef580ab7084ccbda4e138e2043a0664f02514d1f56f0d67933",
+        "hz": 20,
+        "max_depth_mm": 0.00041859332851204925,
+        "max_normal_N": 0.9973890889539051
+      }
+    },
+    {
+      "id": "p52",
+      "domain": "everyday",
+      "path": "everyday/p52",
+      "seed": 4,
+      "state": "ed6a9d74c089d4393929aae3d62e838e4a31c2953e9a43bc4e289a1d28f53939",
+      "samples": 4,
+      "threads": [
+        4,
+        3,
+        3
+      ],
+      "hashes": [
+        {
+          "head": "a612febd8c3ed13793f2c1772589064a39ba13bfb5aa779248e66436891205ab",
+          "left_wrist": "d8de5f46f4ef3b2961d40687faa95b124f0e4e4f07b20634a688885a0711a1fa",
+          "right_wrist": "20cade60b99380ee928708a9b829b058c92180a7b6362bcfda23895964137bbc"
+        },
+        {
+          "head": "d4462c266c02f5ea922c9656d92779cf3ada269a18e07cf8bada1ddf05079ddf",
+          "left_wrist": "e5d1b9d8bb8d341cac8ea8737ca7115af1d009043302dfbfd35e4d89763eba64",
+          "right_wrist": "b59f374285fc67b05cbade15e058407a3dcef66819ef279656a3e8a83ce39772"
+        },
+        {
+          "head": "fa0f31dc8de60abe398b0e0bd472cfe94a31549db96dea3bf90f76f720421f91",
+          "left_wrist": "9016ca8fb9dd8038b3679af345b1750dfac35025898a1d602817e0cf7230ce6e",
+          "right_wrist": "bb5589d5bcee6120f44bca71a10d80899da7726fd55faf811c0d7e93343fa220"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            8200,
+            436
+          ],
+          [
+            107469,
+            49884
+          ],
+          [
+            107473,
+            49961
+          ]
+        ],
+        "left_wrist": [
+          [
+            6148,
+            303
+          ],
+          [
+            107421,
+            62368
+          ],
+          [
+            107435,
+            62444
+          ]
+        ],
+        "right_wrist": [
+          [
+            3925,
+            251
+          ],
+          [
+            101297,
+            55548
+          ],
+          [
+            101272,
+            55569
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "891fd9e97a62d4c4ec555c4c8641f3fa6764cc4e4962bc6c92dbc89ef916c39c",
+        "hz": 20,
+        "max_depth_mm": 0.00041424185631949023,
+        "max_normal_N": 1.5021562500219776
+      }
+    },
+    {
+      "id": "pods",
+      "domain": "everyday",
+      "path": "everyday/pods",
+      "seed": 4,
+      "state": "2a8c7a8a6810993eb3d1ae7dd77b93c7c53434fed8969f3e4d8ab8628c9e8b74",
+      "samples": 4,
+      "threads": [
+        4,
+        3,
+        3
+      ],
+      "hashes": [
+        {
+          "head": "88d721e49ef0fc468cbb68fd9e6c4737b92f08ef3f078737cffb1e901db59f35",
+          "left_wrist": "95ee7f4c6e1ff85de0f826da48bb2f3be8c996531aa3a5131e0d45b89709c88a",
+          "right_wrist": "5e1e6b829911df14951b851a8bb52df1f10c3e41496a9e32d999d37f3de08ca8"
+        },
+        {
+          "head": "4ff0215f481c378ddada9638bf8338fd8133e8e8d0711a41c448e4be47a85588",
+          "left_wrist": "212a7f960b382670446eb6043ac44b08982ab4e688583964dc637c9889996a7e",
+          "right_wrist": "b977359354ea3460ebe94076d8b459d54364b9e509d3678027bc2f3380b8afed"
+        },
+        {
+          "head": "6a00fe4fee6997741bfc3083633a0ce94f6b70b1181ad290ebc8ce3c65215de8",
+          "left_wrist": "2289d7060229f4d91beb6f53e7799242026083cbb4689ab6a7fdc8f4ecaaf0ec",
+          "right_wrist": "13f42bca45ba586a89ec78f2d1e852f2a815f74d525bd84768f6fd33667c730f"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            1632,
+            2
+          ],
+          [
+            109152,
+            71811
+          ],
+          [
+            109169,
+            71817
+          ]
+        ],
+        "left_wrist": [
+          [
+            719,
+            0
+          ],
+          [
+            108990,
+            80889
+          ],
+          [
+            108989,
+            80887
+          ]
+        ],
+        "right_wrist": [
+          [
+            382,
+            0
+          ],
+          [
+            106699,
+            71847
+          ],
+          [
+            106700,
+            71848
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "2859fbc575748199c1c58311caccd6f819320fc278a9a2f69279985b5925d67d",
+        "hz": 20,
+        "max_depth_mm": 0.0005937402495700961,
+        "max_normal_N": 0.020851716955249944
+      }
+    },
+    {
+      "id": "refill",
+      "domain": "everyday",
+      "path": "everyday/refill",
+      "seed": 4,
+      "state": "17095447fb0edfd18c9614b1010fc3d4715a403273fd8470085ce136d74dfe5d",
+      "samples": 4,
+      "threads": [
+        4,
+        3,
+        3
+      ],
+      "hashes": [
+        {
+          "head": "a195c1c8351c2da62b2bc292966b7f3ddb1942b8c3bfb8843bedb3186997e519",
+          "left_wrist": "83b3f3460c4ed0fb0bc8c45e28845c83bd8645def82f5dc8bce03d5edaa177a9",
+          "right_wrist": "8ceb4ede88b4b754dfd1b2058d6eb084760944dc3c7b3e79aecdffa84affdc56"
+        },
+        {
+          "head": "832e1ddc0bb754d80d87f1a77cc50560c8fee1774b34c39d4707a8a24b0b646d",
+          "left_wrist": "273c1e895363bdbbead4526333276dafaec5e9dc27e2301449f43efdf978b23d",
+          "right_wrist": "a4eea1fe067849753637f261bde593299c8cfec32991f6f21071707af458ec53"
+        },
+        {
+          "head": "b87622f3ea54e2801b29dfe135c0cbea8bcf74a3b7bce0f67018019bdbd806bc",
+          "left_wrist": "7d4ea3e799c626374bf9a762f23f39f89a3734a485813345c0f37151fc20f81a",
+          "right_wrist": "b010d12329ec4c604b68e368eb4ced3d910efce5afe6e92f4520f4bdbc2c3bd8"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            2856,
+            28
+          ],
+          [
+            107843,
+            61338
+          ],
+          [
+            107857,
+            61336
+          ]
+        ],
+        "left_wrist": [
+          [
+            157,
+            0
+          ],
+          [
+            107496,
+            60860
+          ],
+          [
+            107497,
+            60857
+          ]
+        ],
+        "right_wrist": [
+          [
+            103,
+            0
+          ],
+          [
+            104888,
+            59032
+          ],
+          [
+            104888,
+            59034
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "1f2237d309e1e0158b7b1f2423df0f3e7dfcbd067a2a2ca6dd7af5404e31e021",
+        "hz": 20,
+        "max_depth_mm": 0.0009900866775316639,
+        "max_normal_N": 0.008001201632294336
+      }
+    },
+    {
+      "id": "remote",
+      "domain": "everyday",
+      "path": "everyday/remote",
+      "seed": 4,
+      "state": "45c903930ed4bd87cfcb9df800d9be854a489048eccbbb301f22f4dd747db507",
+      "samples": 4,
+      "threads": [
+        4,
+        3,
+        3
+      ],
+      "hashes": [
+        {
+          "head": "2535377b49727bcc13fe6b1bef19cc8bddeb5b580611bca9d4c4cd86c3fe689f",
+          "left_wrist": "2910eb04f8ea22156ce1548da9494678d0c811bf62257b97b2ed8e29f78ebfae",
+          "right_wrist": "b2f3b73fd48f97dedca9f6c54aa4d5020ce64e34321ba429673de3b3c2877e88"
+        },
+        {
+          "head": "42cc38b93a6575eed84bcc8c497a9defac126fd46f480390fe01d208ef7bde6e",
+          "left_wrist": "8de4be806ff6aee144b6d585538f9bf3ad79864d10d74d93298da600082db13f",
+          "right_wrist": "244ceea65a1eba6ed6db64ea21512c79265b7635dad5bbddc5256c6efee52efd"
+        },
+        {
+          "head": "ed7fa6ab0800365d752b482f8d2f0d72b00d4e596083e224ab1cec4ea0a117ef",
+          "left_wrist": "1ad7a178f226ddd36ff831ae7bdd9970b1485613d9c5599737d6730b6f8f6ff9",
+          "right_wrist": "39ae4ef7759c766f2519478040faca87b668ce053c7ee0b7903eb2d648136c70"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            6609,
+            156
+          ],
+          [
+            110031,
+            94032
+          ],
+          [
+            110164,
+            94118
+          ]
+        ],
+        "left_wrist": [
+          [
+            830,
+            0
+          ],
+          [
+            107241,
+            67308
+          ],
+          [
+            107237,
+            67308
+          ]
+        ],
+        "right_wrist": [
+          [
+            917,
+            0
+          ],
+          [
+            103749,
+            62709
+          ],
+          [
+            103744,
+            62711
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "d369e3412694b2daada97e4ab93c85ee27f421c40da8c47ff1d6fde1638092ed",
+        "hz": 20,
+        "max_depth_mm": 0.0009292092937437981,
+        "max_normal_N": 0.6162288043531786
+      }
+    },
+    {
+      "id": "shirt-button",
+      "domain": "everyday",
+      "path": "everyday/shirt-button",
+      "seed": 4,
+      "state": "67d35f94838685cee847925e414507a6cf5bef05c76a8277fb61043903511ba4",
+      "samples": 4,
+      "threads": [
+        4,
+        3,
+        3
+      ],
+      "hashes": [
+        {
+          "head": "04ccb8a262237ac8eed88ac83e305d49de83ad876118a9a8b594424073c6a75f",
+          "left_wrist": "781780fd94e37a96e1be09d5c4d99ba469814375ce9deb3d0a0f626c28ce18cf",
+          "right_wrist": "87ca402793605e768fd296cd8ad40cd988f43bd38b547636eb441854a20ae651"
+        },
+        {
+          "head": "f28ff722c531ed7a08d1ca3dd0744d8cf9d07eb431c7483e3e7c342e9c6d63e0",
+          "left_wrist": "00be3bb64b338ae53478603480035915a87e381987222ed212e5c15ef2f18bc8",
+          "right_wrist": "0d6d025cbf7fa76d479debda81bd67195d74f7e4c7aa9cc89d4d7882ba16a4c4"
+        },
+        {
+          "head": "09a77f95917488e84e4578fd2bfd7a20272082465da8e7c721cb3ae3838a0743",
+          "left_wrist": "a527deb2fd8f074a56c87f69beb3240f0827628b4c45ee7bb5d0bb53e7549851",
+          "right_wrist": "1298f0f841f06acf8405491e6013c203a55413b95c02b0c3c6c33d49fef053c8"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            29528,
+            6712
+          ],
+          [
+            106323,
+            48155
+          ],
+          [
+            107137,
+            51811
+          ]
+        ],
+        "left_wrist": [
+          [
+            6780,
+            3
+          ],
+          [
+            107203,
+            61657
+          ],
+          [
+            107184,
+            61747
+          ]
+        ],
+        "right_wrist": [
+          [
+            10436,
+            0
+          ],
+          [
+            104778,
+            61414
+          ],
+          [
+            104802,
+            61622
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "5f260f91f6ca9e4049ec7b3fa4e373d67a7da5bdd6736108e79025337d9e79bc",
+        "hz": 20,
+        "max_depth_mm": 0.004298525503265513,
+        "max_normal_N": 0.45743351413129424
+      }
+    },
+    {
+      "id": "stapler",
+      "domain": "everyday",
+      "path": "everyday/stapler",
+      "seed": 4,
+      "state": "29fde89710140aa59eff3cfd367928b4b99dc4d430a2edf9fdeab3b29b8c7b05",
+      "samples": 4,
+      "threads": [
+        4,
+        3,
+        3
+      ],
+      "hashes": [
+        {
+          "head": "ddc3287a4696c4244c348f86820fb05d8c4fff66a55979993c4439afb4463eb7",
+          "left_wrist": "2ed5505793b345e18e18948c2a50498c3103096425a426f3d90d88d39b074f5a",
+          "right_wrist": "74a00a3d2d839f9229ea421c99d13bb02b39a7735cbbba0faf7ffce464503cad"
+        },
+        {
+          "head": "963e5552d2f24fd8d6f05c3451d35b8efde2b9f27fc5b2cc38d95aeb278ec008",
+          "left_wrist": "a8505e9de7ae2b6095cecabcb2fe9923e7354cef9d8bb9ac186c2020f1bd103f",
+          "right_wrist": "7e9ced0964a26fc06db208403a0b0d1567c864b83deade89b3f0a753400dfb43"
+        },
+        {
+          "head": "c0a60254f0d52b27dc2e0ee09063399dfe648c7065c42437a7de63e54e7764d4",
+          "left_wrist": "967da6da9f3954926a9f490d8950fdf50cbeaece570c533134f95be0bd3460d8",
+          "right_wrist": "fa0e81fb3d73bdee7bc223b72b1c046145634a478a393816d5207720f8c301a4"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            14788,
+            884
+          ],
+          [
+            99233,
+            41081
+          ],
+          [
+            99770,
+            41714
+          ]
+        ],
+        "left_wrist": [
+          [
+            3266,
+            0
+          ],
+          [
+            105445,
+            63008
+          ],
+          [
+            105498,
+            62969
+          ]
+        ],
+        "right_wrist": [
+          [
+            2664,
+            0
+          ],
+          [
+            101483,
+            69706
+          ],
+          [
+            101461,
+            69711
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "4d14c878f3d90059bc7de7f29d8fa201fbb6806f1ee074cb85bcc47e1fb8df94",
+        "hz": 20,
+        "max_depth_mm": 0.00011951134404003641,
+        "max_normal_N": 0.0033354000000388527
+      }
+    },
+    {
+      "id": "x230",
+      "domain": "everyday",
+      "path": "everyday/x230",
+      "seed": 4,
+      "state": "3cb1e66863f949af8740bff1f70eeb24cb571f5e2fc62f0701645185e3f4fa2e",
+      "samples": 4,
+      "threads": [
+        4,
+        3,
+        3
+      ],
+      "hashes": [
+        {
+          "head": "088c9ac9fd12be7e7ae54704a716320455d0a622e9ecd1f205b1d4b2fb4d1fa6",
+          "left_wrist": "bf0850ad80187dd4826ed28de669e7b52e7d2cbcbfe988d4d7cb7fdf2b78b7fa",
+          "right_wrist": "36aef1d4c2ea8d01843fbb750a0aa7c31dba413556c33151e624d957d012bb47"
+        },
+        {
+          "head": "ca2f3678ca78ca86f65de1c2d4bd743d7ca5ed6e9036e6404d79ef25cae697f7",
+          "left_wrist": "068cbc7ebb1a6818d44d22d253602d91acc5a679c2965989abdef90eb4e96cf6",
+          "right_wrist": "e93207f38f5f0aa2ddee2df40f00033f71726da271ae915b30eb265830859da5"
+        },
+        {
+          "head": "1e1061030aeaa8fcd4e25c06ef2a778be24e28027ac70877b09649aaf944fb30",
+          "left_wrist": "e3638407f24ba5994d88f41a3cf10852cdb66005311482af6ec86dad2f67e4c0",
+          "right_wrist": "45ea456eb2ffff265627f2e8579694c8c209e22c0b6f358e22514db9b2d2cb2c"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            28956,
+            5174
+          ],
+          [
+            109713,
+            63723
+          ],
+          [
+            109626,
+            65531
+          ]
+        ],
+        "left_wrist": [
+          [
+            5011,
+            234
+          ],
+          [
+            109874,
+            89688
+          ],
+          [
+            109877,
+            89720
+          ]
+        ],
+        "right_wrist": [
+          [
+            6409,
+            199
+          ],
+          [
+            107421,
+            84483
+          ],
+          [
+            107423,
+            84480
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "4a606098f73b4609531202cdd60a2f9d1ff2f659647b7a3ef77ac77c7d58003f",
+        "hz": 20,
+        "max_depth_mm": 0.0007782577201211754,
+        "max_normal_N": 0.9043593750447327
+      }
+    },
+    {
+      "id": "yellow-leaf",
+      "domain": "everyday",
+      "path": "everyday/yellow-leaf",
+      "seed": 4,
+      "state": "b17856bb1ce08193ddb2c2561c8679b978f20f2242b4253d2c9d821cbb8a4e3e",
+      "samples": 4,
+      "threads": [
+        4,
+        3,
+        3
+      ],
+      "hashes": [
+        {
+          "head": "fbaee8c98b6f9c5316645f7960351cb23ba8879a17780f3f6ae621cd1ae87aad",
+          "left_wrist": "649e07ba63b20e0bb928f36784f885bdb3effbb2928eed723d5fa7df3c2ca290",
+          "right_wrist": "6950bf496d58f2f6c8bc0f9d7e748b7fb8775d73d3c52f010304d27076a44f36"
+        },
+        {
+          "head": "97e2b1a94884729c696eee51caac4c8eb7b6f000975d9be338c35b2e28c343cf",
+          "left_wrist": "2e975aa315eb7872e384cbb2c7694b505fb6b8781f3037800f3b34f48fb31374",
+          "right_wrist": "a7be0c3c65a31a55b456996a9259bd6a8cc0ab05f9a6f426aeec780a41ded3b0"
+        },
+        {
+          "head": "5e531144efc2b13b7616c95d2218377e68cdbbe2c0aea417a5de946ea01b26b7",
+          "left_wrist": "b623c0ce0da65f9f4d662ec8ac4d9203e14b69d07e3b38e1908521a7d5c95bf8",
+          "right_wrist": "80bc7a5c49698c6efe0b55c12e5131d18acc2a3701d2775bd6c9d033495d3b5b"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            54033,
+            7660
+          ],
+          [
+            41659,
+            34
+          ],
+          [
+            73353,
+            7740
+          ]
+        ],
+        "left_wrist": [
+          [
+            28325,
+            3401
+          ],
+          [
+            36943,
+            0
+          ],
+          [
+            53389,
+            3437
+          ]
+        ],
+        "right_wrist": [
+          [
+            22753,
+            1478
+          ],
+          [
+            30426,
+            4
+          ],
+          [
+            41723,
+            1526
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "fb628934cfd4453bccfc44f402317c58fe45c955bfe4ed1d19ec41aaced3e2ad",
+        "hz": 20,
+        "max_depth_mm": 0.000521322947984054,
+        "max_normal_N": 3.972608028271786
+      }
+    },
+    {
+      "id": "zip-bag",
+      "domain": "everyday",
+      "path": "everyday/zip-bag",
+      "seed": 4,
+      "state": "860ebb570719b1f88e7fa5f789ec34167853f5ce63b5e5b53f67d57af6125ae4",
+      "samples": 4,
+      "threads": [
+        4,
+        3,
+        3
+      ],
+      "hashes": [
+        {
+          "head": "673bef594837cb261541460a1dff09652ad38cfb243337f2636f92c5126cb5cb",
+          "left_wrist": "51abe0cc1ac00655a1ea1a3de09514f71dbe653bdec37a4147113675f253f25c",
+          "right_wrist": "b7827fdc1d48fb2e60669a6930470b3a1b5ba328f22071861314689e2700acaf"
+        },
+        {
+          "head": "1c4c6ebc1a9766f162ca9d5aad4e636d4b3276194a0e4ed2f9bb968715745526",
+          "left_wrist": "9f4b02ea0935e8270937ba336b4c1a5be48285deef74e1dc8bd88e3a436e298d",
+          "right_wrist": "785ef1da0dd09d4e04bb32cd534db0bd8c0af27a9f81e4a3de88cb69f3e3d084"
+        },
+        {
+          "head": "66e5b70b349d0ae6f47c1ec716936d3f0a16b11252df875b11de02088f1acbe6",
+          "left_wrist": "249d23fe33bfcc047fdfd1c1262f786e2cd2a2562504807a433480a56a345f4f",
+          "right_wrist": "f026eee8a727773fae171022e5e74e7d0b696d2713d276e8358cabbbc0e4c25d"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            11099,
+            26
+          ],
+          [
+            106523,
+            10878
+          ],
+          [
+            106473,
+            10583
+          ]
+        ],
+        "left_wrist": [
+          [
+            2064,
+            0
+          ],
+          [
+            106686,
+            43335
+          ],
+          [
+            106739,
+            43385
+          ]
+        ],
+        "right_wrist": [
+          [
+            3262,
+            0
+          ],
+          [
+            102320,
+            3055
+          ],
+          [
+            102189,
+            3060
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "b3b17d0a2851e74b3d49611b5145c9cdb92ac5352fd7a9877fc819bd9d330517",
+        "hz": 20,
+        "max_depth_mm": 0.0002037620342175702,
+        "max_normal_N": 0.004407166920550294
+      }
+    },
+    {
+      "id": "zipper",
+      "domain": "everyday",
+      "path": "everyday/zipper",
+      "seed": 4,
+      "state": "8d12b4ebea213cf64cfafa90d197fac8d5698646ece734fa6bfc22620795337d",
+      "samples": 4,
+      "threads": [
+        4,
+        3,
+        3
+      ],
+      "hashes": [
+        {
+          "head": "b8de27a5166de71e5b2db648d036b9d9f594dd1de380566db61287dccf0ad130",
+          "left_wrist": "760c44934676126a8071f4b4e6c0c630fdb7466afc2807cb5c3117a4000d2cae",
+          "right_wrist": "4d51d5a4c5bc31937a2351f0d06288be41f851607e7221d242400408dcebcd7d"
+        },
+        {
+          "head": "9261c7881d4a104dd2e60bd82d19bce212c31fb2e154de314236baeee9c58eb3",
+          "left_wrist": "be743a81c040933a17f8a838994df690661818d8b55a02482f505212f562c092",
+          "right_wrist": "82a51459f5bd80b7aa8c68a6034085afb0be8a2d1a6a1651472445c085be74bf"
+        },
+        {
+          "head": "4f36692a2ea3abc2aaa3fd0ecf91e18911ce4785f64276bde3b088e897886b56",
+          "left_wrist": "6979e9c71608add61ad1f113a738a0ac519e0dbcf96872a5686fceff307cf23b",
+          "right_wrist": "b0420bb359c8670bac4f1978b5f37ab872af5cb6620f129c90630bdcbc666df5"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            11303,
+            737
+          ],
+          [
+            86300,
+            42124
+          ],
+          [
+            86568,
+            42466
+          ]
+        ],
+        "left_wrist": [
+          [
+            2291,
+            0
+          ],
+          [
+            104409,
+            70958
+          ],
+          [
+            104408,
+            70973
+          ]
+        ],
+        "right_wrist": [
+          [
+            3769,
+            3
+          ],
+          [
+            101449,
+            62719
+          ],
+          [
+            101549,
+            62623
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "365018532017f43e8295e5f41b0500aa0f11c00858cff8bb3d2b2e8e5791445a",
+        "hz": 20,
+        "max_depth_mm": 0.0,
+        "max_normal_N": 0.0
+      }
+    },
+    {
+      "id": "S01",
+      "domain": "scientific",
+      "path": "S01",
+      "seed": 0,
+      "state": "d05a832b74e61d1f5e0d53e2a52c1b0cb78e2527667bc93caa60ad54ffa4df44",
+      "samples": 3,
+      "threads": [
+        4,
+        3,
+        4
+      ],
+      "hashes": [
+        {
+          "head": "8772a77be96631ffe43a9811ff226e8382f4433a92eac0fd9af508b59c7fee35"
+        },
+        {
+          "head": "eb24127ad9ff9e0de896b51f098fe544e366370d7c91662aa42566686d2e65b8"
+        },
+        {
+          "head": "1c530e34e78b1c331baa75275430487f36271653f770087a99fe59b33ce34fff"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            46951,
+            9378
+          ],
+          [
+            14288,
+            859
+          ],
+          [
+            49375,
+            9454
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "8aaa15542f9e0aa077aead5be9176137866387e5ff6f9d3d9f0937991c13bae5",
+        "hz": 50,
+        "max_depth_mm": 0.0057365410282080205,
+        "max_normal_N": 0.8745577233929994
+      },
+      "max_projection_error_px": 6.720312682205434e-05,
+      "controller": {
+        "backend": "mujoco",
+        "seed": 0,
+        "ticks": 52760,
+        "frames": 4,
+        "strict": true,
+        "mesh_valid": true,
+        "measurement": {
+          "label": "孔心偏差",
+          "unit": "mm",
+          "upper_inclusive": 0.3,
+          "field": "offset_mm",
+          "value": 0.06573088420621134,
+          "within_bound": true
+        },
+        "state": "993037e84353f5ce9f388cfc404e0537ca0a01e10f5effc8750c4f7de948848d",
+        "actions": "91b3f3df3e9b2ef8f5fb9a6678f4d23bf3248e7b69f8e9c31a9cc6c1e51c7e91"
+      }
+    },
+    {
+      "id": "S02",
+      "domain": "scientific",
+      "path": "S02",
+      "seed": 0,
+      "state": "7d761c9fa9fdcc6185c3c185cced016c8969637ed8040c50a58315157e475734",
+      "samples": 3,
+      "threads": [
+        4,
+        3,
+        4
+      ],
+      "hashes": [
+        {
+          "head": "d82266c5d796ee31687d74c439104bf095e794ca241f03798d13c094d0f683af"
+        },
+        {
+          "head": "dfa8d9f0663dfd8721375383ff01a2b7c3874fef0f87a1d6a5656894a38cfdbf"
+        },
+        {
+          "head": "45d369e64b265858f461833f7cc0a14842d54fd6bd0f8f77f12e7378d1e3a0d8"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            55391,
+            6538
+          ],
+          [
+            60034,
+            3003
+          ],
+          [
+            64548,
+            7734
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "bdeb014329335d30bc12b7fc378263514b82c6a2cea7436c30d249356fefe7ee",
+        "hz": 50,
+        "max_depth_mm": 4.3893863073754535e-05,
+        "max_normal_N": 0.07602750001349955
+      },
+      "max_projection_error_px": 6.720312682205434e-05,
+      "controller": {
+        "backend": "mujoco",
+        "seed": 0,
+        "ticks": 35000,
+        "frames": 2,
+        "strict": true,
+        "mesh_valid": true,
+        "measurement": {
+          "label": "框边落座缝隙",
+          "unit": "mm",
+          "upper_inclusive": 0.2,
+          "field": "primary",
+          "value": 4.372167797355326e-05,
+          "within_bound": true
+        },
+        "state": "d745a5940b656f0bc9be512cd376de4a29fedb87749d0eb6ff73073e4bb83d62",
+        "actions": "5edcaaf4b3cb844dd18f970e58345afdd2992b3e2e4c85fb62e8f57a546124ad"
+      }
+    },
+    {
+      "id": "S03",
+      "domain": "scientific",
+      "path": "S03",
+      "seed": 0,
+      "state": "daf5c8e62d342f2513dd179ff6409b6f3e64efb6ba9e4b2778a9108ef7746747",
+      "samples": 3,
+      "threads": [
+        4,
+        3,
+        4
+      ],
+      "hashes": [
+        {
+          "head": "960d00bb520b0981161515f4fb156eb91f464c90285eb44c9aa7fcb1bfffe6bd"
+        },
+        {
+          "head": "8d24772e92f68868612b427e8acdb1ed51422c00e5dd57954a2aec4abeee9b26"
+        },
+        {
+          "head": "99f429eb078fdcbeaa038b6664e36b89b7b8c7f0fd63d5169cd846dcf9de9853"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            19650,
+            1837
+          ],
+          [
+            14912,
+            506
+          ],
+          [
+            21111,
+            1839
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "c791b9baa05dc1a056b0ba702d7850ca877e8b68a37d2ba7f79ec7c73dff892a",
+        "hz": 50,
+        "max_depth_mm": 0.014608696092598648,
+        "max_normal_N": 1.8672275000654586
+      },
+      "max_projection_error_px": 5.33879991917662e-05,
+      "controller": {
+        "backend": "mujoco",
+        "seed": 0,
+        "ticks": 38280,
+        "frames": 8,
+        "strict": true,
+        "mesh_valid": true,
+        "measurement": {
+          "label": "光轴高度误差",
+          "unit": "mm",
+          "upper_inclusive": 0.25,
+          "field": "primary",
+          "value": 0.004068242248010279,
+          "within_bound": true
+        },
+        "state": "7e677a86c2efdb5afc1a6110c67b663b829300bbccac1687054759f7d33ddc89",
+        "actions": "20e2ccd497ffcf2338bed8dab13d6f59bfdb1546c9496f4be6835a1656ecd69b"
+      }
+    },
+    {
+      "id": "S04",
+      "domain": "scientific",
+      "path": "S04",
+      "seed": 0,
+      "state": "f75873ca22e5746b57b0e607095de6795696ba816cb729aa90efe8bf16235fce",
+      "samples": 3,
+      "threads": [
+        4,
+        3,
+        4
+      ],
+      "hashes": [
+        {
+          "head": "1ef25f826e24be915931a242174fa46f9ef96a58c7e59c7c71292d730d5d89c9"
+        },
+        {
+          "head": "e0747495e4fee0ce319870b6d544378bf8b74bf537ebeafdc2049b6b13dfcc97"
+        },
+        {
+          "head": "df8552c8006a1844a8b116a6edf1aa3e4113da22a15b2bdcef3fbb1627c2149f"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            54017,
+            8336
+          ],
+          [
+            50373,
+            4358
+          ],
+          [
+            58956,
+            9769
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "58cc8a4cacae160ae2863f4fd926907db5510ec55f8db7da060b57a793d9a5b4",
+        "hz": 50,
+        "max_depth_mm": 0.0004744268899349366,
+        "max_normal_N": 0.13802046480014837
+      },
+      "max_projection_error_px": 6.720312682205434e-05,
+      "controller": {
+        "backend": "mujoco",
+        "seed": 0,
+        "ticks": 18120,
+        "frames": 5,
+        "strict": true,
+        "mesh_valid": true,
+        "measurement": {
+          "label": "偏振轴交叉角误差",
+          "unit": "deg",
+          "upper_inclusive": 1,
+          "field": "primary",
+          "value": 0.00011068242686462781,
+          "within_bound": true
+        },
+        "state": "86e4c5bc958fd5504b6abfdad65fef3bf5437fe6d0d49cc59120d7596783c6c3",
+        "actions": "87b1bc0b3687623d791865795b3ac0d01190ed8b075458af5c0d0dc93bf78d1e"
+      }
+    },
+    {
+      "id": "S05",
+      "domain": "scientific",
+      "path": "S05",
+      "seed": 0,
+      "state": "7dc0a4718cb55164c4da2a4ecd0376d40f1bf58fd9a0ea4506b2875eac42d7d3",
+      "samples": 3,
+      "threads": [
+        4,
+        3,
+        4
+      ],
+      "hashes": [
+        {
+          "head": "08f948e6bf5623f01d0476e42d09bfd0a617d3b8ef32eb788045f5261642b0ad"
+        },
+        {
+          "head": "35bc558559a49b5a3393e7f65733b09b0aba48fcba3283e0ac31236e071761d0"
+        },
+        {
+          "head": "1fd5b64992d96b1e228d436bf8807c8f9128007cc5930c6e5e115de5ff4b25db"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            45002,
+            5783
+          ],
+          [
+            11686,
+            35
+          ],
+          [
+            45454,
+            5781
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "314e605ffcf8d52e7256420c6d60c5871ae003f9d478a1e9724ded4172a75029",
+        "hz": 50,
+        "max_depth_mm": 0.0012154877124556478,
+        "max_normal_N": 0.10296813363293576
+      },
+      "max_projection_error_px": 6.720312682205434e-05,
+      "controller": {
+        "backend": "profiler",
+        "seed": 0,
+        "ticks": 84320,
+        "frames": 8,
+        "strict": true,
+        "mesh_valid": true,
+        "measurement": {
+          "label": "两孔最大偏心",
+          "unit": "mm",
+          "upper_inclusive": 0.3,
+          "field": "max(near_mm,far_mm)",
+          "value": 0.10973577500904409,
+          "within_bound": true
+        },
+        "state": "ed1a5a83aaafcf152a099a1f0951f84657bafdea8d09382b134e3db9507ac6df",
+        "actions": "5480c5086fc7b61fb7ddb97333d02ceb03787f599629db4038ffdd8a56c7a8e1"
+      }
+    },
+    {
+      "id": "S06",
+      "domain": "scientific",
+      "path": "S06",
+      "seed": 0,
+      "state": "945ee1ffddf923a97b902eb932dc79c25184a490acfef58250b6e88be2e6b499",
+      "samples": 3,
+      "threads": [
+        4,
+        3,
+        4
+      ],
+      "hashes": [
+        {
+          "head": "1305e779af40c344437ed8651073151ff55338c36f5acc3e748a0deaf2f108bb"
+        },
+        {
+          "head": "a60ef907b20c3a3c608c8f6b8ef0812cdb28c7f83ec79df3734fc5069aff2677"
+        },
+        {
+          "head": "825ae34c2c2355152e602f9642bfed60dd2b872e9ee3f6eca7065ee71655c78f"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            95667,
+            14309
+          ],
+          [
+            79268,
+            5019
+          ],
+          [
+            104652,
+            14423
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "8488f42647215d4250f1e71f8e8004be9d46547b3773b90b1761db754637706a",
+        "hz": 50,
+        "max_depth_mm": 0.014103346873126263,
+        "max_normal_N": 1.3823425776739628
+      },
+      "max_projection_error_px": 6.720312682205434e-05,
+      "controller": {
+        "backend": "mujoco",
+        "seed": 0,
+        "ticks": 19200,
+        "frames": 11,
+        "strict": true,
+        "mesh_valid": true,
+        "measurement": {
+          "label": "像面偏差",
+          "unit": "mm",
+          "upper_inclusive": 1.0,
+          "field": "primary",
+          "value": 0.07234682542230075,
+          "within_bound": true
+        },
+        "state": "590dd8d07bc4b7d7fcdbb3bf00f999b7df07c78e38be58279e4791990f57fd8e",
+        "actions": "b80d5028ccd90d272c1210ad0f485124e287551e5b861beb66785f2e19099789"
+      }
+    },
+    {
+      "id": "S07",
+      "domain": "scientific",
+      "path": "S07",
+      "seed": 0,
+      "state": "542ee2dc2de090cefa02f30328ae45809b8da47a931b9e0ab3e8ebc6a1f7bc99",
+      "samples": 3,
+      "threads": [
+        4,
+        3,
+        4
+      ],
+      "hashes": [
+        {
+          "head": "3cd463153d8297b5e6daeb698203d00b3d0cb6214dd8b69af5331cebd877582e"
+        },
+        {
+          "head": "335a2fec1ee400d997fe070bda93955eb6ba3210d87dde416cda219f0491ee95"
+        },
+        {
+          "head": "eb722648289c3487de77c6fbd984a6db75b88fa3c619ce2f6a834bc50ff1195a"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            94216,
+            11009
+          ],
+          [
+            58915,
+            1288
+          ],
+          [
+            102850,
+            11080
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "33c2063b46aef764de0d1256050d82f1190fd8c8a1fdcb50b1140f1eac0df076",
+        "hz": 50,
+        "max_depth_mm": 0.0004598998916956285,
+        "max_normal_N": 0.06733228937533013
+      },
+      "max_projection_error_px": 6.720312682205434e-05,
+      "controller": {
+        "backend": "mujoco",
+        "seed": 0,
+        "ticks": 57080,
+        "frames": 8,
+        "strict": true,
+        "mesh_valid": true,
+        "measurement": {
+          "label": "物镜档位角误差",
+          "unit": "deg",
+          "upper_inclusive": 0.3,
+          "field": "primary",
+          "value": 8.100187187665142e-13,
+          "within_bound": true
+        },
+        "state": "344391d7f08660e51750105fee01279dfeeffcd857fb48e3292fc5927e50dabc",
+        "actions": "9bf64ba4e505fe8748bb44927fe27071da57a2783cf09d4253e97f4d4ac389f2"
+      }
+    },
+    {
+      "id": "S08",
+      "domain": "scientific",
+      "path": "S08",
+      "seed": 0,
+      "state": "b746b0c41d57579dcb863d92dbf70810d955f1191c486623034657a8fcdb42b9",
+      "samples": 3,
+      "threads": [
+        4,
+        3,
+        4
+      ],
+      "hashes": [
+        {
+          "head": "d6aaf9a43f7d8c087f6ebd9fd65677f6b46a619b863f9a0fad6badc01663e7d6"
+        },
+        {
+          "head": "cece8b213a4936d71f0a132b0236d43055df86c8d86081463d78e05421a92a9e"
+        },
+        {
+          "head": "534f0830291ad46000fd08b97295f21672b6489d17f2d0b51cdcfe065f816d47"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            82872,
+            10084
+          ],
+          [
+            46689,
+            810
+          ],
+          [
+            89529,
+            9968
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "9707543f7f094eeda618598c8864c69e8d6b380d71f0b5e1b2d03b70d7eddaff",
+        "hz": 50,
+        "max_depth_mm": 0.0,
+        "max_normal_N": 0.0
+      },
+      "max_projection_error_px": 6.720312682205434e-05,
+      "controller": {
+        "backend": "mujoco",
+        "seed": 0,
+        "ticks": 33520,
+        "frames": 16,
+        "strict": true,
+        "mesh_valid": true,
+        "measurement": {
+          "label": "锚点位置误差",
+          "unit": "um",
+          "upper_inclusive": 3.0,
+          "field": "primary",
+          "value": 0.032968630750261164,
+          "within_bound": true
+        },
+        "state": "e9cef883c46bf37bde0d351df42830127a739810b4a7fefa78ea16bbb6a5bf14",
+        "actions": "6ee460c83c5d1c8748fb586fe6e6ff5f1ac3b969aadbaa5d67d5d26bc2686ec5"
+      }
+    },
+    {
+      "id": "S09",
+      "domain": "scientific",
+      "path": "S09",
+      "seed": 0,
+      "state": "3cbab9ab7f9466e6a96d2441c3697742b547733107231699412d70269149fd69",
+      "samples": 3,
+      "threads": [
+        4,
+        3,
+        4
+      ],
+      "hashes": [
+        {
+          "head": "5a50a1355c3a84acfa16eacb747fdc74130e17e790db5961e9f3668f53144972"
+        },
+        {
+          "head": "b6bd08ed8f19a2037257c10fcba40ee7e208816beb4fc9caee9f0d4660f04fa8"
+        },
+        {
+          "head": "fc5b197f75dad473fad9dac514d4dc4652dca61847d6a0255b9d989fbbc53350"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            82678,
+            4608
+          ],
+          [
+            55637,
+            1177
+          ],
+          [
+            92563,
+            5124
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "4ea2736331ca858cd2e75c8c568a2a4c019d78ae0d4e0e89ac27ef777a34ea48",
+        "hz": 50,
+        "max_depth_mm": 0.00020089619892431755,
+        "max_normal_N": 0.08918054568825014
+      },
+      "max_projection_error_px": 6.720312682205434e-05,
+      "controller": {
+        "backend": "mujoco",
+        "seed": 0,
+        "ticks": 113640,
+        "frames": 13,
+        "strict": true,
+        "mesh_valid": true,
+        "measurement": {
+          "label": "最大径向漂移",
+          "unit": "um",
+          "upper_inclusive": 15.0,
+          "field": "primary",
+          "value": 1.0797718709728898,
+          "within_bound": true
+        },
+        "state": "c1b31c253d447cf717e1ddf28ccc703cb08362900f5d56a422f4322b285f888e",
+        "actions": "2ef6fe9c14b8a94ea4e00d16cbd5c642fbe416624478fb90d0c7d2a02c795fa8"
+      }
+    },
+    {
+      "id": "S10",
+      "domain": "scientific",
+      "path": "S10",
+      "seed": 0,
+      "state": "f8f3c7b74eb1e92cc2b1c9a1f153d8f8d125285b065bfdfce592eb82b9fe145b",
+      "samples": 3,
+      "threads": [
+        4,
+        3,
+        4
+      ],
+      "hashes": [
+        {
+          "head": "d5cb264ca3e3237834bb238bafb10159df23b802a721836da9ea751a53c48736"
+        },
+        {
+          "head": "6cf5042451de5740290b3ee0ac292e441045409b7180ea5508695d2008a8abaa"
+        },
+        {
+          "head": "225b428d8c12e23235d14b0c987bb97239bc4d89b1d5c487722997299c9c67b5"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            103502,
+            6386
+          ],
+          [
+            53677,
+            1247
+          ],
+          [
+            106932,
+            7107
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "316e89e492d7337d2fb575176beeda4d48aaafc84a4b2e7eccc542e3835b5975",
+        "hz": 50,
+        "max_depth_mm": 2.700475061341405e-06,
+        "max_normal_N": 0.00014360736316497197
+      },
+      "max_projection_error_px": 6.720312682205434e-05,
+      "controller": {
+        "backend": "mujoco",
+        "seed": 0,
+        "ticks": 58520,
+        "frames": 7,
+        "strict": true,
+        "mesh_valid": true,
+        "measurement": {
+          "label": "像心相对视场直径",
+          "unit": "%",
+          "upper_inclusive": 1,
+          "field": "primary",
+          "value": 0.010074197835177913,
+          "within_bound": true
+        },
+        "state": "ef68c3ba917091070b394b6a3827b9a0e30b08c4ccfc6c3d294737db11b37f95",
+        "actions": "1c981492cbda743774b849b6a6d1c64f11de6b9eb1fda9a31a348c9e9b8bfb1c"
+      }
+    },
+    {
+      "id": "S11",
+      "domain": "scientific",
+      "path": "S11",
+      "seed": 0,
+      "state": "6004fd9fb0da50383223b8c0d2f54ae242c4b5548e49e4f8ada55a0c82689d99",
+      "samples": 3,
+      "threads": [
+        4,
+        3,
+        4
+      ],
+      "hashes": [
+        {
+          "head": "54bb680d9d8f96ab6106d2e9aba62b97970b331231dfbdeeab7d6598919043e0"
+        },
+        {
+          "head": "f6d4762a73046cebe19cce93e686bfa7858e9bbc2d52631b44a380dc388548f8"
+        },
+        {
+          "head": "6e2806248380ba1d636b7633e184fe33a4bb675157787cecc733d9d8e150348c"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            51204,
+            5516
+          ],
+          [
+            16989,
+            891
+          ],
+          [
+            52019,
+            5565
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "d676d578eb5e2d685aeb63041c78bd7e1a8bfb36494ca4aff7cbe5897ad12afb",
+        "hz": 50,
+        "max_depth_mm": 1.4211624255883182e-05,
+        "max_normal_N": 0.08093250000001523
+      },
+      "max_projection_error_px": 5.33879991917662e-05,
+      "controller": {
+        "backend": "mujoco",
+        "seed": 0,
+        "ticks": 98680,
+        "frames": 5,
+        "strict": true,
+        "mesh_valid": true,
+        "measurement": {
+          "label": "两次落点行程差",
+          "unit": "mm",
+          "upper_inclusive": 0.01,
+          "field": "repeat_error_mm",
+          "value": 0.0,
+          "within_bound": true
+        },
+        "state": "3b12467cabffa34246c01f1557ab1b135e97b4518dd72c27aeb313b1b589857c",
+        "actions": "fc11970a5a747f3bc9be4ebb63c1351b8e9f2ef3a1254adf31bc533d01e85745"
+      }
+    },
+    {
+      "id": "S12",
+      "domain": "scientific",
+      "path": "S12",
+      "seed": 0,
+      "state": "2366601c41f690757d54a56abad485c5cfcb0c2fe51cfb7c3cf6608053b2df6b",
+      "samples": 3,
+      "threads": [
+        4,
+        3,
+        4
+      ],
+      "hashes": [
+        {
+          "head": "3fe532627913528988d6ad2cbeaa8847bc197cd7f8a694895b7ab3e2b2edb51c"
+        },
+        {
+          "head": "0bd2f6913bea38e606fc788b345648d124b8a4ea51379793cdd97cd14dd1f4ec"
+        },
+        {
+          "head": "4ea42faa8fdd439ae85a52d301e7ce191422d837be51d023fbbd79dc710811ad"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            46682,
+            10812
+          ],
+          [
+            43046,
+            3292
+          ],
+          [
+            51948,
+            11051
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "b466cbb67205fed83490b6b8c0909803e73d96b544627761b57596957f6aa433",
+        "hz": 50,
+        "max_depth_mm": 0.0003295919651172545,
+        "max_normal_N": 0.7826597328761523
+      },
+      "max_projection_error_px": 5.33879991917662e-05,
+      "controller": {
+        "backend": "mujoco",
+        "seed": 0,
+        "ticks": 38960,
+        "frames": 3,
+        "strict": true,
+        "mesh_valid": true,
+        "measurement": {
+          "label": "直径误差",
+          "unit": "mm",
+          "upper_inclusive": 0.03,
+          "field": "primary",
+          "value": 0.002025803870211007,
+          "within_bound": true
+        },
+        "state": "0e6de53172d74df01601320392e0630c163ded2394c18772e55ffca0ee0e9496",
+        "actions": "1f46c62324b32a2d4e237c9f7983543fab44b7466ada6b9d3a74dbc4bf9bb1ff"
+      }
+    },
+    {
+      "id": "S13",
+      "domain": "scientific",
+      "path": "S13",
+      "seed": 0,
+      "state": "94943d7305d01b2339220bac615064829bbd5bcfebb5a2b4923d41295693b7d6",
+      "samples": 3,
+      "threads": [
+        4,
+        3,
+        3
+      ],
+      "hashes": [
+        {
+          "head": "348a60cee06f312ce524db44058e09eb331c657cbecc3762ffe71daea6015f5c"
+        },
+        {
+          "head": "5a26b868b1e5f698bab84944e48efca7f5a113f1647275a432bbb32b7426b3ee"
+        },
+        {
+          "head": "c2220cb1aaffce6ce1307d4dc35fa1efa803bd113bf5ed8126101c3308cc6544"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            41179,
+            4619
+          ],
+          [
+            19479,
+            921
+          ],
+          [
+            42649,
+            4641
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "5d6fee98bafabb40744979a326377895d93afb2c819ecc4c15a5a2c7fd69fea4",
+        "hz": 50,
+        "max_depth_mm": 0.0004125753447145608,
+        "max_normal_N": 0.2057372723119695
+      },
+      "max_projection_error_px": 5.33879991917662e-05,
+      "controller": {
+        "backend": "mujoco",
+        "seed": 0,
+        "ticks": 31440,
+        "frames": 2,
+        "strict": true,
+        "mesh_valid": true,
+        "measurement": {
+          "label": "测厚误差",
+          "unit": "mm",
+          "upper_inclusive": 0.03,
+          "field": "primary",
+          "value": 0.0021133851394454783,
+          "within_bound": true
+        },
+        "state": "99548d54566d4f2bd2758ad0e4317f678fae4f6cdf15141e34749c5ddc074f73",
+        "actions": "d6f7d89b2b2a90a9e5d5a985d51fd170a9274099e1f90835ca0873e7e87b4e8f"
+      }
+    },
+    {
+      "id": "S14",
+      "domain": "scientific",
+      "path": "S14",
+      "seed": 0,
+      "state": "ff6c96f0ba8122facfc90d7e5e0b612a9c202ccc00c5d439a10e9784c0411921",
+      "samples": 3,
+      "threads": [
+        4,
+        3,
+        4
+      ],
+      "hashes": [
+        {
+          "head": "fa599b832f8155210557b032de02700fa8237f8786202d0e0f030f0aef39f808"
+        },
+        {
+          "head": "49d99dea72e0279efdee331954f7b17fdd67eaeaa8b43e616a5c2b16a71fb031"
+        },
+        {
+          "head": "cbbe0981d6837368604bece54b7762c4fb5299127606425a8d87446b56eaa5d7"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            132170,
+            53287
+          ],
+          [
+            72348,
+            4642
+          ],
+          [
+            138409,
+            53885
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "6d6b27ac191ea1f13c1320aef040209c69ac83ebb1a705be4744026b61ebd621",
+        "hz": 50,
+        "max_depth_mm": 0.000141279596820032,
+        "max_normal_N": 0.01072017711799055
+      },
+      "max_projection_error_px": 6.720312682205434e-05,
+      "controller": {
+        "backend": "mujoco",
+        "seed": 0,
+        "ticks": 52720,
+        "frames": 3,
+        "strict": true,
+        "mesh_valid": true,
+        "measurement": {
+          "label": "端面倾角",
+          "unit": "deg",
+          "upper_inclusive": 2.0,
+          "field": "primary",
+          "value": 0.03934033782926006,
+          "within_bound": true
+        },
+        "state": "573d44962adac7f3d32cc786b3ef6759a7e6a36a624adf5a6078186d2f38e8f6",
+        "actions": "7c81796868c495a99f2e8422308e77efc32b4d3e31eb4529d96c8a3cb5b97593"
+      }
+    },
+    {
+      "id": "S15",
+      "domain": "scientific",
+      "path": "S15",
+      "seed": 0,
+      "state": "080ce12ee1aab15b4ad41bb6e0f4130001cab70de8add2c6e88735cfcec88371",
+      "samples": 3,
+      "threads": [
+        4,
+        3,
+        4
+      ],
+      "hashes": [
+        {
+          "head": "64db9cbf46ba77b1e0f1b2cae32ed26caba7c78b671b93886eb4fe7a7f2fd20a"
+        },
+        {
+          "head": "061bda779a602b71d6fdc5d895a870396de3a451f725a915671e504c1f156dad"
+        },
+        {
+          "head": "eb9db62ab7a1cf5f56d96bd23684e15e3e7c212adf68df048390c4e93b006ab2"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            88635,
+            6701
+          ],
+          [
+            62801,
+            4753
+          ],
+          [
+            96467,
+            8150
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "6813203eec5eaa4ffdfec2f4a897d33fbc24c8f066cce1ec1e235544e4ec9f61",
+        "hz": 50,
+        "max_depth_mm": 0.00011020532440485887,
+        "max_normal_N": 5.16735925885028
+      },
+      "max_projection_error_px": 6.720312682205434e-05,
+      "controller": {
+        "backend": "mujoco",
+        "seed": 0,
+        "ticks": 94120,
+        "frames": 1,
+        "strict": true,
+        "mesh_valid": true,
+        "measurement": {
+          "label": "阶差误差",
+          "unit": "mm",
+          "upper_inclusive": 0.05,
+          "field": "primary",
+          "value": 0.0068878182412053235,
+          "within_bound": true
+        },
+        "state": "f0fe2220494175e5626dedcfa17b2c4707c588b827331400d58d72eb4ff4c9bc",
+        "actions": "fbabdbd3ff35a0ff57359228a31dc953d6136b9a3209f959796d090c4fa5ee09"
+      }
+    },
+    {
+      "id": "S16",
+      "domain": "scientific",
+      "path": "S16",
+      "seed": 0,
+      "state": "250886848cd76f404b3564fafee5bf793f678ca5ff9b2121081bbc2e469417fb",
+      "samples": 3,
+      "threads": [
+        4,
+        3,
+        4
+      ],
+      "hashes": [
+        {
+          "head": "247030f920ed5347e5baa6e408d891e173156b6e23f8b3f55e39c2f648436852"
+        },
+        {
+          "head": "42776af46901ce264c386441e53f4508454419d8f9d46eb7ef47beeb2df7a236"
+        },
+        {
+          "head": "b7537d339d8efb8d6b3e1868b814cace365e6df8627cf329422a2898b545ed4e"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            81579,
+            8980
+          ],
+          [
+            31025,
+            1474
+          ],
+          [
+            82779,
+            9091
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "a8b80ca6565f946b5487d6ee95d9175bbdb6e278d13727cd91d81e6f502707d9",
+        "hz": 50,
+        "max_depth_mm": 9.743934801718903e-06,
+        "max_normal_N": 0.008277074982121749
+      },
+      "max_projection_error_px": 5.33879991917662e-05,
+      "controller": {
+        "backend": "mujoco",
+        "seed": 0,
+        "ticks": 50080,
+        "frames": 4,
+        "strict": true,
+        "mesh_valid": true,
+        "measurement": {
+          "label": "双针最大径向误差",
+          "unit": "mm",
+          "upper_inclusive": 0.65,
+          "field": "primary",
+          "value": 0.08474140428729403,
+          "within_bound": true
+        },
+        "state": "b991c8c8a9ed43fe1facd371ebbf68aff1a63dec2ca1d87c905de262b8aaf9a0",
+        "actions": "6f48d49aaa9d9e9e39e9a557b73876da2f727f51c4e8f944be646c77d4eba7b3"
+      }
+    },
+    {
+      "id": "S17",
+      "domain": "scientific",
+      "path": "S17",
+      "seed": 0,
+      "state": "ba835c2d14b71e337fa31e8c01e43600cec88c7033011ad3049810add0ddcb6f",
+      "samples": 3,
+      "threads": [
+        4,
+        3,
+        4
+      ],
+      "hashes": [
+        {
+          "head": "5bae40456a17f314b0bb245210d493740cdebd8153660310d0caf013fcf70bb2"
+        },
+        {
+          "head": "109ee57032251bbd32742c9315fa8c3d68f19556a5183daa8ba2fc49f678becf"
+        },
+        {
+          "head": "d96bfddd82f63f3a220e0c4f064a721e09866dc18b69850885c79e3a9d6ef8c0"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            99816,
+            31261
+          ],
+          [
+            17540,
+            503
+          ],
+          [
+            100446,
+            31236
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "2868b83c6e38a0492a033358c59d97dba441f063fa2907dbcc718f3ecd972be7",
+        "hz": 50,
+        "max_depth_mm": 0.0,
+        "max_normal_N": 0.0
+      },
+      "max_projection_error_px": 5.33879991917662e-05,
+      "controller": {
+        "backend": "mujoco",
+        "seed": 0,
+        "ticks": 27040,
+        "frames": 6,
+        "strict": true,
+        "mesh_valid": true,
+        "measurement": {
+          "label": "线桥相对钩喉滑移",
+          "unit": "mm",
+          "upper_inclusive": 0.3,
+          "field": "primary",
+          "value": 7.512477892595807e-05,
+          "within_bound": true
+        },
+        "state": "9c7648e89b4dda2739a91d68a7931094db4f7bf962f55d5ae85c1a7e3efe94c5",
+        "actions": "fac487b0962ef177aedf3af67af0dc48e92a8e1bb94e3bccfe27b65bdf8407a9"
+      }
+    },
+    {
+      "id": "S18",
+      "domain": "scientific",
+      "path": "S18",
+      "seed": 0,
+      "state": "82474b716c361840e1b3931d4b28c097256bb2e8fd180796307e4b3cb2ff262f",
+      "samples": 3,
+      "threads": [
+        4,
+        3,
+        4
+      ],
+      "hashes": [
+        {
+          "head": "8fc81b6fc0ce6964b1684d4ba6e1a27ba1a8cb3de41e2f5eea0727248594b754"
+        },
+        {
+          "head": "dfaa785c69f9815a0938325ce359408c781cc0d4ceda7be1c3391f412f68b98a"
+        },
+        {
+          "head": "d7acfdc2abbbc55c50198dc22c6c55aa5c086dd7027143c3e9eab07ec9e210e7"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            178361,
+            64061
+          ],
+          [
+            64176,
+            6239
+          ],
+          [
+            178893,
+            63584
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "c9d5502120fe60a3f6e85b6e3019ca10d16ac7b610328752115e8bed71393c28",
+        "hz": 50,
+        "max_depth_mm": 0.0001144417797402375,
+        "max_normal_N": 0.062011136475616485
+      },
+      "max_projection_error_px": 6.720312682205434e-05,
+      "controller": {
+        "backend": "mujoco",
+        "seed": 0,
+        "ticks": 57920,
+        "frames": 4,
+        "strict": true,
+        "mesh_valid": true,
+        "measurement": {
+          "label": "夹体滑移",
+          "unit": "mm",
+          "upper_inclusive": 0.3,
+          "field": "primary",
+          "value": 0.02888901318221765,
+          "within_bound": true
+        },
+        "state": "837889f6c6d17b270e48414dc7a8994d9f47bcd58286bad5159b10d9ae620253",
+        "actions": "6410db9760f299da9f30ae9177f9d667282fe68607e7b43e84f41ce59ea8de40"
+      }
+    },
+    {
+      "id": "S19",
+      "domain": "scientific",
+      "path": "S19",
+      "seed": 0,
+      "state": "a1a4fe38032978c55bb93d6c236285c014d05e46a3547b6bc30b75d782b30410",
+      "samples": 3,
+      "threads": [
+        4,
+        3,
+        4
+      ],
+      "hashes": [
+        {
+          "head": "831a58db009edfcb35bdd6f9f31d3b29e8713b201eb8ecf5e5012c9d956e3f07"
+        },
+        {
+          "head": "e6244fa0c5fc9954bbec845c693f3819b83b1e00a360a4d639fe178bb0911d1b"
+        },
+        {
+          "head": "a4dab976a4afc8a19cd30ac21b6b049b392b2f0b04767c1955d60d788baf806c"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            99551,
+            15115
+          ],
+          [
+            32646,
+            1365
+          ],
+          [
+            101074,
+            15300
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "fedc95cf7487cdba28197ba075513d4a3f585ff8eff2e0837edd6f550fbacc1f",
+        "hz": 50,
+        "max_depth_mm": 0.0,
+        "max_normal_N": 0.0
+      },
+      "max_projection_error_px": 6.720312682205434e-05,
+      "controller": {
+        "backend": "mujoco",
+        "seed": 0,
+        "ticks": 31880,
+        "frames": 6,
+        "strict": true,
+        "mesh_valid": true,
+        "measurement": {
+          "label": "轴向误差",
+          "unit": "mm",
+          "upper_inclusive": 1.0,
+          "field": "primary",
+          "value": 0.00032650403858269783,
+          "within_bound": true
+        },
+        "state": "61f79cfe034d7890b66210189c2f07f542222f280a55b443f9c556d48319dcc0",
+        "actions": "da098ba4555d0984aac45b22bb81db84866b7b5fc80cfbe0ae7fa9a505a3f8e0"
+      }
+    },
+    {
+      "id": "S20",
+      "domain": "scientific",
+      "path": "S20",
+      "seed": 0,
+      "state": "660a54778c6a66d4bdf01ca3e6d369bfd50eb1f28d5ae67e0e41633e450f6eda",
+      "samples": 3,
+      "threads": [
+        4,
+        3,
+        4
+      ],
+      "hashes": [
+        {
+          "head": "14b53119b02bccc78009c4e63eaede319b54cd9606193aa29841fec977595554"
+        },
+        {
+          "head": "ddd37debb8e648c0617600867d5bd2ba9962377ba73e27a035b5d1a3a1814a0f"
+        },
+        {
+          "head": "aca434e071fb6bf94dd807983516eb039e4b4ddcbdc5bb33ab30b277efba5e09"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            134562,
+            17692
+          ],
+          [
+            68487,
+            2174
+          ],
+          [
+            140468,
+            18147
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "49d200645ca94dfe138ba5c03c1014b514da098397f072653efe924524233861",
+        "hz": 50,
+        "max_depth_mm": 7.934806362337537e-06,
+        "max_normal_N": 0.004211762716496143
+      },
+      "max_projection_error_px": 6.720312682205434e-05,
+      "controller": {
+        "backend": "mujoco",
+        "seed": 0,
+        "ticks": 25760,
+        "frames": 8,
+        "strict": true,
+        "mesh_valid": true,
+        "measurement": {
+          "label": "刀头偏轴",
+          "unit": "mm",
+          "upper_inclusive": 0.15,
+          "field": "offset_mm",
+          "value": 0.02658184946904604,
+          "within_bound": true,
+          "legacy_primary": {
+            "field": "waveform_error",
+            "unit": "%",
+            "value": 0.2578585463035779
+          }
+        },
+        "state": "31e6b255619eba88dac5a744a81017228702abd99b6f86d28de2f2d30c69edcd",
+        "actions": "0d97559a9f447bb82913ae104cdeb72084c899e6e33c5ef600ff49ac8c7ef582"
+      }
+    },
+    {
+      "id": "S21",
+      "domain": "scientific",
+      "path": "S21",
+      "seed": 0,
+      "state": "e31f4df18b16ff54d041ea9bcb104f1d8a330562ad29904b0f642c81c3db675d",
+      "samples": 3,
+      "threads": [
+        4,
+        3,
+        4
+      ],
+      "hashes": [
+        {
+          "head": "9bad95191d0a67bea843cd0fa7b89fb05cda8f949753a49491e15388928752ec"
+        },
+        {
+          "head": "2dd01b31be77737713beef47f028ff16131018f9cf22ad3d48344eea11d59b2d"
+        },
+        {
+          "head": "97e5a08f444550a82eb418455442ea0c40f3aab43a1c7917121ca7cba50576f3"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            112081,
+            39288
+          ],
+          [
+            89975,
+            16746
+          ],
+          [
+            118035,
+            40044
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "da9c7724f29c424555810f7a715b31477761b921712e883a14880ed7b577fd3d",
+        "hz": 50,
+        "max_depth_mm": 0.0029149332757311304,
+        "max_normal_N": 0.5850610787580628
+      },
+      "max_projection_error_px": 6.720312682205434e-05,
+      "controller": {
+        "backend": "mujoco",
+        "seed": 0,
+        "ticks": 48280,
+        "frames": 2,
+        "strict": true,
+        "mesh_valid": true,
+        "measurement": {
+          "label": "跨中偏心",
+          "unit": "mm",
+          "upper_inclusive": 0.25,
+          "field": "center_mm",
+          "value": 0.0028370102393182606,
+          "within_bound": true,
+          "legacy_primary": {
+            "field": "span_error",
+            "unit": "mm",
+            "value": 0.015847212963308266
+          }
+        },
+        "state": "1e06254c655af333ab649520d310c99b2ec85ff18d15ae257a5685bab2631b31",
+        "actions": "fc7b82c2f191787082effc0b12822573f2a0048553782f0385bc5fe826b3bfe4"
+      }
+    },
+    {
+      "id": "S22",
+      "domain": "scientific",
+      "path": "S22",
+      "seed": 0,
+      "state": "ecd66470da15477d0f870227cbde20abd6f7cfa1d3b30187909d8a992d3d1099",
+      "samples": 3,
+      "threads": [
+        4,
+        3,
+        4
+      ],
+      "hashes": [
+        {
+          "head": "05fd8ce195c72cceacfb3fefbb0122bc1b58737866f9c6bf183ef5bc5ee4650e"
+        },
+        {
+          "head": "9fd24d95e1648bce1e19d7a29632ce84953f13c20de85ad14b93acbff6260a35"
+        },
+        {
+          "head": "ad587f78f241cfe65b800edab4cac986e296d741e384efab80599fd148bbdd56"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            152607,
+            53459
+          ],
+          [
+            111548,
+            25069
+          ],
+          [
+            154770,
+            53921
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "1b3fc2021b2975fb3d976f272d49ddc2fdb8c5e33f5f8ee3c635ae769c6a19fc",
+        "hz": 50,
+        "max_depth_mm": 8.778693871231532e-05,
+        "max_normal_N": 0.011526750000110657
+      },
+      "max_projection_error_px": 5.33879991917662e-05,
+      "controller": {
+        "backend": "mujoco",
+        "seed": 0,
+        "ticks": 48640,
+        "frames": 6,
+        "strict": true,
+        "mesh_valid": true,
+        "measurement": {
+          "label": "夹区中心误差",
+          "unit": "mm",
+          "upper_inclusive": 0.3,
+          "field": "maximum_x_mm",
+          "value": 0.005701379506917342,
+          "within_bound": true,
+          "legacy_primary": {
+            "field": "proof_slip",
+            "unit": "mm",
+            "value": 0.008580335616414914
+          }
+        },
+        "state": "b037eb3a5a849b1b7c1576ae97e4a4c501a7f46b8f6e617b8a655351dfa2dd88",
+        "actions": "b21a6b8b65e97157eee2ccd9647735936684731ff8167dd55bef92bbeef5140e"
+      }
+    },
+    {
+      "id": "S23",
+      "domain": "scientific",
+      "path": "S23",
+      "seed": 0,
+      "state": "47c637fc5612f4228b34de4800fd3fffeaeb76a36cff267de210964597ec0be1",
+      "samples": 3,
+      "threads": [
+        4,
+        3,
+        4
+      ],
+      "hashes": [
+        {
+          "head": "d4c700e4fb95c9c63afa9316c4b28c4b0f575e0f0ecaf193334cae15266bef6f"
+        },
+        {
+          "head": "c567803b3096b8eb27ee69a633f02062f69a1c8d71035281d497812f1e483483"
+        },
+        {
+          "head": "d8de2c3b2ff00babf76230c4f12739209e8d85c0e02626550528e68c40d29472"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            71203,
+            7375
+          ],
+          [
+            68359,
+            4003
+          ],
+          [
+            79373,
+            7758
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "14691d2b830f5e28801f55c426321127dc1e3bbdeb9978ec1f89e8c6a6aa2278",
+        "hz": 50,
+        "max_depth_mm": 0.001058466544669048,
+        "max_normal_N": 0.07793681755676546
+      },
+      "max_projection_error_px": 6.720312682205434e-05,
+      "controller": {
+        "backend": "mujoco",
+        "seed": 0,
+        "ticks": 26080,
+        "frames": 2,
+        "strict": true,
+        "mesh_valid": true,
+        "measurement": {
+          "label": "扫查横向偏差",
+          "unit": "mm",
+          "upper_inclusive": 0.5,
+          "field": "lateral_mm",
+          "value": 0.09740513175603382,
+          "within_bound": true,
+          "legacy_primary": {
+            "field": "coverage",
+            "unit": "fraction",
+            "value": 1.0
+          }
+        },
+        "state": "478a4882b03308b63efef186f31cd84503f7d58ee030a544deef0761588eccf0",
+        "actions": "289aee2a52c2d5a7056030ff2d9a8e65f1de7d1107d71fedd30e098168d5fe9f"
+      }
+    },
+    {
+      "id": "S24",
+      "domain": "scientific",
+      "path": "S24",
+      "seed": 0,
+      "state": "b4eea403eb91f200f8ee45993df0e3b2aab2f92335d940d3f0bf2a6ce282c796",
+      "samples": 3,
+      "threads": [
+        4,
+        3,
+        4
+      ],
+      "hashes": [
+        {
+          "head": "edcbe22a5ecd89b31726bc59b56c57a68455fb8033fb22e9aea0c5b7f585eb84"
+        },
+        {
+          "head": "d4aba6dec7ddc3b720a6cf0d647fe2a53496a5ad00e04459fe6f8619dd972f3e"
+        },
+        {
+          "head": "e6078322f9f3382375aa003c4f9cbb8922375a6f81d86b69fc708b87f0b14773"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            93707,
+            14476
+          ],
+          [
+            111892,
+            8859
+          ],
+          [
+            117127,
+            18278
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "e5e8f4ddd56f3e44d6a25489c7e2abc3d5574053cec8baa6199d4a8627ebd6dd",
+        "hz": 50,
+        "max_depth_mm": 0.003102889198245036,
+        "max_normal_N": 1.0974392154457444
+      },
+      "max_projection_error_px": 6.720312682205434e-05,
+      "controller": {
+        "backend": "mujoco",
+        "seed": 0,
+        "ticks": 47240,
+        "frames": 2,
+        "strict": true,
+        "mesh_valid": true,
+        "measurement": {
+          "label": "起滑角超调",
+          "unit": "deg",
+          "upper_inclusive": 0.3,
+          "field": "primary",
+          "value": 0.03747934192267266,
+          "within_bound": true
+        },
+        "state": "aecd21c9910969ec585ec9576f988d15c0a9c5a17b7c0c8559a12a1b7c69f429",
+        "actions": "8eed3454f4bab2cf26426585b3ff244d0714d5d09bc5239aa3451ada4259e478"
+      }
+    },
+    {
+      "id": "S25",
+      "domain": "scientific",
+      "path": "S25",
+      "seed": 0,
+      "state": "7c08fc6b57d296b74ceb25011a17746682247d560db2f8ba3b1c527af432a337",
+      "samples": 3,
+      "threads": [
+        4,
+        3,
+        4
+      ],
+      "hashes": [
+        {
+          "head": "f4460a705516e9fc34133edb62eba5da7dcc0b1496be33001246c6696786ffc8"
+        },
+        {
+          "head": "5c3d02398e069f0c1b02a74b758d5929b9f01c4a503c38122d7a509fd83ea3a5"
+        },
+        {
+          "head": "c05f47230ce6ee8ac9d9cb4ecca58a75d4c0df5683d3bc8006f03a2430c0d44e"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            46433,
+            3815
+          ],
+          [
+            33434,
+            1982
+          ],
+          [
+            49827,
+            4046
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "44e5dc6ab0457fc074acf61728ce8bd7b18f40e59b4a8de55a718b45cf0c60cb",
+        "hz": 50,
+        "max_depth_mm": 3.6419533708254015e-06,
+        "max_normal_N": 0.0007408593786717376
+      },
+      "max_projection_error_px": 6.720312682205434e-05,
+      "controller": {
+        "backend": "mujoco",
+        "seed": 0,
+        "ticks": 65000,
+        "frames": 4,
+        "strict": true,
+        "mesh_valid": true,
+        "measurement": {
+          "label": "档位载荷绝对误差",
+          "unit": "N",
+          "upper_inclusive": 0.15,
+          "field": "max_abs_load_error_N",
+          "value": 0.02004857171820218,
+          "within_bound": true,
+          "plateaux": [
+            {
+              "target_N": 2.0,
+              "start": 42422,
+              "exclusive_end": 43321,
+              "hold_ms": 449.5,
+              "signal": {
+                "mean_N": 1.9811798297891265,
+                "min_N": 1.980536144831133,
+                "max_N": 1.9815240450446292,
+                "error_N": 0.01946385516886706
+              },
+              "crown": {
+                "mean_N": 1.9811793206408876,
+                "min_N": 1.980546167764046,
+                "max_N": 1.9814963174846398,
+                "error_N": 0.019453832235954094
+              }
+            },
+            {
+              "target_N": 4.0,
+              "start": 53138,
+              "exclusive_end": 54233,
+              "hold_ms": 547.5,
+              "signal": {
+                "mean_N": 3.980588349199076,
+                "min_N": 3.979951428281798,
+                "max_N": 3.98064810348392,
+                "error_N": 0.02004857171820218
+              },
+              "crown": {
+                "mean_N": 3.980589668775652,
+                "min_N": 3.9799610018901745,
+                "max_N": 3.9806481198278036,
+                "error_N": 0.020038998109825457
+              }
+            }
+          ],
+          "legacy_primary": {
+            "field": "final_eccentricity",
+            "unit": "mm",
+            "value": 0.01136386080177422
+          }
+        },
+        "state": "e706ab09b6f76faf5df6613bb735c9fc8157e2255d50cdd2429e31260653902e",
+        "actions": "b04e859d8cf18fecd02635f3b82d02251d0b8559ccb8c53bd7ec106b706cb267"
+      }
+    },
+    {
+      "id": "S26",
+      "domain": "scientific",
+      "path": "S26",
+      "seed": 0,
+      "state": "c38e055a703a77c069e64c3c6e5d62cb3124163c36e83290783294a408686c6d",
+      "samples": 3,
+      "threads": [
+        4,
+        3,
+        4
+      ],
+      "hashes": [
+        {
+          "head": "049f822a7468b6061e32fadc3796a659afbe706cdc0c45bc2dc4f624b87b0f20"
+        },
+        {
+          "head": "3117e0b8964fe0bdca28326be5e4cf0a8731a4897a9290e1858187a9754f6872"
+        },
+        {
+          "head": "1adef905c3f22caa07a99e850ef1c0d0a8a5612ec6fc14894992ccb7ae117e82"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            78516,
+            15604
+          ],
+          [
+            45742,
+            12931
+          ],
+          [
+            81890,
+            15919
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "2a8ea68420fd2357fcb6cc7194b52b0ae5115f3c9cfa3c1d8af27c414e26c0df",
+        "hz": 50,
+        "max_depth_mm": 0.0012406608314154128,
+        "max_normal_N": 0.2909221932080999
+      },
+      "max_projection_error_px": 6.720312682205434e-05,
+      "controller": {
+        "backend": "mujoco",
+        "seed": 0,
+        "ticks": 44680,
+        "frames": 2,
+        "strict": true,
+        "mesh_valid": true,
+        "measurement": {
+          "label": "五点最大落点误差",
+          "unit": "mm",
+          "upper_inclusive": 0.75,
+          "field": "max(points.error_mm)",
+          "value": 0.052097510852520304,
+          "within_bound": true
+        },
+        "state": "5530d554658c7acf94e63e291684293618af96b1c7b4c86854e7e6605a99dda7",
+        "actions": "9e0f376a632073040f4681097f8f7d19931995d5b3355037bb3281fae21a4203"
+      }
+    },
+    {
+      "id": "S27",
+      "domain": "scientific",
+      "path": "S27",
+      "seed": 0,
+      "state": "26974e51852c1ce49e3c2a0080c6017f0d0786bb7def74419aa5b02f8f5faa50",
+      "samples": 3,
+      "threads": [
+        4,
+        3,
+        4
+      ],
+      "hashes": [
+        {
+          "head": "0487a65dd61775dcd462fd8636cf42e20cbd069e8b971b0bda8a6725e7e63769"
+        },
+        {
+          "head": "f2827f9521dfef1c1d0d77856c23b43b26fbf19a7357462ace449a448cb32564"
+        },
+        {
+          "head": "abe8cc767ec9afe04a5872a9340557a01526931ed0aa54ac5d0986df4d4667a8"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            81722,
+            9108
+          ],
+          [
+            71946,
+            4326
+          ],
+          [
+            95032,
+            10467
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "8d8380d3182868ba32cb01e881f5c8e2d6ecc7da305356544cb6f65046010dd9",
+        "hz": 50,
+        "max_depth_mm": 0.012468407316856746,
+        "max_normal_N": 0.6780408606548681
+      },
+      "max_projection_error_px": 6.720312682205434e-05,
+      "controller": {
+        "backend": "mujoco",
+        "seed": 0,
+        "ticks": 111880,
+        "frames": 43,
+        "strict": true,
+        "mesh_valid": true,
+        "measurement": {
+          "label": "指针距零线",
+          "unit": "mm",
+          "upper_inclusive": 0.5,
+          "field": "pointer_mm",
+          "value": 0.009939833270986156,
+          "within_bound": true,
+          "legacy_primary": {
+            "field": "mass_error",
+            "unit": "g",
+            "value": 0.012626743449175137
+          }
+        },
+        "state": "fc0a737590552e13ec9538a56470d903b44bf784e737f68627151daabf9d94bb",
+        "actions": "d8d0d7c7e80cfc1d3cf0f6b0a5c722e52da8ce0606090c3c9aba314e58d6a70a"
+      }
+    },
+    {
+      "id": "S28",
+      "domain": "scientific",
+      "path": "S28",
+      "seed": 0,
+      "state": "360efa9f7337507003f1f0b970c6910f51cfdeb4158e726366afaedfc4dd4c61",
+      "samples": 3,
+      "threads": [
+        3,
+        3,
+        4
+      ],
+      "hashes": [
+        {
+          "head": "cb98f2511004b527b8aca7b355717cffcdb131c9f188ae0c978c30df6da1e0bf"
+        },
+        {
+          "head": "54d6995a13cb2d1613e0242cbbe0f0fbb5f6729e889febbf417aa7ccc8a37c9d"
+        },
+        {
+          "head": "5c45138c6187e482c83b85ec3689e12840e398dfccd2ceb68c18e9487e955ed9"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            85642,
+            5900
+          ],
+          [
+            16705,
+            406
+          ],
+          [
+            85431,
+            5818
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "8204c43846ac9e6d9f8ebd4ac80f2633b35c02f88191c89f72c3653a0f5a2051",
+        "hz": 50,
+        "max_depth_mm": 0.0,
+        "max_normal_N": 0.0
+      },
+      "max_projection_error_px": 6.720312682205434e-05,
+      "controller": {
+        "backend": "mujoco",
+        "seed": 0,
+        "ticks": 28040,
+        "frames": 6,
+        "strict": true,
+        "mesh_valid": true,
+        "measurement": {
+          "label": "过门偏心",
+          "unit": "mm",
+          "upper_inclusive": 1.0,
+          "field": "primary",
+          "value": 0.07395168158629209,
+          "within_bound": true
+        },
+        "state": "b6986c38ace67d4b8d24801ad082b3814f9ffc605e8cd808ab7aabca05f20f71",
+        "actions": "c10d6a01976bd8eb429e7a4c1b579725f5cea38da3d5ac01c0a231b47192fed3"
+      }
+    },
+    {
+      "id": "S29",
+      "domain": "scientific",
+      "path": "S29",
+      "seed": 0,
+      "state": "a60a3cd029608c9bfa05e50393ce5b6bb48f020df9ed1faeb0053d8cda53a83d",
+      "samples": 3,
+      "threads": [
+        4,
+        3,
+        4
+      ],
+      "hashes": [
+        {
+          "head": "e4079c5db11e5adf21d9a7bfbd53ba92605df84686d2a5bfd5e0ace6935b668d"
+        },
+        {
+          "head": "9f1394d599872e4ca477e4f6747ce55d2b5981f0cfd268568592d86d09880a67"
+        },
+        {
+          "head": "8bfbc66ddabf8e4b8dbd693b660611bf526af2b4c72c2eef08d0e70fef0ba203"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            115870,
+            6858
+          ],
+          [
+            96864,
+            4683
+          ],
+          [
+            122355,
+            7250
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "39da821c3d95dc52518fffb1d2bf3fdf550b03e95bb4222a7edb335373103b33",
+        "hz": 50,
+        "max_depth_mm": 0.0,
+        "max_normal_N": 0.0
+      },
+      "max_projection_error_px": 5.33879991917662e-05,
+      "controller": {
+        "backend": "mujoco",
+        "seed": 0,
+        "ticks": 62280,
+        "frames": 3,
+        "strict": true,
+        "mesh_valid": true,
+        "measurement": {
+          "label": "半径差",
+          "unit": "mm",
+          "upper_inclusive": 0.3,
+          "field": "mismatch_mm",
+          "value": 0.006155109515333379,
+          "within_bound": true,
+          "legacy_primary": {
+            "field": "radius_target_error",
+            "unit": "mm",
+            "value": 0.004301548062429106
+          }
+        },
+        "state": "8ba9210b4fae0af975c814fd9652735114b436a143091bcda657692d810685e0",
+        "actions": "a3179642d85c116823793c3ff1ba57986a66fcadd742914cdbfaf7daa46fe19d"
+      }
+    },
+    {
+      "id": "S30",
+      "domain": "scientific",
+      "path": "S30",
+      "seed": 0,
+      "state": "a1661e3e4e0fffbc878eccc109bcc382aebcb0dbdb5ffc3338bdb16837160c80",
+      "samples": 3,
+      "threads": [
+        3,
+        3,
+        4
+      ],
+      "hashes": [
+        {
+          "head": "bb8da7ba7b136fd3520480de2033d2f2906561e50b5680fb8b44c83a3a4579d6"
+        },
+        {
+          "head": "b34e706fb7adf665ed87f18672ff4a86935fd0dbf4df763af7d715912c923e00"
+        },
+        {
+          "head": "0f6005ba8568c19c37bc8321e68318a66472b8442281a25ac1d248121d5be257"
+        }
+      ],
+      "changes": {
+        "head": [
+          [
+            18908,
+            1181
+          ],
+          [
+            22939,
+            795
+          ],
+          [
+            24613,
+            1329
+          ]
+        ]
+      },
+      "motion": {
+        "trace": "64a40d82e19cb83eb24de2c231c552a20e07b527aca9c33e6ca6d8a4f8b3b097",
+        "hz": 50,
+        "max_depth_mm": 0.003974259434885372,
+        "max_normal_N": 34.24149181064235
+      },
+      "max_projection_error_px": 6.720312682205434e-05,
+      "controller": {
+        "backend": "mujoco",
+        "seed": 0,
+        "ticks": 61120,
+        "frames": 8,
+        "strict": true,
+        "mesh_valid": true,
+        "measurement": {
+          "label": "机座最大倾角",
+          "unit": "deg",
+          "upper_inclusive": 0.05,
+          "field": "max(abs(ax_deg),abs(ay_deg))",
+          "value": 0.0034114212457520415,
+          "within_bound": true,
+          "legacy_primary": {
+            "field": "bubble_radial",
+            "unit": "mm",
+            "value": 0.039983455573249393
+          }
+        },
+        "state": "4d04e51299e5cc55498b6b695e02977fb3543f4c0299159d9debf555069ebe05",
+        "actions": "28fb8d2be41c9740523afcecd765be015f6814c63d3579cf45127ba2199e79db"
+      }
+    }
+  ]
+}

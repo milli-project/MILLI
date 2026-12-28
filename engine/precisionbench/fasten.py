@@ -62,8 +62,15 @@ class M3(gym.Env):
     def _compile(self,idx):
         from fastener.sensing import Native,model
         from fastener.pocket import design
-        m,d=model(idx);self.case_id=idx
-        if not self.conditional:m.opt.timestep=design(0,self.layout,self.precision).step
+        if self.conditional:
+            # Each archived handoff was settled on the original fixture.
+            m,d=model(idx)
+        else:
+            from fastener.guide import compile_bore
+            assert idx == 0
+            m,d=compile_bore('nominal')
+            m.opt.timestep=design(0,self.layout,self.precision).step
+        self.case_id=idx
         self.a=SimpleNamespace(m=m,d=d,a=0,tip='right_tcp',active=slice(0,8))
         self.servo=Servo(self.a,self.protocol);self.action_space=self.servo.action_space
         self.witness=Native(m);self.projection=mj.MjData(m)

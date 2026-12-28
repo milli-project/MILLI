@@ -31,6 +31,8 @@ def output(o,parent,t):
     else:o.matrix_world=t
     return o
 def fixture():
+    from visual_profile import reference_pass
+    detail = reference_pass() == 2
     box(R,'Granite reference',(-31,0,-28),(102,86,6),ox,1.28)
     box(R,'Jig',(-31,0,-22.5),(93,76,5),plate,1.05)
     for x in [-71.,9.]:
@@ -42,8 +44,17 @@ def fixture():
         cylinder(t,'Reduced shank',(0,0,-.98),1.39,1.76,steel,w=.03)
         if j!=0:torx(t,[0.,0.,.001],2.11,True,j*1.237)
         else:cylinder(t,'Pilot',(0,0,-.146),1.41,.24,chrome,w=.08)
+    if detail:
+        # Turned collars bear against the jig at the base of each hex standoff.
+        for p in D['mounts']:
+            t=loc(board,[*p['xy'],0.])
+            cylinder(t,'Spacer foot',(0,0,-19.65),4.12,.70,steel,w=.114,ri=2.38)
+            cylinder(t,'Top collar',(0,0,-2.11),3.46,1.02,brass,w=.084,ri=2.38)
+        for x in (-71.,9.):
+            for y in (-31.,31.):
+                cylinder(R,'Countersunk rim',(x,y,-19.98),4.17,.052,steel,w=.018,ri=2.87)
     # Different physical sections of the single component feeder.
-    box(Q,'Feeder foot',(0,0,-29),(47,41,4),plate,1.15)
+    box(Q,'Feeder foot',(0,0,-29),(47,41,4),steel if detail else plate,1.15)
     box(Q,'Carrier base',(0,0,-23.5),(26,28,7),ox,.95)
     box(Q,'Delrin insert',(0,0,-12.2),(14,22,15.6),shade,.41)
     for h in (-1,1):
@@ -70,8 +81,13 @@ def maskmaterial(layer):
     nt.links.new(height.outputs['Color'],bump.inputs['Height']);nt.links.new(bump.outputs[0],bs.inputs['Normal'])
     return m
 def laminate():
+    from visual_profile import reference_pass
+    detail = reference_pass() == 2
     a=np.load(file/'surface.npz')
     v,t,ends,names=(a[k]for k in ('verts','tris','ends','ids'))
+    if detail:
+        from throughhole.drill_face import surface
+        v,t=surface(a,cfg['part']['diameter'])
     for layer,z,faces in [('1',0.,t),('16',-1.6,t[:,::-1])]:
         o=mesh('Solder mask L'+layer,[(x,y,z)for x,y in v],faces.tolist(),maskmaterial(layer))
         uv=o.data.uv_layers.new()
@@ -88,6 +104,7 @@ def laminate():
     for name,fs in by.items():link(mesh(name,vs,fs,core if name=='rim'else ring),None,board)
     for p in D['via']+D['drills']:
         x,y=p['xy'];d=p['hole'];r=d*.5;w=p.get('diameter',d+.35)*.5
+        if detail and p['name']=='ICSP': r=cfg['part']['diameter']*.5
         if p['name']=='X1':continue
         # Metallic annuli use the exact same centre and inner radius as the through-holes.
         n=8 if p.get('shape','')=='octagon'else 32
@@ -131,6 +148,8 @@ def lead(parent,p,x,y,c,bottom=False,drift=0.):
     o=mesh('Cold formed terminal',vs,fs,tin);bevel(o,.013,2)
     output(o,parent,p)
 def header(parent,P,c):
+    from visual_profile import reference_pass
+    detail = reference_pass() == 2
     for j,xy in enumerate(D['offsets']):
         x,y=xy;t=loc(P,(x,y,1.27));u=1.27;v=.84
         o=[(-v,-u),(v,-u),(u,-v),(u,v),(v,u),(-v,u),(-u,v),(-u,-v)]
@@ -138,6 +157,12 @@ def header(parent,P,c):
         faces=[tuple(range(7,-1,-1)),tuple(range(8,16))]+[(i,(i+1)%8,(i+1)%8+8,i+8)for i in range(8)]
         a=mesh('Moulded spacer',shape,faces,pbt);bevel(a,.054,3);output(a,parent,t)
         a=block('Die mark',(.424,.424,.023),shadow,.018);output(a,parent,loc(P,(x,y,2.541)))
+        if detail:
+            pitch=c['pitch']/2.54
+            # Rectangular entry in the mould follows the actual lead centre.
+            sleeve=c['width']*.5+.069
+            aperture=block('Contact entry',(sleeve,sleeve,.012),bodycoat,.009)
+            output(aperture,parent,loc(P,(x*pitch,y*pitch,2.575)))
         if c['miss']==j+1:continue
         for bottom in (False,True):
             scale=c['pitch']/2.54

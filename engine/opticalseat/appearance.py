@@ -71,10 +71,19 @@ def perforations():
     for k in (satin,anod,rimshade):o.data.materials.append(k)
     o.data.polygons.foreach_set('material_index',np.asarray(mids,np.int32))
 def bench():
+    from visual_profile import reference_pass
+    detail = reference_pass() == 2
     g=Group(None)
     g.part('Black granite base',(422.,0.,-11.),(952.,1260.,22.),carbon,2.)
-    g.part('Lower skin',(415.,0.,6.48),(690.,890.,12.96),bluegrey,1.42)
-    g.part('Shadowed core',(415.,0.,13.08),(690.,890.,.22),groove,.051)
+    centre=400. if detail else 415.
+    g.part('Lower skin',(centre,0.,6.48),(690.,890.,12.96),bluegrey,1.42)
+    g.part('Shadowed core',(centre,0.,13.12 if detail else 13.08),
+           (690.,890.,.32 if detail else .22),groove,.051)
+    if detail:
+        # A half-pitch margin around the 27 x 35 tap matrix, with continuous outer faces.
+        for sign in (-1,1):
+            g.part('Short edge strip',(centre,sign*441.25,15.64),(675.,7.5,4.72),iron,.061)
+            g.part('Long edge strip',(centre+sign*341.25,0.,15.64),(7.5,890.,4.72),iron,.061)
     perforations()
     # Back optical baffles. The work surface fills the foreground.
     g.part('Darkroom screen',(781.,0.,365.),(16.,1826.,796.),carbon,2.)

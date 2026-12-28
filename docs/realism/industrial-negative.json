@@ -1,0 +1,868 @@
+{
+  "profiles": [
+    "realistic",
+    "reference-r1",
+    "reference"
+  ],
+  "hz": 200,
+  "rows": [
+    {
+      "task": 1,
+      "seed": 17,
+      "name": "rj45",
+      "delta_rad": 0.0,
+      "integrator_steps": 600,
+      "state_digest": "7c24d44a2f40270e385f1d09b94b0008d38bd2f76a1698bf9da495ff10d2e54a",
+      "trace": null,
+      "strict": false,
+      "observations": [
+        {
+          "contacts": 17,
+          "min_distance_mm": -8.812198110238686e-05,
+          "contact_pair_hash": "e2323da4afb06e6b311a8a5f670a6432281d0aaf909de6863f937659c7f9bc0b",
+          "max_joint_change_rad": 2.9979134056811997e-21,
+          "reward": 0.0
+        },
+        {
+          "contacts": 20,
+          "min_distance_mm": -2.155621903329394e-05,
+          "contact_pair_hash": "acd4a23cd0f4036834a33a75a156e0334e42b4e293a8b290d42f79529b9a7984",
+          "max_joint_change_rad": 5.853500130727063e-21,
+          "reward": 0.0
+        },
+        {
+          "contacts": 16,
+          "min_distance_mm": -4.432836815931179e-06,
+          "contact_pair_hash": "57ff9125c5982016aa314679b868564e82fd878b456cb7ecd718f65f3219f61e",
+          "max_joint_change_rad": 8.236198060150934e-21,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "task": 1,
+      "seed": 29,
+      "name": "rj45",
+      "delta_rad": 0.001,
+      "integrator_steps": 600,
+      "state_digest": "f84904f302d43173aab42a97a21580a17f22f7da930428001c0d5166d79c18da",
+      "trace": null,
+      "strict": false,
+      "observations": [
+        {
+          "contacts": 17,
+          "min_distance_mm": -8.812198105381461e-05,
+          "contact_pair_hash": "e2323da4afb06e6b311a8a5f670a6432281d0aaf909de6863f937659c7f9bc0b",
+          "max_joint_change_rad": 5.851442520773964e-05,
+          "reward": 0.0
+        },
+        {
+          "contacts": 20,
+          "min_distance_mm": -2.1556219021150874e-05,
+          "contact_pair_hash": "acd4a23cd0f4036834a33a75a156e0334e42b4e293a8b290d42f79529b9a7984",
+          "max_joint_change_rad": 8.140483480589822e-05,
+          "reward": 0.0
+        },
+        {
+          "contacts": 16,
+          "min_distance_mm": -4.432836810727009e-06,
+          "contact_pair_hash": "57ff9125c5982016aa314679b868564e82fd878b456cb7ecd718f65f3219f61e",
+          "max_joint_change_rad": 8.170939770022153e-06,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "task": 2,
+      "seed": 17,
+      "name": "typec",
+      "delta_rad": 0.0,
+      "integrator_steps": 1200,
+      "state_digest": "ab3acbceddf065bb223a6ef1636959d1bdc27c6224b0736a32de29e5e2b405bd",
+      "trace": "20c5cd74313f524bbfea03a776a035046f0b8a2d9d2278fca2e22ea6acdba909",
+      "strict": false,
+      "observations": [
+        {
+          "contacts": 25,
+          "min_distance_mm": -6.4541502108050874e-06,
+          "contact_pair_hash": "a05470f36a9f4837562f07dd809378e193893a5fe29a85a129bef83abf98ce07",
+          "max_joint_change_rad": 4.789894896787951e-20,
+          "reward": 0.0
+        },
+        {
+          "contacts": 27,
+          "min_distance_mm": -1.4893023713574705e-05,
+          "contact_pair_hash": "8f3e0fcbca32648022773601fe95240257835e7701e11ac48f33fce78d27c8d8",
+          "max_joint_change_rad": 9.073051072229358e-20,
+          "reward": 0.0
+        },
+        {
+          "contacts": 25,
+          "min_distance_mm": -2.130890030746513e-05,
+          "contact_pair_hash": "daa8e575b34f9e9426db715f656d6c01627a8c4c99c13c5e7ebe043633ccbee7",
+          "max_joint_change_rad": 1.2299681880706854e-19,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "task": 2,
+      "seed": 29,
+      "name": "typec",
+      "delta_rad": 0.001,
+      "integrator_steps": 1200,
+      "state_digest": "e520ba2d347bf5210156cc9a267da346cc640320affb1c85258b63c9a2b9b051",
+      "trace": "cacbcceeecf4925fd82319bde65b60848c0be7ca1fddd6c8ccf3d1ce71afaa50",
+      "strict": false,
+      "observations": [
+        {
+          "contacts": 25,
+          "min_distance_mm": -6.453972514405826e-06,
+          "contact_pair_hash": "a05470f36a9f4837562f07dd809378e193893a5fe29a85a129bef83abf98ce07",
+          "max_joint_change_rad": 5.8448499973967616e-05,
+          "reward": 0.0
+        },
+        {
+          "contacts": 27,
+          "min_distance_mm": -1.4893034411614381e-05,
+          "contact_pair_hash": "8f3e0fcbca32648022773601fe95240257835e7701e11ac48f33fce78d27c8d8",
+          "max_joint_change_rad": 8.149716796151951e-05,
+          "reward": 0.0
+        },
+        {
+          "contacts": 25,
+          "min_distance_mm": -2.130890031787347e-05,
+          "contact_pair_hash": "daa8e575b34f9e9426db715f656d6c01627a8c4c99c13c5e7ebe043633ccbee7",
+          "max_joint_change_rad": 8.177568334687271e-06,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "task": 3,
+      "seed": 17,
+      "name": "typea",
+      "delta_rad": 0.0,
+      "integrator_steps": 600,
+      "state_digest": "09e54480a835c1574ba1400e13a75fe92c7a40619879cde5a485066240c321ab",
+      "trace": "2752189db64cebd2aa7429f8413dfa2941e349e5717c3e0026be9721ea55dfef",
+      "strict": false,
+      "observations": [
+        {
+          "contacts": 27,
+          "min_distance_mm": -1.7207563139144677e-05,
+          "contact_pair_hash": "8f3e0fcbca32648022773601fe95240257835e7701e11ac48f33fce78d27c8d8",
+          "max_joint_change_rad": 4.788818461746206e-20,
+          "reward": 0.0
+        },
+        {
+          "contacts": 25,
+          "min_distance_mm": -1.3575006584110039e-05,
+          "contact_pair_hash": "a05470f36a9f4837562f07dd809378e193893a5fe29a85a129bef83abf98ce07",
+          "max_joint_change_rad": 9.072423786730271e-20,
+          "reward": 0.0
+        },
+        {
+          "contacts": 23,
+          "min_distance_mm": -1.9140212293572434e-05,
+          "contact_pair_hash": "d663a88d6d136a3a82966b13b5c5bb7bdd46fd82a83da680fe5b6d608f5a27e8",
+          "max_joint_change_rad": 1.2299343624407373e-19,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "task": 3,
+      "seed": 29,
+      "name": "typea",
+      "delta_rad": 0.001,
+      "integrator_steps": 600,
+      "state_digest": "b7008c6eedcff673cce1e5ee02ca24f119e377db7641c9dfbe72670c12a0deca",
+      "trace": "73a1251cba6afcf47e743651dd8a2bba5455da9c7255cc19b030fb2f8ae308aa",
+      "strict": false,
+      "observations": [
+        {
+          "contacts": 27,
+          "min_distance_mm": -1.72075260498894e-05,
+          "contact_pair_hash": "8f3e0fcbca32648022773601fe95240257835e7701e11ac48f33fce78d27c8d8",
+          "max_joint_change_rad": 5.851442520773964e-05,
+          "reward": 0.0
+        },
+        {
+          "contacts": 25,
+          "min_distance_mm": -1.3574941094829374e-05,
+          "contact_pair_hash": "a05470f36a9f4837562f07dd809378e193893a5fe29a85a129bef83abf98ce07",
+          "max_joint_change_rad": 8.140483480589822e-05,
+          "reward": 0.0
+        },
+        {
+          "contacts": 23,
+          "min_distance_mm": -1.9140212415003077e-05,
+          "contact_pair_hash": "d663a88d6d136a3a82966b13b5c5bb7bdd46fd82a83da680fe5b6d608f5a27e8",
+          "max_joint_change_rad": 8.170939770022152e-06,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "task": 9,
+      "seed": 17,
+      "name": "icsp",
+      "delta_rad": 0.0,
+      "integrator_steps": 600,
+      "state_digest": "8cf4a1cdd5f86b4f9acd24d915e335281372be849c850d9c6eea580dee612099",
+      "trace": "8bba09dade97aef95631e396d0501f03806500d682d02cf2c7797475ad76f890",
+      "strict": false,
+      "observations": [
+        {
+          "contacts": 24,
+          "min_distance_mm": -6.281386105699837e-07,
+          "contact_pair_hash": "739cd1505731df10cfbe2e70ade18ad72e06b1e99fa602da2f55abaa43503b39",
+          "max_joint_change_rad": 2.804826724212006e-07,
+          "reward": 0.0
+        },
+        {
+          "contacts": 24,
+          "min_distance_mm": -6.261824878062149e-07,
+          "contact_pair_hash": "739cd1505731df10cfbe2e70ade18ad72e06b1e99fa602da2f55abaa43503b39",
+          "max_joint_change_rad": 7.335757010729083e-07,
+          "reward": 0.0
+        },
+        {
+          "contacts": 24,
+          "min_distance_mm": -6.261824600506393e-07,
+          "contact_pair_hash": "739cd1505731df10cfbe2e70ade18ad72e06b1e99fa602da2f55abaa43503b39",
+          "max_joint_change_rad": 1.1932894337096656e-06,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "task": 9,
+      "seed": 29,
+      "name": "icsp",
+      "delta_rad": 0.001,
+      "integrator_steps": 600,
+      "state_digest": "6dcaae35fd42ac2572882958355373eae3872c783e02b124c12553f03d0ff372",
+      "trace": "57a11cd390da732b253f7a7b5aeb5513d4f871f26db77f5df40c15035cf266a6",
+      "strict": false,
+      "observations": [
+        {
+          "contacts": 24,
+          "min_distance_mm": -6.281386105699838e-07,
+          "contact_pair_hash": "739cd1505731df10cfbe2e70ade18ad72e06b1e99fa602da2f55abaa43503b39",
+          "max_joint_change_rad": 5.8517032889005005e-05,
+          "reward": 0.0
+        },
+        {
+          "contacts": 24,
+          "min_distance_mm": -6.261824808673211e-07,
+          "contact_pair_hash": "739cd1505731df10cfbe2e70ade18ad72e06b1e99fa602da2f55abaa43503b39",
+          "max_joint_change_rad": 8.135349403326497e-05,
+          "reward": 0.0
+        },
+        {
+          "contacts": 24,
+          "min_distance_mm": -6.261824808673211e-07,
+          "contact_pair_hash": "739cd1505731df10cfbe2e70ade18ad72e06b1e99fa602da2f55abaa43503b39",
+          "max_joint_change_rad": 8.233392270745196e-06,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "task": 11,
+      "seed": 17,
+      "name": "m2",
+      "delta_rad": 0.0,
+      "integrator_steps": 600,
+      "state_digest": "ef7cea32afc8537279171a549a473ece2c56ba05ee33f72d09a7d5fc09c526e0",
+      "trace": "13f958b1e83a90881f92d64c78cac38ab6dee6ad37a885bc0bc46e07ec995d81",
+      "strict": false,
+      "observations": [
+        {
+          "contacts": 16,
+          "min_distance_mm": -2.499677431083777e-07,
+          "contact_pair_hash": "020bd6d4182bf6f9cd9b48a0ad443f3ef2230b580387d6b3ea5ccd1c38072220",
+          "max_joint_change_rad": 3.7504749372401937e-20,
+          "reward": 0.0
+        },
+        {
+          "contacts": 16,
+          "min_distance_mm": -2.4996730689312226e-07,
+          "contact_pair_hash": "020bd6d4182bf6f9cd9b48a0ad443f3ef2230b580387d6b3ea5ccd1c38072220",
+          "max_joint_change_rad": 7.13191408669752e-20,
+          "reward": 0.0
+        },
+        {
+          "contacts": 16,
+          "min_distance_mm": -2.4996730645527166e-07,
+          "contact_pair_hash": "020bd6d4182bf6f9cd9b48a0ad443f3ef2230b580387d6b3ea5ccd1c38072220",
+          "max_joint_change_rad": 9.697437216436837e-20,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "task": 11,
+      "seed": 29,
+      "name": "m2",
+      "delta_rad": 0.001,
+      "integrator_steps": 600,
+      "state_digest": "767f3d9c9c1dbd814a81bdb384b2c3bcf09d5a536e500b9c1801629778ddc95e",
+      "trace": "342ba1cf60f65a9baa017d941cceb862f42d013dcdf0f350d879fba7f305d0e7",
+      "strict": false,
+      "observations": [
+        {
+          "contacts": 16,
+          "min_distance_mm": -2.499677427823837e-07,
+          "contact_pair_hash": "020bd6d4182bf6f9cd9b48a0ad443f3ef2230b580387d6b3ea5ccd1c38072220",
+          "max_joint_change_rad": 5.846118768784714e-05,
+          "reward": 0.0
+        },
+        {
+          "contacts": 16,
+          "min_distance_mm": -2.499673204395784e-07,
+          "contact_pair_hash": "020bd6d4182bf6f9cd9b48a0ad443f3ef2230b580387d6b3ea5ccd1c38072220",
+          "max_joint_change_rad": 8.111166214624932e-05,
+          "reward": 0.0
+        },
+        {
+          "contacts": 16,
+          "min_distance_mm": -2.4996732694902005e-07,
+          "contact_pair_hash": "020bd6d4182bf6f9cd9b48a0ad443f3ef2230b580387d6b3ea5ccd1c38072220",
+          "max_joint_change_rad": 8.75766472704003e-06,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "task": 12,
+      "seed": 17,
+      "name": "rail",
+      "delta_rad": 0.0,
+      "integrator_steps": 600,
+      "state_digest": "571e5a9bfccf2ab6a0ef6fc4032ee88e862ea6760f3b699c279d8b77ed389bb4",
+      "trace": "70c34e1803640e1a1f307b37ec79130e15b90ac2169a85172d4e26b4a2abc5cd",
+      "strict": false,
+      "observations": [
+        {
+          "contacts": 8,
+          "min_distance_mm": -2.4716552962514845e-06,
+          "contact_pair_hash": "dcaada226770d09996793e7f244c7abe35403d2873ff3ebebe1f810af969e23d",
+          "max_joint_change_rad": 1.6969473077013037e-20,
+          "reward": 0.0
+        },
+        {
+          "contacts": 8,
+          "min_distance_mm": -2.4715595054258307e-06,
+          "contact_pair_hash": "dcaada226770d09996793e7f244c7abe35403d2873ff3ebebe1f810af969e23d",
+          "max_joint_change_rad": 3.2223170110734836e-20,
+          "reward": 0.0
+        },
+        {
+          "contacts": 8,
+          "min_distance_mm": -2.4715595036141903e-06,
+          "contact_pair_hash": "dcaada226770d09996793e7f244c7abe35403d2873ff3ebebe1f810af969e23d",
+          "max_joint_change_rad": 4.384931562934424e-20,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "task": 12,
+      "seed": 29,
+      "name": "rail",
+      "delta_rad": 0.001,
+      "integrator_steps": 600,
+      "state_digest": "527d3d75cefba965ce189764ad52d8f3008758ec2e43d2559fdf1403f62ffac6",
+      "trace": "8c2ed4af2591ea87b67e62194b0e98a1507e6c287d58d028b6e87ab0715645c0",
+      "strict": false,
+      "observations": [
+        {
+          "contacts": 8,
+          "min_distance_mm": -2.4716552960271534e-06,
+          "contact_pair_hash": "dcaada226770d09996793e7f244c7abe35403d2873ff3ebebe1f810af969e23d",
+          "max_joint_change_rad": 5.851442520773964e-05,
+          "reward": 0.0
+        },
+        {
+          "contacts": 8,
+          "min_distance_mm": -2.471559505203824e-06,
+          "contact_pair_hash": "dcaada226770d09996793e7f244c7abe35403d2873ff3ebebe1f810af969e23d",
+          "max_joint_change_rad": 8.140483480589822e-05,
+          "reward": 0.0
+        },
+        {
+          "contacts": 8,
+          "min_distance_mm": -2.4715595034475175e-06,
+          "contact_pair_hash": "dcaada226770d09996793e7f244c7abe35403d2873ff3ebebe1f810af969e23d",
+          "max_joint_change_rad": 8.170939770022155e-06,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "task": 13,
+      "seed": 17,
+      "name": "terminal",
+      "delta_rad": 0.0,
+      "integrator_steps": 750,
+      "state_digest": "c6b62512a152273d3cef408ac57e8b23d52a40d4636f35c2741504a85ce76533",
+      "trace": "2aeaf0b0910d5dbdb4363f74b2ea35853d63b6589760722560410af6c6e14bb1",
+      "strict": false,
+      "observations": [
+        {
+          "contacts": 4,
+          "min_distance_mm": -7.080513328427962e-06,
+          "contact_pair_hash": "f4354b8c6733e40d90b219b36915d37c24daa4054d6007ae661e24c4c61e11a5",
+          "max_joint_change_rad": 1.5520955883729434e-19,
+          "reward": 0.0
+        },
+        {
+          "contacts": 2,
+          "min_distance_mm": -5.47595906813525e-06,
+          "contact_pair_hash": "86d8a2de7e880c2e30a0b1083f0ed55fd65f29db0953a085c0488ad0805bb01a",
+          "max_joint_change_rad": 2.946448102932644e-19,
+          "reward": 0.0
+        },
+        {
+          "contacts": 2,
+          "min_distance_mm": -9.295181152557674e-07,
+          "contact_pair_hash": "86d8a2de7e880c2e30a0b1083f0ed55fd65f29db0953a085c0488ad0805bb01a",
+          "max_joint_change_rad": 4.00247380168555e-19,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "task": 13,
+      "seed": 29,
+      "name": "terminal",
+      "delta_rad": 0.001,
+      "integrator_steps": 750,
+      "state_digest": "d09ab18e283f447269213adeb31cf694e76bffa201a1585f60e713a98811f23e",
+      "trace": "3b8f0544e47f201e4e9ba5ef8d9d5379cd1bbc25a12dd759abfd44c63e5e6d19",
+      "strict": false,
+      "observations": [
+        {
+          "contacts": 4,
+          "min_distance_mm": -7.116923314565149e-06,
+          "contact_pair_hash": "f4354b8c6733e40d90b219b36915d37c24daa4054d6007ae661e24c4c61e11a5",
+          "max_joint_change_rad": 5.8481792363146434e-05,
+          "reward": 0.0
+        },
+        {
+          "contacts": 2,
+          "min_distance_mm": -5.471395080058894e-06,
+          "contact_pair_hash": "86d8a2de7e880c2e30a0b1083f0ed55fd65f29db0953a085c0488ad0805bb01a",
+          "max_joint_change_rad": 8.136540683645332e-05,
+          "reward": 0.0
+        },
+        {
+          "contacts": 2,
+          "min_distance_mm": -9.244988108392249e-07,
+          "contact_pair_hash": "86d8a2de7e880c2e30a0b1083f0ed55fd65f29db0953a085c0488ad0805bb01a",
+          "max_joint_change_rad": 8.313975743503563e-06,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "task": 15,
+      "seed": 17,
+      "name": "spindle",
+      "delta_rad": 0.0,
+      "integrator_steps": 750,
+      "state_digest": "1e95ac7ad15b4d09c0b6e471acfc630da89874cdb6bb084098c2b71a07f7c851",
+      "trace": "3321b2a9bddd8a9395509d5dd2e294fb29340849f01a89a5499f12c93a689771",
+      "strict": false,
+      "observations": [
+        {
+          "contacts": 6,
+          "min_distance_mm": -2.3242661319894387e-06,
+          "contact_pair_hash": "59bbf6f40f3f3adf6f12d50ffdafc2377d97b1b5bff2c1e1b2e0b99b1025818d",
+          "max_joint_change_rad": 1.2282047279210673e-06,
+          "reward": 0.0
+        },
+        {
+          "contacts": 6,
+          "min_distance_mm": -2.3242661319894387e-06,
+          "contact_pair_hash": "59bbf6f40f3f3adf6f12d50ffdafc2377d97b1b5bff2c1e1b2e0b99b1025818d",
+          "max_joint_change_rad": 3.291526664783717e-06,
+          "reward": 0.0
+        },
+        {
+          "contacts": 6,
+          "min_distance_mm": -2.3242661183284913e-06,
+          "contact_pair_hash": "59bbf6f40f3f3adf6f12d50ffdafc2377d97b1b5bff2c1e1b2e0b99b1025818d",
+          "max_joint_change_rad": 5.4449132713685344e-06,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "task": 15,
+      "seed": 29,
+      "name": "spindle",
+      "delta_rad": 0.001,
+      "integrator_steps": 750,
+      "state_digest": "7c2810f32cb70438053040acbe4116b3c69ca15f81a723b4a0c342ee57a8c200",
+      "trace": "c3625dad72794d985056b7dde4ce1d33f5291ced0bdd6da1e03058cd0ec92e23",
+      "strict": false,
+      "observations": [
+        {
+          "contacts": 6,
+          "min_distance_mm": -2.3242661319894387e-06,
+          "contact_pair_hash": "59bbf6f40f3f3adf6f12d50ffdafc2377d97b1b5bff2c1e1b2e0b99b1025818d",
+          "max_joint_change_rad": 5.840523623942828e-05,
+          "reward": 0.0
+        },
+        {
+          "contacts": 6,
+          "min_distance_mm": -2.3242661317725982e-06,
+          "contact_pair_hash": "59bbf6f40f3f3adf6f12d50ffdafc2377d97b1b5bff2c1e1b2e0b99b1025818d",
+          "max_joint_change_rad": 8.122470804644566e-05,
+          "reward": 0.0
+        },
+        {
+          "contacts": 6,
+          "min_distance_mm": -2.324266132097859e-06,
+          "contact_pair_hash": "59bbf6f40f3f3adf6f12d50ffdafc2377d97b1b5bff2c1e1b2e0b99b1025818d",
+          "max_joint_change_rad": 8.627093654746336e-06,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "task": 18,
+      "seed": 17,
+      "name": "gland",
+      "delta_rad": 0.0,
+      "integrator_steps": 1500,
+      "state_digest": "4db8a910d5d14c04b94e8e7f65269ab0b635b65e111bc327d31560665d35c6da",
+      "trace": "078ca021280ffd4c1f294e84c8a17853d8ac330a297a084479342d2905c8885d",
+      "strict": false,
+      "observations": [
+        {
+          "contacts": 240,
+          "min_distance_mm": -8.965431869123464e-07,
+          "contact_pair_hash": "74019a48cd277daa19eccc83cb015b1f0443f97f2d87f0ea6703eb4b8e686e01",
+          "max_joint_change_rad": 1.5224104147007165e-20,
+          "reward": 0.0
+        },
+        {
+          "contacts": 240,
+          "min_distance_mm": -8.94339283186163e-07,
+          "contact_pair_hash": "74019a48cd277daa19eccc83cb015b1f0443f97f2d87f0ea6703eb4b8e686e01",
+          "max_joint_change_rad": 2.914829520941537e-20,
+          "reward": 0.0
+        },
+        {
+          "contacts": 240,
+          "min_distance_mm": -8.953692370861077e-07,
+          "contact_pair_hash": "74019a48cd277daa19eccc83cb015b1f0443f97f2d87f0ea6703eb4b8e686e01",
+          "max_joint_change_rad": 3.9881184812768775e-20,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "task": 18,
+      "seed": 29,
+      "name": "gland",
+      "delta_rad": 0.001,
+      "integrator_steps": 1500,
+      "state_digest": "5f3d70c536becce29bebb800ef244b11fe093f467174a2a5ab7decfa626b1d43",
+      "trace": "bd95628de6b740c284f62d1b30810d5c5c4c0e7ccd6d7c327179cbe671b4930f",
+      "strict": false,
+      "observations": [
+        {
+          "contacts": 240,
+          "min_distance_mm": -8.965431869123464e-07,
+          "contact_pair_hash": "74019a48cd277daa19eccc83cb015b1f0443f97f2d87f0ea6703eb4b8e686e01",
+          "max_joint_change_rad": 5.8340965621295204e-05,
+          "reward": 0.0
+        },
+        {
+          "contacts": 240,
+          "min_distance_mm": -8.94339283186163e-07,
+          "contact_pair_hash": "74019a48cd277daa19eccc83cb015b1f0443f97f2d87f0ea6703eb4b8e686e01",
+          "max_joint_change_rad": 8.105068764030499e-05,
+          "reward": 0.0
+        },
+        {
+          "contacts": 240,
+          "min_distance_mm": -8.953692370861077e-07,
+          "contact_pair_hash": "74019a48cd277daa19eccc83cb015b1f0443f97f2d87f0ea6703eb4b8e686e01",
+          "max_joint_change_rad": 9.069975384872994e-06,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "task": 21,
+      "seed": 17,
+      "name": "optics",
+      "delta_rad": 0.0,
+      "integrator_steps": 600,
+      "state_digest": "030bf64e1fc68c3fbee929e6720bdbb4d09e1cfd52c7e29a9c8892e402ff039d",
+      "trace": "40a1d23e8dbdd2c460df3a034d340418966cd723c7e8d8a47a83899132d37979",
+      "strict": false,
+      "observations": [
+        {
+          "contacts": 6,
+          "min_distance_mm": -3.491313672952627e-06,
+          "contact_pair_hash": "a7e7a18883d50f4352bff470745e79abd2514a3729d2aaf5d9012ba7324e7451",
+          "max_joint_change_rad": 1.4054856227265983e-19,
+          "reward": 0.0
+        },
+        {
+          "contacts": 6,
+          "min_distance_mm": -3.491313672952627e-06,
+          "contact_pair_hash": "a7e7a18883d50f4352bff470745e79abd2514a3729d2aaf5d9012ba7324e7451",
+          "max_joint_change_rad": 2.6713370657311227e-19,
+          "reward": 0.0
+        },
+        {
+          "contacts": 6,
+          "min_distance_mm": -3.4913136647126905e-06,
+          "contact_pair_hash": "a7e7a18883d50f4352bff470745e79abd2514a3729d2aaf5d9012ba7324e7451",
+          "max_joint_change_rad": 3.6303211452496124e-19,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "task": 21,
+      "seed": 29,
+      "name": "optics",
+      "delta_rad": 0.001,
+      "integrator_steps": 600,
+      "state_digest": "2d83c6b69cb40b2169e3b7ec39832f542a4af667bfc1aecc1359e7494db611fa",
+      "trace": "c6194c9624b9798d8b593769c50ab2dabc90bdf2fabbe4b3676660953648156c",
+      "strict": false,
+      "observations": [
+        {
+          "contacts": 6,
+          "min_distance_mm": -3.4913136647669006e-06,
+          "contact_pair_hash": "a7e7a18883d50f4352bff470745e79abd2514a3729d2aaf5d9012ba7324e7451",
+          "max_joint_change_rad": 5.84614518480131e-05,
+          "reward": 0.0
+        },
+        {
+          "contacts": 6,
+          "min_distance_mm": -3.4913136647669006e-06,
+          "contact_pair_hash": "a7e7a18883d50f4352bff470745e79abd2514a3729d2aaf5d9012ba7324e7451",
+          "max_joint_change_rad": 8.11357443875893e-05,
+          "reward": 0.0
+        },
+        {
+          "contacts": 6,
+          "min_distance_mm": -3.4913136591290493e-06,
+          "contact_pair_hash": "a7e7a18883d50f4352bff470745e79abd2514a3729d2aaf5d9012ba7324e7451",
+          "max_joint_change_rad": 8.673300503154024e-06,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "task": 23,
+      "seed": 17,
+      "name": "wirepath",
+      "delta_rad": 0.0,
+      "integrator_steps": 600,
+      "state_digest": "ca20e10b4e64963f288b7aa840141d24ea1712a9f606d5fd244f0a410cc5044b",
+      "trace": "29f93c1e50e797fbc91041bdb45e52f2a84725d3c357ce5c47d53ca6c0207e3a",
+      "strict": false,
+      "observations": [
+        {
+          "contacts": 61,
+          "min_distance_mm": -0.00023048400911592458,
+          "contact_pair_hash": "b261a4741f6bf16b96584bf74a7bc6be14e338032f23708e7b22288fbe858982",
+          "max_joint_change_rad": 1.1942819538324958e-19,
+          "reward": 0.0
+        },
+        {
+          "contacts": 61,
+          "min_distance_mm": -0.00022641943985316458,
+          "contact_pair_hash": "b261a4741f6bf16b96584bf74a7bc6be14e338032f23708e7b22288fbe858982",
+          "max_joint_change_rad": 2.268242870715595e-19,
+          "reward": 0.0
+        },
+        {
+          "contacts": 61,
+          "min_distance_mm": -0.00022636830488537672,
+          "contact_pair_hash": "b261a4741f6bf16b96584bf74a7bc6be14e338032f23708e7b22288fbe858982",
+          "max_joint_change_rad": 3.0801161105535477e-19,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "task": 23,
+      "seed": 29,
+      "name": "wirepath",
+      "delta_rad": 0.001,
+      "integrator_steps": 600,
+      "state_digest": "4adeea5818fa2b95a61273471e1a5ca48dc3c30e79c8ecc82a7b106632c97c33",
+      "trace": "fba220dee3f707fce7d0fdbe4aa06d0ce673ccc7cbc85a6e0c9f4596f8324335",
+      "strict": false,
+      "observations": [
+        {
+          "contacts": 61,
+          "min_distance_mm": -0.00023048400906041343,
+          "contact_pair_hash": "b261a4741f6bf16b96584bf74a7bc6be14e338032f23708e7b22288fbe858982",
+          "max_joint_change_rad": 5.846651570712291e-05,
+          "reward": 0.0
+        },
+        {
+          "contacts": 61,
+          "min_distance_mm": -0.0002264194398392868,
+          "contact_pair_hash": "b261a4741f6bf16b96584bf74a7bc6be14e338032f23708e7b22288fbe858982",
+          "max_joint_change_rad": 8.10558993573629e-05,
+          "reward": 0.0
+        },
+        {
+          "contacts": 61,
+          "min_distance_mm": -0.00022636830488537672,
+          "contact_pair_hash": "b261a4741f6bf16b96584bf74a7bc6be14e338032f23708e7b22288fbe858982",
+          "max_joint_change_rad": 8.82088494585071e-06,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "task": 26,
+      "seed": 17,
+      "name": "microstage",
+      "delta_rad": 0.0,
+      "integrator_steps": 300,
+      "state_digest": "d5230a7c537fef9d8ccfbe2e1df4cf30d8915481c8b9704794b875854ba3f1ef",
+      "trace": "5114bca6de811ec7e702f8798f6c8d89de5b7102e23bb2f40fdc37fa4b14da2c",
+      "strict": false,
+      "observations": [
+        {
+          "contacts": 24,
+          "min_distance_mm": -2.6951849707498197e-05,
+          "contact_pair_hash": "b3167b5eb0b58404071ffc04dcce96494c682d2702fe8a0a53948bad26eb270c",
+          "max_joint_change_rad": 6.84370379549469e-20,
+          "reward": 0.0
+        },
+        {
+          "contacts": 24,
+          "min_distance_mm": -1.7160062715687778e-05,
+          "contact_pair_hash": "b3167b5eb0b58404071ffc04dcce96494c682d2702fe8a0a53948bad26eb270c",
+          "max_joint_change_rad": 1.3007165172270907e-19,
+          "reward": 0.0
+        },
+        {
+          "contacts": 24,
+          "min_distance_mm": -1.715996687913533e-05,
+          "contact_pair_hash": "b3167b5eb0b58404071ffc04dcce96494c682d2702fe8a0a53948bad26eb270c",
+          "max_joint_change_rad": 1.7689386637221328e-19,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "task": 26,
+      "seed": 29,
+      "name": "microstage",
+      "delta_rad": 0.001,
+      "integrator_steps": 300,
+      "state_digest": "8e2f3fb5a1987bd3235225a088350a7d032b544b3d618e9aa0f4c4812298a336",
+      "trace": "632ba6c331613524e8cd398511e22e669a81262bf3ebc9404aff8c3fe3fb5be3",
+      "strict": false,
+      "observations": [
+        {
+          "contacts": 24,
+          "min_distance_mm": -2.6951850650933258e-05,
+          "contact_pair_hash": "b3167b5eb0b58404071ffc04dcce96494c682d2702fe8a0a53948bad26eb270c",
+          "max_joint_change_rad": 5.858142893758189e-05,
+          "reward": 0.0
+        },
+        {
+          "contacts": 24,
+          "min_distance_mm": -1.7160062717009634e-05,
+          "contact_pair_hash": "b3167b5eb0b58404071ffc04dcce96494c682d2702fe8a0a53948bad26eb270c",
+          "max_joint_change_rad": 8.086028708501058e-05,
+          "reward": 0.0
+        },
+        {
+          "contacts": 24,
+          "min_distance_mm": -1.7159966876984624e-05,
+          "contact_pair_hash": "b3167b5eb0b58404071ffc04dcce96494c682d2702fe8a0a53948bad26eb270c",
+          "max_joint_change_rad": 8.84428075381218e-06,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "task": 30,
+      "seed": 17,
+      "name": "datumplate",
+      "delta_rad": 0.0,
+      "integrator_steps": 300,
+      "state_digest": "8ffbe65917669ff0f0553b9e558cb1c6f01b5c5ea7c50ea18c0497c45c11696d",
+      "trace": "084c0de8fe45a76c475a4cd059fb9217d480b705f0f6f28f027754d7d099ae99",
+      "strict": false,
+      "observations": [
+        {
+          "contacts": 4,
+          "min_distance_mm": -2.7891531030204687e-05,
+          "contact_pair_hash": "5da440dd806b4651e4006d2bfb40e630e322f2d544a77027f6acd60d830e83fb",
+          "max_joint_change_rad": 2.7187306606002437e-07,
+          "reward": 0.0
+        },
+        {
+          "contacts": 4,
+          "min_distance_mm": -2.784549503476175e-05,
+          "contact_pair_hash": "5da440dd806b4651e4006d2bfb40e630e322f2d544a77027f6acd60d830e83fb",
+          "max_joint_change_rad": 6.610412466301341e-07,
+          "reward": 0.0
+        },
+        {
+          "contacts": 4,
+          "min_distance_mm": -2.7845494877807477e-05,
+          "contact_pair_hash": "5da440dd806b4651e4006d2bfb40e630e322f2d544a77027f6acd60d830e83fb",
+          "max_joint_change_rad": 1.2250368381927501e-06,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "task": 30,
+      "seed": 29,
+      "name": "datumplate",
+      "delta_rad": 0.001,
+      "integrator_steps": 300,
+      "state_digest": "3d5c660928cc52154b9ac6f1a3f1aa47344b7d989d6a6b66226190f0b1cff24c",
+      "trace": "ce5d9af8238670c7a0f4a24cf6c06915cc7d7a25a065f6d359609cb12863f7b7",
+      "strict": false,
+      "observations": [
+        {
+          "contacts": 4,
+          "min_distance_mm": -2.78915310249241e-05,
+          "contact_pair_hash": "5da440dd806b4651e4006d2bfb40e630e322f2d544a77027f6acd60d830e83fb",
+          "max_joint_change_rad": 5.857559936656154e-05,
+          "reward": 0.0
+        },
+        {
+          "contacts": 4,
+          "min_distance_mm": -2.7845495043765473e-05,
+          "contact_pair_hash": "5da440dd806b4651e4006d2bfb40e630e322f2d544a77027f6acd60d830e83fb",
+          "max_joint_change_rad": 8.082323501873434e-05,
+          "reward": 0.0
+        },
+        {
+          "contacts": 4,
+          "min_distance_mm": -2.784549487780748e-05,
+          "contact_pair_hash": "5da440dd806b4651e4006d2bfb40e630e322f2d544a77027f6acd60d830e83fb",
+          "max_joint_change_rad": 8.901892950076953e-06,
+          "reward": 0.0
+        }
+      ]
+    }
+  ]
+}

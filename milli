@@ -23,6 +23,10 @@ case "${1:-}" in
     fi ;;
 esac
 case "${1:-}" in
+  realism)
+    export PYTHONPATH="$PYTHONPATH:$root/engine"
+    shift
+    exec "$py" -m tools.realism_cli "$@" ;;
   scientific)
     export PYTHONPATH="$PYTHONPATH:$root/engine"
     shift
@@ -58,6 +62,7 @@ MILLI v1.3.0  Robotic assembly and inspection
   milli audit DIR                   Replay a random or registered episode
   milli demo DIR [--number 1..33]   Replay fixed reference actions
   milli render DIR [--key KEY]      Export onboard views from a new run
+  milli realism --help              Compare Cycles passes, mechanics and robot coverage
   MILLI_VISUAL_PROFILE=realistic     Optional RGB preset. See docs/visual.zh-CN.md
   milli frames DIR                  Export PNGs from recorded observations
   milli material run ...            Optional AC-One USB finish profile

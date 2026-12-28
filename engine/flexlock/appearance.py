@@ -1,4 +1,15 @@
 """AC-One flex-cable rework pallet. CPU Cycles. Optical trim on solved mechanical bodies only."""
+def _reference():
+    from visual_profile import profile
+    return profile() == 'reference'
+
+
+def lamp_target(fixture):
+    # Aim at the nominal connector on the bench, independent of sampled layout.
+    from visual_profile import reference_pass
+    return (352., -2.5, 51.) if reference_pass() else fixture
+
+
 def create(G):
     globals().update({k:v for k,v in G.items()if not k.startswith('_')})
     global Cfg,mask,edgecore,traces,ceramic,latch,tin,alumina,rubber,anod,frame,ssgold,blackbraid,steel,peel,mat,plating,pvc,palegray,laser,foil,cyanpet,inlay,sidewall,boots
@@ -42,6 +53,12 @@ def skin(t):
         if n=='feeding':u=anod;bvl=.53
         if n in ('ledge','lip','deck'):u=sidewall;bvl=.087
         if n.startswith('fence'):u=alumina;bvl=.106
+    elif p.startswith('spring'):
+        if not _reference():
+            return
+        if a != 'capsule' or not n.startswith('crown'):
+            raise ValueError(n)
+        T=M;u=plating
     elif p=='lever':
         T=M;u=latch;bvl=.043 if n!='cam'else .008
     elif p=='spatula':
@@ -78,10 +95,19 @@ def board():
     box(R,'Glass weave',(15.10,0.,-.8),(39.8,48.,1.54),edgecore,.17)
     box(R,'Resist',(15.10,0.,-.032),(39.8,48.,.064),mask,.031)
     box(R,'Resist back',(15.10,0.,-1.574),(39.8,48.,.052),mask,.024)
-    for x in (.12,30.):
-        for y in (-19.6,19.6):
+    from flexlock.fastening import socket_head
+    screws = {o['n']: o for o in cfg['solids'] if o['n'].startswith('screw')}
+    for i,x in enumerate((.12,30.)):
+        for j,y in enumerate((-19.6,19.6)):
             cylinder(R,'Exposed stand land',(x,y,.009),3.01,.018,plating,w=.002,k=48)
-            head_at(R,x,y,2.3,steel)
+            if _reference():
+                screw = screws[f'screw{i}{j}']
+                r, half = screw['half'][:2]
+                vertices, faces = socket_head(r, 2*half)
+                local = Matrix(screw['coord']) @ transform((0.,0.,-half))
+                link(mesh('Socket head',vertices,faces,steel),None,R@local)
+            else:
+                head_at(R,x,y,2.3,steel)
     def trace(path,w=.065):
         for (x,y),(u,v)in zip(path,path[1:]):
             L=math.hypot(u-x,v-y)
@@ -193,20 +219,36 @@ def update(req):
                 o.data.vertices[j*4+k].co=p
         o.data.update()
 def fine():
+    reference = _reference()
+    if reference:
+        # The metal crown is already drawn from the exported contact solid.
+        expected = {'crown%02d' % i for i in range(12) if i != Cfg['missing']}
+        if {t['n'] for t in cfg['solids'] if t['part'].startswith('spring')} != expected:
+            raise ValueError('FFC contact inventory differs from the fixture')
+        from flexlock.lever_trim import trim
+        for name, center, size, bevel_width, pitch in trim(cfg['solids']):
+            dyn('lever',name,center,size,latch,bevel_width,(0.,pitch,0.))
     for i in range(12):
         y=-2.75+i*.5
-        if i==Cfg['missing']:continue
-        bodyname='spring%02d'%i
-        button(bodyname,'Plated crown',(0.,0.,0.),.137,.162,plating,.038,(pi*.5,0.,0.))
-        dyn(bodyname,'Spring root',(.413,0,-.101),(.949,.197,.076),plating,.026,(0,.235,0))
-        dyn('lever','Mould rib',(-1.35,y,.494),(.914,.146,.043),latch,.021,(0,.17,0))
+        missing = i == Cfg['missing']
+        if missing and not reference:
+            continue
+        if not missing:
+            bodyname='spring%02d'%i
+            if not reference:
+                button(bodyname,'Plated crown',(0.,0.,0.),.137,.162,plating,.038,(pi*.5,0.,0.))
+            dyn(bodyname,'Spring root',(.413,0,-.101),(.949,.197,.076),plating,.026,(0,.235,0))
+        # Removing an internal spring leaves the mould and solder tail intact.
+        if not reference:
+            dyn('lever','Mould rib',(-1.35,y,.494),(.914,.146,.043),latch,.021,(0,.17,0))
         box(R,'Contact window',(3.908,y,1.999),(.994,.211,.007),inlay,.003)
         box(R,'Tin glint',(4.18,y,2.004),(.45,.13,.008),tin,.002)
     for j in (-1,1):
         button('lever','Pin end',(0.,4.185*j,.0),.195,.08,tin,.016,(pi*.5,0.,0.))
         box(R,'Ground clip',(2.865,4.*j,2.013),(.245,.414,.045),tin,.014)
-    for x in (-.768,-.593,-.418,-.243):
-        dyn('lever','Thumb surface',(x-2.0,.0,.654),(.068,5.92,.031),latch,.014)
+    if not reference:
+        for x in (-.768,-.593,-.418,-.243):
+            dyn('lever','Thumb surface',(x-2.0,.0,.654),(.068,5.92,.031),latch,.014)
     for y in (-2.17,2.17):
         cylinder(R,'Pin mould mark',(3.025,y,2.004),.191,.013,ceramic,w=.006)
 def attachments():
@@ -248,8 +290,9 @@ def table_marks():
         box(R,'Table strip',(-48.,y*12.,c['table']-3.897),(61.8,1.94,.256),steel,.105)
         for x in (-78.,-47.,-23.8):
             cylinder(R,'Index pin',(x,10.*y,c['table']-3.864),1.1,.28,steel,w=.11)
-    for i in range(21):
-        x=c['root']-13.-i*2
+    from flexlock.fastening import graduations
+    ticks = graduations(c['root']) if _reference() else ((i,c['root']-13.-i*2) for i in range(21))
+    for i,x in ticks:
         box(R,'Pitch graduation',(x,-6.43,c['table']+.005),(.091,1.46 if i%5==0 else .68,.01),laser,.002)
     tag(R,'FLEX    IN',(-76.41,5.68,c['table']+.012),1.74,laser,'axial')
 def workbench():
@@ -286,5 +329,6 @@ def workbench():
     for name in ('jaw','base'):
         material=globals()[name];bs=material.node_tree.nodes.get('Principled BSDF')
         bs.inputs['Specular IOR Level'].default_value=.43
-    light('Tweezer reflected bar',(341.,185.,146.),cfg['C'],65600,29,228,(1.,.925,.794))
-    light('Front bounce',(80.,-50.,137.),cfg['C'],57900,233,116,(.99,.97,.92))
+    target=lamp_target(cfg['C'])
+    light('Tweezer reflected bar',(341.,185.,146.),target,65600,29,228,(1.,.925,.794))
+    light('Front bounce',(80.,-50.,137.),target,57900,233,116,(.99,.97,.92))

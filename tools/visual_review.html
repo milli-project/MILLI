@@ -143,7 +143,7 @@ figure:fullscreen #expand .open,figure:not(:fullscreen) #expand .close{display:n
 'use strict';
 const CELLS = __VISUAL_DATA__;
 const $ = id => document.getElementById(id);
-const labels = {light:'仅光照',material:'光照与材质',realistic:'新版'};
+const labels = {light:'仅光照',material:'光照与材质',realistic:'新版',reference:'实景对照版'};
 const split = $('split'), movie = $('movie'), stage = $('stage');
 let cell, view, mode = 'compare', variant = 'realistic';
 function updateSplit(){
@@ -179,12 +179,15 @@ function changeVariant(key){
 }
 function changeCamera(index){
   view = cell.views[index];
-  $('before').alt = cell.title+' · '+view.label+' · 原版';
-  $('before').src = view.legacy;
+  const base = view.legacy ? '原版' : 'realistic';
+  $('left').textContent = document.querySelector('[data-mode="legacy"]').textContent = base;
+  split.setAttribute('aria-label', base+' 画面占比');
+  $('before').alt = cell.title+' · '+view.label+' · '+base;
+  $('before').src = view.legacy || view.realistic;
   $('spec').textContent = [view.width && view.width+' × '+Math.round(view.width*.75), view.samples && view.samples+' 采样'].filter(Boolean).join('  /  ');
   $('steps').replaceChildren();
   for(const key of Object.keys(labels)){
-    if(!view[key]) continue;
+    if(!view[key] || (key === 'realistic' && !view.legacy)) continue;
     const b = document.createElement('button');
     b.textContent = labels[key];
     b.dataset.key = key;
@@ -192,7 +195,7 @@ function changeCamera(index){
     $('steps').append(b);
   }
   $('variants').hidden = $('steps').childElementCount < 2;
-  changeVariant(view[variant] ? variant : 'realistic');
+  changeVariant(view.legacy ? (view[variant] ? variant : 'realistic') : 'reference');
   show(mode === 'video' ? 'compare' : mode);
 }
 function selectCell(index){

@@ -70,6 +70,8 @@ class Everyday:
         if hasattr(self.scene, "initial"):
             self.scene.initial(m, d)
         motion.standby(m, d, self.task.arm, self.arms, balcony=self.scene.category == "yellow_leaf")
+        if self.scene.category == "door_key":
+            self.scene.clear_standby(m, d, self.task.arm, self.arms)
         self.scene.bind(m, d, self.arms)
         self.magnet = getattr(self.scene, "magnet", None)
         self.physics = getattr(self.scene, "physics", None)

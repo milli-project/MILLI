@@ -12,6 +12,7 @@ from PIL import Image
 from .skin import visible, label, reopen, rig_mask
 from .benchtest import dump
 from .camera import render
+from .recording import check_optics
 
 
 def geometry(b, out):
@@ -69,6 +70,7 @@ def export(path, out, onboard=(), stride=4):
     if stride < 1 or stride > 50:
         raise ValueError("invalid control tick stride")
     b, ep = reopen(path)
+    check_optics(path, ep)
     out.mkdir(parents=True, exist_ok=True)
     inventory = geometry(b, out)
     # A public controller records its own annotations, outside scoring.
@@ -96,27 +98,34 @@ def export(path, out, onboard=(), stride=4):
         raise RuntimeError("state digest mismatch")
     entries = []
     events = {}
-    # Authoring coverage includes intermediate contact, half strokes and final release.
-    dense = np.arange(0, len(states), stride)
-    ids = sorted(set(dense) | set(frames.values()))
-    ids = sorted(set(int(x) for x in ids))
+    # S15's displayed zero depends on the full button history. For other
+    # devices keep sampled poses plus every event and actual camera exposure.
+    if ep["key"] == "S15":
+        stride = 1
+    captures = {c["tick"] for c in ep["captures"] if "K" in c["lens"]}
+    ids = sorted(set(range(0, len(states), stride)) | set(frames.values()) | captures)
+    if ids[0] < 0 or ids[-1] >= len(states):
+        raise ValueError("event or exposure outside the episode")
     active = {}
     for key, tick in frames.items():
         if any(key.startswith(prefix) for prefix in onboard):
             active.setdefault(tick, []).append(key)
     visual = list(inventory)
-    for i, tick in enumerate(ids):
+    start = d.time
+    for tick in ids:
         d.qpos[:] = states[tick]
         d.qvel[:] = vel[tick]
         d.ctrl[:] = u[tick]
+        d.time = start + tick / b.hz
         mj.mj_forward(m, d)
         poses = np.concatenate([d.geom_xpos[visual] * 1000, d.geom_xmat[visual]], axis=1)
         entries.append(poses)
-        if stride == 1 or tick in frames.values() or i % 5 == 0:
-            values = b.scene.read(m, d)
-            events[tick] = dict(
-                cameras=b.rig.poses(d), data=values, tcp=[p.pose(d)[0] * 1000.0 for p in b.arms]
-            )
+        # studio.edition builds material and display channels over every
+        # retained pose, not just named events.
+        events[tick] = dict(
+            cameras=b.rig.poses(d), data=b.scene.read(m, d),
+            tcp=[p.pose(d)[0] * 1000.0 for p in b.arms],
+        )
         if tick in active:
             images = render(m, d, b.rig.keys)
             b.rig.validate(images, 640)
@@ -138,6 +147,7 @@ def export(path, out, onboard=(), stride=4):
             stride=stride,
             hz=ep["identity"]["hz"],
             observations=events,
+            **({"visual_profile": ep["visual_profile"]} if "visual_profile" in ep else {}),
         ),
     )
     print(out, len(inventory), len(ids), len(active), flush=True)

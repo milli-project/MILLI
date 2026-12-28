@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MILLI · 工位对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#203138;background:#f5f6f4;font:15px/1.6 system-ui,sans-serif}
+header,.bar,nav,.controls,.views,section,.line{display:flex;align-items:center;gap:12px}
+header{padding:14px 3%;background:#122b2d;color:white;justify-content:space-between}
+header b{font:700 19px ui-monospace,monospace;letter-spacing:.12em;color:#b7edd5}
+header span{color:#d7e9e4;font-size:13px}
+main{width:min(1410px,96%);margin:20px auto 42px}
+button,select,input{font:inherit;padding:6px 12px;min-height:38px;border:1px solid #cbd4d1;background:#fff;border-radius:6px;color:inherit;max-width:100%}
+button,select{cursor:pointer}button:hover,button[aria-pressed=true]{background:#186357;color:#fff}
+nav,.controls{flex-wrap:wrap}.controls label,.controls select{max-width:100%}.bar{flex-wrap:wrap;justify-content:space-between;margin:14px 0 8px}
+#station{min-width:min(240px,100%);flex:1}#auto button{font-size:13px;border-color:#aaccc1;background:#eff8f4;color:#165e52;overflow-wrap:anywhere}#auto button:hover{color:white;background:#186357}#query{width:170px}
+h1{font-size:24px;font-weight:650;line-height:1.4;margin:0}
+code,small,#counter,.sub{font:13px/1.5 ui-monospace,monospace;color:#4e6566}
+.views{align-items:stretch;gap:14px}figure{flex:1;min-width:0;background:#10272b;margin:0;border-radius:8px;overflow:hidden}
+figcaption{color:#eaf2ef;display:flex;justify-content:space-between;padding:8px 14px;font-size:14px}
+figcaption span+span{color:#b2cdc3;font:13px/1.7 monospace}
+.frame{background:#d6d9d6;aspect-ratio:4/3;overflow:hidden;cursor:zoom-in}
+.frame img{width:100%;display:block;transform-origin:center}
+.zoom img{transform:scale(var(--mag,2.8))}.zoom .frame{cursor:zoom-out}
+.line{justify-content:space-between;padding:8px 0;color:#51676b;font-size:13px;flex-wrap:wrap}
+section{align-items:stretch;margin-top:10px}article{min-width:0;overflow-wrap:anywhere;flex:1;border:1px solid #d9dfdc;background:white;padding:14px 16px;border-radius:7px}
+h2{font-size:14px;color:#116658;margin:0 0 4px;font-weight:650}
+p{margin:0 0 4px}a{color:#006454;text-underline-offset:3px}
+details{margin-top:12px;background:white;padding:10px 16px;border-radius:6px}summary{cursor:pointer;font-weight:600}
+details p{margin:10px 0}aside{font-size:13px;margin:12px 0;color:#5a6e70}
+.task{margin:14px 0 8px;padding:12px 0;border-top:1px solid #e4ebe7;overflow-wrap:anywhere}
+.task h3{font-size:16px;margin:0;color:#174e45}
+.task code{font-size:12px}
+.task ol{padding-left:24px;margin:6px 0}
+.task li{padding:5px 0}
+.task li small{padding-left:10px;color:#526a68}
+.scroll{overflow-x:auto}table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px;width:100%;margin:10px 0}
+th,td{padding:7px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid #e4ebe7}
+th:first-child,td:first-child,td:last-child{text-align:left}th{font-weight:550;color:#4e6566;background:#f6faf8}
+.task details{background:#f6f8f6;padding:9px 14px}
+.task p{margin:5px 0}
+.requests{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.requests img{display:block;width:100%;max-height:50vh;object-fit:contain}
+.requests figure{width:auto;padding:10px;min-width:0;margin:0}
+.requests figcaption{white-space:normal}
+.aperture{overflow:hidden;aspect-ratio:4/3;cursor:zoom-in}
+.requests .aperture img{transform:scale(8);max-height:none}
+.requests figure.missing{background:#f6f8f6;color:#526a68}
+@media(max-width:720px){.requests{grid-template-columns:1fr}}
+[hidden]{display:none!important}
+#gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:12px;margin-top:20px}
+#gallery button{padding:0 0 10px;overflow:hidden;font-size:14px}
+#gallery img,#detail img{display:block;width:100%;height:auto}
+#gallery img{aspect-ratio:4/3;margin-bottom:8px}
+@media(max-width:820px){.bar{align-items:flex-start}section,.views{flex-direction:column}article{width:100%}
+header{flex-wrap:wrap}#station{min-width:158px}#query{min-width:130px}h1{font-size:20px}nav,.controls{gap:6px}#query{flex:1}.line{gap:4px}}
+</style>
+<header><div><b>MILLI</b>　精细操作工位对照</div><span id="count"></span></header>
+<main>
+<nav>
+<select aria-label="领域" id="domain"><option value="">全部领域</option><option value="industrial">工业装配</option><option value="everyday">日常操作</option><option value="scientific">科研仪器</option></select>
+<select aria-label="注册机器人" id="robot"><option value="">全部机器人</option></select>
+<select aria-label="操作维度" id="axis"><option value="">全部操作</option></select>
+<input type="search" id="query" placeholder="工位或任务名" aria-label="检索">
+<button id="grid" aria-pressed="false">全部缩略图</button>
+<select aria-label="工位" id="station"></select>
+<span id="counter"></span><button id="prev" aria-label="上一站">←</button><button id="next" aria-label="下一站">→</button>
+</nav>
+<p id="empty" hidden>没有匹配的工位。请调整筛选条件。</p>
+<div id="gallery" hidden></div>
+<div id="content">
+<div class="bar">
+<h1 id="title"></h1>
+<div class="controls"><select id="pair" aria-label="对照轮次"><option value="2">基线 → 第二轮</option><option value="0">基线 → 第一轮</option><option value="1">第一轮 → 第二轮</option></select>
+<select aria-label="相机" id="camera"></select>
+<span class="controls" id="auto" hidden></span>
+<button id="zoom" aria-pressed="false">同步放大</button></div></div>
+<div class="views" id="views">
+<figure><figcaption><span id="stage0"></span><span id="name0"></span></figcaption><div class="frame"><img alt="较早版本的机载画面" id="im0"></div></figure>
+<figure><figcaption><span id="stage1"></span><span id="name1"></span></figcaption><div class="frame"><img alt="较新版本的机载画面" id="im1"></div></figure>
+</div>
+<div class="line"><span id="budget"></span><span id="changed"></span></div>
+<section>
+<article><h2>01　第一轮</h2><p id="pass1"></p></article>
+<article><h2>02　第二轮</h2><p id="pass2"></p></article>
+<article><h2>03　物理复核</h2><p id="note"></p><small id="motion"></small><p id="controller"></p></article>
+</section>
+<details id="campaign" hidden><summary id="triallabel"></summary><div id="trials"></div></details>
+<details id="spatial" hidden><summary id="spatiallabel"></summary><div id="spatialcontent"></div></details>
+<details id="study" hidden open><summary id="studyname"></summary><div id="studycontent"></div></details>
+<details id="sight" hidden><summary id="sightlabel"></summary><div id="sightbody"></div>
+<aside>按机载内参逐像素向 MuJoCo 模型投射视线。分母为视野内指定零件单独投影的像素数，分子为整台设备中首先击中该零件的像素数。深度取可见像素光轴深度的中位数，横向采样间距按此深度估算。透明件、补绘表面和几何近似可能使实际 Cycles 图像不同。此诊断只供离线检查。</aside></details>
+<details id="taskpanel"><summary id="tasklabel"></summary><div id="tasks"></div></details>
+<details id="modelpanel" hidden><summary>复现记录与模型版本</summary>
+<p id="modelid" style="overflow-wrap:anywhere;white-space:pre-wrap"></p>
+<a href="model-fingerprint.json" target="_blank" rel="noopener">查看物理参数和传感器分项摘要 ↗</a>
+<aside>同一初态下另行检查求解选项、几何、惯量、执行器和观测参数。摘要用于定位模型差异，不覆盖运行中的动态改参。</aside></details>
+<section><article><h2>实拍参考</h2><div id="photo"></div></article></section>
+<section id="detail" hidden><article><h2 id="caption0"></h2><a id="original0" target="_blank" rel="noopener"><img id="detail0" alt="对照细节"></a></article>
+<article><h2 id="caption1"></h2><a id="original1" target="_blank" rel="noopener"><img id="detail1" alt="复查细节"></a></article></section>
+<small id="detailInfo"></small>
+<details><summary id="other"></summary><div id="refs"></div></details>
+<aside>画面为 Cycles 同初态渲染。点击图像同步放大，左右方向键切换工位。变化像素按任一 RGB 通道相差超过 5 计，只说明画面有变动。三档各运行 3 次关节控制，记录重置和每步末的接触，法向力与穿透为采样最大值。短程一致性、实物精度和任务成功率应分别评估。实拍链接可能展示同类器材，点击后在外部打开。</aside>
+</div>
+</main>
+<script>
+const data=/*DATA*/;
+const $=id=>document.getElementById(id);
+const cameras={head:"头部",left_wrist:"左腕",right_wrist:"右腕",wrist:"腕部"};
+const kinds={spec:"规格",measurement:"测量",source:"原库",video:"视频",detail:"细节",procedure:"操作",drawing:"图纸"};
+const fields=["基线","第一轮","第二轮"];
+const axes={mounting:"装配",insertion:"插入",locking:"锁紧",loosening:"松脱",inspection:"检查"};
+const allTasks=data.rows.flatMap(row=>row.tasks);
+for(const robot of Array.from(new Set(allTasks.flatMap(t=>t.robots))).sort())$("robot").add(new Option(robot,robot));
+for(const [axis,label] of Object.entries(axes))$("axis").add(new Option(label,axis));
+function matching(r){
+ const q=$("query").value.trim().toLowerCase(),robot=$("robot").value,axis=$("axis").value;
+ return r.tasks.filter(t=>(!robot||t.robots.includes(robot))&&(!axis||t.axes.includes(axis))&&
+  [r.id,r.title,t.key,t.title].join(" ").toLowerCase().includes(q));
+}
+function add(parent,tag,content){
+ const element=document.createElement(tag);
+ element.textContent=content;parent.appendChild(element);return element;
+}
+function focusPart(obj,lens){
+ const v=active.visibility,view=obj.cameras[lens];
+ $("camera").value=lens;render();
+ const [x,y]=view.visible_origin_px,[w,h]=view.visible_extent_px;
+ const mag=Math.max(1.15,Math.min(5,.72*v.width/w,.54*v.width/h));
+ const center=(p)=>Math.max(0,Math.min(100,100*(mag*p-.5)/(mag-1)));
+ const origin=center((x+w/2)/v.width)+"% "+center((y+h/2)/(.75*v.width))+"%";
+ for(const im of [$("im0"),$("im1")])im.style.transformOrigin=origin;
+ $("views").style.setProperty("--mag",mag);
+ $("views").classList.add("locked");
+ zoom(true);
+ $("views").scrollIntoView({block:"center"});
+}
+function focusButtons(r){
+ const main=r.visibility,box=$("auto");
+ box.replaceChildren();box.hidden=true;
+ if(!main)return;
+ for(const obj of [main,main.secondary].filter(Boolean)){
+  const options=Object.keys(r.changes).filter(cam=>obj.cameras[cam]?.visible_origin_px);
+  if(!options.length)continue;
+  const lens=options.sort((a,b)=>obj.cameras[b].visible_px-obj.cameras[a].visible_px)[0];
+  const btn=add(box,"button","定位 "+obj.body+" · "+cameras[lens]);
+  btn.title="按实际首击像素最多的已渲染机位居中，仅供离线检查";
+  btn.onclick=()=>focusPart(obj,lens);
+  box.hidden=false;
+ }
+}
+function sightFor(r){
+ const v=r.visibility;
+ $("sight").hidden=!v;$("sightbody").replaceChildren();
+ if(!v)return;
+ $("sightlabel").textContent="初态可见性 · "+v.width+" × "+(v.width*3/4)+"　"+r.robot;
+ add($("sightbody"),"aside",v.groups?"科研相机组 "+v.groups.join("、")+"，已排除隐藏碰撞件。":"采用实体模型的几何近似。装配件可能仅有碰撞轮廓，不能当作 RGB 分割。");
+ for(const obj of [v,v.secondary].filter(Boolean)){
+  const desc=obj.body+(obj.segments?.length?" 等 "+(obj.segments.length+1)+" 个刚体":"");
+  add($("sightbody"),"p",desc);
+  const wrap=add($("sightbody"),"div","");wrap.className="scroll";
+  const table=add(wrap,"table",""),header=add(table,"tr","");
+  for(const h of ["镜头","可见 / 投影 px","比例","深度 mm","横向 mm/px","主要遮挡物"])add(header,"th",h);
+  if(data.resolution)add(header,"th","可见像素 · 按图宽 "+data.resolution.widths.join(" / "));
+  for(const [lens,s] of Object.entries(obj.cameras)){
+   const row=add(table,"tr","");
+   const blockers=Object.entries(s.blockers).map(([body,n])=>body+" ("+n+")").join("、");
+   for(const value of [cameras[lens],s.visible_px+" / "+s.silhouette_px,
+     s.silhouette_px?(s.visible_fraction*100).toFixed(1)+"%":"无投影",
+     s.median_depth_mm?.toFixed(1)??"—",s.horizontal_mm_per_px?.toFixed(3)??"—",blockers||"—"])
+    add(row,"td",value);
+   if(data.resolution)add(row,"td",data.resolution.widths.map(w=>s.resolution_px[w][0]).join(" / "));
+  }
+ }
+}
+function tabulate(parent,labels,values){
+ const wrap=add(parent,"div","");wrap.className="scroll";
+ const table=add(wrap,"table",""),head=add(table,"tr","");
+ for(const label of labels)add(head,"th",label);
+ for(const valuesOfRow of values){
+  const row=add(table,"tr","");
+  for(const value of valuesOfRow)add(row,"td",value);
+ }
+}
+function controlTable(block,task){
+ const rows=task.controls.filter(c=>!$("robot").value||c.robot===$("robot").value);
+ const section=add(block,"details","");
+ const done=rows.filter(c=>c.status==="complete").length;
+ add(section,"summary","保持初始指令 · "+done+" / "+rows.length+" 次完整负例");
+ const status={error:"运行异常",fault:"控制故障",complete:"保持未通过",early_stop:"提前结束",unexpected_success:"意外通过"};
+ const display=value=>Number.isFinite(value)?value.toPrecision(3):"—";
+ tabulate(section,["平台","种子","控制步","峰值法向力 N","最大穿透 µm","初态目标差 rad","关节漂移 rad","结果"],
+  rows.map(c=>[c.robot,c.seed,c.steps??"—",display(c.max_normal_N),display(c.max_depth_mm*1000),
+   display(c.initial_target_gap_rad),display(c.joint_drift_rad),
+   [status[c.status],c.standby_lifted?.length?"抬臂待机 "+c.standby_lifted.join("/"):"",c.fault,c.message].filter(Boolean).join(" · ")]));
+ add(section,"aside","机器人保持初始关节和夹爪目标。这里的完整负例表示按计划运行到时限，未误报任务成功。法向力与穿透只在重置和每一控制周期末采样。");
+}
+function trajectoryFor(panel,e,labels){
+ panel.replaceChildren();
+ const entries=["native","cycles"].map(k=>e.images[k]?.optical_motion);
+ const first=entries.find(Boolean);
+ if(!first)return;
+ const title="运动观察 · "+first.body+"　";
+ const summary=entries.map((item,i)=>{
+  if(!item)return labels[i]+" 未取像";
+  const v=item.visibility;
+  return labels[i]+(v.silhouette_px?" 可见 "+v.visible_px+" / "+v.silhouette_px+" px":" 无目标投影");
+ });
+ add(panel,"p",title+summary.join("　"));
+ if(!e.tick){add(panel,"aside","任务开始时尚无曝光前的运动记录。");return}
+ const fmt=s=>s?.continuous?s.peak_px.toPrecision(3):"—";
+ const series=[];
+ for(const [i,item] of entries.entries()){
+  if(!item)continue;
+  const times=Object.keys(item.windows);
+  for(const k of ["target","scene"]){
+   const last=item.windows[times.at(-1)][k];
+   series.push([labels[i]+(k==="target"?" · 零件":" · 全景网格"),
+    ...times.map(t=>fmt(item.windows[t][k])),last.continuous+" / "+last.samples]);
+  }
+ }
+ tabulate(panel,["末时刻参考","1 ms","5 ms","10 ms","20 ms","20 ms 连续可见点"],series);
+ add(panel,"aside","每格为对应时间窗内相对末帧的最大位移，单位为像素。每 0.5 ms 复查遮挡。零件最多抽取 64 个表面点，全景使用 16 × 12 条视线。未测得的数值留空。原策略收到的是瞬时画面。");
+}
+function trialFor(r,spatial=false){
+ const p=spatial?r.spatial:r.campaign,aux=spatial?data.spatial:data.campaign;
+ const box=$(spatial?"spatialcontent":"trials"),summary=$(spatial?"spatiallabel":"triallabel");
+ $(spatial?"spatial":"campaign").hidden=!p;box.replaceChildren();
+ if(!p)return;
+ const verdict=e=>e.status==="passed"?"通过":"未通过 · "+(e.failures?.join(" / ")||e.failure||e.status);
+ if(spatial){
+  summary.textContent="变换安装位置 · 种子 "+aux.seed+" · "+[p.native,p.cycles].filter(v=>v.status==="passed").length+" / 2 通过";
+  const pose=(p.native.installation||p.cycles.installation)?.transform;
+  if(pose)add(box,"p","安装采样 · x "+pose.xy_mm[0].toFixed(2)+" mm · y "+pose.xy_mm[1].toFixed(2)+" mm · 偏航 "+pose.yaw_deg.toFixed(2)+"°");
+  add(box,"aside","本组使用独立种子。仪器初态和安装参数都可能变化，不能把差异单独归因于相机位移。");
+  if(!p.requests){
+   tabulate(box,["试验","工程判定","诊断"],[p.native,p.cycles].map((e,i)=>[["原生组","复测组"][i],verdict(e),e.detail||"—"]));
+   add(box,"aside","两组未能同时取得完整轨迹，未配对显示图像。");return
+  }
+ }
+ const pair=p.comparison,paired=pair.status==="paired";
+ const group=paired?"两套传感输入":pair.status==="instrument_only"?"仅仪表读数":"电子轮廓仪";
+ if(!spatial)summary.textContent="参考控制器 · 种子 0 · "+group+" · 50 Hz";
+ const labels=paired?["MuJoCo","Cycles "+aux.samples+" spp"]:["首次独立运行","第二次独立运行"];
+ const sum=obj=>Object.values(obj).reduce((total,val)=>total+val,0);
+ const format=(m)=>Number.isFinite(m.value)?m.label+" "+m.value.toPrecision(4)+" "+m.unit:"无测量";
+ tabulate(box,["输入","控制步","物理步","机载帧","仪表帧","测量","工程判定"],[p.native,p.cycles].map(
+  (entry,i)=>[labels[i],entry.control_steps,entry.physical_steps,sum(entry.cameras.rgb),
+   sum(entry.cameras.instruments),format(entry.measurement),verdict(entry)]));
+ const same=value=>value?"相同":"不同";
+ if(paired)add(box,"p","关节指令"+same(pair.same_joint_stream)+"，位置序列"+same(pair.same_positions)+"，传感器请求时刻"+same(pair.same_requests)+"。");
+ add(box,"aside",paired?"机载画面按控制器请求采集。取像次数不能说明命令对图像的依赖程度。上方同初态对照独立渲染。":"该工位未使用机载 RGB 输入，两次运行均从仪器取数。上方机载画面只供观察。");
+ if(!p.requests?.length)return;
+ const bar=add(box,"div","");bar.className="controls";
+ add(bar,"b","实际传感器请求");
+ const choice=add(bar,"select","");choice.setAttribute("aria-label","选择曝光时刻与传感器");
+ const readings=add(box,"div","");readings.className="requests";
+ const trajectory=add(box,"div","");
+ for(const [i,e] of p.requests.entries()){
+  const cam=e.rgb?(cameras[e.sensor]||e.sensor)+"相机":"仪器 "+e.sensor;
+  const detail=e.repeat?" · 同步第 "+(e.repeat+1)+" 次":"";
+  choice.add(new Option((e.tick/50).toFixed(3)+" s · 第 "+e.tick+" 步 · "+cam+detail,i));
+ }
+ function present(){
+  readings.replaceChildren();
+  const e=p.requests[Number(choice.value)];
+  trajectoryFor(trajectory,e,labels);
+  for(const [j,key] of ["native","cycles"].entries()){
+   const pic=e.images[key],fig=add(readings,"figure","");
+   const label=e.rgb?labels[j]:["原生组仪表","复测组仪表"][j];
+   if(!pic){fig.textContent=label+" 在该时刻未请求这个传感器";fig.className="missing";continue}
+   add(fig,"figcaption",label+" · "+pic.size.join(" × ")+" · 第 "+(pic.index+1)+" 张");
+   const link=add(fig,"a","");link.href=pic.file;link.target="_blank";link.rel="noopener";
+   const im=add(link,"img","");im.alt=label+" "+e.sensor+" 时刻 "+e.tick/50+" 秒";
+   im.loading="lazy";im.src=pic.file;
+  }
+ }
+ for(const sign of [-1,1]){
+  const button=add(bar,"button",sign<0?"上一条":"下一条");
+  button.onclick=()=>{choice.selectedIndex=(choice.selectedIndex+sign+p.requests.length)%p.requests.length;present()};
+ }
+ choice.onchange=present;present();
+ add(box,"aside","按控制步和设备配对，未取像的时刻留空。两次独立运行可能走过不同轨迹。仪表读数由设备模型生成。点击图像查看原始分辨率。");
+}
+function tasksFor(r){
+ const tasks=matching(r);
+ $("tasks").replaceChildren();
+ $("tasklabel").textContent="任务与判据 · "+tasks.length+" / "+r.tasks.length+" 项　"+tasks[0].protocol;
+ for(const t of tasks){
+  const block=add($("tasks"),"div","");block.className="task";
+  add(block,"h3",t.title);add(block,"code",t.key+"　·　"+t.axes.map(a=>axes[a]||a).join(" / "));
+  add(block,"p","可选平台　"+t.robots.join(" · "));
+  if(t.controls)controlTable(block,t);
+  if(t.rules){
+   const detail=add(block,"details","");add(detail,"summary",t.rules.length+" 项评测规则");
+   const list=add(detail,"ol","");
+   for(const rule of t.rules){
+    const li=add(list,"li",rule.requirement);
+    const group=axes[rule.group]||({quality:"质量",safety:"安全",verification:"验收"})[rule.group]||rule.group;
+    add(li,"small",[rule.key,group,rule.window,rule.unit==="bool"?"":rule.unit,
+     rule.score_axis?"计入"+axes[rule.score_axis]:"单独判定",
+     rule.requires.length?"先决项 "+rule.requires.join(" / "):"",
+     rule.credit_evidence.length?"进展证据 "+rule.credit_evidence.join(" / "):""].filter(Boolean).join(" · "));
+   }
+  }else{
+   add(block,"p","工程主指标　"+t.primary.label+" ≤ "+t.primary.upper_inclusive+" "+t.primary.unit);
+   add(block,"p","成功条件　"+t.success);add(block,"p","失败条件　"+t.reject);
+  }
+ }
+ add($("tasks"),"aside","平台和判据取自任务注册表。所选机器人只筛选任务，画面仍来自本次采集的机器人。科研工程任务单独判定。");
+}
+function guideTrials(parent,entry,withPhotos){
+ const records=entry.groups.flatMap(g=>g.rows.map(values=>Object.fromEntries(
+  entry.fields.map((key,i)=>[key,values[i]]))));
+ const status={entered:"过中段",supported:"稳定支承",unresolved:"未稳定",returned:"回退"};
+ const pose=t=>[t.offset_um,t.tilt_deg,t.phase_deg,t.azimuth_deg,...(t.tilt_azimuth_deg==null?[]:[t.tilt_azimuth_deg])].join(",");
+ const options=new Map(records.map(t=>[pose(t),t]));
+ add(parent,"h2","M3 · 自由落入导向孔");
+ add(parent,"p","起始高度 0.20 mm，重力释放 32 ms。每种初姿比较五档径向间隙与四个积分步长。"+(withPhotos?"点击上方孔径或下方选项联动。":""));
+ const bar=add(parent,"div","");bar.className="controls";
+ function selector(label){
+  const field=add(bar,"label",label+"　"),select=add(field,"select","");
+  select.onchange=()=>render(true);
+  return select;
+ }
+ const skew=entry.fields.includes("tilt_azimuth_deg");
+ const trial=selector("偏心 / 初倾 / 自转 / 偏心方位"+(skew?" / 倾向":"")),gap=selector("径向间隙");
+ const reduced=n=>Number(n.toFixed(2));
+ for(const [id,t] of options){
+  const label=reduced(t.offset_um)+" µm / "+[t.tilt_deg,t.phase_deg,t.azimuth_deg].map(n=>reduced(n)+"°").join(" / ");
+  trial.add(new Option(label+(t.tilt_azimuth_deg==null?"":" / "+reduced(t.tilt_azimuth_deg)+"°"),id));
+ }
+ if(skew)add(parent,"aside","前两组初倾沿偏心方向，负号表示反向。末组独立抽取倾斜方位。选项显示至两位小数，完整初姿见下方读数文件。");
+ trial.value="80,-2,0,0";
+ for(const value of new Set(records.map(t=>t.radial_um)))gap.add(new Option(value+" µm",value));
+ const panel=add(parent,"div","");
+ let companion;
+ function render(update){
+  const rows=records.filter(t=>t.radial_um===Number(gap.value)&&pose(t)===trial.value);
+  panel.replaceChildren();
+  const fmt=v=>v===0?"0":v<.001?v.toExponential(1):v.toFixed(3);
+  const both=(row,k)=>fmt(row["before_"+k])+" → "+fmt(row["after_"+k]);
+  tabulate(panel,["步长 µs","法向力和峰值 N","近切向峰值 N","最大增能 µJ","最大穿入 µm","末深 mm","状态"],
+   rows.map(t=>[t.step_us,both(t,"normal_peak_N"),both(t,"tangential_normal_peak_N"),both(t,"energy_excess_uJ"),
+   both(t,"overlap_um"),both(t,"end_mm"),status[t.before_status]+" → "+status[t.after_status]]));
+  if(new Set(rows.map(t=>t.after_status)).size>1)
+   add(panel,"p","这组初姿的末态仍随积分步长变化。请同时核对位置和载荷。");
+  if(update&&companion)companion(Number(gap.value));
+ }
+ render(false);
+ add(parent,"aside","箭头从原模型指向修正版。法向力和可能包含反向约束，不能当成净载荷。过中段指尖端超过 3 mm。稳定支承也可能发生在孔口，未评价螺纹旋合。");
+ const all=add(parent,"details","");
+ add(all,"summary","全组异常计数与原始读数");
+ tabulate(all,["对照组","模型","轨迹","增能","近切向 > 1 mN","法向力和峰值 N"],
+  entry.groups.flatMap(g=>["before","after"].map(s=>[{axial:"沿 X 偏心",azimuth:"多方位",skew:"独立倾向"}[g.orientation],s==="before"?"原模型":"修正版",
+  g[s].count,g[s].excess,g[s].seams,g[s].maxima.normal_peak_N.toFixed(3)])));
+ const links=add(all,"div","");links.className="controls";
+ for(const g of entry.groups)for(const which of ["original","revised"]){
+  const name=g.orientation+"-"+which+".json",a=add(links,"a",name);
+  a.href="guide/"+name;a.download=name;
+ }
+ return {select(value){gap.value=String(value);render(false)},link(callback){companion=callback}};
+}
+function studies(r){
+ const box=$("studycontent");
+ box.replaceChildren();
+ $("study").hidden=!r.loads&&!r.opening&&!r.shutter&&!r.bores&&!r.entry;
+ if(r.shutter){
+  const rec=r.shutter.records, shot=rec.instant;
+  $("studyname").textContent="曝光时间 · 运动中的三维机构";
+  add(box,"p","头部相机 · 第 "+shot.tick+" 个控制步 · "+(shot.tick/50).toFixed(2)+" s · "+shot.samples+" spp");
+  const bar=add(box,"div","");bar.className="controls";
+  const pics=add(box,"div","");pics.className="requests";
+  const captions={instant:"关闭运动模糊",static:"固定末姿 · 20 ms",short:"按轨迹运动 · 5 ms",long:"按轨迹运动 · 20 ms"};
+  function draw(mode){
+   pics.replaceChildren();
+   for(const key of ["static",mode]){
+    const fig=add(pics,"figure","");
+    add(fig,"figcaption",captions[key]);
+    const a=add(fig,"a","");a.href="shutter/"+r.id+"/"+key+".png";a.target="_blank";a.rel="noopener";
+    const img=add(a,"img","");img.src=a.href;img.alt=captions[key];
+   }
+   for(const b of bar.children)b.setAttribute("aria-pressed",String(b.dataset.mode===mode));
+  }
+  for(const key of ["instant","short","long"]){
+   const btn=add(bar,"button",captions[key]);btn.dataset.mode=key;btn.onclick=()=>draw(key);
+  }
+  draw("long");
+  add(box,"aside","固定镜头，取像前 20 ms 内 41 组物理姿态直接驱动三维几何。左侧在末姿保持静止，右侧可切换快门。光线追踪采样和降噪也会造成像素差异。显示器保持末时刻读数。这组补拍不参与闭环控制。");
+ }
+
+ if(r.loads){
+  $("studyname").textContent="M3 · 行程、接触与超速复查";
+  const labels={drive:"拧入",undo:"反拧",store:"归位"};
+  const fmt=x=>Number.isFinite(x)?x.toFixed(4):"—";
+  tabulate(box,["归档","动作","夹爪","时长 / s","进给 / mm 每圈","峰值 / mN·m","速率比","台架验收"],
+   r.loads.map(l=>[l.trial,labels[l.mode],({base:"原始",smooth:"平滑",relieved:"首转减压"})[l.variant],l.seconds,fmt(l.pitch_mm),fmt(l.peak_mNm),fmt(l.peak_speed),l.passed?"通过":"未通过 · "+l.failed.join(" / ")]));
+  const a=add(box,"a","查看同步载荷曲线、原始传感视角和摩擦对照 ↗");
+  a.href="m3/index.html";a.target="_blank";a.rel="noopener";
+  add(box,"aside","按 1 kHz 电机指令独立积分的载荷台架。工序使用各自归档的起点，未将独立动作拼接成一次连续成功。");
+ }
+ let setBore;
+ if(r.bores){
+  const study=r.bores,items=study.records;
+  if(!r.loads)$("studyname").textContent="M3 · 导向孔对照";
+  add(box,"h2","光孔段径向余量 · 5 档");
+  add(box,"p","右腕相机 · "+study.width+" × "+(study.width*.75)+" · "+study.samples+" spp · 固定夹具 · 种子 "+study.seed);
+  const bar=add(box,"div","");bar.className="controls";
+  const pics=add(box,"div","");pics.className="requests";
+  const response=r.bore_response,delta=add(box,"p","");
+  function draw(j){
+   pics.replaceChildren();
+   const ref=j===2?1:2;
+   for(const [i,label] of [[ref,ref===2?"标称孔径":"相邻孔径"],[j,j===2?"标称孔径":"对照孔径"]]){
+    const item=items[i],fig=add(pics,"figure","");
+    const diameter=item.physical.diameter_mm.toFixed(3), px=item.aperture.extent_px[0].toFixed(2);
+    add(fig,"figcaption",label+"　⌀ "+diameter+" mm　横向 "+px+" px");
+    const a=add(fig,"a","");a.href="bores/"+item.file;a.target="_blank";a.rel="noopener";
+    const frame=add(a,"div","");frame.className="aperture";
+    const img=add(frame,"img","");img.src=a.href;img.alt=label+" "+diameter+" mm";
+    const [x,y,u,v]=item.aperture.bounds_px;
+    const origin=(center,size)=>Math.max(0,Math.min(100,100*(8*(center+.5)/size-.5)/7));
+    img.style.transformOrigin=origin((x+u)/2,study.width)+"% "+origin((y+v)/2,.75*study.width)+"%";
+   }
+   if(response){
+    const pair=response.pairs.find(p=>p.indices.includes(ref)&&p.indices.includes(j));
+    const [x,y,u,v]=response.box_xyxy_exclusive;
+    delta.textContent="两孔投影宽度相差 "+pair.width_delta_px.toFixed(3)+" px。固定 "+(u-x)+" × "+(v-y)+" 像素窗口内，"+pair.pixels_changed+" 个像素发生变化，其中 "+pair.pixels_over_5+" 个像素至少一个通道的绝对差大于 5。";
+   }
+   for(const [i,btn] of Array.from(bar.children).entries())btn.setAttribute("aria-pressed",String(i===j));
+  }
+  for(const [k,item] of items.entries()){
+   const btn=add(bar,"button",item.physical.radial_um+" µm");
+   btn.onclick=()=>{draw(k);if(linked)linked.select(item.physical.radial_um)};
+  }
+  setBore=value=>draw(items.findIndex(v=>v.physical.radial_um===value));
+  draw(0);
+  add(box,"aside","按编译后的 64 个壁面核对孔径。投影宽度按上表面下方 0.05 mm 的 64 边形和相机标定计算。两侧同步局部放大 8 倍，点击查看完整机载画面。仅改变光孔段，螺纹、供料位和相机保持一致。不能根据亮斑大小估计微米级公差。");
+  if(response){
+   const detail=add(box,"details","");
+   add(detail,"summary","全部孔径组合的局部像素变化");
+   tabulate(detail,["两孔对边距 mm","投影宽差 px","变化像素","通道差 > 5","最大通道差"],
+    response.pairs.map(p=>[p.indices.map(i=>items[i].physical.diameter_mm.toFixed(2)).join(" / "),
+      p.width_delta_px.toFixed(3),p.pixels_changed,p.pixels_over_5,p.max_channel_delta]));
+   add(detail,"aside","所有组合共用五个投影包围框的外接窗口，向外取整后加两像素。读数取自未缩放的原始 RGB。细小变化包括路径追踪噪声，不能据此推定机器人可分辨相邻孔径。");
+  }
+ }
+ const linked=r.entry?guideTrials(box,r.entry,r.bores):null;
+ if(linked){linked.link(setBore);if(!r.loads&&!r.bores)$("studyname").textContent="M3 · 重力释放试验"}
+ if(r.opening){
+  const cabinet=r.id==="cabinet-stocked",study=r.opening;
+  $("studyname").textContent=cabinet?"开门试验 · 右指与柜门上缘的接触":"开盖试验 · 卸载后的保持与回落";
+  const labels=cabinet?["原始待机姿态","双臂提前抬高"]:["原始铰链","等效定扭铰链"];
+  add(box,"p","种子 "+study.seed+"　AC-One 头部相机　"+study.samples+" spp　2.80 秒解除开合力矩");
+  const bar=add(box,"div","");bar.className="controls";
+  const pics=add(box,"div","");pics.className="requests";
+  function show(k){
+   pics.replaceChildren();
+   Array.from(bar.children).forEach((el,j)=>el.setAttribute("aria-pressed",String(j===k)));
+   study.cases.forEach((scenario,i)=>{
+    const p=scenario.pictures[k],fig=add(pics,"figure","");
+    add(fig,"figcaption",labels[i]+"　"+p.angle.toFixed(2)+"°　驱动力矩 "+p.moment_Nm.toFixed(3)+" N·m");
+    const a=add(fig,"a","");a.href=p.file;a.target="_blank";a.rel="noopener";
+    const img=add(a,"img","");img.src=p.file;img.alt=labels[i]+"  "+p.time+" 秒";
+   });
+  }
+  study.cases[0].pictures.forEach((p,i)=>{
+   const button=add(bar,"button",p.time.toFixed(2)+" s");
+   button.onclick=()=>show(i);
+  });
+  show(cabinet?2:3);
+  add(box,"aside","测试夹具在转子和铰链上施加相对力矩，门、箱体和内装物保留自由接触。台架没有执行钥匙操作，不计入任务成功率。"+
+   (cabinet?"上抬对照只改变双臂的关节目标。":"定扭对照只替换转轴干摩擦特性。几何和质量保持不变。"));
+ }
+}
+let rows=[],active;
+function gallery(open){
+ $("gallery").hidden=!open;
+ $("gallery").replaceChildren();
+ $("grid").setAttribute("aria-pressed",String(open));
+ $("grid").textContent=open?"回到对照":"全部缩略图";
+ $("content").hidden=open||!rows.length;
+ if(open)for(const r of rows){
+  const b=document.createElement("button"),im=document.createElement("img");
+  im.loading="lazy";im.src=r.path+"/reference/head.png";im.alt="";
+  b.append(im,r.id+"　"+r.title);b.onclick=()=>{gallery(false);select(r);window.scrollTo(0,0)};
+  $("gallery").append(b);
+ }
+}
+function link(node,title,url){
+ const a=document.createElement("a");a.href=url;a.textContent=title;a.target="_blank";a.rel="noopener noreferrer";node.appendChild(a);
+}
+function filter(){
+ const d=$("domain").value;
+ rows=data.rows.filter(r=>(!d||d===r.domain)&&matching(r).length);
+ const total=rows.reduce((n,r)=>n+matching(r).length,0);
+ $("count").textContent=rows.length+" 个工位　/　"+total+" 个任务　/　全库 "+data.counts.frames+" 帧";
+ $("empty").hidden=!!rows.length;$("content").hidden=!rows.length;
+ $("station").replaceChildren(...rows.map(r=>new Option(r.id+"  ·  "+r.title,r.id)));
+ $("counter").textContent="0 / 0";
+ if(rows.length)select(rows.find(r=>r.id===location.hash.slice(1))||rows[0]);
+ gallery(!$("gallery").hidden);
+}
+function select(r){
+ active=r;$("station").value=r.id;
+ history.replaceState(null,"","#"+r.id);
+ $("counter").textContent=(rows.indexOf(r)+1)+" / "+rows.length;
+ $("title").textContent=r.id+"　"+r.title;
+ tasksFor(r);sightFor(r);trialFor(r);trialFor(r,true);studies(r);focusButtons(r);
+ let cam=$("camera").value;
+ $("camera").replaceChildren(...Object.keys(r.changes).map(c=>new Option(cameras[c],c)));
+ if(r.changes[cam])$("camera").value=cam;
+ $("camera").disabled=Object.keys(r.changes).length===1;
+ ["pass1","pass2","note"].forEach((key,i)=>$(key).textContent=r.notes[i]);
+ const m=r.motion;
+ $("modelpanel").hidden=!r.fingerprint;
+ if(r.fingerprint)$("modelid").textContent=["MuJoCo "+r.fingerprint.mujoco+"　重置种子 "+r.seed,
+  "物理初态　"+m.physical_reset_sha256,"机械模型　"+r.fingerprint.mechanics,
+  "观测配置　"+r.fingerprint.observations].join("\n");
+ $("motion").textContent=m.hz+" Hz · "+m.max_normal_N.toPrecision(4)+" N · "+(m.max_depth_mm*1000).toPrecision(3)+" µm";
+ const ctrl=r.controller;
+ $("controller").textContent=ctrl?("原生传感器闭环"+(ctrl.strict?"通过":"未通过")+"，"+ctrl.measurement.label+" "+(Number.isFinite(ctrl.measurement.value)?ctrl.measurement.value.toPrecision(4):"—")+" "+ctrl.measurement.unit):"";
+ $("photo").replaceChildren();$("refs").replaceChildren();
+ for(const s of r.sources){
+  const p=document.createElement("p"), photo=s.kind==="scene";
+  if(!photo)p.append((kinds[s.kind]||s.kind)+"　");
+  link(p,s.title+" ↗",s.url);
+  if(s.page){p.append("　");link(p,"出处",s.page)}
+  p.append("　"+s.scope);$(photo?"photo":"refs").appendChild(p);
+ }
+ $("other").textContent="其他资料与使用边界（"+$("refs").children.length+"）";
+ $("detail").hidden=!r.inspection;
+ $("detailInfo").textContent=r.inspection?.caption||"";
+ if(r.inspection)r.inspection.photos.forEach((p,n)=>{
+  $("caption"+n).textContent=r.inspection.titles?.[n]||["第一轮　细节","第二轮　细节"][n];
+  $("detail"+n).src=p;$("original"+n).href=p;
+ });
+ zoom(false);render();
+}
+function render(){
+ if(!active)return;
+ const r=active,c=$("camera").value,i=Number($("pair").value);
+ data.comparison_pairs[i].forEach((profile,n)=>{
+  $("stage"+n).textContent=fields[data.profiles.indexOf(profile)]+" · "+cameras[c];
+  $("name"+n).textContent=profile;
+  $("im"+n).src=r.path+"/"+profile+"/"+c+".png";
+ });
+ const im=$("im1");
+ im.onload=()=>{$("budget").textContent="Cycles　"+r.robot+"　"+im.naturalWidth+" × "+im.naturalHeight+"　"+r.samples+" spp　种子 "+r.seed};
+ const reset=r.motion.physical_reset_sha256?"图像和物理试验初态一致":"三档图像的重置摘要一致";
+ $("changed").textContent="差值 > 5 的像素 "+r.changes[c][i][1].toLocaleString()+" / 全部变化 "+r.changes[c][i][0].toLocaleString()+"　·　"+reset+"，三档机械轨迹一致";
+}
+function step(n){gallery(false);if(rows.length)select(rows[(rows.indexOf(active)+rows.length+n)%rows.length])}
+function zoom(on){
+ if(!on){
+  $("views").classList.remove("locked");
+  $("views").style.removeProperty("--mag");
+  for(const im of [$("im0"),$("im1")])im.style.transformOrigin="center";
+ }
+ $("views").classList.toggle("zoom",on);$("zoom").setAttribute("aria-pressed",String(on));
+ $("zoom").textContent=on?"还原画面":"同步放大";
+}
+function focusAt(e){
+ if($("views").classList.contains("locked"))return;
+ const b=e.currentTarget.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;
+ for(const im of [$("im0"),$("im1")])im.style.transformOrigin=(x*100)+"% "+(y*100)+"%";
+}
+for(const box of document.querySelectorAll(".frame")){
+ box.onpointermove=focusAt;box.onclick=e=>{focusAt(e);$("zoom").click()};
+}
+$("zoom").onclick=()=>zoom(!$("views").classList.contains("zoom"));
+$("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
+$("query").oninput=$("domain").onchange=$("robot").onchange=$("axis").onchange=filter;
+$("grid").onclick=()=>gallery($("gallery").hidden);
+$("station").onchange=()=>{gallery(false);select(rows[$("station").selectedIndex])};
+$("pair").onchange=render;
+$("camera").onchange=()=>{zoom(false);render()};
+document.addEventListener("keydown",e=>{
+ if(e.target.matches("input,select")||e.altKey||e.metaKey)return;
+ if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1);
+});
+filter();
+</script>
+</html>

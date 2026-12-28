@@ -12,6 +12,8 @@ from .platform import (
     PART,
     HANDS,
     EX,
+    EY,
+    EZ,
     X,
     I,
     rot,
@@ -50,6 +52,10 @@ def annulus(w, root):
     from ..core import quat
 
     b = body(w, "analyzer", CENTER, mass=0.115, dims=(10.0, 59.0, 59.0))
+    # A planar guide constrains axial travel and tilt only. All radial support
+    # must come from the three preloaded rollers, including during a grasp.
+    slide(b, "analyzer/y", EY)
+    slide(b, "analyzer/z", EZ)
     shaft(b, "analyzer", EX, [-9, 43], c=0.0005, drag=0.0016)
     for i, k in enumerate(RIMS):
         add(
@@ -110,7 +116,10 @@ def line(w):
         p = CENTER + R @ [0.0, 0.0, 39.95]
         k = roller_name(i)
         carriage = body(w, k + "/mount", p, mass=0.006, dims=(10, 12, 12))
-        slide(carriage, k + "/travel", R[:, 2], [-0.08, 0.38], k=1600, rest=-0.12, c=0.64)
+        # Identical radial springs. With 0.17 mm working compression the
+        # lower roller must carry the ring, its own carriage and the
+        # downward components of both 88 degree side preloads.
+        slide(carriage, k + "/travel", R[:, 2], [-0.08, 0.38], k=7900, rest=-0.12, c=30.0)
         race = body(carriage, k, mass=0.006, dims=(11, 9, 9))
         shaft(race, k + "/spin", EX, c=0.00000033)
         cyl(race, k, [0, 0, 0], 6.0, 10.0, "satin", X, mu=0.21)
@@ -144,6 +153,9 @@ class Instrument(Apparatus):
         )
 
     def build(self, w, root):
+        # Adjacent facets can both touch a roller at micrometre depths.
+        # Resolve the secondary contact before accepting its normal.
+        group(root, "option").set("ccd_tolerance", "1e-10")
         line(w)
         annulus(w, root)
         b = body(w, "encoder", CENTER + [-8.0, -60.0, -24.0], mass=0.018, dims=(11.0, 30.0, 30.0))
@@ -154,6 +166,12 @@ class Instrument(Apparatus):
         cyl(w, "encoder/stub", CENTER + [-11.5, -60.0, -24.0], 3.0, 1.0, "steel", X)
         box(w, "encoder/bridge", CENTER + [-8.0, -60.0, -49.0], [29.0, 26.0, 10.0], "coal")
         box(w, "encoder/base", CENTER + [-8.0, -60.0, -68.0], [30.0, 33.0, 28.0], "ink")
+
+    def initial(self, m, d):
+        # Start tangent (34 + 6 mm). Let the preloaded carriages settle
+        # against the analyzer under gravity without any initial overlap.
+        for i in range(len(BEARINGS)):
+            d.joint(roller_name(i) + "/travel").qpos[0] = 0.00005
 
     def ready(self, m, d):
         self.sel = np.array([0, 0, 0, 1, 0, 0], np.uint8)

@@ -18,6 +18,7 @@ def socket(
     limit=None,
     drag=0.00125,
     c=0.00035,
+    solid=False,
 ):
     """p is the centre of the square, on the axis 24 mm above the output bearing."""
     p = np.array(p, dtype=float)
@@ -29,11 +30,19 @@ def socket(
         "ivory",
     )
     cyl(w, label + "/race", p - 21.8 * EZ, radius * 0.7, 8.4, "brushed")
-    b = body(w, label, p, mass=0.053, com=(0, 0, -17), dims=(radius * 1.85, radius * 1.85, 31))
+    # The microscope extension consists of three adjoining solids. The fixed
+    # race, printed witness and reflected drive inertia are accounted separately.
+    stock = {}
+    if solid:
+        volume_mm3 = math.pi * (radius**2 * 5.0 + 7.0**2 * 1.5) + width**2 * 22.0
+        stock["density"] = 0.053 * 1e9 / volume_mm3
+        b = body(w, label, p)
+    else:
+        b = body(w, label, p, mass=0.053, com=(0, 0, -17), dims=(radius * 1.85, radius * 1.85, 31))
     shaft(b, label, EZ, limit, c=c, drag=drag, inertia=1.1e-5)
-    cyl(b, label + "/dial", [0, 0, -15.0], radius, 5.0, color, mask=PART)
-    cyl(b, label + "/stem", [0, 0, -11.75], 7.0, 1.5, "steel", mask=PART)
-    box(b, label + "/grip", [0, 0, 0], [width, width, 22.0], cap, mask=PART, mu=1.15)
+    cyl(b, label + "/dial", [0, 0, -15.0], radius, 5.0, color, mask=PART, **stock)
+    cyl(b, label + "/stem", [0, 0, -11.75], 7.0, 1.5, "steel", mask=PART, **stock)
+    box(b, label + "/grip", [0, 0, 0], [width, width, 22.0], cap, mask=PART, mu=1.15, **stock)
     box(b, label + "/worm", [0, -5, 11.06], [1.0, 4.0, 0.12], "paper", mask=0)
     box(w, label + "/zero", p + [0.0, radius * 1.04, -25.9], [1.4, 3.2, 0.24], "ink", mask=0)
     return b

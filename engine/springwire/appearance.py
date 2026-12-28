@@ -224,6 +224,8 @@ def update(req):
             p.co=Matrix(transforms['line10'])@(Vector(k[-1])-Vector(k[-2]))
         p.handle_left_type=p.handle_right_type='AUTO'
 def feed():
+    from visual_profile import reference_pass
+    detail = reference_pass() == 2
     g=Group('dispenser')
     h=C['length']-.28;r=C['jacket']*.5+C['collar_fit']
     layers(g,'Carrier guide',[(h,4.95,0),(h,r+.504,0),(h-.484,r,0),(9.69,r,0),(9.69,5.,0),(h-.61,5.,0)],steel,w=.056)
@@ -241,14 +243,21 @@ def feed():
     g.part('Service tray label',(-.77,28.117,-16.62),(26.93,.191,18.54),strip,.099)
     g.mark('W7',(-.77,28.22,-13.48),7.63,stamp,(pi*.5,0,pi),True)
     g.mark('RD   /   10',(-.77,28.224,-21.8),3.114,stamp,(pi*.5,0,pi))
-    for z in (0,1):
-        d=-C['Z']-C['pick'][2]+3.
-        g.part('Nest foot',(-1,1,d+z*.734-.27),(33.79,53.76,1.393),pad,.275)
+    d=-C['Z']-C['pick'][2]+3.
+    if detail:
+        for x in (-12.,10.):
+            for y in (-18.,20.):
+                g.part('Nest foot',(x,y,d-.5),(8.,9.,1.),pad,.28)
+    else:
+        for z in (0,1):
+            g.part('Nest foot',(-1,1,d+z*.734-.27),(33.79,53.76,1.393),pad,.275)
     for x in (-14.,13.):
         g.part('Side slot',(x,-.2,-2.203),(.553,34.486,.064),black,.023)
     for v in range(4):
         g.part('Milled witness',(-17.996,1.,-17.83-2.312*v),(.074,46.8,.716),oxide,.022)
 def support():
+    from visual_profile import reference_pass
+    detail = reference_pass() == 2
     g=Group('cabinet')
     # Folded control-panel cassette. Vent slots and fasteners are kept inside its keep-out envelope.
     z=-36.8;h=C['Z']-36.8-2.
@@ -273,6 +282,7 @@ def support():
     for j in (-1,1):
         g.part('DIN bend',(-18.44+12.55*j,0.,z+3.776),(1.059,121.94,7.51),rail,.316)
         g.part('Flange',(-18.44+14.93*j,0.,z+6.963),(5.26,121.94,1.064),rail,.145)
+        if detail and j<0:continue
         for y in (-52.9,52.9):
             g.part('Web opening',(-18.43,y,z+1.026),(6.461,12.123,.044),oxide,.015)
     for side in (-1,1):

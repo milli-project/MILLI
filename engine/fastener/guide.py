@@ -4,10 +4,50 @@ from free229 import initialize,fixture,CFG,Half,key_xml,unmotorize,ET
 from .capture import geom_mesh
 from precision.tapped import MAJOR
 from functools import lru_cache
+from math import pi, tan
 # Radial design allowance in micrometres. 70 is the original. These are simulation sweep values.
 ALLOW={'bore_030':30,'bore_045':45,'nominal':70,'bore_100':100,'bore_150':150}
+# Extend tangent faces into neighbouring solids rather than leaving the
+# radial cuts of the convex decomposition accessible during contact.
+EXTENSION = .00030
+WALL_IMPEDANCE = .90
+
+
 @lru_cache(1)
-def standard():return model(0)[0]
+def _archive():
+    return model(0)[0]
+
+
+@lru_cache(1)
+def standard():
+    return _compile(70, _archive())[0]
+
+
+def _guide_surface(tree, uncut, gap):
+    """Overlapping collision hulls, identical aperture, no duplicate mass."""
+    mesh = tree.find("asset/mesh[@name='wedge']")
+    plate = tree.find(".//body[@name='fixture']")
+    vertices = np.fromstring(mesh.get("vertex"), sep=" ").reshape(-1, 3)
+    radius = MAJOR + gap
+    inside = np.isclose(vertices[:, 0], radius, rtol=0, atol=1e-12)
+    if len(vertices) != 8 or inside.sum() != 4:
+        raise ValueError("Unexpected M3 guide prism")
+    np.testing.assert_allclose(np.abs(vertices[inside, 1]), radius*tan(pi/64), atol=1e-12)
+    vertices[inside, 1] += np.sign(vertices[inside, 1])*EXTENSION
+    # x >= radius stays outside the opening. The four extended vertices
+    # are all inside the original outer polygon's inscribed circle.
+    if np.any(np.linalg.norm(vertices[inside, :2], axis=1) >= vertices[~inside, 0].min()):
+        raise ValueError("Extended M3 contact faces exceed the plate")
+    mesh.set("vertex", " ".join(map(str, vertices.ravel())))
+    # Preserve the integral over the original solid, including its full
+    # inertial frame. The extra collision volume is buried in the plate.
+    body = uncut.body("fixture")
+    if plate.find("inertial") is not None or body.dofnum.item():
+        raise ValueError("Expected a fixed, geometry-derived fixture")
+    ET.SubElement(plate, "inertial", mass=str(body.mass.item()),
+                  pos=" ".join(map(str, body.ipos)), quat=" ".join(map(str, body.iquat)),
+                  diaginertia=" ".join(map(str, body.inertia)))
+
 def certify(m,ref,value):
     assert (m.nq,m.nv,m.nu,m.neq,m.ntendon,m.ngeom)==(22,20,8,0,0,ref.ngeom)
     np.testing.assert_array_equal(m.geom_bodyid,ref.geom_bodyid)
@@ -43,9 +83,8 @@ def certify(m,ref,value):
     np.testing.assert_allclose([min(z),max(z)],[-6.,-.05],atol=2.e-6,rtol=0.)
     return dict(walls=len(guide),diameter_mm=round(float(np.mean(radii))*2,7),min_radius_mm=float(min(radii)),
          max_radius_mm=float(max(radii)),radial_um=value,total_geoms=m.ngeom,faces=m.nmeshface,fixture_g=float(m.body_mass[b]*1000.))
-def compile_bore(variant):
-    ref=standard();value=ALLOW[variant];gap=value*1.e-6
-    if variant=='nominal':return model(0)
+def _compile(value, ref, *, original=False):
+    gap=value*1.e-6
     initialize()
     with fixture('open'):
         part=Half(start='pick',**dict(CFG,clearance=gap))
@@ -53,14 +92,31 @@ def compile_bore(variant):
         tree=ET.fromstring(key_xml(s.segments,part.dt,s.solref,len(part.sensor.walls),gap,s.allowance,s.clock,
             part.external_phase,True,.0025,s.core_sides))
         unmotorize(tree)
+        if not original:
+            _guide_surface(tree, part.cell.m, gap)
         m=mj.MjModel.from_xml_string(ET.tostring(tree,encoding='unicode'))
     m.opt.ccd_iterations=ref.opt.ccd_iterations;m.opt.ccd_tolerance=ref.opt.ccd_tolerance
     m.opt.timestep=ref.opt.timestep
     for arr in ('geom_friction','geom_solref','geom_solimp','geom_condim'):
         getattr(m,arr)[:]=getattr(ref,arr)
     for b in ('fixture','feed'):m.body(b).pos[:]=ref.body(b).pos
-    certify(m,ref,value)
+    if not original:
+        # Condition only shallow guide contact. Keep the reference time,
+        # deep-contact impedance, friction, helix and seat unchanged.
+        guide = [m.geom(f"wall{i}").id for i in range(64)]
+        m.geom_solimp[guide, 0] = WALL_IMPEDANCE
     return m,mj.MjData(m)
+
+
+def compile_bore(variant, *, original=False):
+    """Build fresh-start solids. Original cuts are for paired audits only."""
+    value = ALLOW[variant]
+    if original and value == 70:
+        return model(0)
+    m, d = _compile(value, _archive(), original=original)
+    certify(m, _archive() if original else standard(), value)
+    return m, d
+
 def tour():
     for key,value in ALLOW.items():
         m,d=compile_bore(key);print(key,certify(m,standard(),value),flush=True)

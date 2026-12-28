@@ -1,0 +1,676 @@
+{
+  "schema": 1,
+  "clock": {
+    "action_hz": 50,
+    "physics_hz": 2000
+  },
+  "solver": "3.16.0",
+  "roller": {
+    "key": "S09",
+    "seed": 13,
+    "source_action_hash": "a6a148305454b9a72a5f90755c545be8ca15f7df7c30472b27b9b8300a1a058a",
+    "source_state_hash": "089d4400e922c6db1dc8fb718b7d17feadc2d4df6011ca8ee8c1912f7ac286a2",
+    "step": 82828,
+    "qpos": [
+      1.7183699103665062,
+      -1.0737402657919024,
+      -1.6350881502011834,
+      -2.6568523730928724,
+      -1.3771459356966196,
+      2.035400708597907,
+      2.0369308897649194,
+      0.00899918381052927,
+      0.009001186360036374,
+      -0.282987033082642,
+      1.2988242048914405,
+      -0.27782423611447066,
+      -0.16653493720529047,
+      0.23323622912164402,
+      2.97915331386132e-09,
+      -1.235854816703894e-09,
+      3.8964715359236806,
+      -2.3854395688475504e-05,
+      3.340859986059484e-05,
+      -1.5211975485249068e-05,
+      -7.662806299267547e-07,
+      -49.87726985935949,
+      -7.584011316358352e-07,
+      -49.87589463454049,
+      -7.562465310670825e-07,
+      -49.88091782062764,
+      -4.05349066314128e-05,
+      -3.979539043942393e-05
+    ],
+    "pair": [
+      "guide/0",
+      "rim/11"
+    ],
+    "old_tolerance": 1e-06,
+    "validation": {
+      "seed": 271825,
+      "poses": 10000,
+      "roller_pairs": 30000,
+      "edges": 840,
+      "nonzero_depth": 26401,
+      "excess_0_1um": 0,
+      "max_abs_normal_z": 5.54960285599618e-06,
+      "max_error_um": 9.785458755144985e-05,
+      "max_depth_um": 117.52946601370952,
+      "max_error_pose": [
+        -12.37029018052208,
+        -2.7805748611836165,
+        219.85204252381516,
+        -67.73660304195963,
+        -35.24407615750798,
+        -13.27618686311017,
+        107.08738405351798,
+        340.7882898206385,
+        216.39463646558772
+      ],
+      "wheel": 0,
+      "expected_um": 55.35561699662739,
+      "contact_um": 55.35551914203984
+    }
+  },
+  "retractions": {
+    "S14": {
+      "seed": 13,
+      "tick": 1260,
+      "source_action_hash": "e99a483dbde1a38db065a2471a16af6190eaea7f55907e535970898907cd3710",
+      "joint_rad": [
+        -0.5511939246884024,
+        1.8031622207279647,
+        -1.226818386230916,
+        -1.1258844766476906e-06,
+        1.081647619447394,
+        -0.5273787622553355
+      ]
+    },
+    "S29": {
+      "seed": 13,
+      "tick": 1317,
+      "source_action_hash": "76fee4d498afe01abb3c299b6516d3234f966c34bf1808e10baa3c525faee654",
+      "joint_rad": [
+        -0.11890663091312441,
+        1.1529408877828393,
+        -0.5180647088163881,
+        -1.695167108057505e-06,
+        1.023168059316649,
+        0.3911456655277802
+      ]
+    }
+  },
+  "diagnostics": {
+    "S02_start": {
+      "key": "S02",
+      "seed": 13,
+      "robot": "panda",
+      "spatial": true,
+      "compiled": "b45b43aa6d62496233dfca7ad4461796e72578a3db028afe77cb092b43de5905",
+      "controls": 875,
+      "action_hash": "746e5abfed292b5ba0cf5bb0b0b67a0a251f2097068ed5e9b4681413907638ae",
+      "state_hash": "d2a1c46ee0a189bc491540a2fa302ba02604fe4a85a0c478778381d6703c6130",
+      "first_violation": {
+        "pair": [
+          "link0/head_housing_collision",
+          "link5/geom-68"
+        ],
+        "step": 917,
+        "time_s": 0.4585,
+        "reason": "robot_self_contact",
+        "depth_mm": 0.006040950949709358,
+        "normal_N": 3077.8724756594884
+      },
+      "self_contact_steps": 25,
+      "robot_penetration_mm": 0.03279691430000153,
+      "mechanism_penetration_mm": 0.01938548790994532,
+      "peak_grip_N": 3077.8724756594884,
+      "measurement": {
+        "label": "框边落座缝隙",
+        "unit": "mm",
+        "upper_inclusive": 0.2,
+        "field": "primary",
+        "value": 4.3721623683342185e-05,
+        "within_bound": true
+      },
+      "strict": false,
+      "failures": [
+        "off_handle"
+      ]
+    },
+    "S09_coarse_solver": {
+      "key": "S09",
+      "seed": 13,
+      "robot": "panda",
+      "spatial": true,
+      "compiled": "15f35e5b70968661cb2585d47c7617cc6406b2cc897a3f8b60db66e460a45710",
+      "controls": 3053,
+      "action_hash": "a6a148305454b9a72a5f90755c545be8ca15f7df7c30472b27b9b8300a1a058a",
+      "state_hash": "089d4400e922c6db1dc8fb718b7d17feadc2d4df6011ca8ee8c1912f7ac286a2",
+      "first_violation": null,
+      "self_contact_steps": 0,
+      "robot_penetration_mm": 0.003717810544570275,
+      "mechanism_penetration_mm": 8.99999988824128,
+      "peak_grip_N": 11.26103206903667,
+      "measurement": {
+        "label": "最大径向漂移",
+        "unit": "um",
+        "upper_inclusive": 15.0,
+        "field": "primary",
+        "value": 1.3708041045003245,
+        "within_bound": true
+      },
+      "strict": false,
+      "failures": [
+        "assembly_penetration"
+      ]
+    },
+    "S09_incomplete_preview": {
+      "key": "S09",
+      "seed": 31,
+      "robot": "panda",
+      "spatial": true,
+      "compiled": "2f83bfec417cb2c957b6cc88b5dff1f4d3fa8097335786280406b69b58d65805",
+      "controls": 3031,
+      "action_hash": "3f0960d5980002f6100a8af72c3b35d4ff9de1b5bcf330b3ed61192f5871a119",
+      "state_hash": "e0fc869f9c8976db9c50876469b9f741cd043c77ccb3b91e16ec7442730ff961",
+      "first_violation": {
+        "pair": [
+          "link0/head_housing_collision",
+          "link5/geom-58"
+        ],
+        "step": 108969,
+        "time_s": 54.484500000000004,
+        "reason": "robot_self_contact",
+        "depth_mm": 0.0006310970458190533,
+        "normal_N": 142.91938739031283
+      },
+      "self_contact_steps": 11,
+      "robot_penetration_mm": 0.009192187356635887,
+      "mechanism_penetration_mm": 0.007163210608607404,
+      "peak_grip_N": 1491.055672404566,
+      "measurement": {
+        "label": "最大径向漂移",
+        "unit": "um",
+        "upper_inclusive": 15.0,
+        "field": "primary",
+        "value": 0.7852718168954689,
+        "within_bound": true
+      },
+      "strict": false,
+      "failures": [
+        "off_handle"
+      ]
+    }
+  },
+  "native": [
+    {
+      "key": "S02",
+      "seed": 0,
+      "robot": "panda",
+      "spatial": false,
+      "compiled": "64a2156e4e8fc3d0b796949d8cb8f3257b1234f26c589f7fbee82aa46a919ffd",
+      "controls": 875,
+      "action_hash": "5edcaaf4b3cb844dd18f970e58345afdd2992b3e2e4c85fb62e8f57a546124ad",
+      "state_hash": "d745a5940b656f0bc9be512cd376de4a29fedb87749d0eb6ff73073e4bb83d62",
+      "first_violation": null,
+      "self_contact_steps": 0,
+      "robot_penetration_mm": 0.0029053340188392686,
+      "mechanism_penetration_mm": 0.020299897287918978,
+      "peak_grip_N": 6.495549154269711,
+      "measurement": {
+        "label": "框边落座缝隙",
+        "unit": "mm",
+        "upper_inclusive": 0.2,
+        "field": "primary",
+        "value": 4.372167797355326e-05,
+        "within_bound": true
+      },
+      "strict": true,
+      "failures": []
+    },
+    {
+      "key": "S02",
+      "seed": 7,
+      "robot": "panda",
+      "spatial": true,
+      "compiled": "799beed9d504c0db876558f1091582f13f235eafa7ffdca29b0e2adf47f627fe",
+      "controls": 875,
+      "action_hash": "9871f39e20b8aec332ccb845ab25fde6a0f18d3d3faff7fed51d747a018d1c97",
+      "state_hash": "359d51f9d250607d65949f5fdd523f2eeeb3dd8fade1091fa40f9c1d68c4013f",
+      "first_violation": null,
+      "self_contact_steps": 0,
+      "robot_penetration_mm": 0.003999057158471074,
+      "mechanism_penetration_mm": 0.023036266960891477,
+      "peak_grip_N": 6.498062986952473,
+      "measurement": {
+        "label": "框边落座缝隙",
+        "unit": "mm",
+        "upper_inclusive": 0.2,
+        "field": "primary",
+        "value": 4.37216224407e-05,
+        "within_bound": true
+      },
+      "strict": true,
+      "failures": [],
+      "camera_clearance": {
+        "action_hz": 50,
+        "max_search_mm": 50,
+        "elbow_commands": 0,
+        "min_mm": 17.327874145170338,
+        "tick": 34
+      }
+    },
+    {
+      "key": "S02",
+      "seed": 13,
+      "robot": "panda",
+      "spatial": true,
+      "compiled": "b45b43aa6d62496233dfca7ad4461796e72578a3db028afe77cb092b43de5905",
+      "controls": 1038,
+      "action_hash": "33ed6476b09c304707ebc204bcb8c8de27d02677d8de2f4879d95c8b16937c2a",
+      "state_hash": "169a5e920d7d857a3a61c0f00b406d850008e6d34060298e14e16ddad7330e18",
+      "first_violation": null,
+      "self_contact_steps": 0,
+      "robot_penetration_mm": 0.0026999637774733887,
+      "mechanism_penetration_mm": 0.02081150088335314,
+      "peak_grip_N": 6.495566186053467,
+      "measurement": {
+        "label": "框边落座缝隙",
+        "unit": "mm",
+        "upper_inclusive": 0.2,
+        "field": "primary",
+        "value": 0.0007407878903007372,
+        "within_bound": true
+      },
+      "strict": true,
+      "failures": [],
+      "camera_clearance": {
+        "action_hz": 50,
+        "max_search_mm": 50,
+        "elbow_commands": 153,
+        "min_mm": 47.072116452560095,
+        "tick": 192,
+        "swivel_peak_tcp_error_mm": 1.284759800464947,
+        "swivel_max_command_rad_s": 1.081442340117178
+      }
+    },
+    {
+      "key": "S02",
+      "seed": 31,
+      "robot": "panda",
+      "spatial": true,
+      "compiled": "865ef1827bc76c84323e64ee3767b5fd978fec3c43ffab129b2b63aabf746843",
+      "controls": 875,
+      "action_hash": "f170628ef21f7291bdf0df6a1a2e5f2c3ef9d3f5f708267497bd48e4f7bbbf02",
+      "state_hash": "a1b4784bafca638e7774cd33e3d1d3f9aef764328ad37d056ed049b0ec877a00",
+      "first_violation": null,
+      "self_contact_steps": 0,
+      "robot_penetration_mm": 0.002778884885034898,
+      "mechanism_penetration_mm": 0.022126928426482312,
+      "peak_grip_N": 6.4955582190087275,
+      "measurement": {
+        "label": "框边落座缝隙",
+        "unit": "mm",
+        "upper_inclusive": 0.2,
+        "field": "primary",
+        "value": 4.3721583821365936e-05,
+        "within_bound": true
+      },
+      "strict": true,
+      "failures": [],
+      "camera_clearance": {
+        "action_hz": 50,
+        "max_search_mm": 50,
+        "elbow_commands": 0,
+        "min_mm": 41.68785248763156,
+        "tick": 23
+      }
+    },
+    {
+      "key": "S09",
+      "seed": 0,
+      "robot": "panda",
+      "spatial": false,
+      "compiled": "9b8ed52eabccfcfe4c3c0da86b5048c8179eccc00a9877820a8f587d60f347a9",
+      "controls": 2841,
+      "action_hash": "261e8cd88078da019ca835f9618fee91e3ca103a13421af70110a4c962fd6ac9",
+      "state_hash": "6524e6e47d42108928eff39e7ee3d66fc996a9f5f1cd9fab65f6550de3ff3b6a",
+      "first_violation": null,
+      "self_contact_steps": 0,
+      "robot_penetration_mm": 0.004207132962586568,
+      "mechanism_penetration_mm": 0.003915772697887742,
+      "peak_grip_N": 11.246422690111821,
+      "measurement": {
+        "label": "最大径向漂移",
+        "unit": "um",
+        "upper_inclusive": 15.0,
+        "field": "primary",
+        "value": 0.03334009551517927,
+        "within_bound": true
+      },
+      "strict": true,
+      "failures": []
+    },
+    {
+      "key": "S09",
+      "seed": 7,
+      "robot": "panda",
+      "spatial": true,
+      "compiled": "857f640e724d970a979b7de089e190bc6eec8e861560fb80206a9044d9573f62",
+      "controls": 2866,
+      "action_hash": "1144d2a9380047c0eee141e191a7f3c6a4db11e51a89a65920d3ca79319a44fd",
+      "state_hash": "e299afeb63ab55273aa0a2fde38958da2aac115fca2f6f38ab9cbc0a5dfb32a3",
+      "first_violation": null,
+      "self_contact_steps": 0,
+      "robot_penetration_mm": 0.004108843073247316,
+      "mechanism_penetration_mm": 0.0038517455384692407,
+      "peak_grip_N": 11.251589089859538,
+      "measurement": {
+        "label": "最大径向漂移",
+        "unit": "um",
+        "upper_inclusive": 15.0,
+        "field": "primary",
+        "value": 0.04615778970870101,
+        "within_bound": true
+      },
+      "strict": true,
+      "failures": [],
+      "camera_clearance": {
+        "action_hz": 50,
+        "max_search_mm": 50,
+        "elbow_commands": 0,
+        "min_mm": 39.10487282751541,
+        "tick": 32
+      }
+    },
+    {
+      "key": "S09",
+      "seed": 13,
+      "robot": "panda",
+      "spatial": true,
+      "compiled": "74be9c42a6cf10d384f2537d17ba3fc17ff21e96306c91a4b45ba9d89bb948eb",
+      "controls": 3053,
+      "action_hash": "850b2052983045de27c32af33201967979e994d711153a50cf7b9e735a46b40a",
+      "state_hash": "c43ac27dda46dde1831207d2d9984ad0c07cc640eaea84857f0e591400aa050c",
+      "first_violation": null,
+      "self_contact_steps": 0,
+      "robot_penetration_mm": 0.004055681595597644,
+      "mechanism_penetration_mm": 0.00392194901529903,
+      "peak_grip_N": 11.26100071296046,
+      "measurement": {
+        "label": "最大径向漂移",
+        "unit": "um",
+        "upper_inclusive": 15.0,
+        "field": "primary",
+        "value": 0.05609837130751389,
+        "within_bound": true
+      },
+      "strict": true,
+      "failures": [],
+      "camera_clearance": {
+        "action_hz": 50,
+        "max_search_mm": 50,
+        "elbow_commands": 183,
+        "min_mm": 20.020513097579247,
+        "tick": 1282,
+        "swivel_peak_tcp_error_mm": 1.7632572369560138,
+        "swivel_max_command_rad_s": 1.042756134209466
+      }
+    },
+    {
+      "key": "S09",
+      "seed": 31,
+      "robot": "panda",
+      "spatial": true,
+      "compiled": "05c95d0bf924d32c3f2502e81a395fa9b8875f40f222fbdbf95825023c76100f",
+      "controls": 3061,
+      "action_hash": "cd040745c2cb53285e6e46a29fafe6163b597b05650ac972d5b0f93655ae9c45",
+      "state_hash": "372e33ee57b7db59101db005300d2c7d412f42ed1c1e8af0641a9f1d15ed43e2",
+      "first_violation": null,
+      "self_contact_steps": 0,
+      "robot_penetration_mm": 0.004013748584609671,
+      "mechanism_penetration_mm": 0.003912113589879233,
+      "peak_grip_N": 11.260070550292701,
+      "measurement": {
+        "label": "最大径向漂移",
+        "unit": "um",
+        "upper_inclusive": 15.0,
+        "field": "primary",
+        "value": 0.05523662681929459,
+        "within_bound": true
+      },
+      "strict": true,
+      "failures": [],
+      "camera_clearance": {
+        "action_hz": 50,
+        "max_search_mm": 50,
+        "elbow_commands": 183,
+        "min_mm": 36.2437741168085,
+        "tick": 3002,
+        "swivel_peak_tcp_error_mm": 1.763257236955968,
+        "swivel_max_command_rad_s": 1.0427561342095326
+      }
+    },
+    {
+      "key": "S14",
+      "seed": 0,
+      "robot": "piper",
+      "spatial": false,
+      "compiled": "d3520c1a6f467a08cfc25e8cc4d966735d604396a51c0b0858ec7b881a191a28",
+      "controls": 1318,
+      "action_hash": "7c81796868c495a99f2e8422308e77efc32b4d3e31eb4529d96c8a3cb5b97593",
+      "state_hash": "573d44962adac7f3d32cc786b3ef6759a7e6a36a624adf5a6078186d2f38e8f6",
+      "first_violation": null,
+      "self_contact_steps": 0,
+      "robot_penetration_mm": 0.0054213358153712456,
+      "mechanism_penetration_mm": 0.04848783087343586,
+      "peak_grip_N": 8.18975284061036,
+      "measurement": {
+        "label": "端面倾角",
+        "unit": "deg",
+        "upper_inclusive": 2.0,
+        "field": "primary",
+        "value": 0.03934033782926006,
+        "within_bound": true
+      },
+      "strict": true,
+      "failures": []
+    },
+    {
+      "key": "S14",
+      "seed": 7,
+      "robot": "piper",
+      "spatial": true,
+      "compiled": "c31c93bf0424b0b3e48f97bcac2ade8dafd0d4da9219f9acbac65c328cfd44ed",
+      "controls": 1318,
+      "action_hash": "e06a6665347fb952a16aa2eca927413c927828a16561f35804fffd336e565a75",
+      "state_hash": "e56107753f14afdf3756c935a61266a7708cab9afdca1d6b9d16e1ae6a4db65a",
+      "first_violation": null,
+      "self_contact_steps": 0,
+      "robot_penetration_mm": 0.005409353063244966,
+      "mechanism_penetration_mm": 0.04825743531364918,
+      "peak_grip_N": 8.18975829479361,
+      "measurement": {
+        "label": "端面倾角",
+        "unit": "deg",
+        "upper_inclusive": 2.0,
+        "field": "primary",
+        "value": 0.049764908638775786,
+        "within_bound": true
+      },
+      "strict": true,
+      "failures": []
+    },
+    {
+      "key": "S14",
+      "seed": 13,
+      "robot": "piper",
+      "spatial": true,
+      "compiled": "cc436765f530c57559cf961077e4ecb82bdf5cff5c371865fd63f15978f9cfaa",
+      "controls": 1318,
+      "action_hash": "e99a483dbde1a38db065a2471a16af6190eaea7f55907e535970898907cd3710",
+      "state_hash": "3d575bd2e1aa38140b65e4fadb2682495715fc193bb31a6ad1e81b39e788b37a",
+      "first_violation": null,
+      "self_contact_steps": 0,
+      "robot_penetration_mm": 0.005410387108757771,
+      "mechanism_penetration_mm": 0.04696460390405874,
+      "peak_grip_N": 8.189760523502727,
+      "measurement": {
+        "label": "端面倾角",
+        "unit": "deg",
+        "upper_inclusive": 2.0,
+        "field": "primary",
+        "value": 0.057959824563958276,
+        "within_bound": true
+      },
+      "strict": true,
+      "failures": []
+    },
+    {
+      "key": "S14",
+      "seed": 31,
+      "robot": "piper",
+      "spatial": true,
+      "compiled": "d72373aa08db7ed3866ef78b8607ecbb147e8328e3c44b4120f6b6c97a0c09ab",
+      "controls": 1318,
+      "action_hash": "727b14c3cd1e5f23b0f932674974e6319c37afde3a051682f7189852ca972b4f",
+      "state_hash": "20ad0ed6134065b02be7dc0711823d34b3e97a5226b04314288982686de2b09b",
+      "first_violation": null,
+      "self_contact_steps": 0,
+      "robot_penetration_mm": 0.005557028962210105,
+      "mechanism_penetration_mm": 0.04994096221079547,
+      "peak_grip_N": 8.189662806484755,
+      "measurement": {
+        "label": "端面倾角",
+        "unit": "deg",
+        "upper_inclusive": 2.0,
+        "field": "primary",
+        "value": 0.05953485482303527,
+        "within_bound": true
+      },
+      "strict": true,
+      "failures": []
+    },
+    {
+      "key": "S29",
+      "seed": 0,
+      "robot": "dual_piper",
+      "spatial": false,
+      "compiled": "08855cd7694a7cdee9369b94a4982be442a9b2e42037291075d4c443e2aa5024",
+      "controls": 1557,
+      "action_hash": "a3179642d85c116823793c3ff1ba57986a66fcadd742914cdbfaf7daa46fe19d",
+      "state_hash": "8ba9210b4fae0af975c814fd9652735114b436a143091bcda657692d810685e0",
+      "first_violation": null,
+      "self_contact_steps": 0,
+      "robot_penetration_mm": 0.009650002980420012,
+      "mechanism_penetration_mm": 0.012710759841910722,
+      "peak_grip_N": 21.649979369119073,
+      "measurement": {
+        "label": "半径差",
+        "unit": "mm",
+        "upper_inclusive": 0.3,
+        "field": "mismatch_mm",
+        "value": 0.006155109515333379,
+        "within_bound": true,
+        "legacy_primary": {
+          "field": "radius_target_error",
+          "unit": "mm",
+          "value": 0.004301548062429106
+        }
+      },
+      "strict": true,
+      "failures": []
+    },
+    {
+      "key": "S29",
+      "seed": 7,
+      "robot": "dual_piper",
+      "spatial": true,
+      "compiled": "95e4520e353c689c7e95379b8d65732f038985e6448d9bb2ccf3856ee3061450",
+      "controls": 1562,
+      "action_hash": "afba034bf35a3704370902a882ef22d5898014f2842758395926a62587171115",
+      "state_hash": "b73bde19996194b83ce1f45dcf3d896b3217cdd2e55281ff42a2dcc05671af7f",
+      "first_violation": null,
+      "self_contact_steps": 0,
+      "robot_penetration_mm": 0.008869619651751214,
+      "mechanism_penetration_mm": 0.012528414044629677,
+      "peak_grip_N": 21.650082776161927,
+      "measurement": {
+        "label": "半径差",
+        "unit": "mm",
+        "upper_inclusive": 0.3,
+        "field": "mismatch_mm",
+        "value": 0.005881254778813627,
+        "within_bound": true,
+        "legacy_primary": {
+          "field": "radius_target_error",
+          "unit": "mm",
+          "value": 0.004267882729749317
+        }
+      },
+      "strict": true,
+      "failures": []
+    },
+    {
+      "key": "S29",
+      "seed": 13,
+      "robot": "dual_piper",
+      "spatial": true,
+      "compiled": "a4e07563e8628b1793a7188a277b69d2983387c11dadfc7c1cbeb52ea83d6314",
+      "controls": 1558,
+      "action_hash": "76fee4d498afe01abb3c299b6516d3234f966c34bf1808e10baa3c525faee654",
+      "state_hash": "fdcdf2e6ada53e80cb21ee4a0540ab5f4d2622ac1ed1fdc21a57199f7eb83456",
+      "first_violation": null,
+      "self_contact_steps": 0,
+      "robot_penetration_mm": 0.012431225046662017,
+      "mechanism_penetration_mm": 0.00918424537929563,
+      "peak_grip_N": 21.64998301895051,
+      "measurement": {
+        "label": "半径差",
+        "unit": "mm",
+        "upper_inclusive": 0.3,
+        "field": "mismatch_mm",
+        "value": 0.0063646061811084564,
+        "within_bound": true,
+        "legacy_primary": {
+          "field": "radius_target_error",
+          "unit": "mm",
+          "value": 0.003817393706910366
+        }
+      },
+      "strict": true,
+      "failures": []
+    },
+    {
+      "key": "S29",
+      "seed": 31,
+      "robot": "dual_piper",
+      "spatial": true,
+      "compiled": "17bb54c66daaee88e2d79e29630fe3b61e91b81c01cced955cc37782c863314f",
+      "controls": 1548,
+      "action_hash": "b5f2c1d721b25b06c942a4b6f71fb61e4984747d0a25168b61dd269ddb62a9e6",
+      "state_hash": "012f06479afe545c9fad05118cf2e1c274bac301a1bdf26c9ba0524cef2bd5b4",
+      "first_violation": null,
+      "self_contact_steps": 0,
+      "robot_penetration_mm": 0.00944220436482601,
+      "mechanism_penetration_mm": 0.011729220595502188,
+      "peak_grip_N": 21.64984979080918,
+      "measurement": {
+        "label": "半径差",
+        "unit": "mm",
+        "upper_inclusive": 0.3,
+        "field": "mismatch_mm",
+        "value": 0.006272880083216137,
+        "within_bound": true,
+        "legacy_primary": {
+          "field": "radius_target_error",
+          "unit": "mm",
+          "value": 0.004379128701884838
+        }
+      },
+      "strict": true,
+      "failures": []
+    }
+  ]
+}

@@ -19,6 +19,8 @@ Windows PowerShell 中用 `$env:MILLI_VISUAL_PROFILE = "realistic"`，命令前�
 | light | 仅改变环境反射和光源 |
 | material | 在灯光基础上加入分材质的微表面、涂层和反射变化 |
 | realistic | 完整效果，包括工业机器人曲面法线、工位细节、拉链织物绑定 |
+| reference-r1 | 实景对照第一轮，保留用于检查材料、照明和基础装配 |
+| reference | 以 realistic 为基础，启用实验性实景对照改动，见[工位证据与复核](realism/README.zh-CN.md)。与旧档分开记录和评价 |
 | fast | 保留新版场景，减少光线反弹，放宽自适应采样阈值。建议从 4 个采样起测 |
 | cinematic | 保留新版场景，提高反弹上限并收紧自适应采样阈值。建议离线回放用 32 个以上采样 |
 

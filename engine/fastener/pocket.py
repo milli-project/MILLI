@@ -24,7 +24,10 @@ def design(seed,layout,precision='full'):
         a=replace(a,stock=(v[7]*.00011,v[8]*.00012,v[9]*.021),pad=.98+v[10]*.105)
     return a
 def construct(c,compiled=None):
-    m,d=model(0)if compiled is None else compiled
+    if compiled is None:
+        from .guide import compile_bore
+        compiled = compile_bore('nominal')
+    m,d=compiled
     m.opt.timestep=c.step
     mj.mj_resetData(m,d)
     m.body('fixture').pos[:]=c.plate;m.body('feed').pos[:]=c.feed

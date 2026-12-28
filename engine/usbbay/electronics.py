@@ -29,8 +29,8 @@ def collect(G):
     elif task in ('icsp','typea','m3','ffc','m2','rail','terminal','spindle'):
         sys.path.insert(0,str(Path.cwd()))
         if task=='icsp':from throughhole.appearance import create
-        elif task=='m3':from fastener.appearance import create
-        elif task=='ffc':from flexlock.appearance import create
+        elif task=='m3':from fastener.appearance import create, lamp_target
+        elif task=='ffc':from flexlock.appearance import create, lamp_target
         elif task=='m2':from edgekey.appearance import create
         elif task=='rail':from railmount.appearance import create
         elif task=='terminal':from springwire.appearance import create
@@ -40,9 +40,10 @@ def collect(G):
     else:raise ValueError(task)
     lab()
     s.view_settings.exposure=.68
-    light('ESD lamp',(225.,24.,207.),cfg['C'],224000,155,115,(.93,.977,1.))
-    light('Side lamp',(335.,-223.,124.),cfg['C'],142000,211,45,(.99,.944,.87))
-    light('Cool strip',(467.,198.,180.),cfg['C'],173000,72,260,(.91,.93,1.))
+    target=lamp_target(cfg['C']) if task in ('m3','ffc') else cfg['C']
+    light('ESD lamp',(225.,24.,207.),target,224000,155,115,(.93,.977,1.))
+    light('Side lamp',(335.,-223.,124.),target,142000,211,45,(.99,.944,.87))
+    light('Cool strip',(467.,198.,180.),target,173000,72,260,(.91,.93,1.))
     if task=='terminal':
         from springwire.appearance import lighting
         lighting()
@@ -199,6 +200,8 @@ def flex(req):
            (-266,-133,-43.9),(-223,-217,-43.9),(-123,-238,-43.9),(-66,-277,-43.9),(-75,-362,-43.9)]
     for a,v in zip(lead.data.splines[0].bezier_points,route):a.co=v
 def pcb():
+    from visual_profile import reference_pass
+    detail = reference_pass() == 2
     f=loc(R,(0,0,-1.73))
     # board spans x=1.55..79.55. Machined location, lower support lands and electrical test islands.
     box(f,'FR4 core',(40.55,0,-.8),(78,64,1.53),core,.31)
@@ -261,9 +264,12 @@ def pcb():
     box(f,'Crystal base',(30,-14,.18),(5.7,3.86,.36),ins,.17)
     box(f,'Metal lid',(30,-14,.84),(5.36,3.6,1.14),chrome,.53)
     tag(f,'12.000',(30,-14,1.42),.94,elast,'axial')
-    for x,y in [(11,-26),(55,13),(61,-13),(55,-24)]:
+    for x,y in [(13.5 if detail else 11,-26),(55,13),(61,-13),(55,-24)]:
         cylinder(f,'Tantalum base',(x,y,.4),2.74,.8,ins,w=.2)
         cylinder(f,'Aluminium can',(x,y,3.13),2.47,5.4,ss,w=.22)
+        if detail:
+            cylinder(f,'Rolled can bead',(x,y,5.45),2.53,.14,ss,w=.025,ri=2.42)
+            box(f,'Pressure relief score',(x,y+1.50,5.832),(2.3,.085,.006),base,.002)
         tag(f,'47', (x,y,5.84),1.45,base,'top')
     for x,y in [(13,26),(63,-26),(63,26)]:cylinder(f,'Fiducial',(x,y,.015),.77,.036,gold,w=.018)
 

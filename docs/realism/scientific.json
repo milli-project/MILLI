@@ -1,0 +1,592 @@
+{
+  "S01": [
+    {
+      "title": "Edmund Optics · 旋转滤光轮结构",
+      "url": "https://www.edmundoptics.com/f/rotating-filter-wheels/12842/",
+      "kind": "spec",
+      "scope": "六片与十二片共用的系列页。核对指槽、片位标识和十二档分度，柱塞阻力仍需实测。",
+      "provenance": "web"
+    },
+    {
+      "title": "基座光学 · 转轮安装实拍",
+      "url": "https://www.oeabt.com/uploadfile/upload/image/20250121/2025012116542726.jpg",
+      "kind": "scene",
+      "scope": "观察光学平台、立柱、转轮与相邻镜筒的轴向关系。转轮槽数与定位结构另核。",
+      "provenance": "web",
+      "page": "https://www.oeabt.com/show.php?id=662"
+    }
+  ],
+  "S02": [
+    {
+      "title": "Agilent · Cary 固体样品架",
+      "url": "https://www.agilent.com/en/p/spectroscopy/molecular/uv-vis-nir/accessories/solid-sample-holder",
+      "kind": "detail",
+      "scope": "同系列支持 Cary 5000。对照金属架、开口与双架配置，夹片刚度和槽底公差未标定。",
+      "provenance": "web"
+    },
+    {
+      "title": "Alternative Lab Source · 双通道样品舱",
+      "url": "https://altlabsource.com/cdn/shop/products/57_72933fd8-0229-4748-88a0-622772c4a788.jpg?v=1703308952&width=1445",
+      "kind": "scene",
+      "scope": "两处样品架及暗色舱壁、台面与开口相对位置。比色皿舱和本任务的固体夹具不同。",
+      "provenance": "web",
+      "page": "https://altlabsource.com/products/perkin-elmer-lambda-35-uv-vis-spectrophotometer-with-laptop-30-day-warranty"
+    }
+  ],
+  "S03": [
+    {
+      "title": "Newport VPH-3 带底座实物多视角",
+      "url": "https://www.ebay.com/itm/254516944786",
+      "kind": "detail",
+      "scope": "二手实物照片用于核对锁紧侧和底座遮挡，附加底座与仿真可能不同。",
+      "provenance": "web"
+    },
+    {
+      "title": "Newport VPH-3-P 弹簧制动结构",
+      "url": "https://www.newport.com/p/VPH-3-P",
+      "kind": "spec",
+      "scope": "近型带底座版本。支持松开螺钮后仍有制动的结构假设，未提供 VPH-3 实测滑移曲线。",
+      "provenance": "web"
+    },
+    {
+      "title": "Thorlabs · 带压板立柱座",
+      "url": "https://media.thorlabs.com/globalassets/family-pages/sharedassets/m/mi/miniseries_postholder_clamp_a1-780.jpg",
+      "kind": "scene",
+      "scope": "对照平台孔阵上压板、固定螺钉、套管与立柱的遮挡。只约束底座区域。",
+      "provenance": "web",
+      "page": "https://www.thorlabs.co.jp/mini-series-post-holders"
+    }
+  ],
+  "S04": [
+    {
+      "title": "PASCO OS-8533 偏振分析组件与光具座",
+      "url": "https://www.pasco.com/products/lab-apparatus/light-and-optics/polarization/polarization-analyzer",
+      "kind": "scene",
+      "scope": "对照成组偏振片与传感器安装关系，套件部件版本可能不同。",
+      "provenance": "web"
+    },
+    {
+      "title": "PASCO EX-5543 偏振实验台搭建",
+      "url": "https://www.youtube.com/watch?v=nL1JrtVSPIA",
+      "kind": "video",
+      "scope": "同系列较早型号，查看旋转架、传感器和线缆布局，不能套用 EX-5543A 的阻尼。",
+      "provenance": "web"
+    }
+  ],
+  "S05": [
+    {
+      "title": "openUC2 · 双镜立方体安装与微调",
+      "url": "https://docs.openuc2.com/usage/disc/holobox/tutorials/first-michelson-fringes/",
+      "kind": "procedure",
+      "scope": "装配说明有可调镜、固定镜及调节螺丝图。干涉仪的分束光路与本任务的双孔对准不同。",
+      "provenance": "web"
+    },
+    {
+      "title": "阳明交大 · 光路调整现场",
+      "url": "https://pgw.udn.com.tw/gw/photo.php?exp=3600&fw=800&sh=0&sl=W&sw=0&u=https%3A%2F%2Fuc.udn.com.tw%2Fphoto%2F2025%2F03%2F27%2Frealtime%2F31727935.jpg&w=800&x=0&y=0",
+      "kind": "scene",
+      "scope": "实拍可见光学台、反射镜架、立柱和手部操作区域。仅参考布置，不据此改变光路方程。",
+      "provenance": "web",
+      "page": "https://udn.com/news/story/6928/8635181"
+    }
+  ],
+  "S06": [
+    {
+      "title": "PASCO OS-8459 初级光具座",
+      "url": "https://www.pasco.com/products/lab-apparatus/light-and-optics/beginning-optics-system",
+      "kind": "spec",
+      "scope": "核对原型透镜组合和安装件，导轨摩擦与像面反馈由仿真定义。",
+      "provenance": "web"
+    },
+    {
+      "title": "PASCO Basic Optics 成像屏演示",
+      "url": "https://www.pasco.com/resources/video/5d9I5Hc-kO4",
+      "kind": "video",
+      "scope": "参照同品牌光具座的屏幕安装和遮挡。与 OS-8459 套件之间的滑脚尺寸未核对。",
+      "provenance": "web"
+    },
+    {
+      "title": "光具座成像实验教学现场",
+      "url": "https://sklep.fpnnysa.com.pl/userdata/public/gfx/91cb774ec842771617456bfe6e9d3d2f.jpg",
+      "kind": "scene",
+      "scope": "核对直轨、物屏间距的量级和桌面周边工具。透镜焦距与教学套件不同。",
+      "provenance": "web",
+      "page": "https://sklep.fpnnysa.com.pl/lawa-optyczna-z-wyposazeniem-optyki-geometrycznej"
+    }
+  ],
+  "S07": [
+    {
+      "title": "Nikon ECLIPSE Ei · 转换器与调焦机构",
+      "url": "https://www.microscope.healthcare.nikon.com/products/upright-microscopes/ei",
+      "kind": "spec",
+      "scope": "同型号机械布局，核对反向物镜转换器和调焦位置。未给出定位珠受力数据。",
+      "provenance": "web"
+    },
+    {
+      "title": "Yara · 显微镜实验台",
+      "url": "https://www.yaraschool.net/staticImages/lab1.webp",
+      "kind": "scene",
+      "scope": "核对镜筒、调焦旋钮、载台和手指可达区域。镜架为同类器材。",
+      "provenance": "web",
+      "page": "https://www.yaraschool.net/labs/"
+    }
+  ],
+  "S08": [
+    {
+      "title": "Microscope World · 分划板和载物台测微尺对线",
+      "url": "https://www.microscopeworld.com/microscope-calibration/",
+      "kind": "procedure",
+      "scope": "参照刻度零线及第二重合点图解，分划板刻度需按实际目镜核对。",
+      "provenance": "web"
+    },
+    {
+      "title": "显微镜目镜与台面关系",
+      "url": "https://yunpan.cdn.site.joinf.com/2469193113797632/2022/02/bkDtE4AB38.jpg",
+      "kind": "scene",
+      "scope": "观察目镜朝向、支架和手部可达性。分划板读数和比例需另行标定。",
+      "provenance": "web",
+      "page": "https://www.optoedu.com/kor/biological-microscope-seidentopf-binocular.html"
+    }
+  ],
+  "S09": [
+    {
+      "title": "Nikon LV100N POL LED · 旋转载台与调心结构",
+      "url": "https://downloads.microscope.healthcare.nikon.com/phase7/literature/Brochures/LV100NPOL_Ci-POL_2CE-ENSH-5.pdf#page=5",
+      "kind": "spec",
+      "scope": "按此型号核对圆台刻度、档位和物镜调心机构，手册同时含 Ci-POL，不能混用。",
+      "provenance": "web"
+    },
+    {
+      "title": "显微镜观察位置与手位",
+      "url": "https://swau.edu/assets/JL-BiologicalSciences-Student.webp",
+      "kind": "scene",
+      "scope": "仅核对观察空间、载物台周边遮挡和镜架比例，图中机型不证明存在偏光转台。",
+      "provenance": "web",
+      "page": "https://swau.edu/academics/medical-laboratory-science/"
+    }
+  ],
+  "S10": [
+    {
+      "title": "Nikon ECLIPSE Si · 视场光阑调节",
+      "url": "https://www.microscope.healthcare.nikon.com/en_EU/products/upright-microscopes/eclipse-si",
+      "kind": "procedure",
+      "scope": "参照现场视野边界与光阑拨盘的调整关系，仅覆盖柯勒照明调节的一环。",
+      "provenance": "web"
+    },
+    {
+      "title": "Yara · 透射光显微镜工作区",
+      "url": "https://www.yaraschool.net/staticImages/lab1.webp",
+      "kind": "scene",
+      "scope": "核对物镜下方通光区、载台和调焦手位。未拍到光阑内部，不验证柯勒照明。",
+      "provenance": "web",
+      "page": "https://www.yaraschool.net/labs/"
+    }
+  ],
+  "S11": [
+    {
+      "title": "Mitutoyo · 百分表校准台与往返复测",
+      "url": "https://www.mitutoyo.com/webfoo/wp-content/uploads/Common_Mistakes_in_Dimensional_Calibration_Methods_Presentation.pdf#page=11",
+      "kind": "scene",
+      "scope": "对照测头朝向、表体夹持和校准台，适合核查回差。图中表型未确认为 2046A。",
+      "provenance": "web"
+    },
+    {
+      "title": "Mitutoyo 2046A-60 百分表正面实物图",
+      "url": "https://app.generaltechshop.com/assets/catalog/Mitutoyo_2046A-60_Dial_Gauge.pdf#page=1",
+      "kind": "detail",
+      "scope": "对照同系列机械表盘、滚花外圈与测杆，后缀型号不同，不能直接迁移安装尺寸。",
+      "provenance": "web"
+    }
+  ],
+  "S12": [
+    {
+      "title": "Mitutoyo · 外径千分尺与量块接触实拍",
+      "url": "https://www.mitutoyo.com/webfoo/wp-content/uploads/Handheld-Measuring-Instruments_GB_SMALL.pdf#page=16",
+      "kind": "scene",
+      "scope": "图片为数显尺和支架，参照两测量面、量块与手部遮挡。机械尺刻线另行核对。",
+      "provenance": "web"
+    },
+    {
+      "title": "Mitutoyo · 游标千分尺读数示范",
+      "url": "https://www.youtube.com/watch?v=Bkh4a9HR7kY",
+      "kind": "video",
+      "scope": "英制机械尺演示，用于观察套筒与微分筒相对运动，刻度值不能用于公制 103-137。",
+      "provenance": "web"
+    }
+  ],
+  "S13": [
+    {
+      "title": "TRUSCO · Mitutoyo 7301 测厚规",
+      "url": "https://www.orange-book.com/ja/c/products/index.html?itemCd=7301++++++++++++++++++++++++++7031",
+      "kind": "detail",
+      "scope": "商品页为 7301 的代表图，检查测砧和拨杆轮廓。替代品 7301A 单列，不混用。",
+      "provenance": "web"
+    },
+    {
+      "title": "Mitutoyo · 测厚规放片实拍",
+      "url": "https://down-th.img.susercontent.com/file/9cf465a104f3087e8e144072ea67e006",
+      "kind": "scene",
+      "scope": "可见片材两侧支撑、手持方向、测足和压杆。品牌演示照只约束操作位置。",
+      "provenance": "web",
+      "page": "https://shopee.co.th/Mitutoyo-%E0%B9%84%E0%B8%94%E0%B8%AD%E0%B8%B1%E0%B8%A5%E0%B9%80%E0%B8%81%E0%B8%88%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B8%AB%E0%B8%99%E0%B8%B2-%E0%B8%A3%E0%B8%B8%E0%B9%88%E0%B8%99-7301A-7305A-Dial-Thickness-Gauge-No.7301A-7305A-Brand-Mitutoyo--i.50147295.7785919332"
+    }
+  ],
+  "S14": [
+    {
+      "title": "Elcometer 456 · 平滑基底校准演示",
+      "url": "https://www.elcometer.com/en/smooth-substrate-calibration-using-the-elcometer-456-coating-thickness-gauge",
+      "kind": "video",
+      "scope": "同系列测厚仪校准视频，核对探头落点和校准片的相对位置，具体探头未确认。",
+      "provenance": "web"
+    },
+    {
+      "title": "DeFelsko · 涂层探头与校准块",
+      "url": "https://labomat.eu/3599-large_default/defelsko-thickness-gauge-blocks.jpg",
+      "kind": "scene",
+      "scope": "观察探头落在校准块上的位置和垂直方向。品牌与材料不同，不直接换用读数。",
+      "provenance": "web",
+      "page": "https://labomat.eu/gb/coating-thickness/624-defelsko-thickness-gauge-blocks.html"
+    }
+  ],
+  "S15": [
+    {
+      "title": "Mitutoyo · 带双计数器的表式高度尺",
+      "url": "https://pim.mitutoyo.com/products/small-tool-instruments-and-data-management/height-gages/digimatic-height-gages/dial-height-gage/",
+      "kind": "spec",
+      "scope": "按 192-130 条目核对 0–300 mm 量程与分度，系列主图只辅助核查外形。",
+      "provenance": "web"
+    },
+    {
+      "title": "Mitutoyo 192-132 表式高度尺展示",
+      "url": "https://www.youtube.com/watch?v=ie1aIH8Sy94",
+      "kind": "video",
+      "scope": "同系列 600 mm 型号，参考双计数器、表盘和粗调手柄布局。量程与 192-130 不同。",
+      "provenance": "web"
+    },
+    {
+      "title": "All Fab · 花岗岩平台测高",
+      "url": "https://images.squarespace-cdn.com/content/v1/649dfb7b7663e0453163295b/170fe39b-c192-436d-a28d-8f028e2cd5d9/052423_AllFabPrecision_0%2B72.jpg",
+      "kind": "scene",
+      "scope": "观察尺座、立柱、量块与操作者间的空间关系，表头与刻度机构有差异。",
+      "provenance": "web",
+      "page": "https://www.allfabprecision.com/capabilities"
+    }
+  ],
+  "S16": [
+    {
+      "title": "Fluke · 双表笔电阻测量示意",
+      "url": "https://www.fluke.com/en-us/learn/blog/digital-multimeters/how-to-measure-resistance",
+      "kind": "procedure",
+      "scope": "对照两个测点、探针接近和显示状态。图示未确认是 TP175，不能推导触点压力。",
+      "provenance": "web"
+    },
+    {
+      "title": "Progetti Arduino · 双表笔电阻测量",
+      "url": "https://www.progettiarduino.com/uploads/8/1/0/8/81088074/multimetro-digitale-led-e-resistenza_orig.jpg",
+      "kind": "scene",
+      "scope": "核对表笔握持方向、面包板与万用表在切割垫上的位置。未标定接触电阻。",
+      "provenance": "web",
+      "page": "https://www.progettiarduino.com/multimetro-tutorial-come-utilizzare-un-tester.html"
+    }
+  ],
+  "S17": [
+    {
+      "title": "Keysight · N2843A 探头及可伸缩探钩配件图",
+      "url": "https://www.keysight.com/us/en/assets/9018-07557/quick-start-guides/9018-07557.pdf#page=1",
+      "kind": "spec",
+      "scope": "快速手册覆盖多个型号，核对探钩与探针的装配关系，未标定回缩行程或弹力。",
+      "provenance": "web"
+    },
+    {
+      "title": "Circuit Digest · 探头与示波器实测台",
+      "url": "https://circuitdigest.com/sites/default/files/projectimage/How-to-Measure-Current-with-an-Oscilloscope.jpg",
+      "kind": "scene",
+      "scope": "核对台式仪器、探线悬垂、被测电路与探点遮挡。探钩几何以具体型号为准。",
+      "provenance": "web",
+      "page": "https://circuitdigest.com/electronic-circuits/how-to-measure-current-with-an-oscilloscope"
+    }
+  ],
+  "S18": [
+    {
+      "title": "Keysight · 16089B 开尔文夹产品图及接线说明",
+      "url": "https://www.mouser.com/datasheet/2/878/16089_90030-1888643.pdf#page=13",
+      "kind": "procedure",
+      "scope": "核对图 2-2 中型夹和图 3-2 短接对位，区分 16089C。被测件轮廓和夹紧力另验。",
+      "provenance": "web"
+    },
+    {
+      "title": "Sensilec · 分流器测量工作台",
+      "url": "https://static.wixstatic.com/media/3740fe_48b217b724cd4977b8455cf9ec318e3b~mv2.jpg/v1/fill/w_980%2Ch_1307%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/3740fe_48b217b724cd4977b8455cf9ec318e3b~mv2.jpg",
+      "kind": "scene",
+      "scope": "核对红黑夹线、分流器与仪器布置，照片不能确认内部四线接点结构。",
+      "provenance": "web",
+      "page": "https://www.sensilec.com/post/comment-choisir-un-shunt-de-mesure-les-points-techniques-essentiels"
+    }
+  ],
+  "S19": [
+    {
+      "title": "SITTTR Kerala · 米桥滑触探针图解",
+      "url": "https://www.sitttrkerala.ac.in/index.php?id=f696ffee-df35-11f1-b7d6-02fff800531f&r=masters%2Fdownloads%2Fshow-pdf#page=28",
+      "kind": "procedure",
+      "scope": "对照桥丝、标尺、滑触点与检流计寻零关系。实验台与 IIT Roorkee 原型不同。",
+      "provenance": "web"
+    },
+    {
+      "title": "Kisembo Academy · 米桥测量讲解",
+      "url": "https://www.youtube.com/watch?v=ngFpxu7dpvo",
+      "kind": "video",
+      "scope": "同类米桥滑触点和电阻丝示范，台面型号及触压未核实。",
+      "provenance": "web"
+    },
+    {
+      "title": "AUST · 米桥实验桌",
+      "url": "https://aust.edu/storage/files/rUWGUbd1sHWTdNd1hbPh4S6RBh1p9g9l0EcaeAuc.jpeg",
+      "kind": "scene",
+      "scope": "核对标尺、滑线、探针姿态和邻近电阻箱。读数刻度另核。",
+      "provenance": "web",
+      "page": "https://aust.edu/as/lab_info"
+    }
+  ],
+  "S20": [
+    {
+      "title": "Keysight · 无源探头接入与补偿",
+      "url": "https://www.keysight.com/zz/en/assets/6123-2213/lessons/0155Oscilloscopes101DeepDiveLesson3ProbingPart1CompensatingPassiveProbes.html",
+      "kind": "video",
+      "scope": "对照探头连接与补偿调节，演示覆盖同类探头，未确认对应 N2843A 的微调器几何。",
+      "provenance": "web"
+    },
+    {
+      "title": "TechEyes · 示波器校准端实拍",
+      "url": "https://www.techeyesonline.com/img/article/23_02-2021-08-001-Y_F19.png",
+      "kind": "scene",
+      "scope": "可见探头尖端、同轴接头与面板相对高度。不同前面板的校准端子规格另核。",
+      "provenance": "web",
+      "page": "https://www.techeyesonline.com/article/tech-column/detail/Guidance-Oscilloscope-03/"
+    }
+  ],
+  "S21": [
+    {
+      "title": "Instron · 三点弯曲夹具",
+      "url": "https://www.instron.com/en/products/testing-accessories/flexure-fixtures/three-point-bend-test-fixtures/",
+      "kind": "detail",
+      "scope": "图为 2810-400 系列，核对两支点和居中压头的装配关系。跨距与辊径按 2810-182 另验。",
+      "provenance": "web"
+    },
+    {
+      "title": "Instron 2810-40X 弯曲夹具安装演示",
+      "url": "https://www.youtube.com/watch?v=mBM-SC16mi0",
+      "kind": "video",
+      "scope": "同类夹具在试验机上的安装与遮挡，安装件尺寸不可直接移植到 2810-182。",
+      "provenance": "web"
+    },
+    {
+      "title": "Galdabini · 材料试验机弯曲工装",
+      "url": "https://www.galdabini.de/pictures/822f997cc53c459ba046a0abd36b0613.jpg?height=&q=85&width=1200",
+      "kind": "scene",
+      "scope": "夹具、支点与压头布置，同类弯曲试验，不能换用该压头半径或载荷。",
+      "provenance": "web",
+      "page": "https://www.galdabini.de/testen/metall-und-metall-legierungen/biegeversuch-an-metallproben-ISO-7438-ISO-5173-ASTM-E190-ASTM-E290"
+    }
+  ],
+  "S22": [
+    {
+      "title": "Instron · 2710-100 系列侧向螺旋夹具",
+      "url": "https://www.instron.com/en/products/testing-accessories/grips/screw-side-action-grips/",
+      "kind": "detail",
+      "scope": "核对双侧夹面、夹头本体和试样居中关系。具体 2710-111 的夹片表面和预载另测。",
+      "provenance": "web"
+    },
+    {
+      "title": "Instron · 2710-100 系列夹面调节演示",
+      "url": "https://www.youtube.com/watch?v=YnSsMnD4zSg",
+      "kind": "video",
+      "scope": "同系列夹具的夹面间距与加载轴线，不能推导样件实际夹力。",
+      "provenance": "web"
+    },
+    {
+      "title": "平片试样两端装夹近景",
+      "url": "https://wtb-machine.com/wp-content/uploads/2025/07/tensile-test.png",
+      "kind": "scene",
+      "scope": "对照钳口、夹持线与试样标距段的关系。夹紧力与材料参数未知。",
+      "provenance": "web",
+      "page": "https://wtb-machine.com/tensile-test/"
+    }
+  ],
+  "S23": [
+    {
+      "title": "Zetec MIZ-21C · 成排紧固件滑动探头扫查",
+      "url": "https://www.youtube.com/watch?v=LQ-flm_tP4Y",
+      "kind": "video",
+      "scope": "参照滑动探头沿铆钉排扫查与信号对应关系。品牌和探头不同，波形不能作为 LTW2018-1 标定数据。",
+      "provenance": "web"
+    },
+    {
+      "title": "铆钉排探头扫查近景",
+      "url": "https://www.qualitymag.com/ext/resources/Issues/2022/April/Test-%26-Inspection/QM0422-FEAT-Test-Fig4-Olympus.jpg",
+      "kind": "scene",
+      "scope": "手持探头沿蒙皮铆钉列移动。二次转载图，仅用于遮挡与走线，不校准检测灵敏度。",
+      "provenance": "web",
+      "page": "https://storage.googleapis.com/dennhnviakcwve/eddy-current-inspection-probe.html"
+    }
+  ],
+  "S24": [
+    {
+      "title": "Matest · A122-10 倾斜仪样本图",
+      "url": "https://matech.group/wp-content/uploads/2024/06/Matest_Cat_ENG_2023.pdf#page=67",
+      "kind": "detail",
+      "scope": "目录中对应型号的斜台、调节杆、框架与试样位置。实物界面摩擦须独立测量。",
+      "provenance": "web"
+    },
+    {
+      "title": "岩石界面倾斜起滑试验",
+      "url": "https://www.youtube.com/watch?v=Vh5dEOYh9o4",
+      "kind": "video",
+      "scope": "真实试样的摆放与起滑过程，实验仪和表面粗糙度未与 A122-10 工位匹配。",
+      "provenance": "web"
+    },
+    {
+      "title": "物理实验记录 · 起滑摩擦斜面",
+      "url": "https://4.bp.blogspot.com/-OxNEjfQ54_M/VROvKL110_I/AAAAAAAAALk/ffMmcJDnL3o/s1600/frictionangle1.JPG",
+      "kind": "scene",
+      "scope": "可见块体、斜轨、桌面和限位位置。材料组合不同，不推定摩擦系数。",
+      "provenance": "web",
+      "page": "https://phys4as15mlhasseler.blogspot.com/2015/03/18-mar-2015-friction-lab.html"
+    }
+  ],
+  "S25": [
+    {
+      "title": "Mark-10 · ES30 手轮试验台",
+      "url": "https://mark-10.com/products/manual-test-stands/es30/",
+      "kind": "spec",
+      "scope": "同型号压缩试验台。手轮进给量可核对位移关系，传力部件间隙与弹簧参数需另测。",
+      "provenance": "web"
+    },
+    {
+      "title": "Mark-10 ES30 台架操作与构造",
+      "url": "https://www.youtube.com/watch?v=EYg3W8H4cdE",
+      "kind": "video",
+      "scope": "参照同型号手轮、测力计和压头的相对位置。具体弹簧和端面支承为项目配置。",
+      "provenance": "web"
+    },
+    {
+      "title": "Mark-10 · 压缩弹簧试验夹具",
+      "url": "https://mark-10.com/img/seriesf/springsample_700x.jpg",
+      "kind": "scene",
+      "scope": "比较上下压盘与弹簧端面的接触几何。实物弹簧线径、圈数及刚度不可直接替换。",
+      "provenance": "web",
+      "page": "https://mark-10.com/products/motorized-force-testers/series-f-intellimesur/f755-f1505-im/"
+    }
+  ],
+  "S26": [
+    {
+      "title": "Hubbard 与 Pearce · 数字秤原型试验",
+      "url": "https://www.mdpi.com/2410-390X/4/3/18",
+      "kind": "measurement",
+      "scope": "图 7 原型与十值滑动平均的读数实验。仅该仪表配置报告约 1 秒的阶跃响应，载荷布局由项目设计。",
+      "provenance": "web"
+    },
+    {
+      "title": "Hubbard 与 Pearce · 图 7",
+      "url": "https://mdpi-res.com/instruments/instruments-04-00018/article_deploy/html/images/instruments-04-00018-g007.png",
+      "kind": "detail",
+      "scope": "秤盘、外壳、显示窗和螺钉近景。仅用于材料与结构对照，曝光和白平衡未知。",
+      "provenance": "web"
+    },
+    {
+      "title": "TAL220 图纸",
+      "url": "https://cdn.sparkfun.com/datasheets/Sensors/ForceFlex/TAL220M4M5Update.pdf",
+      "kind": "drawing",
+      "scope": "核对梁体轮廓和固定孔距，无完整传感标定。",
+      "provenance": "web"
+    },
+    {
+      "title": "实验室砝码与天平的操作实拍",
+      "url": "https://khpt.1cdn.vn/2025/06/12/kiem-dinh-thiet-bi.jpg",
+      "kind": "scene",
+      "scope": "核对镊子、砝码盒、称量盘周边摆放和反光。带防风罩的天平并非开源数字秤原型。",
+      "provenance": "web",
+      "page": "https://khoahocphothong.vn/vien-pasteur-tp-hcm-tang-cuong-cac-dich-vu-y-te-du-phong-260097.html"
+    }
+  ],
+  "S27": [
+    {
+      "title": "OHAUS 三梁天平实拍与部件标注",
+      "url": "https://allinonehighschool.com/wp-content/uploads/2018/05/day-1-metric-ladder-powerpoint.pdf#page=14",
+      "kind": "scene",
+      "scope": "课件中的天平实物和游码刻度配图，核对三梁排列、游码与平衡指示。未核实具体出厂版本。",
+      "provenance": "web"
+    },
+    {
+      "title": "OHAUS 三梁天平调衡演示",
+      "url": "https://www.youtube.com/watch?v=3rmuhbreg6w",
+      "kind": "video",
+      "scope": "参照从大到小调整游码及观察平衡线的过程，不能推断 750-S0 的卡槽阻力。",
+      "provenance": "web"
+    }
+  ],
+  "S28": [
+    {
+      "title": "PASCO · 光电门与单摆装置演示",
+      "url": "https://www.pasco.com/resources/video/WzoBLozhjfY",
+      "kind": "video",
+      "scope": "对照摆线、门架、摆球与光路的空间关系。套件中摆夹和摆球料号待核实。",
+      "provenance": "web"
+    },
+    {
+      "title": "St. Lawrence University · 单摆光电门实验台",
+      "url": "https://myslu.stlawu.edu/~jmil/physics/labs/103_lab/setup_manual/img/pend_timer.jpg",
+      "kind": "scene",
+      "scope": "观察摆球、光电门槽口与引线摆放。周期与遮光宽度按模拟装置复核。",
+      "provenance": "web",
+      "page": "https://myslu.stlawu.edu/~jmil/physics/labs/103_lab/setup_manual/inactive/pendulum_details.shtml"
+    }
+  ],
+  "S29": [
+    {
+      "title": "PASCO CI-6691 · 配重杆与双配重装配",
+      "url": "https://cdn.pasco.com/product_document/Mini-Rotational-Accessory-Manual-CI-6691.pdf#page=2",
+      "kind": "procedure",
+      "scope": "同类附件有长杆与两枚黄铜配重安装图。ME-3420 尺寸和锁紧机构另核。",
+      "provenance": "web"
+    },
+    {
+      "title": "PASCO ME-8950 · 转动惯量演示",
+      "url": "https://www.youtube.com/watch?v=JcufPzxphnA",
+      "kind": "video",
+      "scope": "用于核对旋转台与配重测量的工位布局，设备与 ME-3420 不同。",
+      "provenance": "web"
+    },
+    {
+      "title": "转动惯量实验的横杆与配重",
+      "url": "https://physicsbykinsella.weebly.com/uploads/4/7/5/3/47539039/7486887_orig.jpg",
+      "kind": "scene",
+      "scope": "观察桌沿固定、杆件、配重和读出装置。旋转体质量分布另核。",
+      "provenance": "web",
+      "page": "https://physicsbykinsella.weebly.com/conservation-of-angular-momentum-lab.html"
+    }
+  ],
+  "S30": [
+    {
+      "title": "Sartorius Entris · 调平脚和气泡示意",
+      "url": "https://shop.sartorius.com/medias/Operating-Instruction-Entris-.pdf?context=bWFzdGVyfGRvY3VtZW50c3wyNDg4ODE4fGFwcGxpY2F0aW9uL3BkZnxhR0ZtTDJnNVl5ODVOemt3TVRnek1URXlOek0wfDJmZDEwZTVkMjBkZTA1ZGU5Y2UwYjFkNjhiNGNlZWEyOGM0Njc5ZDMyMWY0NGFjZjJmZjk4NDk4OGFkNGUxMDg#page=10",
+      "kind": "procedure",
+      "scope": "同品牌另一系列的双前脚调平图解，CPA 型号的脚位、螺距和刻度仍按原型复核。",
+      "provenance": "web"
+    },
+    {
+      "title": "METTLER TOLEDO · 手调水平脚观察气泡",
+      "url": "https://www.youtube.com/watch?v=YY482L32qDs",
+      "kind": "video",
+      "scope": "不同品牌的手动机械调平演示，只对照气泡运动与脚部调节的因果关系。",
+      "provenance": "web"
+    },
+    {
+      "title": "Pharmazeutische Zeitung · 分析天平工作区",
+      "url": "https://www.pharmazeutische-zeitung.de/fileadmin/_processed_/9/8/csm_62880_948bde944c.jpg",
+      "kind": "scene",
+      "scope": "核对防风罩、底座、台面和操作者手位，调平脚与水平泡几何以说明书为准。",
+      "provenance": "web",
+      "page": "https://www.pharmazeutische-zeitung.de/richtig-wiegen-im-rezepturbetrieb-121117/seite/2/?cHash=6febe169296e187187876d332758b547"
+    }
+  ]
+}

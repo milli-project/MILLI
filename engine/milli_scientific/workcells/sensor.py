@@ -16,6 +16,33 @@ from engine.milli_robots.signals import plain
 from .core import HERE
 
 
+def studio_appearance(key, profile):
+    version = {"reference-r1": 1, "reference": 2}.get(profile)
+    if version is None:
+        return {}
+    if key == "S26":
+        # v2 remains replayable for the original printed-pan experiment.
+        return {"visual_profile": "s26-print-v1" if version == 1 else "s26-print-v4"}
+    return {"visual_profile": f"science-reference-v{version}"}
+
+
+def check_exposure(meta, png, tick, lens, samples, appearance):
+    """Require the same exposure contract for persistent and one-shot workers."""
+    if (
+        meta["tick"] != tick
+        or meta["lens"] != plain(lens)
+        or meta["samples"] != samples
+        or meta.get("visual_profile") != appearance.get("visual_profile")
+        or not 0 <= meta["max_projection_error_px"] < 0.002
+        or meta["sha256"] != sha256(png.read_bytes()).hexdigest()
+    ):
+        raise RuntimeError("exposure does not match the requested camera or appearance")
+    with Image.open(png) as im:
+        if im.format != "PNG" or im.size != (640, 480) or im.mode != "RGB":
+            raise RuntimeError("invalid calibrated frame format")
+        return np.array(im)
+
+
 def positions(d, ids):
     return np.concatenate([d.geom_xpos[ids] * 1000.0, d.geom_xmat[ids]], axis=1)
 
@@ -43,14 +70,20 @@ def acquisition(b, path, samples):
     ids = list(geometry(b, root))
     current = positions(b.d, ids)
     np.savez_compressed(root / "poses.npz", tick=[0], geom=ids, world=current[None])
+    # Capture the requested finish once. Replays read it from the episode,
+    # never from the replay host's environment.
+    appearance = studio_appearance(b.scene.key, os.environ.get("MILLI_VISUAL_PROFILE"))
+    b.studio_appearance = appearance
     dump(
         root / "frames.json",
         dict(
             key=b.scene.key,
+            samples=samples,
             robot=b.scene.robot,
             layout=b.scene.layout,
             events={"standby-0": 0},
             observations={0: dict(cameras=b.rig.poses(b.d), data=readings(b))},
+            **appearance,
         ),
     )
     python = os.environ.get("MILLI_STUDIO_PYTHON", str(HERE.parents[1] / "optics/cpu/bin/python"))
@@ -110,13 +143,7 @@ def acquisition(b, path, samples):
                 raise RuntimeError(f"Cycles did not expose {stem}, see {root}/studio.log")
             meta = json.loads(line)
             png = root / (stem + ".png")
-            if meta["tick"] != tick or meta["sha256"] != sha256(png.read_bytes()).hexdigest():
-                raise RuntimeError("incorrect exposure")
-            with Image.open(png) as im:
-                image = np.array(im.convert("RGB"))
-            if image.shape != (480, 640, 3):
-                raise RuntimeError("frame size")
-            return image
+            return check_exposure(meta, png, tick, lens, samples, appearance)
 
         try:
             b.acquire = capture

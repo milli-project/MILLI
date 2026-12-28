@@ -1,0 +1,1318 @@
+{
+  "settings": {
+    "seed": 0,
+    "samples": 12,
+    "profile": "reference"
+  },
+  "summary": {
+    "matching_paths": 21,
+    "paired_rgb": 53,
+    "changed_rgb": 5,
+    "abs_sum": 98,
+    "skipped_rgb_before": 20,
+    "skipped_rgb_after": 20
+  },
+  "cells": [
+    {
+      "cell": "S01",
+      "same": {
+        "model": true,
+        "reset": true,
+        "actions": true,
+        "states": true,
+        "schedule": true
+      },
+      "old": 0.06573088420621134,
+      "new": 0.06573088420621134,
+      "unit": "mm",
+      "status": [
+        "passed",
+        "passed"
+      ],
+      "images": [
+        {
+          "tick": 0,
+          "lens": "head",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 0,
+          "changed_channels": 0,
+          "peak": 0,
+          "abs_sum": 0
+        },
+        {
+          "tick": 155,
+          "lens": "wrist",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 0,
+          "changed_channels": 0,
+          "peak": 0,
+          "abs_sum": 0
+        },
+        {
+          "tick": 1009,
+          "lens": "head",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 0,
+          "changed_channels": 0,
+          "peak": 0,
+          "abs_sum": 0
+        },
+        {
+          "tick": 1164,
+          "lens": "wrist",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 0,
+          "changed_channels": 0,
+          "peak": 0,
+          "abs_sum": 0
+        }
+      ]
+    },
+    {
+      "cell": "S02",
+      "same": {
+        "model": true,
+        "reset": true,
+        "actions": true,
+        "states": true,
+        "schedule": true
+      },
+      "old": 4.372167797355326e-05,
+      "new": 4.372167797355326e-05,
+      "unit": "mm",
+      "status": [
+        "passed",
+        "passed"
+      ],
+      "images": [
+        {
+          "tick": 0,
+          "lens": "head",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 0,
+          "changed_channels": 0,
+          "peak": 0,
+          "abs_sum": 0
+        },
+        {
+          "tick": 875,
+          "lens": "head",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 0,
+          "changed_channels": 0,
+          "peak": 0,
+          "abs_sum": 0
+        }
+      ]
+    },
+    {
+      "cell": "S03",
+      "same": {
+        "model": true,
+        "reset": true,
+        "actions": true,
+        "states": true,
+        "schedule": true
+      },
+      "old": 0.004068242248010279,
+      "new": 0.004068242248010279,
+      "unit": "mm",
+      "status": [
+        "passed",
+        "passed"
+      ],
+      "images": [
+        {
+          "tick": 0,
+          "lens": "head",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 0,
+          "changed_channels": 0,
+          "peak": 0,
+          "abs_sum": 0
+        },
+        {
+          "tick": 112,
+          "lens": "left_wrist",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 0,
+          "changed_channels": 0,
+          "peak": 0,
+          "abs_sum": 0
+        },
+        {
+          "tick": 466,
+          "lens": "right_wrist",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 0,
+          "changed_channels": 0,
+          "peak": 0,
+          "abs_sum": 0
+        }
+      ]
+    },
+    {
+      "cell": "S04",
+      "same": {
+        "model": false,
+        "reset": false,
+        "actions": false,
+        "states": false,
+        "schedule": true
+      },
+      "old": 0.00011068242686462781,
+      "new": 0.0019642088236366817,
+      "unit": "deg",
+      "status": [
+        "passed",
+        "passed"
+      ],
+      "images": []
+    },
+    {
+      "cell": "S05",
+      "same": {
+        "model": true,
+        "reset": true,
+        "actions": true,
+        "states": true,
+        "schedule": true
+      },
+      "old": 0.10973577500904409,
+      "new": 0.10973577500904409,
+      "unit": "mm",
+      "status": [
+        "passed",
+        "passed"
+      ],
+      "images": []
+    },
+    {
+      "cell": "S06",
+      "same": {
+        "model": true,
+        "reset": true,
+        "actions": true,
+        "states": true,
+        "schedule": true
+      },
+      "old": 0.07234682542230075,
+      "new": 0.07234682542230075,
+      "unit": "mm",
+      "status": [
+        "passed",
+        "passed"
+      ],
+      "images": []
+    },
+    {
+      "cell": "S07",
+      "same": {
+        "model": false,
+        "reset": false,
+        "actions": false,
+        "states": false,
+        "schedule": true
+      },
+      "old": 8.100187187665142e-13,
+      "new": 8.242295734817162e-13,
+      "unit": "deg",
+      "status": [
+        "passed",
+        "passed"
+      ],
+      "images": []
+    },
+    {
+      "cell": "S08",
+      "same": {
+        "model": false,
+        "reset": false,
+        "actions": false,
+        "states": false,
+        "schedule": true
+      },
+      "old": 0.032968630750261164,
+      "new": 0.03296789062842707,
+      "unit": "um",
+      "status": [
+        "passed",
+        "passed"
+      ],
+      "images": []
+    },
+    {
+      "cell": "S09",
+      "same": {
+        "model": false,
+        "reset": false,
+        "actions": false,
+        "states": false,
+        "schedule": true
+      },
+      "old": 1.0797718709728898,
+      "new": 1.2570381082654052,
+      "unit": "um",
+      "status": [
+        "passed",
+        "passed"
+      ],
+      "images": []
+    },
+    {
+      "cell": "S10",
+      "same": {
+        "model": false,
+        "reset": false,
+        "actions": false,
+        "states": false,
+        "schedule": true
+      },
+      "old": 0.010074197835177913,
+      "new": 0.010942260189968129,
+      "unit": "%",
+      "status": [
+        "passed",
+        "passed"
+      ],
+      "images": []
+    },
+    {
+      "cell": "S11",
+      "same": {
+        "model": true,
+        "reset": true,
+        "actions": true,
+        "states": true,
+        "schedule": true
+      },
+      "old": 0.0,
+      "new": 0.0,
+      "unit": "mm",
+      "status": [
+        "passed",
+        "passed"
+      ],
+      "images": [
+        {
+          "tick": 846,
+          "lens": "right_wrist",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 22,
+          "changed_channels": 22,
+          "peak": 1,
+          "abs_sum": 22
+        },
+        {
+          "tick": 1134,
+          "lens": "right_wrist",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 0,
+          "changed_channels": 0,
+          "peak": 0,
+          "abs_sum": 0
+        },
+        {
+          "tick": 1422,
+          "lens": "right_wrist",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 0,
+          "changed_channels": 0,
+          "peak": 0,
+          "abs_sum": 0
+        },
+        {
+          "tick": 1682,
+          "lens": "right_wrist",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 18,
+          "changed_channels": 18,
+          "peak": 1,
+          "abs_sum": 18
+        },
+        {
+          "tick": 2321,
+          "lens": "right_wrist",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 21,
+          "changed_channels": 21,
+          "peak": 1,
+          "abs_sum": 21
+        }
+      ]
+    },
+    {
+      "cell": "S12",
+      "same": {
+        "model": true,
+        "reset": true,
+        "actions": true,
+        "states": true,
+        "schedule": true
+      },
+      "old": 0.002025803870211007,
+      "new": 0.002025803870211007,
+      "unit": "mm",
+      "status": [
+        "passed",
+        "passed"
+      ],
+      "images": [
+        {
+          "tick": 0,
+          "lens": "head",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 0,
+          "changed_channels": 0,
+          "peak": 0,
+          "abs_sum": 0
+        },
+        {
+          "tick": 424,
+          "lens": "left_wrist",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 0,
+          "changed_channels": 0,
+          "peak": 0,
+          "abs_sum": 0
+        },
+        {
+          "tick": 600,
+          "lens": "right_wrist",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 0,
+          "changed_channels": 0,
+          "peak": 0,
+          "abs_sum": 0
+        }
+      ]
+    },
+    {
+      "cell": "S13",
+      "same": {
+        "model": true,
+        "reset": true,
+        "actions": true,
+        "states": true,
+        "schedule": true
+      },
+      "old": 0.0021133851394454783,
+      "new": 0.0021133851394454783,
+      "unit": "mm",
+      "status": [
+        "passed",
+        "passed"
+      ],
+      "images": [
+        {
+          "tick": 0,
+          "lens": "head",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 0,
+          "changed_channels": 0,
+          "peak": 0,
+          "abs_sum": 0
+        },
+        {
+          "tick": 247,
+          "lens": "right_wrist",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 0,
+          "changed_channels": 0,
+          "peak": 0,
+          "abs_sum": 0
+        }
+      ]
+    },
+    {
+      "cell": "S14",
+      "same": {
+        "model": true,
+        "reset": true,
+        "actions": true,
+        "states": true,
+        "schedule": true
+      },
+      "old": 0.03934033782926006,
+      "new": 0.03934033782926006,
+      "unit": "deg",
+      "status": [
+        "passed",
+        "passed"
+      ],
+      "images": [
+        {
+          "tick": 0,
+          "lens": "head",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 0,
+          "changed_channels": 0,
+          "peak": 0,
+          "abs_sum": 0
+        },
+        {
+          "tick": 174,
+          "lens": "wrist",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 0,
+          "changed_channels": 0,
+          "peak": 0,
+          "abs_sum": 0
+        },
+        {
+          "tick": 1318,
+          "lens": "head",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 0,
+          "changed_channels": 0,
+          "peak": 0,
+          "abs_sum": 0
+        }
+      ]
+    },
+    {
+      "cell": "S15",
+      "same": {
+        "model": true,
+        "reset": true,
+        "actions": true,
+        "states": true,
+        "schedule": true
+      },
+      "old": 0.0068878182412053235,
+      "new": 0.0068878182412053235,
+      "unit": "mm",
+      "status": [
+        "passed",
+        "passed"
+      ],
+      "images": [
+        {
+          "tick": 0,
+          "lens": "head",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 0,
+          "changed_channels": 0,
+          "peak": 0,
+          "abs_sum": 0
+        }
+      ]
+    },
+    {
+      "cell": "S16",
+      "same": {
+        "model": true,
+        "reset": true,
+        "actions": true,
+        "states": true,
+        "schedule": true
+      },
+      "old": 0.08474140428729403,
+      "new": 0.08474140428729403,
+      "unit": "mm",
+      "status": [
+        "passed",
+        "passed"
+      ],
+      "images": [
+        {
+          "tick": 0,
+          "lens": "head",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 0,
+          "changed_channels": 0,
+          "peak": 0,
+          "abs_sum": 0
+        },
+        {
+          "tick": 269,
+          "lens": "left_wrist",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 0,
+          "changed_channels": 0,
+          "peak": 0,
+          "abs_sum": 0
+        },
+        {
+          "tick": 538,
+          "lens": "right_wrist",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 0,
+          "changed_channels": 0,
+          "peak": 0,
+          "abs_sum": 0
+        },
+        {
+          "tick": 677,
+          "lens": "head",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 0,
+          "changed_channels": 0,
+          "peak": 0,
+          "abs_sum": 0
+        }
+      ]
+    },
+    {
+      "cell": "S17",
+      "same": {
+        "model": true,
+        "reset": true,
+        "actions": true,
+        "states": true,
+        "schedule": true
+      },
+      "old": 7.512477892595807e-05,
+      "new": 7.512477892595807e-05,
+      "unit": "mm",
+      "status": [
+        "passed",
+        "passed"
+      ],
+      "images": [
+        {
+          "tick": 0,
+          "lens": "head",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 0,
+          "changed_channels": 0,
+          "peak": 0,
+          "abs_sum": 0
+        }
+      ]
+    },
+    {
+      "cell": "S18",
+      "same": {
+        "model": false,
+        "reset": false,
+        "actions": false,
+        "states": false,
+        "schedule": true
+      },
+      "old": 0.02888901318221765,
+      "new": 0.028781147625150088,
+      "unit": "mm",
+      "status": [
+        "passed",
+        "passed"
+      ],
+      "images": []
+    },
+    {
+      "cell": "S19",
+      "same": {
+        "model": true,
+        "reset": true,
+        "actions": true,
+        "states": true,
+        "schedule": true
+      },
+      "old": 0.026088545653301765,
+      "new": 0.026088545653301765,
+      "unit": "mm",
+      "status": [
+        "passed",
+        "passed"
+      ],
+      "images": [
+        {
+          "tick": 0,
+          "lens": "head",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 0,
+          "changed_channels": 0,
+          "peak": 0,
+          "abs_sum": 0
+        },
+        {
+          "tick": 265,
+          "lens": "head",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 0,
+          "changed_channels": 0,
+          "peak": 0,
+          "abs_sum": 0
+        },
+        {
+          "tick": 466,
+          "lens": "head",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 0,
+          "changed_channels": 0,
+          "peak": 0,
+          "abs_sum": 0
+        },
+        {
+          "tick": 632,
+          "lens": "head",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 0,
+          "changed_channels": 0,
+          "peak": 0,
+          "abs_sum": 0
+        },
+        {
+          "tick": 775,
+          "lens": "head",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 0,
+          "changed_channels": 0,
+          "peak": 0,
+          "abs_sum": 0
+        },
+        {
+          "tick": 797,
+          "lens": "head",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 0,
+          "changed_channels": 0,
+          "peak": 0,
+          "abs_sum": 0
+        }
+      ]
+    },
+    {
+      "cell": "S20",
+      "same": {
+        "model": true,
+        "reset": true,
+        "actions": true,
+        "states": true,
+        "schedule": true
+      },
+      "old": 0.02658184946904604,
+      "new": 0.02658184946904604,
+      "unit": "mm",
+      "status": [
+        "passed",
+        "passed"
+      ],
+      "images": [
+        {
+          "tick": 0,
+          "lens": "head",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 0,
+          "changed_channels": 0,
+          "peak": 0,
+          "abs_sum": 0
+        },
+        {
+          "tick": 644,
+          "lens": "head",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 0,
+          "changed_channels": 0,
+          "peak": 0,
+          "abs_sum": 0
+        }
+      ]
+    },
+    {
+      "cell": "S21",
+      "same": {
+        "model": true,
+        "reset": true,
+        "actions": true,
+        "states": true,
+        "schedule": true
+      },
+      "old": 0.0028370102393182606,
+      "new": 0.0028370102393182606,
+      "unit": "mm",
+      "status": [
+        "passed",
+        "passed"
+      ],
+      "images": [
+        {
+          "tick": 0,
+          "lens": "head",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 0,
+          "changed_channels": 0,
+          "peak": 0,
+          "abs_sum": 0
+        },
+        {
+          "tick": 1207,
+          "lens": "head",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 0,
+          "changed_channels": 0,
+          "peak": 0,
+          "abs_sum": 0
+        }
+      ]
+    },
+    {
+      "cell": "S22",
+      "same": {
+        "model": false,
+        "reset": false,
+        "actions": false,
+        "states": false,
+        "schedule": true
+      },
+      "old": 0.005701379506917342,
+      "new": 0.005694972738385842,
+      "unit": "mm",
+      "status": [
+        "passed",
+        "passed"
+      ],
+      "images": []
+    },
+    {
+      "cell": "S23",
+      "same": {
+        "model": true,
+        "reset": true,
+        "actions": true,
+        "states": true,
+        "schedule": true
+      },
+      "old": 0.09740513175603382,
+      "new": 0.09740513175603382,
+      "unit": "mm",
+      "status": [
+        "passed",
+        "passed"
+      ],
+      "images": [
+        {
+          "tick": 0,
+          "lens": "head",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 0,
+          "changed_channels": 0,
+          "peak": 0,
+          "abs_sum": 0
+        },
+        {
+          "tick": 652,
+          "lens": "head",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 0,
+          "changed_channels": 0,
+          "peak": 0,
+          "abs_sum": 0
+        }
+      ]
+    },
+    {
+      "cell": "S24",
+      "same": {
+        "model": true,
+        "reset": true,
+        "actions": false,
+        "states": false,
+        "schedule": false
+      },
+      "old": 0.03747934192267266,
+      "new": 0.04877040437834346,
+      "unit": "deg",
+      "status": [
+        "passed",
+        "passed"
+      ],
+      "images": []
+    },
+    {
+      "cell": "S25",
+      "same": {
+        "model": true,
+        "reset": true,
+        "actions": true,
+        "states": true,
+        "schedule": true
+      },
+      "old": 0.02004857171820218,
+      "new": 0.02004857171820218,
+      "unit": "N",
+      "status": [
+        "passed",
+        "passed"
+      ],
+      "images": [
+        {
+          "tick": 0,
+          "lens": "head",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 0,
+          "changed_channels": 0,
+          "peak": 0,
+          "abs_sum": 0
+        },
+        {
+          "tick": 1082,
+          "lens": "head",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 0,
+          "changed_channels": 0,
+          "peak": 0,
+          "abs_sum": 0
+        },
+        {
+          "tick": 1350,
+          "lens": "head",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 0,
+          "changed_channels": 0,
+          "peak": 0,
+          "abs_sum": 0
+        },
+        {
+          "tick": 1625,
+          "lens": "head",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 0,
+          "changed_channels": 0,
+          "peak": 0,
+          "abs_sum": 0
+        }
+      ]
+    },
+    {
+      "cell": "S26",
+      "same": {
+        "model": true,
+        "reset": true,
+        "actions": true,
+        "states": true,
+        "schedule": true
+      },
+      "old": 0.03530301947829679,
+      "new": 0.03530301947829679,
+      "unit": "mm",
+      "status": [
+        "passed",
+        "passed"
+      ],
+      "images": [
+        {
+          "tick": 0,
+          "lens": "head",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 0,
+          "changed_channels": 0,
+          "peak": 0,
+          "abs_sum": 0
+        },
+        {
+          "tick": 1017,
+          "lens": "head",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 0,
+          "changed_channels": 0,
+          "peak": 0,
+          "abs_sum": 0
+        }
+      ]
+    },
+    {
+      "cell": "S27",
+      "same": {
+        "model": true,
+        "reset": true,
+        "actions": true,
+        "states": true,
+        "schedule": true
+      },
+      "old": 0.009939833270986156,
+      "new": 0.009939833270986156,
+      "unit": "mm",
+      "status": [
+        "passed",
+        "passed"
+      ],
+      "images": [
+        {
+          "tick": 0,
+          "lens": "head",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 0,
+          "changed_channels": 0,
+          "peak": 0,
+          "abs_sum": 0
+        },
+        {
+          "tick": 2797,
+          "lens": "head",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 0,
+          "changed_channels": 0,
+          "peak": 0,
+          "abs_sum": 0
+        }
+      ]
+    },
+    {
+      "cell": "S28",
+      "same": {
+        "model": false,
+        "reset": true,
+        "actions": false,
+        "states": false,
+        "schedule": true
+      },
+      "old": 0.07395168158629209,
+      "new": 0.0846533936478538,
+      "unit": "mm",
+      "status": [
+        "passed",
+        "passed"
+      ],
+      "images": []
+    },
+    {
+      "cell": "S29",
+      "same": {
+        "model": true,
+        "reset": true,
+        "actions": true,
+        "states": true,
+        "schedule": true
+      },
+      "old": 0.006155109515333379,
+      "new": 0.006155109515333379,
+      "unit": "mm",
+      "status": [
+        "passed",
+        "passed"
+      ],
+      "images": [
+        {
+          "tick": 0,
+          "lens": "head",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 0,
+          "changed_channels": 0,
+          "peak": 0,
+          "abs_sum": 0
+        },
+        {
+          "tick": 1145,
+          "lens": "head",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 0,
+          "changed_channels": 0,
+          "peak": 0,
+          "abs_sum": 0
+        },
+        {
+          "tick": 1557,
+          "lens": "head",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 0,
+          "changed_channels": 0,
+          "peak": 0,
+          "abs_sum": 0
+        }
+      ]
+    },
+    {
+      "cell": "S30",
+      "same": {
+        "model": true,
+        "reset": true,
+        "actions": true,
+        "states": true,
+        "schedule": true
+      },
+      "old": 0.0034114212457520415,
+      "new": 0.0034114212457520415,
+      "unit": "deg",
+      "status": [
+        "passed",
+        "passed"
+      ],
+      "images": [
+        {
+          "tick": 0,
+          "lens": "head",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 6,
+          "changed_channels": 6,
+          "peak": 1,
+          "abs_sum": 6
+        },
+        {
+          "tick": 1528,
+          "lens": "head",
+          "repeat": 0,
+          "shape": [
+            480,
+            640,
+            3
+          ],
+          "changed_pixels": 31,
+          "changed_channels": 31,
+          "peak": 1,
+          "abs_sum": 31
+        }
+      ]
+    }
+  ]
+}

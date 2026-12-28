@@ -1,0 +1,263 @@
+{
+  "plan": {
+    "seed": 11047,
+    "commands": 8866,
+    "control_sha256": "fc1e04e17fdb83ffbf880920edc5183043ba799eb34b05bcc687b2d7e2a0e73c",
+    "phases_sha256": "0dbd524eb70f439c531bff120dc13805c78fe6aaceaace276919481690404cdf",
+    "version": "3.16.0",
+    "source": "7edcc52f4962236bb0445a0be6f09dc7662c3eb7e6c9549dfb6a10391458e724",
+    "reference_tool": "ddf6367150c2ef91467b547dd010acaa281a5e9f192098b4033f2e1e1eedbb5a",
+    "originals": [
+      "e39315c7f8d752eb13961588325ada0035426cc8feb4e7f497b837c442f12efc",
+      "a7fb58f72fffee139e681e73d2e881679a325d8f839f2c03d12d814e7c3aaadb"
+    ],
+    "sources": {
+      "wirepath/cell.py": "19bb6f9297118797a31bfc398a39dcaaf5aa223e2fc67899e875f9523156d720",
+      "wirepath/layout.py": "032ba33c619f05d21b4c6dd563073ab91ca909cefe2529d48a450909ac5034cb",
+      "wirepath/grade.py": "c45aeba8b7c40cc09e61f2a2816590e3ea3942a94c97ee26f16efb89dabab206",
+      "wirepath/strand.py": "618bc914ec6717ac0ba2c4f6d44eb60e1770165f0e6152e6bff7b08ffb916077",
+      "wirepath/station.py": "fa65dd9d892859427b8cfa3139fdc7dac47728a71a4179c90a0b4eec98800dd8",
+      "wirepath/meter.py": "8d0cb2443188658134d6743bef0fbe4c493f7ad78056aa1d2a6c9e1add003ab2",
+      "wirepath/monitor.cpp": "8078dd9c7227349eb7610196302126e9a404c6de1aaa9ca63270d2a9d113f126",
+      "wirepath/elastic.hpp": "0949f5016055d02ddded405861c2dbfdc4cabeb857a55015fed9007b7da5dc47",
+      "metrology/acone.h": "57517a1f1e8cadc37bd67340396148cbef3c2664d5bbdaf8b2dc765080a0ca8a",
+      "experiments/wirepath/monitor.so": "a8ec5f720f08216954b3c57f7e370572b7e0f7f8bd0976a9c6562a53111ff728"
+    }
+  },
+  "cells": {
+    "nominal": {
+      "model_sha256": "d8601f2010ac99576b2bf0755277adaaf60d741ac93e7cebe5b885150581d756",
+      "witness_sha256": "50f1605a484571128e97197a7bd3365957436dbd543309be3663db524e76d412",
+      "ticks": 354640,
+      "pre_seat3_steps": 226440,
+      "pre_seat3_sha256": "fbb37c5da2e1c0c5eac01a3100e2625a9f0a8e439d7ef111df7ebb77e48c3c73",
+      "first_k3_load_s": 4.7813,
+      "pull": {
+        "crossed_s": 5.0188,
+        "locked_s": 5.908849999999999,
+        "pre_pull_gap_mm": 2.918547368650697,
+        "pre_pull_caught": true,
+        "first_loss_s": 6.957274999999999,
+        "lift_at_loss_mm": 11.455840257299254,
+        "peak_s": 6.946299999999999,
+        "peak_retention_N": 0.10750400658297501
+      },
+      "onset": {
+        "throat_mm": 3.5042379004123534,
+        "margin_mm": 0.012762099587646514,
+        "centre_z_mm": 10.910515518471563,
+        "inside_k3": false,
+        "down_N": 0.10161807758613012
+      },
+      "timeline": {
+        "centre_ceiling_s": 6.957275,
+        "throat_limit_s": 6.958575,
+        "throat_wire_diameter_s": 6.964775,
+        "centre_above_nibs_s": 6.96755,
+        "last_ear_load_s": 6.97265,
+        "unloaded_challenge_ms": 219.14999999999998
+      },
+      "longest_test_ms": 219.14999999999998,
+      "longest_loaded_ms": 0.0,
+      "probe": {
+        "start_s": 7.07885,
+        "mean_lift_mm": 15.924130213608716,
+        "min_lift_mm": 15.909339600345582,
+        "retention_N": -0.0,
+        "min_N": -0.0,
+        "height_mm": 15.561068544022637
+      },
+      "max_throat_mm": 3.605537833034396,
+      "min_margin_mm": -0.08853783303439622,
+      "end_k3_z_mm": 12.496254303811616,
+      "spring_Nm_rad": [
+        0.032,
+        0.032,
+        0.032
+      ],
+      "peak_contact_N": 1.0857366730055438,
+      "peak_jaw_N": 2.4559322941401045,
+      "min_radius_mm": 44.737642282924575,
+      "peak_overlap_um": 31.54466809387091,
+      "passed": false,
+      "failed": [
+        "all_housed",
+        "locked",
+        "terminal",
+        "opening",
+        "passage",
+        "reclosure",
+        "loaded_clip",
+        "return_after_test"
+      ]
+    },
+    "firm": {
+      "model_sha256": "209b2d05d0d978eab6ea9e34fa4716fee9883ecf27e734dd2a31e7460c40e59f",
+      "witness_sha256": "e0783437f8076ff722a4430d655b2aa2f5a8536e13b718eaeb95e6858a8be4d0",
+      "ticks": 354640,
+      "pre_seat3_steps": 226440,
+      "pre_seat3_sha256": "f36ac65f527659439117fc52ab42a0338af6c0f37148b25470a6aa8d9a4151c0",
+      "first_k3_load_s": 4.779325,
+      "pull": {
+        "crossed_s": 5.898599999999999,
+        "locked_s": 5.9083749999999995,
+        "pre_pull_gap_mm": 2.911777769873183,
+        "pre_pull_caught": true,
+        "first_loss_s": null,
+        "lift_at_loss_mm": null,
+        "peak_s": 7.0383249999999995,
+        "peak_retention_N": 0.21392438250205492
+      },
+      "onset": null,
+      "timeline": {
+        "centre_ceiling_s": null,
+        "throat_limit_s": null,
+        "throat_wire_diameter_s": null,
+        "centre_above_nibs_s": null,
+        "last_ear_load_s": 7.297975,
+        "unloaded_challenge_ms": 0.0
+      },
+      "longest_test_ms": 218.74999999999997,
+      "longest_loaded_ms": 218.74999999999997,
+      "probe": {
+        "start_s": 7.07925,
+        "mean_lift_mm": 15.916279777144084,
+        "min_lift_mm": 15.902040918781509,
+        "retention_N": 0.1770178760103259,
+        "min_N": 0.17058050880808714,
+        "height_mm": 10.521495781239853
+      },
+      "max_throat_mm": 3.4030112706028386,
+      "min_margin_mm": 0.11398872939716131,
+      "end_k3_z_mm": 9.975239992672398,
+      "spring_Nm_rad": [
+        0.073,
+        0.073,
+        0.073
+      ],
+      "peak_contact_N": 1.8947363790970415,
+      "peak_jaw_N": 3.213304425870354,
+      "min_radius_mm": 41.366920555145136,
+      "peak_overlap_um": 32.375676220995715,
+      "passed": true,
+      "failed": []
+    },
+    "k3": {
+      "model_sha256": "e7d77852b0a57096ceadca2fc5b56d8f3a1dbb7be0947aa2a50ce4bafde895d4",
+      "witness_sha256": "32dac163fdbd298bdce8bd4a60a72df8b03d0e3def50c33822e883db22a304a1",
+      "ticks": 354640,
+      "pre_seat3_steps": 226440,
+      "pre_seat3_sha256": "8ab5958c522a2dd0c9c09edf6d5b86d9526717ecf04eba65888f704e3da2e2cd",
+      "first_k3_load_s": 4.7813,
+      "pull": {
+        "crossed_s": 5.899175,
+        "locked_s": 5.9087749999999994,
+        "pre_pull_gap_mm": 2.9086365410280903,
+        "pre_pull_caught": true,
+        "first_loss_s": null,
+        "lift_at_loss_mm": null,
+        "peak_s": 7.038449999999999,
+        "peak_retention_N": 0.21366953601141445
+      },
+      "onset": null,
+      "timeline": {
+        "centre_ceiling_s": null,
+        "throat_limit_s": null,
+        "throat_wire_diameter_s": null,
+        "centre_above_nibs_s": null,
+        "last_ear_load_s": 7.297975,
+        "unloaded_challenge_ms": 0.0
+      },
+      "longest_test_ms": 218.74999999999997,
+      "longest_loaded_ms": 218.74999999999997,
+      "probe": {
+        "start_s": 7.07925,
+        "mean_lift_mm": 15.913388810850424,
+        "min_lift_mm": 15.899132702952201,
+        "retention_N": 0.17701929264222604,
+        "min_N": 0.17062934116267636,
+        "height_mm": 10.520942174097677
+      },
+      "max_throat_mm": 3.402359485243979,
+      "min_margin_mm": 0.114640514756021,
+      "end_k3_z_mm": 9.977723823860526,
+      "spring_Nm_rad": [
+        0.032,
+        0.032,
+        0.073
+      ],
+      "peak_contact_N": 1.363698425684065,
+      "peak_jaw_N": 3.154419601259008,
+      "min_radius_mm": 39.01323868396886,
+      "peak_overlap_um": 31.79146461700457,
+      "passed": true,
+      "failed": []
+    },
+    "k12": {
+      "model_sha256": "6e3b74e59f3046f8fac082a6c5b1b61bbb9fde5fbb0066ea2bc15a3b99f55e53",
+      "witness_sha256": "e22dc320ee700d189f4576d0918e674c7902841b945f583a3d64e1a0bf782493",
+      "ticks": 354640,
+      "pre_seat3_steps": 226440,
+      "pre_seat3_sha256": "a6725c3520e0182fc1ea6bc94c0bed03be8bf02762ef2fcb66da115b5676e7c1",
+      "first_k3_load_s": 4.779325,
+      "pull": {
+        "crossed_s": 4.8941,
+        "locked_s": 5.907724999999999,
+        "pre_pull_gap_mm": 2.925516218748804,
+        "pre_pull_caught": true,
+        "first_loss_s": 6.957949999999999,
+        "lift_at_loss_mm": 11.508974982102803,
+        "peak_s": 6.9472249999999995,
+        "peak_retention_N": 0.10754098751876504
+      },
+      "onset": {
+        "throat_mm": 3.504889218990596,
+        "margin_mm": 0.012110781009404104,
+        "centre_z_mm": 10.910306570831523,
+        "inside_k3": false,
+        "down_N": 0.10154189138319203
+      },
+      "timeline": {
+        "centre_ceiling_s": 6.95795,
+        "throat_limit_s": 6.9592,
+        "throat_wire_diameter_s": 6.965075,
+        "centre_above_nibs_s": 6.9684,
+        "last_ear_load_s": 6.973725,
+        "unloaded_challenge_ms": 219.125
+      },
+      "longest_test_ms": 219.125,
+      "longest_loaded_ms": 0.0,
+      "probe": {
+        "start_s": 7.078875,
+        "mean_lift_mm": 15.928042778408212,
+        "min_lift_mm": 15.913296742960501,
+        "retention_N": -0.0,
+        "min_N": -0.0,
+        "height_mm": 15.433819168673361
+      },
+      "max_throat_mm": 3.606265954376402,
+      "min_margin_mm": -0.08926595437640206,
+      "end_k3_z_mm": 12.454309183173665,
+      "spring_Nm_rad": [
+        0.073,
+        0.073,
+        0.032
+      ],
+      "peak_contact_N": 1.0516403861654458,
+      "peak_jaw_N": 2.4559322941382242,
+      "min_radius_mm": 47.18805415197344,
+      "peak_overlap_um": 32.17084191822696,
+      "passed": false,
+      "failed": [
+        "all_housed",
+        "locked",
+        "terminal",
+        "opening",
+        "passage",
+        "reclosure",
+        "loaded_clip",
+        "return_after_test"
+      ]
+    }
+  }
+}

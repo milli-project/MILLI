@@ -23,12 +23,27 @@ def archive(idx,mode):
 def plan(idx,mode,option='base'):
     x,u,stages=archive(idx,mode)
     if option=='base':return x,u,stages
+    relieve = option == 'relieved'
+    if relieve:
+        if mode != 'undo':
+            raise ValueError('Breakaway relief is only defined for undo')
+        option = 'smooth'
     opts={'jaw':(248,250),'open':(236,0),'smooth':(270,264)}
     opened,closed=opts[option]
     out=[];sched=[];end=0
     for k,a,b in stages:
         v=u[a:b]
-        if k.startswith('open_')or (closed and (k.startswith('close_')or k=='close')):
+        if relieve and k == 'turn_0':
+            # Only the initial breakaway stroke starts with a seated, loaded
+            # screw. Relax both opposing finger setpoints together, keeping
+            # their midpoint and the arm path fixed. Restore preload before
+            # opening for the next grasp. Commands are sampled at 1 kHz.
+            step = np.arange(1, len(v) + 1)
+            t = np.minimum(1., np.minimum(step, len(v) + 1 - step) / 180.)
+            ramp = t*t*t*(10.+t*(-15.+6.*t))
+            v = v.copy()
+            v[:, 6:8] += 180e-6 * ramp[:, None]
+        elif k.startswith('open_')or (closed and (k.startswith('close_')or k=='close')):
             lo=u[a-1];hi=u[b-1];n=opened if k.startswith('open_')else closed
             # Keep the grasp point fixed, including all six arm joint targets. Only ramp finger separation.
             np.testing.assert_allclose(v[:,:6],np.broadcast_to(lo[:6],(b-a,6)),atol=1.e-11,rtol=0.)

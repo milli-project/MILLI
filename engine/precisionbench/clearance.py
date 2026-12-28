@@ -24,13 +24,6 @@ class DifferentBore(M3):
         self.a=SimpleNamespace(m=m,d=d,a=0,tip='right_tcp',active=slice(0,8))
         self.servo=Servo(self.a,self.protocol);self.action_space=self.servo.action_space
         self.witness=Native(m);self.projection=mj.MjData(m)
-    def _capture(self):
-        from fastener.capture import View,objects
-        from fastener.guide import ALLOW
-        if self.eye is None:
-            p=self.protocol;kit=objects(self.a.m);kit['clearance']=.001*ALLOW[self.radial]
-            self.eye=View(self.a.m,p.width,p.samples,p.render_threads,dict(kit=kit))
-        return super()._capture()
     def _finish(self):
         from fastener.guide import ALLOW
         return dict(super()._finish(),radial_um=ALLOW[self.radial])

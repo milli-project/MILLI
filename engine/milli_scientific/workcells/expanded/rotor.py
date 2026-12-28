@@ -23,6 +23,7 @@ from .platform import (
 )
 from .micrometer import sector, part
 from .dials import thread
+from .withdraw import withdraw
 from ..core import add, group
 
 P = np.array([328.0, 0.0, 65.0])
@@ -289,12 +290,14 @@ def drive(
         s.pinch(8.63, 0.34, j)
         s.pinch(hold, 0.46, j, "brace")
         s.require_grip(7.8, 8.13, j)
-        return p, q
+        return q
 
-    def back(j, p, z=70.0):
+    def back(j, z=70.0):
         s.pinch(25.0, 0.33, j, "free")
-        s.move(p + EZ * z, 0.57, i=j)
-        s.move([298.0, (-1) ** j * 213.0, 148.0], 0.74, I, 29.0, i=j)
+        withdraw(
+            s, j, [298.0, (-1) ** j * 213.0, 148.0], 0.74, 29.0,
+            g.centre[2] + g.stem + 20.0, lift=(z, 0.57),
+        )
 
     def slide_to(j, err, turn):
         a = read()
@@ -323,23 +326,23 @@ def drive(
             s.move(p, 0.39 + 0.028 * abs(turn), rot("z", q + az + turn), i=j)
             s.settle(0.22, j, "secure")
         s.note("lock", weight=j, mm=read()["mark"][j], angle=read()["screw"][j])
-        back(j, p, 41.0)
+        back(j, 41.0)
 
     # Restrain opposite ends of the rod itself, one gripper at a time.
-    p, q = catch(1)
+    catch(1)
     slide_to(0, errors[0], lock[0])
     if stage == 1:
         return
-    p0, q0 = catch(0)
-    back(1, p)
+    catch(0)
+    back(1)
     slide_to(1, errors[1], lock[1])
     if stage == 2:
         return
-    back(0, p0)
+    back(0)
     s.wait(0.37, "locked")
     s.photo("head", "symmetry")
     if flick:
-        p, q = catch(0)
+        q = catch(0)
         n = round(torque * s.hz)
         t0 = n / s.hz
         for i in range(1, n + 1):
@@ -361,8 +364,10 @@ def drive(
             )
             s.tick()
         s.note("coast")
-        s.move(s.targets[0][0] + EZ * 41.0, 0.40)
-        s.move([298.0, 213.0, 148.0], 0.91, I, 31.0)
+        withdraw(
+            s, 0, [298.0, 213.0, 148.0], 0.91, 31.0,
+            g.centre[2] + g.stem + 20.0, lift=(41.0, 0.40),
+        )
     s.wait(finish, "free-run")
     s.photo("head", "end")
 

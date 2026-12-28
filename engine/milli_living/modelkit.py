@@ -230,13 +230,16 @@ class Kit:
             points = cells[:, [i, (i + 1) % cells.shape[1]]].reshape(-1, 3)
             self.convex(body, f"{label}/{i}", points, zone, mu)
 
-    def draw(self, path):
+    def draw(self, path, *, preserve_angles=False):
         """Write render-only arrays for the isolated RGB interpreter."""
         parts = {}
         result = []
         for i, s in enumerate(self.surfaces):
             parts[f"v{i}"] = s.vertices.astype(np.float32)
             parts[f"f{i}"] = s.faces.astype(np.int32)
-            result.append([s.body, s.label, s.material, bool(s.smooth)])
+            # The historical bool form discards the lid's 5 degree threshold,
+            # interpolating large planar faces across the rounded edge.
+            smooth = float(s.smooth) if preserve_angles else bool(s.smooth)
+            result.append([s.body, s.label, s.material, smooth])
         np.savez(path, **parts)
         return result

@@ -67,6 +67,46 @@ class DoorKey:
             "key": (self.start, self.heading),
         })
 
+    def clear_standby(self, m, d, platform, arms):
+        """Park an obstructed arm before applying gravity to the assembly."""
+        import mujoco as mj
+        from engine.milli_robots import motion
+
+        # The two shoulders may share a fixed base. Follow the moving joint
+        # subtrees so a left camera collision cannot also move the right arm.
+        shoulders = {int(m.jnt_bodyid[a.joints[0]]): a.side for a in arms}
+        def touching():
+            sides = set()
+            for node in np.unique(m.geom_bodyid[d.contact.geom]):
+                while node and node not in shoulders:
+                    node = m.body_parentid[node]
+                if node:
+                    sides.add(shoulders[node])
+            return [a for a in arms if a.side in sides]
+
+        blocked = touching()
+        if not blocked:
+            return
+        # Use the same lift as raised home on this platform. Occasionally the
+        # first lift clears the panel but leaves a bracket in the cabinet roof.
+        home = {a.side: a.read(d)[:-1] for a in blocked}
+        motion.standby(m, d, platform, blocked, balcony=True)
+        second = touching()
+        for arm in second:
+            if arm.side not in home:
+                raise motion.ReachError("Lift would enter the opposite arm")
+            raised = arm.read(d)
+            q = raised[:-1] + (raised[:-1] - home[arm.side])
+            if np.any(q < arm.low) or np.any(q > arm.high):
+                raise motion.ReachError("Cupboard obstructs all legal standby poses")
+            arm.target(d, q, raised[-1], reset=True)
+        if second:
+            mj.mj_forward(m, d)
+            if touching():
+                raise motion.ReachError("Cupboard interferes with the second standby lift")
+            self.layout["standby_lifted_twice"] = [a.side for a in second]
+        self.layout["standby_lifted"] = [a.side for a in blocked]
+
     def bind(self, m, d, arms):
         self.bow = m.body("key").id
         self.door = m.body("door").id

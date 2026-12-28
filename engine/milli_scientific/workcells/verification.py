@@ -30,6 +30,25 @@ def digest(a):
     return sha256(np.ascontiguousarray(a).tobytes()).hexdigest()
 
 
+def check_evaluation(ep, current):
+    """Require today's verdict, allowing only S15's legacy duration encoding."""
+    stored = ep["evaluation"]
+    if ep["key"] == "S15" and "timing_revision" not in stored:
+        from .expanded.height import TIMING_REVISION
+
+        # Project the new result onto the old wire format. Never restore a
+        # reset count, reference, failure list or pass flag from the archive.
+        projected = current.copy()
+        ensure(projected.pop("timing_revision", None) == TIMING_REVISION, "S15 timing revision")
+        if projected.pop("last_seat_at_guard"):
+            durations = projected["seated_ms"].copy()
+            durations[-1] += 0.5
+            projected["seated_ms"] = durations
+        ensure(projected == stored, f"stored score differs under {TIMING_REVISION}")
+    else:
+        ensure(current == stored, "stored score differs")
+
+
 def trials(root, names):
     for spec in TASKS:
         if names and spec["key"] not in names:
@@ -114,7 +133,8 @@ def exact_replay(path, out, *, return_trial=False):
                 same = x.shape == y.shape and x.dtype == y.dtype and digest(x) == digest(y)
                 checks[fn + "/" + k] = same
                 ensure(same, fn + " / " + k + " mismatch")
-    for k in ("evaluation", "geometry", "mesh"):
+    check_evaluation(orig, ep["evaluation"])
+    for k in ("geometry", "mesh"):
         from engine.milli_robots.signals import plain
 
         ensure(plain(ep[k]) == orig[k], k + " replay verdict differs")

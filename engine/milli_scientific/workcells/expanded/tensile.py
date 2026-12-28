@@ -5,7 +5,6 @@ import math
 import numpy as np
 from .platform import (
     body,
-    free,
     box,
     cyl,
     slide,
@@ -24,7 +23,7 @@ from .platform import (
     blocks,
     transfer,
 )
-from ..core import add, group
+from ..core import add, group, fmt
 from .micrometer import sector, part
 from .dials import thread
 
@@ -39,6 +38,24 @@ GAP = 0.092
 FREE = 0.012
 
 
+def stock_inertia(profile, grams):
+    """Principal moments of the solid 4 mm extrusion in the mounted frame, kg m²."""
+    # The STL supplies the positive half-width x at each positive height z.
+    # Reflect both axes. Integrate the land, shoulders and grip flats separately.
+    z, x = profile.T
+    z = np.r_[0.0, z]
+    x = np.r_[x[0], x]
+    # All integrands (x, x³, z² x) are at most cubic within a straight segment.
+    t = (0.5 + np.array([-1.0, 1.0]) / math.sqrt(12.0))[:, None]
+    height = z[:-1] + t * np.diff(z)
+    width = x[:-1] + t * np.diff(x)
+    area = width * np.diff(z)
+    xx = np.average(width**2 / 3.0, weights=area)
+    zz = np.average(height**2, weights=area)
+    variance = np.array([xx, 4.0**2 / 12.0, zz])
+    return grams * 1e-9 * (variance.sum() - variance)
+
+
 def coupon(w, root):
     # Public STL is an extrusion. Decompose at each distinct X. Each segment is
     # convex, end flats are a single box. No intersecting convex hull on the shoulders.
@@ -46,7 +63,10 @@ def coupon(w, root):
     rows = np.array([s.split()[1:] for s in src.read_bytes().splitlines() if b"vertex" in s], float)
     pts = np.unique(np.abs(rows[:, :2]), axis=0)
     assert len(pts) == 11 and list(pts[:, 0][[0, 9, 10]]) == [15.0, 29.0, 55.0]
-    b = free(w, "strip", STOCK, 0.0047, (9.0, 4.0, 110.0))
+    b = body(w, "strip", STOCK)
+    grams = 4.7
+    add(b, "inertial", pos="0 0 0", mass=grams * 0.001, diaginertia=fmt(stock_inertia(pts, grams)))
+    add(b, "freejoint", name="strip/free")
     box(b, "land", [0, 0, 0], [5.0, 4.0, 30.0], "ivory", mask=PART, mu=1.0)
     for j, (p, q) in enumerate(zip(pts[:9], pts[1:10])):
         label = "step-" + str(j)

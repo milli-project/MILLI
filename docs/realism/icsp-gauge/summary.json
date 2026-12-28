@@ -1,0 +1,448 @@
+{
+  "provenance": {
+    "mujoco": "3.16.0",
+    "numpy": "1.26.0",
+    "launcher": "6a32743caa3616847f0f7c8da5ba592a91d05ce4560ec7339af6ba5fd615d8a5",
+    "source": {
+      "throughhole/model.py": "c1526e819eb228618bde5fca9d0ed8862212d430e5e9daccf413a28aaf009ea3",
+      "throughhole/run.py": "6f7fb6161497a7d0d950bc5b5b2b003fdfdd37d312092b038d80fd932a04c03e",
+      "throughhole/audit.py": "defa528f7e6ab93127d665c49292cade428ea82dc8af43188673eb639d3a1a42",
+      "throughhole/measure.c": "2bd499293975b7b665467217d80642d6b2f76809b9734c993a590c4df1857564",
+      "throughhole/gauge.py": "ab24bf42f727621835bf6ee64ffda8f24d623ca5625931c37f338a2a520026a5",
+      "throughhole/gauge_meter.py": "b8e1a30f5bc0f07df9a4c74fc826eee831d158cffff2bf3d6da18be761f4c8e8",
+      "ethernet/mechanics.py": "4c156ef487317eb6cd5da03d70eb3076349c787445312505489f8eed44c84329",
+      "experiments/tht/board.json": "2476d60e8dd16511dac614b30ab754b2e69a759d3d9d41664c41646884e19434",
+      "experiments/tht/observer.so": "fe9182c2e5b4b951b68c5650b9c383c5b6945c8787668c078ec5e10a7d14b695"
+    },
+    "archive": "81b78d15d52c966103dd633d95263d322272747c3dbd643223340ad95b0bdf9c"
+  },
+  "report_sha256": "732117082adc8683b87ee55f688a942bfd42a8d1a36f6c9a4c50001ae54aea8e",
+  "trials_sha256": "eefbf45e4a83e224e872f6a734238554f110bd4adf7b92bbe450e4becbef424f",
+  "trials": 126,
+  "steps": 18044320,
+  "decomposed_steps": 117040,
+  "force_balance_error_N": 3.1189870700271474e-15,
+  "numeric_flags": {},
+  "registration": [
+    {
+      "diameter": 0.91,
+      "common": {
+        "n": 16,
+        "optimal": 16,
+        "centred": 0,
+        "passed": 0,
+        "all_apices": 16,
+        "halted": 16,
+        "flags": {
+          "through_all": 16,
+          "flush": 16,
+          "stable": 16,
+          "supported": 16,
+          "release": 16,
+          "load": 16
+        },
+        "nominal_disagreements": 0
+      },
+      "alternating": {
+        "n": 16,
+        "optimal": 0,
+        "centred": 0,
+        "passed": 0,
+        "all_apices": 16,
+        "halted": 16,
+        "flags": {
+          "through_all": 16,
+          "flush": 16,
+          "stable": 16,
+          "supported": 16,
+          "release": 16,
+          "load": 16
+        },
+        "nominal_disagreements": 0
+      },
+      "common_only": 0,
+      "alternating_only": 0,
+      "p": 1.0,
+      "holm": 1.0
+    },
+    {
+      "diameter": 0.95,
+      "common": {
+        "n": 16,
+        "optimal": 16,
+        "centred": 7,
+        "passed": 6,
+        "all_apices": 16,
+        "halted": 10,
+        "flags": {
+          "through_all": 10,
+          "flush": 10,
+          "stable": 10,
+          "supported": 10,
+          "release": 10,
+          "load": 10
+        },
+        "nominal_disagreements": 0
+      },
+      "alternating": {
+        "n": 16,
+        "optimal": 7,
+        "centred": 7,
+        "passed": 4,
+        "all_apices": 16,
+        "halted": 11,
+        "flags": {
+          "load": 12,
+          "through_all": 11,
+          "flush": 11,
+          "stable": 11,
+          "supported": 11,
+          "release": 11
+        },
+        "nominal_disagreements": 0
+      },
+      "common_only": 2,
+      "alternating_only": 0,
+      "p": 0.5,
+      "holm": 1.0
+    },
+    {
+      "diameter": 1.02,
+      "common": {
+        "n": 16,
+        "optimal": 16,
+        "centred": 16,
+        "passed": 16,
+        "all_apices": 16,
+        "halted": 0,
+        "flags": {},
+        "nominal_disagreements": 0
+      },
+      "alternating": {
+        "n": 16,
+        "optimal": 16,
+        "centred": 16,
+        "passed": 16,
+        "all_apices": 16,
+        "halted": 0,
+        "flags": {},
+        "nominal_disagreements": 0
+      },
+      "common_only": 0,
+      "alternating_only": 0,
+      "p": 1.0,
+      "holm": 1.0
+    }
+  ],
+  "adjacent": [
+    {
+      "mode": "common",
+      "lower": 0.91,
+      "upper": 0.95,
+      "better": 6,
+      "worse": 0,
+      "p": 0.03125,
+      "holm": 0.0625
+    },
+    {
+      "mode": "common",
+      "lower": 0.95,
+      "upper": 1.02,
+      "better": 10,
+      "worse": 0,
+      "p": 0.001953125,
+      "holm": 0.005859375
+    },
+    {
+      "mode": "alternating",
+      "lower": 0.91,
+      "upper": 0.95,
+      "better": 4,
+      "worse": 0,
+      "p": 0.125,
+      "holm": 0.125
+    },
+    {
+      "mode": "alternating",
+      "lower": 0.95,
+      "upper": 1.02,
+      "better": 12,
+      "worse": 0,
+      "p": 0.00048828125,
+      "holm": 0.001953125
+    }
+  ],
+  "refinement": [
+    {
+      "case": {
+        "action": "nominal",
+        "step": 12.5,
+        "diameter": 0.95,
+        "seed": null,
+        "mode": null
+      },
+      "changed": false,
+      "changed_stop": false,
+      "issued_delta_ms": 0,
+      "normal_delta_N": 0.0,
+      "incident_delta_N": 0.0
+    },
+    {
+      "case": {
+        "action": "fast",
+        "step": 12.5,
+        "diameter": 0.95,
+        "seed": null,
+        "mode": null
+      },
+      "changed": false,
+      "changed_stop": false,
+      "issued_delta_ms": 0,
+      "normal_delta_N": 0.0,
+      "incident_delta_N": -3.841091079736131
+    },
+    {
+      "case": {
+        "action": "legacy",
+        "step": 12.5,
+        "diameter": 0.95,
+        "seed": null,
+        "mode": null
+      },
+      "changed": false,
+      "changed_stop": false,
+      "issued_delta_ms": 0,
+      "normal_delta_N": 0.0,
+      "incident_delta_N": -1.8329116226515865
+    },
+    {
+      "case": {
+        "action": "wrong_row",
+        "step": 12.5,
+        "diameter": 0.95,
+        "seed": null,
+        "mode": null
+      },
+      "changed": false,
+      "changed_stop": false,
+      "issued_delta_ms": 0,
+      "normal_delta_N": 0.0,
+      "incident_delta_N": -0.0756492138762388
+    },
+    {
+      "case": {
+        "action": "roll",
+        "step": 12.5,
+        "diameter": 0.95,
+        "seed": null,
+        "mode": null
+      },
+      "changed": false,
+      "changed_stop": false,
+      "issued_delta_ms": 0,
+      "normal_delta_N": 0.001144670039429918,
+      "incident_delta_N": 0.0
+    },
+    {
+      "case": {
+        "action": "released_short",
+        "step": 12.5,
+        "diameter": 0.95,
+        "seed": null,
+        "mode": null
+      },
+      "changed": false,
+      "changed_stop": false,
+      "issued_delta_ms": 0,
+      "normal_delta_N": 0.020969046574325856,
+      "incident_delta_N": 0.0
+    },
+    {
+      "case": {
+        "action": "nominal",
+        "step": 12.5,
+        "diameter": 0.91,
+        "seed": 0,
+        "mode": "common"
+      },
+      "changed": false,
+      "changed_stop": false,
+      "issued_delta_ms": 0,
+      "normal_delta_N": -0.013571390163972463,
+      "incident_delta_N": 0.0
+    },
+    {
+      "case": {
+        "action": "nominal",
+        "step": 12.5,
+        "diameter": 0.91,
+        "seed": 0,
+        "mode": "alternating"
+      },
+      "changed": false,
+      "changed_stop": false,
+      "issued_delta_ms": 0,
+      "normal_delta_N": -0.0023596236474543453,
+      "incident_delta_N": 0.0
+    },
+    {
+      "case": {
+        "action": "nominal",
+        "step": 12.5,
+        "diameter": 0.95,
+        "seed": 0,
+        "mode": "common"
+      },
+      "changed": true,
+      "changed_stop": true,
+      "issued_delta_ms": -1731,
+      "normal_delta_N": 1.251709433468938,
+      "incident_delta_N": 0.0
+    },
+    {
+      "case": {
+        "action": "nominal",
+        "step": 12.5,
+        "diameter": 0.95,
+        "seed": 0,
+        "mode": "alternating"
+      },
+      "changed": true,
+      "changed_stop": false,
+      "issued_delta_ms": 0,
+      "normal_delta_N": 0.8416403329262947,
+      "incident_delta_N": 0.0
+    },
+    {
+      "case": {
+        "action": "nominal",
+        "step": 12.5,
+        "diameter": 1.02,
+        "seed": 0,
+        "mode": "common"
+      },
+      "changed": false,
+      "changed_stop": false,
+      "issued_delta_ms": 0,
+      "normal_delta_N": 0.0,
+      "incident_delta_N": 0.0
+    },
+    {
+      "case": {
+        "action": "nominal",
+        "step": 12.5,
+        "diameter": 1.02,
+        "seed": 0,
+        "mode": "alternating"
+      },
+      "changed": false,
+      "changed_stop": false,
+      "issued_delta_ms": 0,
+      "normal_delta_N": 0.0,
+      "incident_delta_N": 0.0
+    },
+    {
+      "case": {
+        "action": "nominal",
+        "step": 12.5,
+        "diameter": 0.91,
+        "seed": 4,
+        "mode": "common"
+      },
+      "changed": false,
+      "changed_stop": false,
+      "issued_delta_ms": 0,
+      "normal_delta_N": -0.01316994173771624,
+      "incident_delta_N": 0.0
+    },
+    {
+      "case": {
+        "action": "nominal",
+        "step": 12.5,
+        "diameter": 0.91,
+        "seed": 4,
+        "mode": "alternating"
+      },
+      "changed": false,
+      "changed_stop": false,
+      "issued_delta_ms": 0,
+      "normal_delta_N": -0.8899005521824055,
+      "incident_delta_N": 0.0
+    },
+    {
+      "case": {
+        "action": "nominal",
+        "step": 12.5,
+        "diameter": 0.95,
+        "seed": 4,
+        "mode": "common"
+      },
+      "changed": false,
+      "changed_stop": false,
+      "issued_delta_ms": 0,
+      "normal_delta_N": -0.00024494187506096665,
+      "incident_delta_N": 0.0
+    },
+    {
+      "case": {
+        "action": "nominal",
+        "step": 12.5,
+        "diameter": 0.95,
+        "seed": 4,
+        "mode": "alternating"
+      },
+      "changed": false,
+      "changed_stop": false,
+      "issued_delta_ms": 0,
+      "normal_delta_N": -0.5114991447691128,
+      "incident_delta_N": 0.0
+    },
+    {
+      "case": {
+        "action": "nominal",
+        "step": 12.5,
+        "diameter": 1.02,
+        "seed": 4,
+        "mode": "common"
+      },
+      "changed": false,
+      "changed_stop": false,
+      "issued_delta_ms": 0,
+      "normal_delta_N": 0.0,
+      "incident_delta_N": 0.0
+    },
+    {
+      "case": {
+        "action": "nominal",
+        "step": 12.5,
+        "diameter": 1.02,
+        "seed": 4,
+        "mode": "alternating"
+      },
+      "changed": false,
+      "changed_stop": false,
+      "issued_delta_ms": 0,
+      "normal_delta_N": 0.0,
+      "incident_delta_N": 0.0
+    }
+  ],
+  "force_ratios": {
+    "shank": 0.21,
+    "bevel_face": 0.6045715665771781,
+    "bevel_corner": 0.7169523953903075,
+    "stopped": {
+      "n": 53,
+      "included": 53,
+      "low": 0.21023884076130964,
+      "median": 0.7136389714477741,
+      "high": 0.715904353048064
+    },
+    "completed": {
+      "n": 43,
+      "included": 13,
+      "low": 0.2098911886533213,
+      "median": 0.2101524937029922,
+      "high": 0.7159345063657183
+    }
+  }
+}

@@ -39,7 +39,10 @@ def skin(t):
         mat=socket;w=.018
         if n=='host':mat=mask;w=.038
         if n.startswith(('bed','ceiling','backwall','stopbase','canopy')):w=0.
-        if n=='bedplate':mat=al;w=1.37
+        if n=='bedplate':
+            from visual_profile import reference_pass
+            mat=anode if reference_pass()==2 else al
+            w=1.37
         if n.startswith(('bolt','axle')):mat=steel;w=.19
         if n.startswith(('gull','wing')):mat=tin;w=.04
         if n.startswith(('spacer','boss')):mat=finish;w=.115
@@ -101,17 +104,36 @@ def track(p,route,z,m,w=.119):
     for (x,y),(a,d)in zip(route,route[1:]):
         cube(p,'Copper track',((x+a)*.5,(y+d)*.5,z),(math.hypot(a-x,d-y),w,.006),m,0.,(0.,0.,math.atan2(d-y,a-x)))
 def service():
+    from visual_profile import reference_pass
+    detail = reference_pass() == 2
     p='fixture';top=11.-C['Z'];cx,cy,cz=C['source']
+    def under_nest(radius):
+        # Cradle footprint from the physical feed table, x=[cx-77,cx-6].
+        dx=max(0.,abs(x-(cx-41.5))-35.5)
+        dy=max(0.,abs(y-cy)-11.)
+        return dx*dx+dy*dy<=radius*radius
     for x in (-96.,17.):
         for y in (-20.1,59.11):
+            if detail and under_nest(3.663):continue
             disc(p,'Fixing counterbore',x,y,top+.002,3.46,.018,wire)
             disc(p,'Chamfer',x,y,top+.008,3.663,.014,steel,ri=3.42)
             disc(p,'Flush screw',x,y,top+.021,3.046,.018,steel)
             sockethead(p,x,y,top+.029,2.72,.58+x/4.)
     for x in (-77.,-57.,-37.,-17.,3.):
         for y in (-22.,61.48):
+            if detail and under_nest(1.78):continue
             disc(p,'Locating hole',x,y,top+.008,1.565,.022,etch)
             disc(p,'Seat bevel',x,y,top+.019,1.78,.014,anode,ri=1.461)
+    if detail:
+        # Two milled probe-ground strips on the anodised plate. Keep the strips
+        # inside the edge radius, clear of the feeder and socket supports.
+        for x in (-99.44,21.44):
+            cube(p,'Bare ground strip',(x,20.,top+.004),(1.72,65.,.009),al)
+            for y in (-12.,52.):
+                disc(p,'Cutter runout',x,y,top+.004,.86,.009,al)
+            for y in (-8.,48.):
+                disc(p,'Ground terminal',x,y,top+.011,1.19,.014,finish,ri=.49)
+                disc(p,'Tap floor',x,y,top+.012,.49,.016,wire)
     stamp(p,'2280    M     /    07',(-93.,.41,top+.019),2.38,trim,'top')
     stamp(p,'PCB     04',(9.,38.,top+.017),2.28,trim,'top')
     for j in range(5):
@@ -183,6 +205,8 @@ def controller():
     cube(p,'Flat cable latch',(14.,0.,3.201),(9.08,4.37,.054),sleeve,.024)
     stamp(p,'TEST', (14.,0.,3.231),1.558,inkjet)
 def module():
+    from visual_profile import reference_pass
+    detail = reference_pass() == 2
     g=C['thickness']*.5;p='card'
     for sgn in (-1.,1.):
         cube(p,'Glass fibre side',(-41.,sgn*(C['width']*.5+.001),0.),(77.87,.006,C['thickness']-.14),fr4,.002)
@@ -208,6 +232,13 @@ def module():
             if i:
                 j=2*i;f.append((j-2,j-1,j+1,j)if sign>0 else(j,j+1,j-1,j-2))
         link(mesh('Half-round ground contact',v,f,plated),p,I)
+    if detail:
+        # Continue both ground lands onto the inner wall of the rear half hole.
+        r=C['rear_r']+.003
+        angles=[pi*(i/32.-.5) for i in range(33)]
+        wall=[(-80.+r*cos(a),r*sin(a),z) for a in angles for z in (-g-.004,g+.004)]
+        faces=[(i,i+1,i+3,i+2) for i in range(0,64,2)]
+        link(mesh('Rear plating wall',wall,faces,plated),p,I)
     stamp(p,'M  KEY',(-9.1,-8.48,g+.014),1.474,inkjet)
     stamp(p,'80',(-74.99,1.513,g+.016),1.774,inkjet)
     for j,(x,sx,sy,h)in enumerate([(-13.34,14.8,13.4,.901),(-33.4,18.6,14.08,1.214),(-53.91,18.6,14.08,1.214)]):

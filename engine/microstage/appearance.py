@@ -187,6 +187,8 @@ def fixture():
     if not C['missing']:bolt(h,C['slide_rad'],0.,4.78,1.56)
     for i in range(3):g.part('Witness arrow',(-77.97,23.+i*.88,-1.44),(5.82-1.832*i,.65,.062),accent,.018)
 def feeder():
+    from visual_profile import reference_pass
+    detail = reference_pass() == 2
     p=Group('cassette');d=C['pitch']
     p.part('Three bay cradle',(0.,0.,-24.5),(90.,d*3.+13.,39.),traymat,2.44)
     p.part('Parting line',(0.,0.,-20.),(90.19,d*3.+13.085,.46),groove,.155)
@@ -198,11 +200,20 @@ def feeder():
         for t in (-1.,1.):
             p.part('Carrier tick',(-30.,y+t*5.,-4.675),(5.37,.32,.04),lettering,.019)
             bolt(p,-38.1,y+10.26*t,C['thick']+C['upper']+1.19,1.06,graphite)
+        if detail:
+            # Low-profile blackened backing beside the glass makes dust and edges
+            # visible under transmitted light. Far below the slide contact ledges.
+            for side in (-1.,1.):
+                p.part('Optical baffling',(0.,y+side*8.44,-4.85),(67.,3.74,.31),op,.141)
         # Numbering stays with the rack. Serial identities move with the slides.
         p.part('Index recess',(42.,y,-4.912),(5.29,13.74,.21),blued,.085)
         mark(p,str(j+1).zfill(2),42.,y,-4.77,3.98,lettering,True,angle=.5*pi)
         for fx in (-41.,41.):
-            if j!=1:bolt(p,fx,y+math.copysign(23.,y),-4.96,1.68,graphite)
+            if j!=1:
+                edge=y+math.copysign(.5*d+1. if detail else 23.,y)
+                if detail:
+                    p.disc('Cassette washer',(fx,edge,-4.945),2.52,.126,stainless,.031,ri=1.35)
+                bolt(p,fx,edge,-4.88 if detail else -4.96,1.68,graphite)
     for a in (-1.,1.):
         mark(p,'S L I D E    C A S S E T T E    /    0 3',0.,a*(1.5*d+3.02),-4.976,2.07,lettering)
 def arm():

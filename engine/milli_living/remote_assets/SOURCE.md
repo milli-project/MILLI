@@ -31,7 +31,7 @@ All distances below are mm. Extracted solid and face bounds with OpenCascade. Th
 
 The KiCad spring is shown collapsed. Its 6.5 free projection, 4.5 stroke, 145 N/m rate and damping are engineering assumptions. With a 55.46 clear span and 50.4 cell, nominal seated compression is 1.44. Mass, inertia, friction, colors, contact compliance and score tolerances also need calibration. This task tests mechanical contact only and makes no electrical, service life or retention-force claim.
 
-`bash milli python tools/check_remote.py` checks unsupported free-body resets, a preloaded positive contact sample, and a reversed-cell control. Even an initially correct assembly must score zero without both cells having been lifted by the robot.
+`bash milli python tools/check_remote.py` checks free-body resets, a preloaded positive contact sample and a reversed-cell control. It samples the contacts throughout settling. The [current outcome rules](../../../milli_eval/v2_everyday.py) treat lifting as a diagnostic. A correctly seated preloaded pair can satisfy the fixture's 200 ms stability check with zero lifts. These isolated samples measure the assembly and do not count as robot episodes.
 
 ## Reproducible extraction
 

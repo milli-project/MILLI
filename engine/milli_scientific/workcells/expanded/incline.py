@@ -246,6 +246,14 @@ class Instrument(Apparatus):
         )
 
 
+SLIP_MS = 50
+
+
+def observed_slip(count, hz):
+    """Consecutive public readings span count - 1 intervals."""
+    return (count - 1) * 1000 >= SLIP_MS * hz
+
+
 def drive(
     s,
     g,
@@ -296,9 +304,9 @@ def drive(
             lag += 1
         else:
             lag = 0
-        if lag >= 3 and event is None:
+        if observed_slip(lag, s.hz) and event is None:
             event = r["tilt_deg"]
-            s.note("onset", angle=event)
+            s.note("onset", angle=event, observed_ms=(lag - 1) * 1000 / s.hz)
         if (event is not None and brake and r["tilt_deg"] >= event + overshoot) or q >= top:
             break
         v = rate + np.clip((cruise - q) / 1.2, 0.0, 1.0) * (fast - rate)
@@ -333,7 +341,7 @@ def score(trace, scene):
         "rest",
     )
     active = np.arange(v.N + 1) >= t0
-    hits = blocks(active & (v["relative"] >= 2.0), v.steps(50))
+    hits = blocks(active & (v["relative"] >= 2.0), v.steps(SLIP_MS))
     v.require(len(hits) > 0, "onset")
     turning = hits[0][0] if hits else v.N
     a = v["q"][turning]

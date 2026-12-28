@@ -43,6 +43,55 @@ def fixture(key, intervals):
 
 
 class TemporalTests(unittest.TestCase):
+    def test_height_zero_matches_live_clock_and_terminal_seat(self):
+        from engine.milli_scientific.workcells.verification import check_evaluation
+
+        v, grade = fixture("S15", 2400)
+        v["speed"][1000] = 1
+        v["clear"][:] = 0.2
+        v["land15"][:900] = v["land15"][2000:] = 0.1
+        v["land16"][1200:1700] = 0.1
+        v["edge15"][:] = v["edge16"][:] = 0.5
+        v["deflection"][:] = 0.06
+        for field in ("dial_mm", "gauge", "high"):
+            v[field][:] = 15.0
+            v[field][1200:1700] = 16.0
+        v["dial_mm"][400] = 15.006
+        for n in (199, 200, 201):
+            gauge = height.Instrument()
+            gauge.ready(None, None)
+            for field in ("zeroA", "zeroB", "up", "down"):
+                v[field][200:200+n] = 1.0
+            for offset in range(n):
+                gauge.update_zero(offset * 0.0005, True, v["dial_mm"][200 + offset])
+            gauge.update_zero(n * 0.0005, False, 99.0)
+            result = grade()
+            self.assertEqual(result["pass_task"], n == 201, result)
+            self.assertEqual(result["zero_reference_mm"], gauge._reference)
+            self.assertEqual(result["reset_count"], int(n == 201))
+        self.assertEqual(result["seated_ms"][-1], 200)
+        self.assertEqual(result["hold_ms"], 200)
+        self.assertEqual(result["timing_revision"], "s15-clock-v2")
+        self.assertTrue(result["last_seat_at_guard"])
+
+        old = result.copy()
+        del old["timing_revision"], old["last_seat_at_guard"]
+        old["seated_ms"] = [450.0, 250.0, 200.5]
+        check_evaluation({"key": "S15", "evaluation": old}, result)
+        for changed in (dict(old, seated_ms=[450, 250, 201]), dict(old, reset_count=2),
+                        dict(old, pass_task=False), dict(old, timing_revision="other")):
+            with self.assertRaisesRegex(ValueError, "stored score"):
+                check_evaluation({"key": "S15", "evaluation": changed}, result)
+        v["up"][400] = 0.05
+        rejected = grade()
+        self.assertIn("zero", rejected["failures"])
+        with self.assertRaisesRegex(ValueError, "s15-clock-v2"):
+            check_evaluation({"key": "S15", "evaluation": old}, rejected)
+        v["up"][400] = 1.0
+        # 399 integrated samples plus the guard is only 199.5 ms.
+        v["deflection"][2000] = 0.0
+        self.assertIn("sequence", grade()["failures"])
+
     def test_hook_clock_and_unloading(self):
         v, grade = fixture("S17", 2800)
         v["held/barrel/grip"][:500] = 3

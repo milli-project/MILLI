@@ -97,7 +97,12 @@ def control(session):
     from .benchtest import WORK
     name = WORK[goal["key"]][0]
     module = import_module("." + name, __package__)
-    module.drive(controller, drawing(goal))
+    layout = drawing(goal)
+    mount = goal.get("installation")
+    if mount and mount.get("spatial") and goal["key"] in ("S02", "S09"):
+        from .mast_clearance import prepare
+        prepare(controller, goal["key"], layout)
+    module.drive(controller, layout)
     return dict(
         instruction=goal,
         policy="native",

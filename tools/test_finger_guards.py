@@ -27,6 +27,20 @@ def add_probe(root):
     )
 
 
+def check_vertices(actual, expected, finger):
+    """Keep finger meshes bit-exact across the compiler and the HDF5 model."""
+    if finger:
+        np.testing.assert_array_equal(actual, expected)
+        return
+    # Recompiling the same non-hand mesh on another CPU can change the
+    # float32 rounding of centred vertices, especially next to local zero.
+    # Bound this by one float32 spacing plus double-precision cancellation,
+    # capped at the absolute tolerance used for geom poses.
+    budget = np.minimum(1e-10, np.abs(np.spacing(expected)) + 32*np.finfo(float).eps)
+    delta = np.abs(actual.astype(float) - expected)
+    np.testing.assert_array_less(delta, np.nextafter(budget.astype(float), np.inf))
+
+
 def surface(m, d, i):
     """Include face interiors: a vertex-only test will miss gaps between hulls."""
     k = m.geom_dataid[i]
@@ -53,11 +67,22 @@ class FingerGuards(unittest.TestCase):
                 data = mj.MjData(model)
                 arms = [motion.Arm(model, c) for c in chains]
                 motion.standby(model, data, robot, arms)
-                self.check_snapshot(robot, model, data)
+                self.check_snapshot(robot, model, data, arms)
                 for arm in arms:
                     self.check_hand(model, data, arm)
 
-    def check_snapshot(self, robot, m, d):
+    def test_vertex_budget(self):
+        vertex = np.array([0.00024, 0, -0.003], dtype=np.float32)
+        adjacent = vertex.copy()
+        adjacent[0] = np.nextafter(vertex[0], np.float32(1))
+        check_vertices(adjacent, vertex, False)
+        with self.assertRaises(AssertionError):
+            check_vertices(adjacent, vertex, True)
+        adjacent[2] = np.nextafter(vertex[2], np.float32(1))
+        with self.assertRaises(AssertionError):
+            check_vertices(adjacent, vertex, False)
+
+    def check_snapshot(self, robot, m, d, arms):
         snapshot, initial = read(resolve(robot).folder / "robot.h5")
         np.testing.assert_allclose(initial.qpos, d.qpos[:-7], atol=1.0e-10)
         self.assertEqual(snapshot.ngeom + 1, m.ngeom)
@@ -78,7 +103,15 @@ class FingerGuards(unittest.TestCase):
                 rtol=0,
                 err_msg=key,
             )
-        np.testing.assert_array_equal(m.mesh_vert, snapshot.mesh_vert)
+        np.testing.assert_array_equal(m.geom_dataid[:-1], snapshot.geom_dataid)
+        np.testing.assert_array_equal(m.mesh_vertadr, snapshot.mesh_vertadr)
+        np.testing.assert_array_equal(m.mesh_vertnum, snapshot.mesh_vertnum)
+        pads = [b for arm in arms for b in arm.pads]
+        hand_geoms = np.isin(m.body_weldid[m.geom_bodyid], pads)
+        fingers = set(m.geom_dataid[hand_geoms & (m.geom_type == mj.mjtGeom.mjGEOM_MESH)])
+        self.assertTrue(fingers)
+        for k, (a, n) in enumerate(zip(m.mesh_vertadr, m.mesh_vertnum)):
+            check_vertices(m.mesh_vert[a:a+n], snapshot.mesh_vert[a:a+n], k in fingers)
         np.testing.assert_array_equal(m.mesh_face, snapshot.mesh_face)
 
     def check_hand(self, m, d, arm):

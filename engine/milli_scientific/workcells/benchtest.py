@@ -108,6 +108,7 @@ def persist(b, module, path, begin, seed, variant, params, full, mesh, play, cyc
     )
     if record["observation_backend"] == "cycles":
         record["samples"] = int(cycles)
+        record.update(getattr(b, "studio_appearance", {}))
     from .camera import save
 
     record["captures"] = save(path, b.captures)

@@ -138,16 +138,29 @@ def sweep(v, q, pairs):
         out.ctypes.data,
     )
     assert n > 0 and np.isfinite(out).all() and out[:, :, 1:].min() >= 0
-    # Full forward kinematics and unpruned, unrestricted geomDistance on each reported minimum.
+    # Independent of the native AABB sweep. With a large cutoff MuJoCo 3.16
+    # can report box/box and box/mesh distances below the separation of their bounding
+    # spheres. Only exclude pairs provably farther apart than the witness.
+    # Zero rbound denotes an unbounded shape (e.g. a plane).
+    bounded = (v.geom_rbound[table] > 0).all(axis=1)
+    radii = v.geom_rbound[table].sum(axis=1)
     checks = []
     for k in sorted(set([0, len(q) // 2, len(q) - 1] + list(np.argmin(out[:, :, 0], axis=0)))):
         d.qpos[:] = q[k]
         mj.mj_forward(v, d)
+        delta = d.geom_xpos[table[:, 0]] - d.geom_xpos[table[:, 1]]
+        lower = np.linalg.norm(delta, axis=1) - radii
         for j, items in enumerate(pairs.values()):
             dist, a, b = out[k, j]
             val = mj.mj_geomDistance(v, d, int(a), int(b), 2.0, None) * 1000.0
             assert abs(val - dist) < 2.0e-3, (k, j, val, dist, a, b)
-            truth = min(mj.mj_geomDistance(v, d, x, y, 2.0, None) * 1000.0 for x, y in items)
+            group = slice(starts[j], starts[j + 1])
+            limit = max(val, 0.0) * .001 + 1.e-8
+            keep = ~bounded[group] | (lower[group] <= limit)
+            # A bad native witness must still fail, even if another pair ties.
+            assert np.any(keep & (table[group] == (a, b)).all(axis=1)), (k, j, a, b)
+            truth = min(mj.mj_geomDistance(v, d, x, y, 2.0, None) * 1000.0
+                        for (x, y), possible in zip(items, keep) if possible)
             checks.append(abs(truth - dist))
             assert abs(truth - dist) < 2.0e-3, (k, j, dist, truth, a, b)
     return out, n, max(checks)

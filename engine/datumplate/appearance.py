@@ -116,13 +116,28 @@ def physical(item,m,edge):
     else:raise ValueError(t)
     link(o,parent,P)
 def machine():
+    from visual_profile import reference_pass
+    detail = reference_pass() == 2
     # The workplate rests on a cast base. Five extruded T slots, with raised lips and machined side closures.
     top=-27.7;g=Group('inspection');s0=C['Z']
-    g.part('Lower elastomer',(15.,0.,-s0+2.6),(374.,239.,4.98),rubber,1.72)
+    if detail:
+        # Keep the top of the liner above the renderer's world-plane datum.
+        liner_top=.045
+        g.part('Lower elastomer',(15.,0.,-s0+(2.5+liner_top)*.5),
+               (374.,239.,2.5-liner_top),rubber,.83)
+    else:
+        g.part('Lower elastomer',(15.,0.,-s0+2.6),(374.,239.,4.98),rubber,1.72)
     g.part('Lower casting',(15.,0.,(-s0+3.-50.)*.5),(371.,235.,s0-52.),green,4.8)
     g.part('Striker lip',(15.,0.,-50.46),(369.,237.,2.6),front,.76)
     g.part('Extrusion body',(15.,0.,-45.2),(370.,248.,9.),al,1.22)
     offsets=np.arange(-2,3)*46.
+    if detail:
+        # Flush swarf plugs seal the otherwise open T-slot ends without covering the top face.
+        for o in offsets:
+            for x in (-166.,196.):
+                g.part('Slot plug foot',(x,o,-36.78),(7.88,16.62,7.13),rubber,.251)
+                g.part('Slot plug stem',(x,o,-30.60),(7.88,9.82,5.35),rubber,.206)
+                g.part('Plug grip',(x,o,-27.96),(4.14,1.08,.112),dark,.053)
     for o in offsets:g.part('Slot bottom',(15.,o,-40.54),(369.97,18.6,.31),oil,.13)
     for k,(a,b0)in enumerate(zip([-124.,*offsets],[*offsets,124.])):
         l=0. if not k else 1.;r=0. if k==5 else 1.
@@ -160,7 +175,10 @@ def machine():
         if i%10==0:mark(g,str(i),x,105.,top+.313,2.72,engrave,True)
     lab=Group(None)
     lab.part('Bench',(415.,.0,-18.),(794.,1337.,35.),gray,2.04)
-    lab.part('Liner',(408.,4.,-.18),(692.,1222.,.45),rubber,.13)
+    if detail:
+        lab.part('Liner',(408.,4.,(liner_top-.5)*.5),(692.,1222.,.5+liner_top),rubber,.13)
+    else:
+        lab.part('Liner',(408.,4.,-.18),(692.,1222.,.45),rubber,.13)
 def fixture():
     # Retain the orientation and the convex envelope of both locating pins directly from the engine.
     for q in cfg['solid']:

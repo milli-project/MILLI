@@ -1,0 +1,777 @@
+{
+  "paired_breakaway": [
+    {
+      "trial": 0,
+      "step_us": 125.0,
+      "block": 8,
+      "mujoco": "3.16.0",
+      "initial_sha256": "f8c90d6844ae33c13d96709b768b6c39343d302669baf010fcc2f84eb0a5a659",
+      "approach_sha256": "2a3b65ac39ed45d476c065ea17ed15719c36c5fab08b49dbb78ca1c15c4530de",
+      "start_ms": 1380,
+      "checkpoint_sha256": "c0bc277d6931a283f6ca9fb08b05a82a4a26af6cab4bd5213999ec7b890f5373",
+      "duration_ms": 1600,
+      "variants": {
+        "smooth": {
+          "jaw_peak_um": [
+            68.46398592073353,
+            106.554965047619
+          ],
+          "peak_finger": 2,
+          "peak_step": 9178,
+          "over_limit_ms": 11.125,
+          "over_limit_intervals": 4,
+          "key_grip_min_N": [
+            0.38867869181596926,
+            0.4655549910822729
+          ],
+          "key_grip_at_peak_N": [
+            2.021888308537985,
+            2.9901160934791076
+          ],
+          "key_tilt_at_peak_deg": 2.880335385257688,
+          "min_depth_in_socket_mm": 1.817420579690037,
+          "peak_socket_overlap_um": 8.678263949980376,
+          "screw_turns_ccw": 0.4993254062089492,
+          "axial_motion_um": 229.7950868073375,
+          "peak_speed_ratio": 0.19153121823338745,
+          "peak_effort_ratio": 0.5720422107088723,
+          "substeps": 12800,
+          "witness_sha256": "278b1e9bdc0c56c781878875969771a06a718e60c4afe66b0e491c7f275c492c",
+          "end_sha256": "a727496cdf43e93b637862886d812b55e5c9645b65495ae9dbe7085cb50db661",
+          "motor_sha256": "164d3848027c3249febe8f65d19ac883d86fe6f2248f4fb8f86f4e33e28f7d25"
+        },
+        "relieved": {
+          "jaw_peak_um": [
+            60.7733593880285,
+            84.79298050372293
+          ],
+          "peak_finger": 2,
+          "peak_step": 9470,
+          "over_limit_ms": 0.0,
+          "over_limit_intervals": 0,
+          "key_grip_min_N": [
+            0.24997801059896171,
+            0.3241093882781415
+          ],
+          "key_grip_at_peak_N": [
+            2.021206883361092,
+            2.109497025493813
+          ],
+          "key_tilt_at_peak_deg": 2.9326309848436076,
+          "min_depth_in_socket_mm": 1.8044565741776968,
+          "peak_socket_overlap_um": 6.78746699472069,
+          "screw_turns_ccw": 0.49881069247194043,
+          "axial_motion_um": 227.79296340164734,
+          "peak_speed_ratio": 0.1915172318026003,
+          "peak_effort_ratio": 0.5711885174771355,
+          "substeps": 12800,
+          "witness_sha256": "b53ab2d411c150304278a7fc0b2c616bc0e9d1c653a6e5da5a38abd8b44db042",
+          "end_sha256": "9df96907da2e670a1a1d257f01467f8ad0c7cf1cbf537d7ec47fb3aa3cc63c6c",
+          "motor_sha256": "392a1a99f8a5a681e36ee230c775285d195a7bae1e38c7471a3d3677917d8a9c"
+        }
+      }
+    },
+    {
+      "trial": 2,
+      "step_us": 125.0,
+      "block": 8,
+      "mujoco": "3.16.0",
+      "initial_sha256": "dfac456db2597ec01ec5e2205da3bb69dfa5361471ba1928b3823debfe94645b",
+      "approach_sha256": "b589c6821cb86f0a513f40be82e1d36880e2a63237120ef885131b4d6f04ea67",
+      "start_ms": 1380,
+      "checkpoint_sha256": "4d8a21c0170ff43832f3fea7333586d998daee0e0d36388889403e362e727145",
+      "duration_ms": 1600,
+      "variants": {
+        "smooth": {
+          "jaw_peak_um": [
+            68.88138296638117,
+            78.80872049325741
+          ],
+          "peak_finger": 2,
+          "peak_step": 8114,
+          "over_limit_ms": 0.0,
+          "over_limit_intervals": 0,
+          "key_grip_min_N": [
+            1.8766925240362142,
+            2.0209309264918134
+          ],
+          "key_grip_at_peak_N": [
+            2.0385599880430543,
+            2.1670367540166797
+          ],
+          "key_tilt_at_peak_deg": 2.6272088229441937,
+          "min_depth_in_socket_mm": 1.9317037735590323,
+          "peak_socket_overlap_um": 7.7854998265844255,
+          "screw_turns_ccw": 0.4998203859151117,
+          "axial_motion_um": 232.10519430139698,
+          "peak_speed_ratio": 0.191819129835766,
+          "peak_effort_ratio": 0.5727484316892669,
+          "substeps": 12800,
+          "witness_sha256": "73a0ff93ac06528cb59066e859e247af3806f2da458102d512f4798d6f6d6e64",
+          "end_sha256": "76230013650d5796a6b529df2a34049738146464a054c36b0856b5da0c0eb91e",
+          "motor_sha256": "8a46235f9fef1ac16816dd27ca810ca982734105c5aff465399182148294e02e"
+        },
+        "relieved": {
+          "jaw_peak_um": [
+            59.66878713175225,
+            88.84891061904493
+          ],
+          "peak_finger": 2,
+          "peak_step": 9375,
+          "over_limit_ms": 0.0,
+          "over_limit_intervals": 0,
+          "key_grip_min_N": [
+            0.2685676734795177,
+            0.3284737564592073
+          ],
+          "key_grip_at_peak_N": [
+            1.8294058568750442,
+            2.052737880027665
+          ],
+          "key_tilt_at_peak_deg": 2.7459521332983035,
+          "min_depth_in_socket_mm": 1.9195223325151702,
+          "peak_socket_overlap_um": 6.398020466701146,
+          "screw_turns_ccw": 0.4987526150680439,
+          "axial_motion_um": 225.438497206051,
+          "peak_speed_ratio": 0.19181932289740575,
+          "peak_effort_ratio": 0.5721827542316841,
+          "substeps": 12800,
+          "witness_sha256": "4947b2cfaac62090f0927fa5abf2ed5ee9b35cd55c3a4da7b094dca0d0105d9b",
+          "end_sha256": "e73694fd679a565b2095f578df9f40271f55cfb9915e32c4fc655a8c8db3fa6b",
+          "motor_sha256": "45453cb88d6704a4c1c35e3162eb8e60278f2bc76390870a9f8ce508496b1fe2"
+        }
+      }
+    },
+    {
+      "trial": 3,
+      "step_us": 125.0,
+      "block": 8,
+      "mujoco": "3.16.0",
+      "initial_sha256": "b6f7307fd18a1b88cc861ed52a9ff54938b6b08dfeec509d9ee6a6d7ed4164a0",
+      "approach_sha256": "8029b1cd3d126e7e60ba6185dce2d3843755f2eedcc8ac74b720a3a29a15e8e4",
+      "start_ms": 1380,
+      "checkpoint_sha256": "d2b045052472d017e43b272499cad5a7810a803ecbfbe934b99c074af0c0310b",
+      "duration_ms": 1600,
+      "variants": {
+        "smooth": {
+          "jaw_peak_um": [
+            67.6102369741184,
+            87.25680266936195
+          ],
+          "peak_finger": 2,
+          "peak_step": 8435,
+          "over_limit_ms": 0.0,
+          "over_limit_intervals": 0,
+          "key_grip_min_N": [
+            1.7814616273964337,
+            1.935106070781695
+          ],
+          "key_grip_at_peak_N": [
+            1.9030790856310342,
+            2.0062035212503337
+          ],
+          "key_tilt_at_peak_deg": 2.65215205576288,
+          "min_depth_in_socket_mm": 1.8986780932774623,
+          "peak_socket_overlap_um": 9.204331897155868,
+          "screw_turns_ccw": 0.4998950930726764,
+          "axial_motion_um": 234.20901014385365,
+          "peak_speed_ratio": 0.19168233885288605,
+          "peak_effort_ratio": 0.5724074653553848,
+          "substeps": 12800,
+          "witness_sha256": "a6687b1615bbf9d8045e0fd5a751ceb8b1163c13021ada4ce12b0cf0794f46b3",
+          "end_sha256": "637dccb0957db2ce84e0722d97b0ebc680667043b305b9caab777658708df120",
+          "motor_sha256": "d7c6ffaeb3c24a429e1b712e171c0107b8d8fa40650dbd3a0d2956769a1d27eb"
+        },
+        "relieved": {
+          "jaw_peak_um": [
+            59.28194162703137,
+            90.2574317869434
+          ],
+          "peak_finger": 2,
+          "peak_step": 9073,
+          "over_limit_ms": 0.0,
+          "over_limit_intervals": 0,
+          "key_grip_min_N": [
+            0.20758328571505968,
+            0.3133453093448884
+          ],
+          "key_grip_at_peak_N": [
+            0.3315061305772456,
+            0.4561865041560839
+          ],
+          "key_tilt_at_peak_deg": 2.8889721505995194,
+          "min_depth_in_socket_mm": 1.8774533229609527,
+          "peak_socket_overlap_um": 6.6635652092582776,
+          "screw_turns_ccw": 0.4991670665109037,
+          "axial_motion_um": 230.48426194416118,
+          "peak_speed_ratio": 0.1916714648026872,
+          "peak_effort_ratio": 0.5717422904293211,
+          "substeps": 12800,
+          "witness_sha256": "5f63d404c5726c02de3d45ac6dfd644293f88e12b5155b06835948f4d01bbd60",
+          "end_sha256": "8115100741ecd8aa009b6512661195211978ec62ad764c4582d2daafe34c3f03",
+          "motor_sha256": "6a0cdc09ef6c6644b0a6403a67a82cbd7b5d177897290c1faecaa71674a1ddc4"
+        }
+      }
+    },
+    {
+      "trial": 4,
+      "step_us": 125.0,
+      "block": 8,
+      "mujoco": "3.16.0",
+      "initial_sha256": "9575347c2f2f5b85d8bc8916547ad92df01ff5b895dcbd5e79d755d37d586fe1",
+      "approach_sha256": "4a89a86549766a17b55bd5f77e23a381e903a8cbd0931fa7e33142b53c9f41d7",
+      "start_ms": 1380,
+      "checkpoint_sha256": "ef02f3fc24dfd8a39874d898a28eb755c5d86996a47a4a4421b38fd309bd6484",
+      "duration_ms": 1600,
+      "variants": {
+        "smooth": {
+          "jaw_peak_um": [
+            66.58010703009246,
+            86.70445786653258
+          ],
+          "peak_finger": 2,
+          "peak_step": 8109,
+          "over_limit_ms": 0.0,
+          "over_limit_intervals": 0,
+          "key_grip_min_N": [
+            1.8032981807264883,
+            1.9398203372391523
+          ],
+          "key_grip_at_peak_N": [
+            1.926292236342365,
+            2.071006949767832
+          ],
+          "key_tilt_at_peak_deg": 2.647372956247772,
+          "min_depth_in_socket_mm": 1.9120093715712774,
+          "peak_socket_overlap_um": 7.785433643520712,
+          "screw_turns_ccw": 0.49990538697435555,
+          "axial_motion_um": 234.5786914291068,
+          "peak_speed_ratio": 0.1917686723755278,
+          "peak_effort_ratio": 0.5726340540844562,
+          "substeps": 12800,
+          "witness_sha256": "9a32500575576e1f59c1e3a237cbc3043979560330ad4b3b5e9f491159076a46",
+          "end_sha256": "f67d183426c52d1dfa2d3896a5cba0cd506983dbc226739e9f10c398437a6eb7",
+          "motor_sha256": "3afb20d8a77160d8c49628db96472fdd99175f1c05baec74451fe7509ce91e7a"
+        },
+        "relieved": {
+          "jaw_peak_um": [
+            58.99094893241992,
+            89.12170175629241
+          ],
+          "peak_finger": 2,
+          "peak_step": 9358,
+          "over_limit_ms": 0.0,
+          "over_limit_intervals": 0,
+          "key_grip_min_N": [
+            0.27128774913271014,
+            0.3372689233706902
+          ],
+          "key_grip_at_peak_N": [
+            1.287395490817699,
+            1.91527829320339
+          ],
+          "key_tilt_at_peak_deg": 2.8396003423759986,
+          "min_depth_in_socket_mm": 1.881757358884071,
+          "peak_socket_overlap_um": 6.466368866843894,
+          "screw_turns_ccw": 0.4994132691189697,
+          "axial_motion_um": 232.05528009744648,
+          "peak_speed_ratio": 0.1917656444226264,
+          "peak_effort_ratio": 0.5721117143002995,
+          "substeps": 12800,
+          "witness_sha256": "95e5f8bd5850ae033371498d2aa8e86b62ca42ca27275bdab1ddc3f43a4479be",
+          "end_sha256": "4a08d3bd9b35a8f1dca1d041c59ffad40d1a50b1186aa0ea347cf101a48482bd",
+          "motor_sha256": "5621bb5d542b1a208c3f7713b5e3c8413891e77a886d3d1cb6a7f9978e42ec16"
+        }
+      }
+    },
+    {
+      "trial": 0,
+      "step_us": 62.5,
+      "block": 16,
+      "mujoco": "3.16.0",
+      "initial_sha256": "f8c90d6844ae33c13d96709b768b6c39343d302669baf010fcc2f84eb0a5a659",
+      "approach_sha256": "c96aa4d05cdb4498c0bcb6660a3e916a0dab766dfdb463ad6b897cd93065e966",
+      "start_ms": 1380,
+      "checkpoint_sha256": "1e979ced3b3c0131f6026587af1ce42dacdcfb742461f0c7d872fd8ee08312e7",
+      "duration_ms": 1600,
+      "variants": {
+        "smooth": {
+          "jaw_peak_um": [
+            69.58105367283427,
+            88.99025065513463
+          ],
+          "peak_finger": 2,
+          "peak_step": 16335,
+          "over_limit_ms": 0.0,
+          "over_limit_intervals": 0,
+          "key_grip_min_N": [
+            1.850910865630619,
+            1.9428495347682153
+          ],
+          "key_grip_at_peak_N": [
+            1.8715472619505067,
+            2.0215238798143016
+          ],
+          "key_tilt_at_peak_deg": 2.8098832300557723,
+          "min_depth_in_socket_mm": 1.7944838488879036,
+          "peak_socket_overlap_um": 8.524565915185239,
+          "screw_turns_ccw": 0.49992037038215664,
+          "axial_motion_um": 234.84950191653908,
+          "peak_speed_ratio": 0.19155229935425166,
+          "peak_effort_ratio": 0.595696959950873,
+          "substeps": 25600,
+          "witness_sha256": "1de0efc1602631b79a901fd8b2d6ba03cce0daec8e6d5fdf238499bf393f346f",
+          "end_sha256": "53f20d3dca5cfb1b468a6758f87ba2cf3a58d9c7af19de0fb0fb5cc6d9cce46a",
+          "motor_sha256": "164d3848027c3249febe8f65d19ac883d86fe6f2248f4fb8f86f4e33e28f7d25"
+        },
+        "relieved": {
+          "jaw_peak_um": [
+            59.86865982487461,
+            76.77310131354231
+          ],
+          "peak_finger": 2,
+          "peak_step": 15740,
+          "over_limit_ms": 0.0,
+          "over_limit_intervals": 0,
+          "key_grip_min_N": [
+            0.26035733900859226,
+            0.3123218249313709
+          ],
+          "key_grip_at_peak_N": [
+            0.3884895181005716,
+            0.4808867833210119
+          ],
+          "key_tilt_at_peak_deg": 2.7696212459449487,
+          "min_depth_in_socket_mm": 1.7944838488879036,
+          "peak_socket_overlap_um": 6.5911936899177395,
+          "screw_turns_ccw": 0.49971260842989224,
+          "axial_motion_um": 234.6492446505639,
+          "peak_speed_ratio": 0.19156371801412903,
+          "peak_effort_ratio": 0.5951877881808189,
+          "substeps": 25600,
+          "witness_sha256": "55fdc489bffd8a5e9d9d64efebe9ce10c7d3fa35a5f76b03d4896083ecf09a99",
+          "end_sha256": "384e5accc9938e9cba17b35a6679e55a5a40e5e0bd0ef0f2d8a6b6ff7232bb2e",
+          "motor_sha256": "392a1a99f8a5a681e36ee230c775285d195a7bae1e38c7471a3d3677917d8a9c"
+        }
+      }
+    }
+  ],
+  "process": [
+    {
+      "trial": 0,
+      "mode": "drive",
+      "commands": 94730,
+      "solver_dt_s": 0.000125,
+      "substeps": 8,
+      "motor_sha256": "5f667ad5936688a1c8bd78dc4254e5f97b7c5bf2abc99a11968272457f670c5c",
+      "reset_sha256": "0ba2148472ecc38394dd3d4a5c0da2329c9d81cb68356879193ab2f89f770680",
+      "end_sha256": "230169a1347577f669306313984f9b6acefecfbb95a8c478dc3be8daf7b7f06f",
+      "raw_sha256": "3810762fe677b2a7285bdee987d1696faf3963b8585742ef357d6309093606e2",
+      "variant": "base",
+      "grip": {
+        "peak_um": 93.1642049954602,
+        "peak_step": 110699,
+        "pair": "jaw2_key",
+        "duration_ms": 0.0,
+        "incidents": 0
+      },
+      "speed": {
+        "peak_ratio": 1.9194227591040132,
+        "peak_step": 13800,
+        "duration_ms": 1250.875,
+        "incidents": 29
+      },
+      "failed": [
+        "speed"
+      ],
+      "strict": false,
+      "rotation": {
+        "turns": 12.00143324992563,
+        "pitch_mm": 0.4990178692357853,
+        "first_engagement": 43250,
+        "tool_motion": 0.9905665949882204,
+        "tool_quarters": 48,
+        "gripped_motion": 0.9971364175536723,
+        "loaded_motion": 0.9878494407245739,
+        "quarter_turns_with_contact": 48,
+        "reliefs": 23,
+        "depth_mm": 12.000000945840572,
+        "tilt_deg": 0.0,
+        "end_range_um": 0.0,
+        "tip_offset_mm": 0.03763103761128862,
+        "load_average_N": 0.014224499999999994,
+        "unloaded_ticks": 0,
+        "min_seat_N": 0.014224499999992916,
+        "key_clearance_mm": 7.083543904182177,
+        "opening": 0.0023353780895207224
+      }
+    },
+    {
+      "trial": 0,
+      "mode": "drive",
+      "commands": 99256,
+      "solver_dt_s": 0.000125,
+      "substeps": 8,
+      "motor_sha256": "ebf7ec3e5ff3a18f74f709d4b775528b5b8025d2551810fae821acdb9b0181ed",
+      "reset_sha256": "0ba2148472ecc38394dd3d4a5c0da2329c9d81cb68356879193ab2f89f770680",
+      "end_sha256": "cc0c81497750a1f1c13f0a941272a2740911910fb1571f7f14af5103e83cac3b",
+      "raw_sha256": "f4641a4ae8ffb03e305047c2fec5e59fc052c9018ae838642117b6c665fe8eb2",
+      "variant": "smooth",
+      "grip": {
+        "peak_um": 93.0844373602693,
+        "peak_step": 114448,
+        "pair": "jaw2_key",
+        "duration_ms": 0.0,
+        "incidents": 0
+      },
+      "speed": {
+        "peak_ratio": 0.7190903931542784,
+        "peak_step": 76971,
+        "duration_ms": 0.0,
+        "incidents": 0
+      },
+      "failed": [],
+      "strict": true,
+      "rotation": {
+        "turns": 12.001814718978936,
+        "pitch_mm": 0.49901816006515504,
+        "first_engagement": 43762,
+        "tool_motion": 0.9908718085432271,
+        "tool_quarters": 48,
+        "gripped_motion": 0.9974667377886849,
+        "loaded_motion": 0.988483714389956,
+        "quarter_turns_with_contact": 48,
+        "reliefs": 23,
+        "depth_mm": 11.995211030586823,
+        "tilt_deg": 0.09227438101460694,
+        "end_range_um": 0.05234968837619647,
+        "tip_offset_mm": 0.024703222339041105,
+        "load_average_N": 0.014224499976037338,
+        "unloaded_ticks": 0,
+        "min_seat_N": 0.022128028550626008,
+        "key_clearance_mm": 7.080039563249702,
+        "opening": 0.002335346322547845
+      }
+    },
+    {
+      "trial": 0,
+      "mode": "undo",
+      "commands": 90250,
+      "solver_dt_s": 0.000125,
+      "substeps": 8,
+      "motor_sha256": "55b3ccd598a5f451eb1f274801f12f73f270a6e41b06e790d6edbd9b139dc6de",
+      "reset_sha256": "f8c90d6844ae33c13d96709b768b6c39343d302669baf010fcc2f84eb0a5a659",
+      "end_sha256": "bb441fe55114024c76a48f278918282b73b3f6c98684b28268b60ef7499c72bd",
+      "raw_sha256": "dd46cb6eb846648314e7a1f5d66004c660dc55a33c404b2c7339c0d8b3aad883",
+      "variant": "base",
+      "grip": {
+        "peak_um": 106.554965047619,
+        "peak_step": 20218,
+        "pair": "jaw2_key",
+        "duration_ms": 11.125,
+        "incidents": 4
+      },
+      "speed": {
+        "peak_ratio": 1.3564046737915354,
+        "peak_step": 25723,
+        "duration_ms": 1207.875,
+        "incidents": 23
+      },
+      "failed": [
+        "jaw_penetration",
+        "speed"
+      ],
+      "strict": false,
+      "rotation": {
+        "turns": 11.996582923613591,
+        "pitch_mm": 0.49906985033262685,
+        "first_engagement": 7237,
+        "tool_motion": 0.9971465496219437,
+        "tool_quarters": 48,
+        "gripped_motion": 0.9972426357938642,
+        "loaded_motion": 0.994792123900335,
+        "quarter_turns_with_contact": 48,
+        "reliefs": 23,
+        "depth_mm": 6.086515448780097,
+        "tilt_deg": 1.1366847647395384,
+        "end_range_um": 0.02471689519722986,
+        "tip_offset_mm": 0.05959557096905444,
+        "load_average_N": 0.014224500117671592,
+        "unloaded_ticks": 1600,
+        "min_seat_N": 0.0,
+        "key_clearance_mm": 7.087455500567527,
+        "opening": 0.0024095079832263493
+      },
+      "matched_breakaway": "smooth"
+    },
+    {
+      "trial": 0,
+      "mode": "undo",
+      "commands": 94712,
+      "solver_dt_s": 0.000125,
+      "substeps": 8,
+      "motor_sha256": "13ad89af724a1a1af9998cf37b152482ef62bd188c6282981cf356e8c2f650a2",
+      "reset_sha256": "f8c90d6844ae33c13d96709b768b6c39343d302669baf010fcc2f84eb0a5a659",
+      "end_sha256": "6550c3451930468195e14b27ed828091483aab22e31c9fa81e528c5a8206b425",
+      "raw_sha256": "d0d0930a07b0824565de26a5c092930f5d7f693749fc5b78ace49b0dcccb43d5",
+      "variant": "smooth",
+      "grip": {
+        "peak_um": 106.554965047619,
+        "peak_step": 20218,
+        "pair": "jaw2_key",
+        "duration_ms": 11.125,
+        "incidents": 4
+      },
+      "speed": {
+        "peak_ratio": 0.7190942577677445,
+        "peak_step": 731243,
+        "duration_ms": 0.0,
+        "incidents": 0
+      },
+      "failed": [
+        "jaw_penetration"
+      ],
+      "strict": false,
+      "rotation": {
+        "turns": 11.99576249970265,
+        "pitch_mm": 0.4990380427233986,
+        "first_engagement": 7237,
+        "tool_motion": 0.9972369509795307,
+        "tool_quarters": 48,
+        "gripped_motion": 0.9970333282287628,
+        "loaded_motion": 0.994651466183098,
+        "quarter_turns_with_contact": 48,
+        "reliefs": 23,
+        "depth_mm": 6.087554687612101,
+        "tilt_deg": 1.0849743459084742,
+        "end_range_um": 0.025087390755018646,
+        "tip_offset_mm": 0.05314246335272673,
+        "load_average_N": 0.01422450008525866,
+        "unloaded_ticks": 1600,
+        "min_seat_N": 0.0,
+        "key_clearance_mm": 7.086423557108917,
+        "opening": 0.0024095325127799754
+      },
+      "matched_breakaway": "smooth"
+    }
+  ],
+  "base_undo_peak_samples": [
+    {
+      "labels": [
+        "breakaway_grip"
+      ],
+      "step": 19853,
+      "pose_sha256": "251cea16b0d61b025202b5e2a5f69d4fb6e443dec054f065f5f6c20cfa466976",
+      "seconds": 2.481625,
+      "depth_mm": 11.808838029030401,
+      "clockwise_turns": -0.4013045761661668,
+      "downward_N": 3.303060467494906,
+      "drive_mNm": 11.110690662166698,
+      "seat_z_N": 0.0,
+      "rack_normal_N": 0.0,
+      "grip_overlap_um": 53.98078390730619,
+      "finger_key_N": [
+        3.4102604633664226,
+        6.173221091998173
+      ],
+      "contacts": [
+        {
+          "finger": 1,
+          "part": "key_long",
+          "point_key_mm": [
+            22.87753541545064,
+            -1.241841036561576,
+            15.72168804705144
+          ],
+          "normal_N": 1.6937654277593426,
+          "overlap_um": 16.317870997483965
+        },
+        {
+          "finger": 1,
+          "part": "key_long",
+          "point_key_mm": [
+            22.403882394498414,
+            -1.2338834708516861,
+            14.278312213718895
+          ],
+          "normal_N": 1.7164950356070803,
+          "overlap_um": 32.23300241715517
+        },
+        {
+          "finger": 2,
+          "part": "key_long",
+          "point_key_mm": [
+            11.802844090982434,
+            1.223009580106683,
+            14.278312213718896
+          ],
+          "normal_N": 3.0866105459990867,
+          "overlap_um": 53.98078390730619
+        },
+        {
+          "finger": 2,
+          "part": "key_long",
+          "point_key_mm": [
+            11.802844090982434,
+            1.223009580106683,
+            14.278312213718896
+          ],
+          "normal_N": 3.0866105459990867,
+          "overlap_um": 53.98078390730619
+        }
+      ],
+      "screw": {
+        "pos_m": [
+          0.4182384146819722,
+          -0.09342033048001286,
+          0.04239069674166267
+        ],
+        "rotation": [
+          [
+            -0.8153245747881059,
+            -0.5789477804602319,
+            -0.008081166176251783
+          ],
+          [
+            0.5789697052841278,
+            -0.8153489200513304,
+            -0.00046790420209517165
+          ],
+          [
+            -0.006318078015291205,
+            -0.005060244194031362,
+            0.9999672373727513
+          ]
+        ]
+      },
+      "tool": {
+        "pos_m": [
+          0.4182657863826229,
+          -0.09338870908951938,
+          0.042754235408333105
+        ],
+        "rotation": [
+          [
+            -0.0904750739485477,
+            0.9950270633976019,
+            -0.04165818167359521
+          ],
+          [
+            -0.9954003931419759,
+            -0.09167376225142865,
+            -0.027820471733403438
+          ],
+          [
+            -0.031501084533796395,
+            0.038949511178113363,
+            0.9987445205117179
+          ]
+        ]
+      },
+      "cameras": {}
+    },
+    {
+      "labels": [
+        "grip_overlap"
+      ],
+      "step": 20218,
+      "pose_sha256": "36b5ecb41ba79d35fb6dcffbb37ec51314ef5fb361e35f17aa06a88003a5afb0",
+      "seconds": 2.52725,
+      "depth_mm": 11.798193047917492,
+      "clockwise_turns": -0.42102058622542804,
+      "downward_N": 1.081971647133526,
+      "drive_mNm": 7.100703156259092,
+      "seat_z_N": 0.0,
+      "rack_normal_N": 0.0,
+      "grip_overlap_um": 106.554965047619,
+      "finger_key_N": [
+        2.021888308537985,
+        2.9901160934791076
+      ],
+      "contacts": [
+        {
+          "finger": 1,
+          "part": "key_long",
+          "point_key_mm": [
+            22.93210449110757,
+            -1.2402899980785376,
+            15.721688047051448
+          ],
+          "normal_N": 0.936594155190748,
+          "overlap_um": 19.419947963469696
+        },
+        {
+          "finger": 1,
+          "part": "key_long",
+          "point_key_mm": [
+            22.449397161331536,
+            -1.2350294379608127,
+            14.2783122137189
+          ],
+          "normal_N": 1.085294153347237,
+          "overlap_um": 29.94106819888642
+        },
+        {
+          "finger": 2,
+          "part": "key_long",
+          "point_key_mm": [
+            11.786498417515064,
+            1.1969692413191297,
+            14.283433906908487
+          ],
+          "normal_N": 2.9901160934791076,
+          "overlap_um": 106.554965047619
+        }
+      ],
+      "screw": {
+        "pos_m": [
+          0.4182420653980583,
+          -0.09342761699561038,
+          0.042401414143638017
+        ],
+        "rotation": [
+          [
+            -0.8806172154390848,
+            -0.4737710013464726,
+            -0.007372798347512869
+          ],
+          [
+            0.4737900319623987,
+            -0.8806372916250667,
+            -0.0009829610044217005
+          ],
+          [
+            -0.006027062749102098,
+            -0.004358770747319487,
+            0.9999723374334865
+          ]
+        ]
+      },
+      "tool": {
+        "pos_m": [
+          0.41827583251506123,
+          -0.09340014415897256,
+          0.04275381033817156
+        ],
+        "rotation": [
+          [
+            0.0323634847531174,
+            0.9985859379155531,
+            -0.04217498609307618
+          ],
+          [
+            -0.9991388736285398,
+            0.03122757816059135,
+            -0.02731939908779032
+          ],
+          [
+            -0.025963745086726997,
+            0.04302281905617747,
+            0.9987366624799212
+          ]
+        ]
+      },
+      "cameras": {}
+    }
+  ]
+}

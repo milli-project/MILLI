@@ -55,24 +55,50 @@ relief(twine, 28.6, 0.00064, 0.038, (0.71, 2.56, 3.22))
 relief(grain, 17.1, 0.00068, 0.042, (3.21, 2.74, 2.81))
 
 
+def _grip(p):
+    # Section from the underside of the face around the outside to the bore.
+    # Positive w runs towards the jaw. The nut starts at w=7.115 mm.
+    profile = [(3.0, -.2, 0), (10.4, -.2, .34), (11.2, .45, .48),
+               (11.2, 6.27, .48), (10.45, 7.10, .34), (3., 7.10, 0)]
+    n = 144
+    verts, faces = [], []
+    for z, (radius_mm, w, fluting) in enumerate(profile):
+        for i in range(n):
+            theta = 2*pi*i/n
+            r = radius_mm + fluting * cos(18*theta)
+            verts.append((.1*r*cos(theta), .1*r*sin(theta), .1*w))
+            a, b = z*n, ((z+1) % len(profile))*n
+            j = (i+1) % n
+            faces.append((a+i, a+j, b+j, b+i))
+    grip = p.attach(regular("Fluted grip", verts, faces, grain, 0, True), "S28 / local grip")
+    grip["geometry_origin"] = "parametric replacement for absent Knob28"
+    p.disc(0, 0, -.59, 9.89, 1.05, grain, .29, name="Blind cap")
+
+
 def thumbscrew(p):
     # Only Body008, a named original part. The excluded sensor, screws, nut,
     # symbol and imported objects in the file are not included in this transfer.
     path = Path(os.environ.get("BASE", ".")) / "assets" / "product" / "Knob28.npz"
     digest = "ccff34d02dd635502f9de12e468051304d4d74c9594187992a040f0bc91298ef"
-    if sha256(path.read_bytes()).hexdigest() != digest:
-        raise ValueError("Knob28 digest")
-    with np.load(path) as f:
-        v, t = f["v"], f["f"]
-    assert len(v) == 25201 and len(t) == 50398
-    obj = p.attach(regular("Knob", v * 0.1, t, grain, 0, True), "PhotogateV2 / Body008")
-    obj["photogate_source"] = "938b20e44d5d80f683e5cae9fa1b58045956e01fe7b57cf6e83a7be2a96f0276"
-    obj["nested_component"] = "Body008.Shape.brp"
-    obj["milli_surface_sha256"] = digest
-    obj["licence"] = "CERN-OHL-W-2.0"
-    obj["credit"] = (
-        "Copyright (c) Marcio Bulla and PhotogateV2 contributors. https://github.com/MarcioBulla/PhotogateV2 · Isolated Body008, triangulated and placed by MILLI on 2026-12-20."
-    )
+    if not path.exists():
+        # The public package omits the optional CAD transfer. Fit a blind
+        # fluted knob to the same 2.72 mm radius stud and hexagonal nut.
+        # This visual proxy has no imported geometry or contact surfaces.
+        _grip(p)
+    else:
+        if sha256(path.read_bytes()).hexdigest() != digest:
+            raise ValueError("Knob28 digest")
+        with np.load(path) as f:
+            v, t = f["v"], f["f"]
+        assert len(v) == 25201 and len(t) == 50398
+        obj = p.attach(regular("Knob", v * 0.1, t, grain, 0, True), "PhotogateV2 / Body008")
+        obj["photogate_source"] = "938b20e44d5d80f683e5cae9fa1b58045956e01fe7b57cf6e83a7be2a96f0276"
+        obj["nested_component"] = "Body008.Shape.brp"
+        obj["milli_surface_sha256"] = digest
+        obj["licence"] = "CERN-OHL-W-2.0"
+        obj["credit"] = (
+            "Copyright (c) Marcio Bulla and PhotogateV2 contributors. https://github.com/MarcioBulla/PhotogateV2 · Isolated Body008, triangulated and placed by MILLI on 2026-12-20."
+        )
     p.disc(0, 0, 13.81, 2.72, 26.21, hard, 0.319)
     p.sleeve(0, 0, 10.07, 2.711, 7.11, 5.91, steelblue, 0.461, n=6)
     # The arrow recess is blind. Keep the stud under its 1 mm face.

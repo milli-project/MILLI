@@ -2,6 +2,62 @@
 Both male and female teeth come directly from the contact solids of this exact simulator.
 The original hexagonal test head is retained, including its six flat faces and 2.56 mm keyway.
 """
+
+_PLATE_CENTER = (382., -54., 0.)
+_INSERT_RADIUS = 3.28
+_CORNER_RADIUS = 5.43
+
+
+def plate_depth(reference):
+    # The fixture centre can reach y=-157 mm. Leave room for the 25 mm
+    # radius load column plus the engraved scale, independent of layout.
+    return 279. if reference else 239.
+
+
+def _reference():
+    from visual_profile import profile
+    return profile() == "reference"
+
+
+def lamp_target(fixture):
+    """Aim all five inspection lamps above the fixed plate at working height."""
+    return (*_PLATE_CENTER[:2], 40.) if _reference() else fixture
+
+
+def _touches_column(column, x, y, radius):
+    """Circle versus the upright support's actual rotated footprint, in mm."""
+    matrix = column["transform"]
+    dx, dy = x - matrix[0][3], y - matrix[1][3]
+    # Inverse yaw. The box sizes exported by capture.objects are half-extents.
+    u = dx * matrix[0][0] + dy * matrix[1][0]
+    v = dx * matrix[0][1] + dy * matrix[1][1]
+    du = max(abs(u) - column["size"][0], 0.)
+    dv = max(abs(v) - column["size"][1], 0.)
+    return du*du + dv*dv <= radius*radius
+
+
+def plate_inserts(boxes, origin, feed, reference):
+    """Yield plate-local grid indices, fastener type and outer radius."""
+    if reference:
+        column, = (box for box in boxes if box["name"] == "rack_column")
+    for i in range(-6, 7):
+        for j in range(-4, 5):
+            x, y = _PLATE_CENTER[0] + 25.*i, _PLATE_CENTER[1] + 25.*j
+            if abs(x - origin[0]) < 30 and abs(y - origin[1]) < 30:
+                continue
+            if abs(x - feed[0]) < 16 and abs(y - feed[1]) < 16:
+                continue
+            corner = abs(i) == 6 and abs(j) == 4
+            radius = _CORNER_RADIUS if corner else _INSERT_RADIUS
+            if reference:
+                if _touches_column(column, x, y, radius):
+                    continue
+            elif abs(x - 344.) < 28. and abs(y + 20.) < 13.:
+                # Preserve the original nominal shadow for archived profiles.
+                continue
+            yield i, j, corner, radius
+
+
 def create(G):
     globals().update({k:v for k,v in G.items()if not k.startswith('_')})
     global alloy_grain,holder,head,steel,tool,shine,coat,dark
@@ -30,23 +86,35 @@ def holder_block(g):
     # End marks designate the cradle direction and do not alter its top heights.
     for row in g['key']['boxes']:
         if row['name']=='rack_base':tag(Matrix(row['transform']),'2.5 HEX',(0,-5.2,2.006),1.89,silk,'axial')
+def _machined(name, geometry, frame, finish):
+    vertices, faces, assignments = geometry
+    obj = mesh(name, vertices, faces, finish)
+    for m in (chrome, tool, dark):
+        obj.data.materials.append(m)
+    obj.data.polygons.foreach_set('material_index', assignments)
+    return link(obj, None, frame)
+
+
 def tap(g):
-    # Square annulus with a true aperture and the 50 micrometre inset at the guide.
-    n=128
-    vs=[];faces=[];crown=1.5+g['clearance']
-    for radius,z in [(25.,-16.),(25.,0.),(3.598,0.),(3.598,-.05),(crown,-.05),(crown,-6.),(1.54,-6.),(1.54,-16.)]:
-        for i in range(n):
-            t=2.*pi*i/n;c,sn=math.cos(t),math.sin(t)
-            r=radius/max(abs(c),abs(sn)) if radius==25. else radius
-            vs.append((c*r,sn*r,z))
-    for k in range(8):
-        for i in range(n):
-            j=(i+1)%n;u=(k+1)%8
-            faces.append((k*n+i,k*n+j,u*n+j,u*n+i))
-    o=mesh('Guide and tap seat',vs,faces,alloy_grain)
-    bevel(o,.017,3);link(o,None,R)
-    for h in (-1.,1.):
-        for j in (-1.,1.):fasten(R,(15.3*h,15.3*j,.006),2.7,h*j*.532)
+    if _reference():
+        _machined('Square seat and two bore sections', g['seat'], R, alloy_grain)
+    else:
+        # Square annulus with a true aperture and the 50 micrometre inset at the guide.
+        n=128
+        vs=[];faces=[];crown=1.5+g['clearance']
+        for radius,z in [(25.,-16.),(25.,0.),(3.598,0.),(3.598,-.05),(crown,-.05),(crown,-6.),(1.54,-6.),(1.54,-16.)]:
+            for i in range(n):
+                t=2.*pi*i/n;c,sn=math.cos(t),math.sin(t)
+                r=radius/max(abs(c),abs(sn)) if radius==25. else radius
+                vs.append((c*r,sn*r,z))
+        for k in range(8):
+            for i in range(n):
+                j=(i+1)%n;u=(k+1)%8
+                faces.append((k*n+i,k*n+j,u*n+j,u*n+i))
+        o=mesh('Guide and tap seat',vs,faces,alloy_grain)
+        bevel(o,.017,3);link(o,None,R)
+        for h in (-1.,1.):
+            for j in (-1.,1.):fasten(R,(15.3*h,15.3*j,.006),2.7,h*j*.532)
     cylinder(R,'Load column',(0,0,-28.),25.,24.,coat,w=.43,k=128)
     link(mesh('Internal lead incl runouts',*g['internal'],plate),None,R)
     for z in [-25.,-35.]:
@@ -87,7 +155,10 @@ def bolt(g):
     faces.extend([tuple(range(5,-1,-1)),tuple(range(18,24))])
     ob=mesh('Hex socket test fastener',verts,faces,head)
     bevel(ob,.035,3);link(ob,'screw',I)
-    link(wheel('M3 root',g['core'],6.,steel,.023,0.,96),'screw',transform((0.,0.,-8.2)))
+    if _reference():
+        link(mesh('M3 root', *g['root_mesh'], steel), 'screw', I)
+    else:
+        link(wheel('M3 root',g['core'],6.,steel,.023,0.,96),'screw',transform((0.,0.,-8.2)))
     link(mesh('23 external turns',*g['external'],shine),'screw',I)
 def fasten(p,v,r,a):
     # Flush insert at the surface of the test fixture. It is outside the moving part path.
@@ -101,31 +172,44 @@ def fasten(p,v,r,a):
 def bench(g):
     slate=paint('Ground steel tooling plate',(.108,.126,.144),.446,.81,30,(.017,.89,.024),.0058,True)
     # The top stays flush with the desk and the tool block. Every unused port is capped.
-    center=transform((382.,-54.,0.))
-    box(center,'Retainer',(0.,0.,.003),(330.,241.,.006),ins,.002)
-    box(center,'Metrology plate',(0.,0.,.009),(328.,239.,.010),slate,.003)
-    dural=paint('Turned steel inserts',(.181,.209,.22),.342,.896,32,(1.,1.,.09),.006,True)
-    origin=Vector(cfg['C']);feed=Vector(cfg['P'])
-    for i in range(-6,7):
-        for j in range(-4,5):
-            x=25.*i;y=25.*j;xx=382.+x;yy=-54.+y
-            if abs(xx-origin.x)<30 and abs(yy-origin.y)<30:continue
-            if abs(xx-feed.x)<16 and abs(yy-feed.y)<16:continue
-            if abs(xx-344.)<28. and abs(yy+20.)<13.:continue
-            if abs(i)==6 and abs(j)==4:fasten(center,(x,y,.024),5.43,1.7*i*j);continue
+    center=transform(_PLATE_CENTER)
+    from visual_profile import reference_pass
+    revised_plate = reference_pass() > 0
+    depth = plate_depth(revised_plate)
+    edge = (depth - 239.) / 2.
+    if _reference():
+        # The desk ends at z=0. Recess the plate into it rather than filling
+        # the socket floors with the old work surface.
+        desk = b.data.objects['Desk']
+        pocket = box(center, 'Table cutout', (0., 0., -4.), (330., depth+2., 12.), ins)
+        pocket.hide_render = True
+        cut = desk.modifiers.new('Plate rebate', 'BOOLEAN')
+        cut.operation = 'DIFFERENCE'
+        cut.object = pocket
+        box(center, 'Retainer', (0., 0., -9.), (329.99, depth+1.99, 2.), ins)
+        _machined('Recessed tooling plate', g['plate'], center, slate)
+    else:
+        box(center,'Retainer',(0.,0.,.003),(330.,depth+2.,.006),ins,.002)
+        box(center,'Metrology plate',(0.,0.,.009),(328.,depth,.010),slate,.003)
+        dural=paint('Turned steel inserts',(.181,.209,.22),.342,.896,32,(1.,1.,.09),.006,True)
+        origin=Vector(cfg['C']);feed=Vector(cfg['P'])
+        for i,j,corner,radius in plate_inserts(g['key']['boxes'],origin,feed,revised_plate):
+            x=25.*i;y=25.*j
+            if corner:fasten(center,(x,y,.024),radius,1.7*i*j);continue
             T=center@transform((x,y,.029),(0.,0.,.319*i-j*.429))
-            cylinder(T,'Machined rim',(0.,0.,.0),3.28,.024,ins,k=48)
+            cylinder(T,'Machined rim',(0.,0.,.0),radius,.024,ins,k=48)
             cylinder(T,'Ground lead',(0.,0.,.017),2.97,.014,ss,k=48)
             cylinder(T,'Flush M6',(0.,0.,.026),2.61,.014,dural,k=48)
             cylinder(T,'Hex rim',(0.,0.,.035),1.78,.01,oxide,k=6)
             cylinder(T,'Hex centre',(0.,0.,.047),1.42,.016,ins,k=6)
     for i in range(-5,6):
-        tag(center,str(10+i),(25.*i,-111.,.025),3.1,ink,'axial')
+        tag(center,str(10+i),(25.*i,-111.-edge,.025),3.1,ink,'axial')
         for j in range(1,5):
-            box(center,'Pitch',(25.*i+5*j,-116.14,.025),(.091,2.35,.006),silk)
+            box(center,'Pitch',(25.*i+5*j,-116.14-edge,.025),(.091,2.35,.006),silk)
     for i in range(-3,4):
         tag(center,chr(68+i),(-158,25.*i,.025),3.24,ink,'axial')
-    tag(center,'M6     /     25     mm',(112.,111.5,.028),3.48,ink,'axial')
+    tag(center,'M6     /     25     mm',(112.,111.5+edge,.028),3.48,ink,'axial')
     # Long practical reflections bring out the steel texture.
-    light('Grazing extrusion',(479.,-148.,83.),cfg['C'],51000,152.,12.,(.98,.895,.754))
-    light('Inspection strip',(307.,26.,134.),cfg['C'],65000,88.,33.,(.74,.915,1.))
+    target=lamp_target(cfg['C'])
+    light('Grazing extrusion',(479.,-148.,83.),target,51000,152.,12.,(.98,.895,.754))
+    light('Inspection strip',(307.,26.,134.),target,65000,88.,33.,(.74,.915,1.))

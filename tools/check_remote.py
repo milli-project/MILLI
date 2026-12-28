@@ -1,4 +1,4 @@
-"""Battery metrology using isolated assemblies. No agent shortcuts."""
+"""Battery metrology using isolated assemblies, independent of a policy score."""
 
 import sys
 import xml.etree.ElementTree as ET
@@ -12,6 +12,8 @@ from milli_living.remote import PROJECTION, REST, SEATED_X, Remote
 
 
 def sample(seed, pose="loose"):
+    if pose not in {"loose", "loaded", "reversed"}:
+        raise ValueError(f"Unknown battery setup {pose!r}")
     scene = Remote(seed)
     if pose != "loose":
         scene.layout["xyz_mm"] = [
@@ -33,10 +35,16 @@ def sample(seed, pose="loose"):
         # In a preloaded gauge, the contact faces start compressed.
         d.qpos[scene.springs] = (PROJECTION - (55.46 - 50.4) + 0.05) * 0.001
     assert m.neq == 0 and m.nu == 0 and (m.jnt_type == mj.mjtJoint.mjJNT_FREE).sum() == 3
-    mj.mj_step(m, d, 600)
-    mj.mj_forward(m, d)
-    report = scene.measure(m, d, 0.3)
-    assert not d.warning.number.any() and not report["success"] and report["on_desk"]
+    # The dwell gate needs a continuous trace. A single measurement at the
+    # end of settling cannot establish the preceding 200 ms of contact.
+    for _ in range(600):
+        mj.mj_step(m, d)
+        report = scene.measure(m, d, m.opt.timestep)
+        assert not d.warning.number.any() and not report["lifted"]
+        if pose != "loaded" or d.time < .2:
+            assert not report["success"]
+    assert report["on_desk"] and report["released"]
+    assert report["success"] == (pose == "loaded")
     if pose == "loose":
         assert report["seated_cells"] == [None, None]
     else:

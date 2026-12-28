@@ -45,6 +45,8 @@ def fixing(g,x,y,z,r=2.1,dark=False,h=.31):
     g.disc('Hex inlet',(x,y,z+h+.012),r*.515,.019,cutout,.002,n=6,r=(0.,0.,.23*x+.081*y))
     g.disc('Hex floor',(x,y,z+h+.025),r*.406,.01,blackox if dark else zamak,.002,n=6,r=(0.,0.,.23*x+.081*y))
 def foundation():
+    from visual_profile import reference_pass
+    detail = reference_pass() == 2
     lab=Group(None)
     lab.part('ESD mat',(402.,0.,.77),(590.,972.,1.54),pad,.462)
     for t in (0.,3.16):
@@ -52,7 +54,11 @@ def foundation():
             lab.part('Weld seam',(402.+a*(286.-t),0.,1.542),(.51,951.-t*2,.022),graphite,.009)
             lab.part('Weld seam',(402.,a*(475.-t),1.542),(572.-t*2,.5,.022),graphite,.009)
     g=Group('cell');h=C['Z']-5.
-    g.part('Box folded edges',(0,0,-5.-h*.49),(414.,194.,h*.971),shell,3.5)
+    if detail:
+        h-=1.54
+        g.part('Box folded edges',(0,0,-5.-h*.5),(414.,194.,h),shell,3.5)
+    else:
+        g.part('Box folded edges',(0,0,-5.-h*.49),(414.,194.,h*.971),shell,3.5)
     g.part('Dark gasket',(0,0,-5.4),(419.,199.,1.15),phenolic,.315)
     g.part('Face plate',(0,0,-2.5),(427.,211.,5.),railmat,.923)
     for z in (-6.8,-12.4,-15.72):
@@ -104,6 +110,8 @@ def module():
     printlabel(g,'ISOLATED  I/O       |       M8  -  3P',0.,-16.13,h-.292,2.66,marker,True)
     g.part('Rib',(0.,16.13,h-.282),(66.,.421,.073),orange,.011)
 def junction():
+    from visual_profile import reference_pass
+    detail = reference_pass() == 2
     g=Group('cell');x,y,z=C['origin'];X=x-24.
     g.part('Moulded splice block',(X,y,9.),(36.,31.,18.),phenolic,1.29)
     g.part('Dust gasket',(X,y,15.023),(36.12,31.11,.585),turq,.211)
@@ -115,18 +123,19 @@ def junction():
     for s0,a,w,r,m in ((1,.44,1.,5.4,nail),(1,2.43,3.24,5.61,zamak),(1,4.96,2.25,4.55,phenolic),(-1,2.6,5.26,6.53,zamak),(-1,7.,5.,5.84,blackox)):
         g.disc('Strain relief ferrule',(X+s0*(18.+a),y,z),r,w,m,.11,n=6 if m==zamak else 48,r=AX)
     g.disc('Sheath entry',(x-.79,y,z),3.48,1.93,jacket,.26,n=56,r=AX)
-    g.bead('Upstream cable',[(X-26.,y,z),(-215.,y,10.),(-242.,y-8.,2.),(-267.,y+1.,-33.),(-294.,y+38.,-48.),(-352.,y+66.,-50.),(-510.,y+71.,-49.)],4.21,jacket)
+    g.bead('Upstream cable',[(X-26.,y,z),(-224. if detail else -215.,y,10.),(-242.,y-8.,2.),(-267.,y+1.,-33.),(-294.,y+38.,-48.),(-352.,y+66.,-50.),(-510.,y+71.,-49.)],4.21,jacket)
     # The second branch is fixed to the panel, separate from the flexible test cable.
     for a,w,r,m in [(17.,3.,5.6,zamak),(20.,3.3,5.38,nail),(23.,4.,3.38,jacket)]:
         g.disc('Fixed lead gland',(X,y+a,z),r,w,m,.131,n=6 if m==zamak else 48,r=(pi/2,0.,0.))
-    g.bead('Fixed branch',[(X,y+22.,z),(X,-6.,8.),(X,30.,5.8),(X,61.,5.8),(-184.,78.,5.9),(-199.,81.,6.31),
+    span=[(X,t,5.61) for t in (9.,12.,15.,30.,43.,46.,49.)] if detail else [(X,30.,5.8)]
+    g.bead('Fixed branch',[(X,y+22.,z),(X,-6.,8.),*span,(X,61.,5.8),(-184.,78.,5.9),(-199.,81.,6.31),
             (-220.,81.,4.),(-247.,79.,-23.),(-288.,80.,-50.),(-355.,58.,-51.),(-454.,61.,-49.)],1.815,jacket)
     for y0 in (12.,46.):
         g.part('P-clip foot',(X,y0,1.6),(18.,6.,3.2),phenolic,.47)
-        g.disc('Wire saddle',(X,y0,5.61),3.53,5.61,graphite,.219,ri=1.78,r=(pi/2,0.,0.))
+        g.disc('Wire saddle',(X,y0,5.61),3.53,5.61,graphite,.219,ri=1.89 if detail else 1.78,r=(pi/2,0.,0.))
         for k in (-1,1):fixing(g,X+6.27*k,y0,3.2,1.53)
     for i,yy in enumerate((42.,45.,48.)):
-        g.disc('Printed boot band',(X,yy-14.,5.81),1.906,2.53,strip,.08,r=(pi/2,0.,0.))
+        g.disc('Printed boot band',(X,yy-14.,5.61 if detail else 5.81),1.906,2.53,strip,.08,r=(pi/2,0.,0.))
 def supports():
     g=Group('cell');x,y,z=C['origin'];mid=x+C['s1'];last=x+C['length'];h=z-C['diameter']*.5-C['clearance']
     for lo,hi in ((x,mid-12.),(mid+12.,last-4.)):

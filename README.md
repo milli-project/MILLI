@@ -89,6 +89,7 @@ Read **`runs/eval63/report.html`** for the individual checks. The verified repor
 
 - **Two tasks.** Append `--task 2 --task life/lens` to the plan command to evaluate USB-C and a camera lens together. Report the subset and its skill coverage.
 - **Vision policies.** Create a fresh plan with `--observation rgb_proprio`. Read `port.active_sides` after reset for the action order. See the [evaluation and video guide](docs/evaluation.md) and [random layouts](docs/random-layouts.md).
+- **Real-world references.** [Review two modeling passes across all 75 workcells](docs/realism/README.zh-CN.md) with onboard views, geometric checks and replay instructions (Chinese). [Run the inspection suite and browse the offline results](docs/realism/release.zh-CN.md) (Chinese).
 - **Batch collection.** [Plan, collect and verify a task/case/episode dataset](docs/collection.md) with unique per-episode seeds, isolated worker processes, resumable staging and strict recording checks.
 - **Integrations.** [LeRobot ACT](docs/lerobot.zh-CN.md) · [XPolicyLab](docs/xpolicylab.md) · [Separate policy process](link/)
 
