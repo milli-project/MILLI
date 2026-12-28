@@ -110,7 +110,9 @@ def gate(w, root, z):
 
 
 def pendulum(w, root, length, mass, finish):
-    b = body(w, "oscillator", O, mass=mass, dims=(2.0 * R, 2.0 * R, H), com=[0.0, 0.0, -length])
+    # The V cord and eye remain massless. Infer the full tensor and centre of
+    # mass from the same chamfered solid used for contact and beam occlusion.
+    b = body(w, "oscillator", O)
     shaft(b, "swing", EX, [-23.0, 23.0], c=0.000091)
     for i in (-1, 1):
         a = np.array([ARC * i, 0.0, 0.0])
@@ -141,7 +143,7 @@ def pendulum(w, root, length, mass, finish):
             for r, h in ((R - 0.32, H * 0.5), (R, H * 0.5 - 0.32))
         ],
     )
-    part(b, "bob", [0.0, 0.0, -length], I, "bob/profile", finish, mask=PART, mu=1.23)
+    part(b, "bob", [0.0, 0.0, -length], I, "bob/profile", finish, mask=PART, mu=1.23, mass=mass)
 
 
 class Instrument(Apparatus):

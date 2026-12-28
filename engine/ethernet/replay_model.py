@@ -57,13 +57,18 @@ def attach(G,hw):
         link(x,'leaf%d'%j,Matrix.Identity(4))
     wirecolors=[(.86,.72,.51),(.78,.191,.024),(.64,.79,.46),(.043,.144,.551),(.70,.8,.89),(.03,.41,.10),(.70,.57,.44),(.28,.097,.042)]
     copper=plain('IDC clip',(.58,.17,.05),.265,.73)
-    for j,col in enumerate(wirecolors):
-        z=(j-3.5)*1.02
-        t=plain('Jacket stripe',col,.48,.045)
-        x=hw.curve(hw.I,'Insulated wire',[(-22.,.21,.35*z),(-13.,.67,.68*z),(-8.,1.94,z),(-1.24,2.16,z)],.381,t)
-        link(x,'plug',hw.I)
-        link(wheel('Core',.206,.178,copper,.01,n=24),'plug',transform((-1.13,2.16,z),hw.AX))
-        link(block('Crimp',(.26,.48,.21),copper,.05),'plug',transform((-4.1,2.51,z)))
+    from visual_profile import reference_pass
+    if reference_pass() == 2:
+        from termination import dress
+        dress(G, hw, wirecolors, copper)
+    else:
+        for j,col in enumerate(wirecolors):
+            z=(j-3.5)*1.02
+            t=plain('Jacket stripe',col,.48,.045)
+            x=hw.curve(hw.I,'Insulated wire',[(-22.,.21,.35*z),(-13.,.67,.68*z),(-8.,1.94,z),(-1.24,2.16,z)],.381,t)
+            link(x,'plug',hw.I)
+            link(wheel('Core',.206,.178,copper,.01,n=24),'plug',transform((-1.13,2.16,z),hw.AX))
+            link(block('Crimp',(.26,.48,.21),copper,.05),'plug',transform((-4.1,2.51,z)))
     for j in range(4):
         for h in (-1,1):
             link(block('Grip ribs',(.37,.145,4.365),hw.blue,.11),'plug',transform((-24.8-j*1.76,5.103*h,0)))

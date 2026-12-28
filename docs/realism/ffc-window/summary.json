@@ -1,0 +1,627 @@
+{
+  "provenance": {
+    "mujoco": "3.16.0",
+    "numpy": "1.26.0",
+    "sha256": {
+      "flexlock/fixture.py": "9877e34e6905614e1962d2717ec3d0eb5af07a3d8646fda24e5d010f231e686e",
+      "flexlock/stage.py": "6ef4ea88e399ae478aa0371f0905807da2cd9b1978fe6de8c0cfcb817ff15877",
+      "flexlock/audit.py": "9096c841a1af967f5077f8d2dcd115ec8c6b4233fcf41a1f6820c6a8118c6fff",
+      "flexlock/watch.c": "832395747d6cfc058762fac4c04bdb87fbfd2aed5d0e66f6a2ac688283dde3f2",
+      "flexlock/fit_window.py": "b1a373788805d5626b15d2c84d8120a8123710ed9b84ec980180e82ccb71542f",
+      "ethernet/mechanics.py": "4c156ef487317eb6cd5da03d70eb3076349c787445312505489f8eed44c84329",
+      "experiments/flexlock/watch.so": "901b625db47f5f6f7bde7b2e05dad4b9dc9f4f8bcec34d8d0660208d39e5b167"
+    }
+  },
+  "trials": 297,
+  "total_steps": 12744660,
+  "controls": {
+    "nominal": [],
+    "short": [
+      "depth",
+      "proof"
+    ],
+    "missing_5": [
+      "correct",
+      "proof"
+    ],
+    "reversed": [
+      "depth",
+      "locked",
+      "correct",
+      "proof",
+      "tools"
+    ],
+    "unlocked": [
+      "open",
+      "level",
+      "depth",
+      "locked",
+      "correct",
+      "proof",
+      "release",
+      "stable"
+    ],
+    "closed_at_entry": [
+      "open",
+      "level",
+      "depth",
+      "locked",
+      "proof",
+      "release",
+      "tools",
+      "numeric"
+    ],
+    "weak_pull": [
+      "proof"
+    ],
+    "left": [
+      "open",
+      "level",
+      "depth",
+      "locked",
+      "correct",
+      "proof",
+      "release",
+      "stable"
+    ],
+    "right": [
+      "open",
+      "level",
+      "depth",
+      "locked",
+      "correct",
+      "proof",
+      "release",
+      "stable"
+    ]
+  },
+  "widths_mm": [
+    6.44,
+    6.5,
+    6.56
+  ],
+  "free_probability": [
+    0.32526036459740754,
+    0.16736562774028305,
+    0.010277942324329315
+  ],
+  "fixed": [
+    {
+      "n": 64,
+      "passed": 56,
+      "wilson95": [
+        0.7722543817887005,
+        0.9352775733666955
+      ],
+      "failures": {
+        "depth": 8,
+        "proof": 7,
+        "level": 2,
+        "open": 1,
+        "locked": 1,
+        "correct": 1,
+        "release": 1,
+        "stable": 1
+      },
+      "free": 18,
+      "passed_free": 18,
+      "passed_despite_interference": 38,
+      "contacts12_failed": 7,
+      "median_guide_sample_peak_N": 1.311385942677854,
+      "max_fork_sample_um": 0.0,
+      "median_corner_error_um": 36.62705470239005
+    },
+    {
+      "n": 64,
+      "passed": 47,
+      "wilson95": [
+        0.6151712627143487,
+        0.8270362092577738
+      ],
+      "failures": {
+        "open": 14,
+        "level": 14,
+        "depth": 17,
+        "locked": 14,
+        "correct": 14,
+        "proof": 16,
+        "release": 14,
+        "stable": 13
+      },
+      "free": 11,
+      "passed_free": 11,
+      "passed_despite_interference": 36,
+      "contacts12_failed": 3,
+      "median_guide_sample_peak_N": 1.6379456913138053,
+      "max_fork_sample_um": 0.0,
+      "median_corner_error_um": 49.109039747402086
+    },
+    {
+      "n": 64,
+      "passed": 21,
+      "wilson95": [
+        0.22570557904469185,
+        0.45000894150908494
+      ],
+      "failures": {
+        "open": 21,
+        "level": 21,
+        "depth": 43,
+        "locked": 21,
+        "correct": 21,
+        "proof": 43,
+        "release": 21,
+        "stable": 21
+      },
+      "free": 1,
+      "passed_free": 1,
+      "passed_despite_interference": 20,
+      "contacts12_failed": 22,
+      "median_guide_sample_peak_N": 3.769902428642942,
+      "max_fork_sample_um": 0.0,
+      "median_corner_error_um": 288.5457214590849
+    }
+  ],
+  "fixed_matched": [
+    {
+      "n": 24,
+      "passed": 19,
+      "wilson95": [
+        0.5952954674681136,
+        0.9075517464714814
+      ],
+      "failures": {
+        "depth": 5,
+        "proof": 5,
+        "level": 1
+      },
+      "free": 7,
+      "passed_free": 7,
+      "passed_despite_interference": 12,
+      "contacts12_failed": 5,
+      "median_guide_sample_peak_N": 1.4953221298683501,
+      "max_fork_sample_um": 0.0,
+      "median_corner_error_um": 47.779071166917724
+    },
+    {
+      "n": 24,
+      "passed": 16,
+      "wilson95": [
+        0.46706316838131756,
+        0.8202780967270225
+      ],
+      "failures": {
+        "open": 8,
+        "level": 8,
+        "depth": 8,
+        "locked": 8,
+        "correct": 8,
+        "proof": 8,
+        "release": 8,
+        "stable": 7
+      },
+      "free": 5,
+      "passed_free": 5,
+      "passed_despite_interference": 11,
+      "contacts12_failed": 0,
+      "median_guide_sample_peak_N": 1.7195056648090001,
+      "max_fork_sample_um": 0.0,
+      "median_corner_error_um": 67.4679872026627
+    },
+    {
+      "n": 24,
+      "passed": 8,
+      "wilson95": [
+        0.17972190327297755,
+        0.5329368316186824
+      ],
+      "failures": {
+        "open": 10,
+        "level": 10,
+        "depth": 16,
+        "locked": 10,
+        "correct": 10,
+        "proof": 16,
+        "release": 10,
+        "stable": 10
+      },
+      "free": 1,
+      "passed_free": 1,
+      "passed_despite_interference": 7,
+      "contacts12_failed": 6,
+      "median_guide_sample_peak_N": 3.998470215274228,
+      "max_fork_sample_um": 0.0,
+      "median_corner_error_um": 414.06773198032363
+    }
+  ],
+  "floating": [
+    {
+      "n": 24,
+      "passed": 24,
+      "wilson95": [
+        0.8620237953250198,
+        1.0
+      ],
+      "failures": {},
+      "free": 7,
+      "passed_free": 7,
+      "passed_despite_interference": 17,
+      "contacts12_failed": 0,
+      "median_guide_sample_peak_N": 1.0012079477814728,
+      "max_fork_sample_um": 119.94062122353031,
+      "median_corner_error_um": 20.492787714849612
+    },
+    {
+      "n": 24,
+      "passed": 16,
+      "wilson95": [
+        0.46706316838131756,
+        0.8202780967270225
+      ],
+      "failures": {
+        "open": 8,
+        "level": 8,
+        "depth": 8,
+        "locked": 8,
+        "correct": 8,
+        "proof": 8,
+        "release": 8,
+        "stable": 8
+      },
+      "free": 5,
+      "passed_free": 5,
+      "passed_despite_interference": 11,
+      "contacts12_failed": 0,
+      "median_guide_sample_peak_N": 1.1115841587337574,
+      "max_fork_sample_um": 252.51333776940623,
+      "median_corner_error_um": 33.44608185713579
+    },
+    {
+      "n": 24,
+      "passed": 14,
+      "wilson95": [
+        0.38834665865228757,
+        0.7553239739018823
+      ],
+      "failures": {
+        "open": 10,
+        "level": 10,
+        "depth": 10,
+        "locked": 10,
+        "correct": 10,
+        "proof": 10,
+        "release": 10,
+        "stable": 10
+      },
+      "free": 1,
+      "passed_free": 1,
+      "passed_despite_interference": 13,
+      "contacts12_failed": 0,
+      "median_guide_sample_peak_N": 1.1314455061553446,
+      "max_fork_sample_um": 252.27518122190017,
+      "median_corner_error_um": 44.864563913500476
+    }
+  ],
+  "seed_patterns": {
+    "110": 26,
+    "111": 21,
+    "100": 9,
+    "000": 8
+  },
+  "adjacent": [
+    {
+      "n": 64,
+      "left_only": 9,
+      "right_only": 0,
+      "p": 0.00390625,
+      "holm": 0.00390625
+    },
+    {
+      "n": 64,
+      "left_only": 26,
+      "right_only": 0,
+      "p": 2.9802322387695312e-08,
+      "holm": 5.960464477539063e-08
+    }
+  ],
+  "fixed_vs_floating": [
+    {
+      "n": 24,
+      "left_only": 0,
+      "right_only": 5,
+      "p": 0.0625,
+      "holm": 0.125
+    },
+    {
+      "n": 24,
+      "left_only": 0,
+      "right_only": 0,
+      "p": 1.0,
+      "holm": 1.0
+    },
+    {
+      "n": 24,
+      "left_only": 0,
+      "right_only": 6,
+      "p": 0.03125,
+      "holm": 0.09375
+    }
+  ],
+  "max_peak_um": 13.77882981225608,
+  "numeric_failures": 1,
+  "rails": {
+    "6.44": {
+      "n": 16,
+      "max_overlap_um": 0.4480523802851095,
+      "max_stroke_um": 120.00214011471546,
+      "max_before_rail_um": 0.00036817147838336567,
+      "max_end_stroke_um": 1.1146256409932506e-19,
+      "max_unsampled_peak_N": 1.077058961907113
+    },
+    "6.5": {
+      "n": 16,
+      "max_overlap_um": 2.7721122937544216,
+      "max_stroke_um": 251.6473581921477,
+      "max_before_rail_um": 0.00036906435406414183,
+      "max_end_stroke_um": 0.0036597395386696223,
+      "max_unsampled_peak_N": 0.8267340879953862
+    },
+    "6.56": {
+      "n": 16,
+      "max_overlap_um": 2.805141463205159,
+      "max_stroke_um": 251.73398984496166,
+      "max_before_rail_um": 0.0003700909917310618,
+      "max_end_stroke_um": 0.003549782212849392,
+      "max_unsampled_peak_N": 1.2447369670666601
+    }
+  },
+  "refinement": [
+    {
+      "seed": 0,
+      "width": 6.44,
+      "step": 10,
+      "bias": -0.13239674002213764,
+      "yaw": -0.27439628118425674,
+      "changed": false,
+      "corner_delta_um": 0.1101340754717377,
+      "contacts_changed": false
+    },
+    {
+      "seed": 0,
+      "width": 6.44,
+      "step": 5,
+      "bias": -0.13239674002213764,
+      "yaw": -0.27439628118425674,
+      "changed": false,
+      "corner_delta_um": 0.041073669294593884,
+      "contacts_changed": false
+    },
+    {
+      "seed": 0,
+      "width": 6.5,
+      "step": 10,
+      "bias": -0.13239674002213764,
+      "yaw": -0.27439628118425674,
+      "changed": false,
+      "corner_delta_um": 0.2806724498501225,
+      "contacts_changed": false
+    },
+    {
+      "seed": 0,
+      "width": 6.5,
+      "step": 5,
+      "bias": -0.13239674002213764,
+      "yaw": -0.27439628118425674,
+      "changed": false,
+      "corner_delta_um": 0.24261848497508964,
+      "contacts_changed": false
+    },
+    {
+      "seed": 0,
+      "width": 6.56,
+      "step": 10,
+      "bias": -0.13239674002213764,
+      "yaw": -0.27439628118425674,
+      "changed": false,
+      "corner_delta_um": 367.70853391219134,
+      "contacts_changed": false
+    },
+    {
+      "seed": 0,
+      "width": 6.56,
+      "step": 5,
+      "bias": -0.13239674002213764,
+      "yaw": -0.27439628118425674,
+      "changed": false,
+      "corner_delta_um": 173.39710824327358,
+      "contacts_changed": false
+    },
+    {
+      "seed": 1,
+      "width": 6.44,
+      "step": 10,
+      "bias": 0.07010007958151127,
+      "yaw": -0.10205225294036407,
+      "changed": false,
+      "corner_delta_um": 0.0394924973299311,
+      "contacts_changed": false
+    },
+    {
+      "seed": 1,
+      "width": 6.44,
+      "step": 5,
+      "bias": 0.07010007958151127,
+      "yaw": -0.10205225294036407,
+      "changed": false,
+      "corner_delta_um": 0.06163053702703536,
+      "contacts_changed": false
+    },
+    {
+      "seed": 1,
+      "width": 6.5,
+      "step": 10,
+      "bias": 0.07010007958151127,
+      "yaw": -0.10205225294036407,
+      "changed": false,
+      "corner_delta_um": 0.1587158971429048,
+      "contacts_changed": false
+    },
+    {
+      "seed": 1,
+      "width": 6.5,
+      "step": 5,
+      "bias": 0.07010007958151127,
+      "yaw": -0.10205225294036407,
+      "changed": false,
+      "corner_delta_um": 0.12749769339686168,
+      "contacts_changed": false
+    },
+    {
+      "seed": 1,
+      "width": 6.56,
+      "step": 10,
+      "bias": 0.07010007958151127,
+      "yaw": -0.10205225294036407,
+      "changed": false,
+      "corner_delta_um": 2.9438233073824165,
+      "contacts_changed": false
+    },
+    {
+      "seed": 1,
+      "width": 6.56,
+      "step": 5,
+      "bias": 0.07010007958151127,
+      "yaw": -0.10205225294036407,
+      "changed": false,
+      "corner_delta_um": 0.38822003522479065,
+      "contacts_changed": false
+    },
+    {
+      "seed": 2,
+      "width": 6.44,
+      "step": 10,
+      "bias": 0.10335764325471775,
+      "yaw": 0.22340499867225688,
+      "changed": false,
+      "corner_delta_um": 0.07365221066530481,
+      "contacts_changed": false
+    },
+    {
+      "seed": 2,
+      "width": 6.44,
+      "step": 5,
+      "bias": 0.10335764325471775,
+      "yaw": 0.22340499867225688,
+      "changed": false,
+      "corner_delta_um": 0.11011705157298834,
+      "contacts_changed": false
+    },
+    {
+      "seed": 2,
+      "width": 6.5,
+      "step": 10,
+      "bias": 0.10335764325471775,
+      "yaw": 0.22340499867225688,
+      "changed": false,
+      "corner_delta_um": 0.6675299712448002,
+      "contacts_changed": false
+    },
+    {
+      "seed": 2,
+      "width": 6.5,
+      "step": 5,
+      "bias": 0.10335764325471775,
+      "yaw": 0.22340499867225688,
+      "changed": false,
+      "corner_delta_um": 0.5474449090160043,
+      "contacts_changed": false
+    },
+    {
+      "seed": 2,
+      "width": 6.56,
+      "step": 10,
+      "bias": 0.10335764325471775,
+      "yaw": 0.22340499867225688,
+      "changed": false,
+      "corner_delta_um": 0.07210648668883124,
+      "contacts_changed": false
+    },
+    {
+      "seed": 2,
+      "width": 6.56,
+      "step": 5,
+      "bias": 0.10335764325471775,
+      "yaw": 0.22340499867225688,
+      "changed": false,
+      "corner_delta_um": 0.2541458878175362,
+      "contacts_changed": false
+    },
+    {
+      "seed": 3,
+      "width": 6.44,
+      "step": 10,
+      "bias": -0.18491654177050162,
+      "yaw": -0.21902338093853313,
+      "changed": false,
+      "corner_delta_um": 0.0682868121880702,
+      "contacts_changed": false
+    },
+    {
+      "seed": 3,
+      "width": 6.44,
+      "step": 5,
+      "bias": -0.18491654177050162,
+      "yaw": -0.21902338093853313,
+      "changed": false,
+      "corner_delta_um": 0.13946090469701033,
+      "contacts_changed": false
+    },
+    {
+      "seed": 3,
+      "width": 6.5,
+      "step": 10,
+      "bias": -0.18491654177050162,
+      "yaw": -0.21902338093853313,
+      "changed": false,
+      "corner_delta_um": 533.0079290858803,
+      "contacts_changed": false
+    },
+    {
+      "seed": 3,
+      "width": 6.5,
+      "step": 5,
+      "bias": -0.18491654177050162,
+      "yaw": -0.21902338093853313,
+      "changed": false,
+      "corner_delta_um": 593.593176856446,
+      "contacts_changed": false
+    },
+    {
+      "seed": 3,
+      "width": 6.56,
+      "step": 10,
+      "bias": -0.18491654177050162,
+      "yaw": -0.21902338093853313,
+      "changed": false,
+      "corner_delta_um": 179.2892331942876,
+      "contacts_changed": false
+    },
+    {
+      "seed": 3,
+      "width": 6.56,
+      "step": 5,
+      "bias": -0.18491654177050162,
+      "yaw": -0.21902338093853313,
+      "changed": false,
+      "corner_delta_um": 500.98833999533963,
+      "contacts_changed": false
+    }
+  ],
+  "trials_sha256": "69cb4ab281e9648549a8c6b9c5d929de0e804c60d210a1b2d34d073a5b1a18da",
+  "analysis_sha256": {
+    "engine/flexlock/window_replay.py": "6e5c4f3e6e9c25b9db886a6da32e51247d68e2b672f70a9772690996b9e4552b",
+    "tools/check_ffc_window.py": "edf7f3e4607c258874c2eb9ab0057268ce2cdd6c48145ea11ac470ca5113ee40",
+    "tools/ffc_window_report.py": "eb554d5d0c69a630217b6a909859a1e32db423bb2deb0bfa503b028d43b8e4c7",
+    "tools/ffc_window_plot.py": "a8e8c33d022eef649dfe7bb26d834df1470be54447ed369a84af257fbfd81061"
+  }
+}

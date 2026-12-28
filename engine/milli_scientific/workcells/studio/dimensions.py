@@ -515,9 +515,11 @@ def thickness(r):
     p = face(r, "arc", "front")
     p.bolt(0, -6, 0, 2.07, hard, 0.23, "slot")
     p.bolt(0, 6, 0, 2.07, hard, 0.23, "slot")
-    p = face(r, "grip", "front")
-    for j in range(9):
-        p.line(-3.33, -11.91 + 2.83 * j, 3.33, -11.91 + 2.83 * j, 0.033, 0.59, shadow, 0.17)
+    # On the machined grip the channels replace the nine raised front strips.
+    if r.ep.get("visual_profile") != "science-reference-v2":
+        p = face(r, "grip", "front")
+        for j in range(9):
+            p.line(-3.33, -11.91 + 2.83 * j, 3.33, -11.91 + 2.83 * j, 0.033, 0.59, shadow, 0.17)
     # The contact pad is narrower than the actuator. Give the two fork tines a
     # common drilled hub and carry the forged shank through to that pad.
     p = Plane(r, "lever/key", "xyz")

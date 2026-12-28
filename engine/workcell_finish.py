@@ -250,3 +250,5 @@ def enhance(G, stage):
                 _finish(mat, bs, family)
     if stage == "realistic":
         _backboard(G, task)
+        from industrial_reference import enhance as reference_finish
+        reference_finish(G, task)

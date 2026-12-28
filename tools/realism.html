@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>MILLI · 实景资料与机载观测</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7f4;color:#163338;font:15px/1.6 system-ui,"PingFang SC",sans-serif}
+header,main,footer{margin:auto;width:min(96vw,1440px)}
+header{padding:22px 0 12px}
+h1{font-size:clamp(22px,2.4vw,33px);margin:0}h2,h3,p{margin:0 0 6px}
+small,footer,#status,#details,.note{font-size:13px;color:#516967}
+code{font:13px ui-monospace,monospace}
+main{display:grid;grid-template-columns:260px minmax(0,1.5fr) minmax(270px,1fr);gap:18px}
+nav,.source{overflow:auto;max-height:70vh}
+select,input,button{padding:8px 10px;border:1px solid #bdcfcd;border-radius:5px;background:white;font:inherit;color:inherit}
+button,select{cursor:pointer}button:hover{border-color:#007762}
+button[aria-pressed=true]{color:#fff;background:#164842}
+nav button{width:100%;text-align:left;margin-bottom:5px}
+nav code{display:block;font-size:11px;opacity:.82}
+label,section{min-width:0}.bar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+header .bar{border-block:1px solid #d0dcda;padding:10px 0;align-items:center}
+#num{margin-left:auto}
+.photo{background:#dde4e1;position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:6px}
+img{width:100%;display:block;height:100%;object-fit:contain;cursor:zoom-in}
+.zoom img{transform:scale(2.6);cursor:zoom-out}
+.source article{border-top:1px solid #cbd8d6;margin:9px 0;padding:9px 4px 0}
+.source p{font-size:14px;margin-top:4px}
+a{color:#006753;text-underline-offset:3px}
+footer{padding:12px 0 24px;margin-top:20px;border-top:1px solid #d0dcda}
+@media(max-width:1000px){main{grid-template-columns:210px minmax(0,1fr)}.source{grid-column:2;max-height:none}nav{grid-row:span 2;max-height:80vh}}
+@media(max-width:640px){main{display:block}nav{display:flex;gap:5px;overflow-x:auto;margin-bottom:9px}nav button{min-width:140px;width:fit-content;flex-shrink:0}header .bar>*{max-width:100%}.source{margin-top:16px}#num{margin-left:0}}
+</style>
+<header><h1>MILLI　实景资料与机载观测</h1><p id="status"></p>
+<div class="bar">
+<select id="group" aria-label="领域"><option value="">全部领域</option><option value="industrial">工业</option><option value="everyday">日常</option><option value="scientific">科研仪器</option></select>
+<select id="kind" aria-label="资料类型"><option value="">全部资料</option></select>
+<input id="search" placeholder="查找工位、型号或资料" aria-label="搜索">
+<label><input type="checkbox" id="gap"> 缺工位实景</label><span id="num"></span></div></header>
+<main><nav id="list"></nav>
+<section id="center"><h2 id="title"></h2><code id="key"></code>
+<div class="bar" id="cameras"></div>
+<div class="photo" id="frame"><img id="rgb" alt="仿真机载画面"></div>
+<div class="bar" id="variants"></div><div id="details"></div>
+</section><section class="source" id="sources"></section></main>
+<footer>左侧图像均为仿真初态，点击局部放大。实物资料链接在外部打开。联网核对包含依据页面说明核对的视频，未逐帧测量。原库资料只核对登记情况。工位实景指可见环境的参考照片，同类产品未必为同一型号。帧数与来源数均不代表操作成功或已完成实机标定。</footer>
+<script>
+const data=/*DATA*/;
+const $=id=>document.getElementById(id), c=data.counts;
+const groups={industrial:"工业",everyday:"日常",scientific:"科研仪器"};
+const cams={head:"头部",left_wrist:"左腕",right_wrist:"右腕"};
+const profiles={mujoco:"MuJoCo",legacy:"Cycles · legacy",realistic:"Cycles · realistic","reference-r1":"Cycles · 第一轮",reference:"Cycles · reference"};
+const status=c.cells+" 个工位　"+c.tasks+" 项任务　"+c.urls+" 个独立链接　已校验 "+c.verified+" 个工位的 "+c.frames+" 帧";
+$("status").textContent=status;
+for(const [k,v] of Object.entries(data.kinds))$("kind").add(new Option(v,k));
+function element(parent,tag,text){const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
+function button(p,text,func,active){let b=element(p,"button",text);b.onclick=func;b.setAttribute("aria-pressed",String(active));return b}
+function choose(row){
+ for(const el of $("list").children)el.setAttribute("aria-pressed",String(el.dataset.id===row.id));
+ $("title").textContent=row.title;$("key").textContent=groups[row.domain]+" · "+row.key+" · "+row.tasks.length+" 项任务";
+ let box=$("sources");box.replaceChildren();element(box,"h3","实物资料与适用范围");
+ for(const s of row.sources){
+   if($("kind").value&&s.kind!==$("kind").value)continue;
+   let a=element(box,"article","");element(a,"small",data.kinds[s.kind]+" · "+(s.provenance==="web"?"联网核对":"原库登记"));
+   element(a,"br","");let link=element(a,"a",s.title+" ↗");link.href=s.url;link.target="_blank";link.rel="noreferrer noopener";
+   element(a,"p",s.scope);
+ }
+ if(!row.sources.length)element(box,"p","尚未收集来源");
+ let sets=row.renders||[],frame=$("frame");frame.hidden=!sets.length;
+ $("cameras").replaceChildren();$("variants").replaceChildren();
+ $("details").textContent=row.error||"未采集图像";
+ function show(set,camera){
+   frame.classList.remove("zoom");$("rgb").src=set.png[camera];
+   $("cameras").replaceChildren();$("variants").replaceChildren();
+   for(const k in set.png)button($("cameras"),cams[k]||k,()=>show(set,k),k===camera);
+   for(const item of sets)button($("variants"),profiles[item.profile],()=>show(item,camera),item===set);
+   const same=sets.length>1&&sets.every(i=>i.cameras[camera]===sets[0].cameras[camera]);
+   $("details").textContent=[set.robot||"AC-One",set.width+" × "+(set.height||set.width*.75),"seed "+set.seed,set.samples?set.samples+" 采样":"",set.visual_revision,same?"该机位各版 PNG 一致":""].filter(Boolean).join(" · ");
+ }
+ if(sets.length)show(sets[0],"head");
+}
+function filter(){
+ const input=$("search").value.trim().toLowerCase(),g=$("group").value,k=$("kind").value;
+ let rows=data.rows.filter(r=>(!g||r.domain===g)&&(!k||r.sources.some(s=>s.kind===k))&&
+  (!$("gap").checked||!r.sources.some(s=>s.kind==="scene"))&&
+  [r.title,r.key,r.scene,...r.tasks,...r.sources.flatMap(s=>[s.title,s.scope])].join(" ").toLowerCase().includes(input));
+ $("list").replaceChildren();$("num").textContent=rows.length+" / "+c.cells+" 个工位";
+ for(const r of rows){let b=button($("list"),r.title,()=>choose(r),false);b.dataset.id=r.id;
+  element(b,"code",r.id+" · "+r.sources.length+" 条资料"+(r.error?" · 待复查":""))}
+ $("center").hidden=$("sources").hidden=!rows.length;
+ if(rows.length)choose(rows.find(r=>r.id===location.hash.slice(1))||rows[0]);
+}
+for(let i of ["group","kind","search","gap"])$(i).oninput=filter;
+$("rgb").onclick=e=>{let rect=$("frame").getBoundingClientRect();
+ $("rgb").style.transformOrigin=(e.clientX-rect.left)*100/rect.width+"% "+(e.clientY-rect.top)*100/rect.height+"%";$("frame").classList.toggle("zoom")};
+window.onhashchange=filter;filter();
+</script></html>

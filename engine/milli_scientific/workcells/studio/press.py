@@ -43,11 +43,10 @@ STEP = "e30012f0d626ef7cc8ec1546ded26f82a64977d68221c0be960fc2780e3d5428"
 TRANSFER = "2cd3246f443a4c6168c0a6d58db465b43635a257e31ac1bf1a9f393ac893d964"
 
 
-def frame(r):
+def _transferred(r, file):
     # Generated on the NAS by station/station25.py using Open Cascade.
     # The two transferred surfaces are checked against robot meshes after assembly.
     # Contact geoms remain in the replay and in the solver unchanged.
-    file = Path(os.getenv("BASE", ".")) / "assets" / "product" / "ES30.npz"
     if sha256(file.read_bytes()).hexdigest() != TRANSFER:
         raise RuntimeError("ES30 transfer digest")
     mats = [ink, oxide, nickel, steelblue, anth, hard, pad]
@@ -68,6 +67,33 @@ def frame(r):
         hide(r, n)
     for n in ("neck", "bridge", "housing", "adapter", "worm"):
         hideone(r, n)
+
+
+def _registered_frame(r):
+    """Use the replay's actual members when the optional conversion is absent."""
+    retouch(
+        r,
+        [
+            ("ES30/base ES30/bridge ES30/drive", cast, 1.30),
+            ("ES30/plate column-1 column1", nickel, 0.22),
+            ("neck bridge", ink, 0.45),
+            ("housing", oxide, 0.33),
+            ("adapter nut-1 nut1", anth, 0.17),
+            (" ".join(f"bush/{i:02d}" for i in range(12)), bronze, 0.08),
+        ],
+    )
+    hideone(r, "worm")
+    r.byname["ES30/base"]["milli_frame_source"] = "registered-geoms"
+    print("S25: ES30.npz absent, using registered frame geometry", flush=True)
+
+
+def frame(r):
+    file = Path(os.getenv("BASE", ".")) / "assets" / "product" / "ES30.npz"
+    transferred = file.exists()
+    if transferred:
+        _transferred(r, file)
+    else:
+        _registered_frame(r)
     # Separate keyed ridge inside the 6.85 mm conservative collision radius.
     # Pitch is a reconstruction. Only the conversion at the hand wheel is specified.
     p = Plane(r, "worm", "top", (366.825, 92.0, 131.61))
@@ -111,16 +137,31 @@ def frame(r):
     q.sleeve(0, 0, -24.27, 6.075, 7.433, 4.37, matte, 0.52)
     q.sleeve(0, 0, -26.763, 5.042, 6.357, 1.62, bronze, 0.097)
     q.sleeve(0, 0, -19.48, 6.073, 6.383, 0.637, hard, 0.241)
-    # Plate datum is from the CAD, front fascia not the force gauge.
-    q = Plane(r, "ES30/base", "front", (194.105, 92, 8.63))
+    # Attach markings to the exposed faces of the selected representation.
+    q = (
+        Plane(r, "ES30/base", "front", (194.105, 92, 8.63))
+        if transferred
+        else face(r, "ES30/base", "front")
+    )
     plate(q, 0, 0, 0.062, 89.39, 10.44, "M I L L I     /     MATERIALS", None, slate, ivory)
-    q = Plane(r, "ES30/base", "left", (366.82, 128.6, 72.17))
+    q = (
+        Plane(r, "ES30/base", "left", (366.82, 128.6, 72.17))
+        if transferred
+        else face(r, "ES30/drive", "left")
+    )
     serial(q, 0, 0, 0.02, 42.43, 13, "S25    +   03-17")
-    # Four countersinks and lock heads on the original cross member.
+    # The registered cross member has separate nuts.
     q = Plane(r, "ES30/bridge", "top", (366.825, 92, 744.728))
     for i in (-1, 1):
-        q.bolt(0, 38.1 * i, 0.328, 5.36, hard, 0.376)
-    q = Plane(r, "ES30/bridge", "front", (316.66, 92, 728.43))
+        if transferred:
+            q.bolt(0, 38.1 * i, 0.328, 5.36, hard, 0.376)
+        else:
+            face(r, f"nut{i}").bolt(0, 0, 0.328, 5.36, hard, 0.376)
+    q = (
+        Plane(r, "ES30/bridge", "front", (316.66, 92, 728.43))
+        if transferred
+        else face(r, "ES30/bridge", "front")
+    )
     q.label("M I L L I", 0, -1, 0.098, 5.08, paper, True)
 
 

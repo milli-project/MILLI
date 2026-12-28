@@ -107,6 +107,8 @@ def rail():
 
 PITCH=16.25
 def enclosure():
+    from visual_profile import reference_pass
+    detail = reference_pass() == 2
     # x zero is the metal rim. Top is +56, foot -44. Latch toward -Y.
     box(R,'Switch housing',(45.,0.,6.),(58.,24.45,100.),shade,1.85)
     box(R,'Upper shell',(8.8,0,48.3),(16.8,24.9,15.4),shade,1.2)
@@ -116,10 +118,12 @@ def enclosure():
         box(R,'Panel surround',(.49,sign*10.86,5.9),(.73,1.17,95.6),ins,.3)
         for j in range(33):
             box(R,'Cooling ribs',(38.1,sign*12.23,-41.4+j*2.91),(65,.44,1.3),shade,.22)
+        # Stamp the two banks once, respecting the complete power terminal footprint.
+        if detail and sign < 0: continue
         for j in range(11):
             for k in [-1,1]:
                 x0=8.+5.78*j
-                if k>0 or j<4 or j>6:
+                if (abs(x0-41.) > 8.30+1.85 if detail else k>0 or j<4 or j>6):
                     box(R,'Vent',(x0,k*6.75,56.03),(3.7,5.55,.14),ins,.05)
                     box(R,'Vent core',(x0,k*6.75,56.11),(2.93,4.94,.08),smoke,.02)
     box(R,'Rail clamp',(76.6,0,5.9),(5.3,18.6,33),shade,.67)
@@ -137,6 +141,8 @@ def enclosure():
     red=plain('Red ferrule',(.38,.018,.007))
     for j,x in enumerate([35.92,41.,46.08]):
         cylinder(R,'Supply screw',(x,2.,64.52),1.73,.38,shell,w=.18)
+        if detail:
+            cylinder(R,'Terminal lip',(x,2.,64.49),2.12,.18,body,w=.03,ri=1.79)
         box(R,'Supply slot',(x,2.,64.725),(2.69,.48,.1),ins,.03,(0,0,.41*j))
         box(R,'Wire exit',(x,-6.57,60.38),(3.7,.43,4.17),ins,.18)
         if j!=1:

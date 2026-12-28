@@ -1,0 +1,311 @@
+{
+  "source": "bbc1d2b485521e0a92e1b6b6f26ecf1484e881f0ab8043b27f8b484ef8cf18b5",
+  "views": "5b2659ab9a9b30087d36730c1f6c9054db97fef06450dcb31dc8d66d66620982",
+  "samples_per_hole": 64,
+  "measured": {
+    "reset": {
+      "head": {
+        "in_frame": 384,
+        "first_hit": {
+          "pkg_ZU4": 128
+        },
+        "clear_per_hole": [
+          64,
+          64,
+          0,
+          64,
+          0,
+          64
+        ]
+      },
+      "left_wrist": {
+        "in_frame": 0,
+        "first_hit": {},
+        "clear_per_hole": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "right_wrist": {
+        "in_frame": 0,
+        "first_hit": {},
+        "clear_per_hole": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "approach": {
+      "head": {
+        "in_frame": 384,
+        "first_hit": {
+          "blade1": 190,
+          "header": 27,
+          "pkg_ZU4": 128
+        },
+        "clear_per_hole": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          39
+        ]
+      },
+      "left_wrist": {
+        "in_frame": 384,
+        "first_hit": {
+          "header": 238
+        },
+        "clear_per_hole": [
+          0,
+          49,
+          0,
+          49,
+          0,
+          48
+        ]
+      },
+      "right_wrist": {
+        "in_frame": 0,
+        "first_hit": {},
+        "clear_per_hole": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "seated": {
+      "head": {
+        "in_frame": 384,
+        "first_hit": {
+          "header": 256,
+          "pkg_ZU4": 128
+        },
+        "clear_per_hole": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "left_wrist": {
+        "in_frame": 384,
+        "first_hit": {
+          "header": 384
+        },
+        "clear_per_hole": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "right_wrist": {
+        "in_frame": 0,
+        "first_hit": {},
+        "clear_per_hole": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "before": {
+      "head": {
+        "in_frame": 384,
+        "first_hit": {
+          "blade1": 229,
+          "header": 27,
+          "pkg_ZU4": 128
+        },
+        "clear_per_hole": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "left_wrist": {
+        "in_frame": 384,
+        "first_hit": {
+          "header": 384
+        },
+        "clear_per_hole": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "right_wrist": {
+        "in_frame": 0,
+        "first_hit": {},
+        "clear_per_hole": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "short": {
+      "head": {
+        "in_frame": 384,
+        "first_hit": {
+          "blade1": 229,
+          "header": 27,
+          "pkg_ZU4": 128
+        },
+        "clear_per_hole": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "left_wrist": {
+        "in_frame": 384,
+        "first_hit": {
+          "header": 384
+        },
+        "clear_per_hole": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "right_wrist": {
+        "in_frame": 0,
+        "first_hit": {},
+        "clear_per_hole": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "row": {
+      "head": {
+        "in_frame": 384,
+        "first_hit": {
+          "blade1": 158,
+          "header": 15,
+          "pkg_ZU4": 128
+        },
+        "clear_per_hole": [
+          0,
+          0,
+          0,
+          19,
+          0,
+          64
+        ]
+      },
+      "left_wrist": {
+        "in_frame": 384,
+        "first_hit": {
+          "header": 166,
+          "blade1": 64
+        },
+        "clear_per_hole": [
+          0,
+          45,
+          0,
+          45,
+          0,
+          64
+        ]
+      },
+      "right_wrist": {
+        "in_frame": 0,
+        "first_hit": {},
+        "clear_per_hole": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "withdrawal": {
+      "head": {
+        "in_frame": 384,
+        "first_hit": {
+          "blade1": 238,
+          "header": 18,
+          "pkg_ZU4": 128
+        },
+        "clear_per_hole": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "left_wrist": {
+        "in_frame": 384,
+        "first_hit": {
+          "header": 384
+        },
+        "clear_per_hole": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "right_wrist": {
+        "in_frame": 0,
+        "first_hit": {},
+        "clear_per_hole": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  }
+}

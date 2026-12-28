@@ -41,7 +41,7 @@ def existing(path):
     from .benchtest import WORK
     from .grading import load
     from .measurement import measured
-    from .verification import verify_pack
+    from .verification import check_evaluation, verify_pack
     from .skin import reopen
     from engine.milli_robots.signals import plain
 
@@ -56,7 +56,7 @@ def existing(path):
     module = importlib.import_module("." + WORK[key][0], __package__)
     trace = load(path / "measure.npz")
     grade = plain(module.score(trace, b.scene))
-    same(grade, ep["evaluation"], "stored score differs")
+    check_evaluation(ep, grade)
     exposures = capture_checks(path, ep) if ep["captures"] else dict(frames=0)
     if (path / "live.json").exists():
         import hashlib
@@ -81,7 +81,10 @@ def existing(path):
         action=ep["action_hash"],
         steps=ep["geometry"]["steps"],
         observations=exposures,
-        evaluation=grade,
+        # Keep the stored representation paired with its engineering ledger.
+        # Also surface corrected S15 durations for legacy archives.
+        evaluation=ep["evaluation"],
+        **({"current_evaluation": grade} if grade != ep["evaluation"] else {}),
         measurement=measured(key, grade, trace),
     )
 

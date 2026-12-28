@@ -1,4 +1,5 @@
 """Compact top loader with a removable fine-screen cassette. Units are mm."""
+import os
 from artkit import *
 
 
@@ -34,12 +35,17 @@ def cartridge():
     # Real crossed filaments above the inner tray. The contact model uses the
     # grate envelope, not thousands of stiff, sub-millimetre collision rods.
     slab(f, "printed", (0, 0, 2.9), (30, 80., .67), 2., .3)
-    for i in range(-28, 29):
-        x = i*.531
-        wire(f, "lint", [(x, -40., 4.57), (x, 40., 4.57)], .10, segments=2)
-    for i in range(-70, 71):
-        y = i*.568
-        wire(f, "milky", [(-15.1, y, 4.62), (15.1, y, 4.62)], .074, segments=2)
+    if os.environ.get("MILLI_VISUAL_PROFILE") == "reference":
+        from filter_weave import threads
+        for material, radius, points in threads():
+            wire(f, material, points, radius, soft=False).data.bevel_resolution = 1
+    else:
+        for i in range(-28, 29):
+            x = i*.531
+            wire(f, "lint", [(x, -40., 4.57), (x, 40., 4.57)], .10, segments=2)
+        for i in range(-70, 71):
+            y = i*.568
+            wire(f, "milky", [(-15.1, y, 4.62), (15.1, y, 4.62)], .074, segments=2)
     holes = [rounded(x, s*(10.8+i*4.61), 13.74, 3.11, 1.50, 6)
              for x in (-7.77,7.77) for s in (-1.,1.) for i in range(7)]
     perforate(f, "ABS white", (0., 0., 6.03), rounded(0, 0, 32.9, 80.6, 1.21), holes, 1.18, .2)

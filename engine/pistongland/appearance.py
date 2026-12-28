@@ -103,11 +103,15 @@ def furniture():
         d.part('Pointer',(-5.91,-5.91,25.679),(31.,.891,.664),bolt,.195,(0,0,pi*.25))
         disk(d,'Needle hub',(0,0),2.57,25.9,26.716,brz,.183)
 def jig():
+    from visual_profile import reference_pass
+    detail = reference_pass() == 2
     g=Group('piston')
     h=2.2-C['Z'];floor=h+15.
     g.part('Hard jig plate',(47.,0.,h+7.5),(230.,116.,15),ground,.897)
-    g.part('Ground stop',(54.,-46.7,h+19.9),(184.,9.67,9.8),blued,.358)
-    for x in (-26.,51.,133.):cap(g,x,-46.7,h+24.8,2.66,brushed,.33+x,.53)
+    # Keep the datum stop clear of the feed nest at its most negative Y setting.
+    stop_y=-52.48 if detail else -46.7
+    g.part('Ground stop',(54.,stop_y,h+19.9),(184.,9.67,9.8),blued,.358)
+    for x in (-26.,51.,133.):cap(g,x,stop_y,h+24.8,2.66,brushed,.33+x,.53)
     for x in (-57.,151.):
         for y in (-46.,46.):cap(g,x,y,floor,4.315,bolt,y,.788)
     for x in (-46.,48.,142.):

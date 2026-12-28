@@ -9,11 +9,13 @@ import math
 import numpy as np
 
 from .finger_contact import finger_bodies
-from .parts import add, azimuth, body, box, inertia, relative, table, wrap
+from .parts import add, azimuth, body, box, cylinder, inertia, relative, table, wrap
 from .roster import DETAIL, FIXED, HANDS, PART, yaw
 
 # Plate plane is the reference for MX. STEP solid 8 height above solid 7.
 BOARD = (318.782, 140.425, 14.0)
+FOOT_DIAMETER = 8.0
+FOOT_HEIGHT = 2.5
 SWITCH = 5.565
 TINE = 3.62
 PITCH = 19.05
@@ -63,6 +65,15 @@ def _keyboard(w, scene):
     keyboard = body(w, "keyboard", scene.board, scene.angle, free=True)
     inertia(keyboard, 0.695, (0.0, 0.0, 12.5), (41.5, 92.5, 101.0))
     _part(keyboard, "keyboard/case", (0.0, 0.0, 7.0), BOARD, BOARD_COLOR, mu=0.61)
+    if scene.feet:
+        # Four loose-table contacts. Only dimensions come from the original BOM.
+        # Keep total inertia and friction identical to the flat sole control.
+        for x in (-145, 145):
+            for y in (-58, 58):
+                foot = cylinder(keyboard, f"keyboard/pad/{x}/{y}", (x, y, -FOOT_HEIGHT / 2),
+                                FOOT_DIAMETER / 2, FOOT_HEIGHT, category=DETAIL,
+                                mask=FIXED | HANDS | PART, mu=0.61)
+                foot.set("rgba", ".04 .04 .05 1")
     deck = BOARD[2]
     _part(keyboard, "keyboard/rear", (0.0, 61.4, deck + 3.0), (BOARD[0], 17.6, 6.0), BOARD_COLOR)
     for row, col, x, y, units in _keys():
@@ -212,7 +223,9 @@ class Keycap:
         "Fit the blank cap on the exposed cross stem, press and release it.",
     )
 
-    def __init__(self, seed):
+    def __init__(self, seed, *, feet=False):
+        """Use feet=True only for standalone support studies outside the scorecard."""
+        self.feet = feet
         self.seed = int(seed)
         rng = np.random.default_rng(seed)
         sites = [k[:4] for k in _keys() if k[4] == 1 and abs(k[2]) < 128.0]
@@ -232,6 +245,8 @@ class Keycap:
                 break
         else:
             raise RuntimeError("unable to place keyboard and loose cap")
+        if self.feet:
+            self.board[2] += FOOT_HEIGHT
         self.target = (row, col)
         self.xy = (x, y)
         self.source = [*pos.tolist(), 0.015]
@@ -243,7 +258,7 @@ class Keycap:
             keycap_yaw=self.heading,
             target_row_col=list(self.target),
             stem_xy_mm=list(self.xy),
-            source_revision="mimkb-keyv2-mx-v1",
+            source_revision="mimkb-keyv2-mx-feet-v1" if self.feet else "mimkb-keyv2-mx-v1",
             variant=row,
         )
         self.lifted = self.pressed = self.neighbor_touch = False

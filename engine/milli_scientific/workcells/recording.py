@@ -68,7 +68,25 @@ def save_record(env, packet):
     temp.replace(path / "episode.json")
 
 
+def check_optics(path, ep):
+    """Compare the episode with the Cycles input frozen before any exposure."""
+    source = Path(path) / "optics" / "frames.json"
+    if ep.get("observation_backend") != "cycles":
+        _require("visual_profile" not in ep, "unexpected Cycles appearance")
+        return
+    if not source.exists() and "visual_profile" not in ep:
+        # Legacy, unversioned trials may retain only the exposure sidecars.
+        return
+    _require(source.is_file(), "missing Cycles input")
+    optics = json.loads(source.read_bytes())
+    _require(optics["key"] == ep["key"], "Cycles workcell")
+    _require(optics.get("visual_profile") == ep.get("visual_profile"), "Cycles appearance")
+    if "samples" in optics:
+        _require(optics["samples"] == ep["samples"], "Cycles sample budget")
+
+
 def check_manifest(path, ep):
+    check_optics(path, ep)
     manifest = ep.get("recording")
     f = Path(path) / "engineering.json"
     if manifest is None:

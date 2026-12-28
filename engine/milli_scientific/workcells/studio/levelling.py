@@ -575,7 +575,6 @@ def feet(r):
             ("handle", jade if j == 0 else sea, 0.996),
             ("rim", fluted, 0.521),
             ("stub", nickel, 0.18),
-            ("bearing", steelblue, 0.667),
             ("threads", hard, 0.187),
             ("toe", rubber, 0),
         ]:
@@ -583,7 +582,21 @@ def feet(r):
             recolor(r, full, m)
             if edge0:
                 radius(r, full, edge0, 4)
-        q = reference(r, n + "/bearing").shift(86 * side, 0)
+        # Recent foot models use a ring of convex sectors around a real
+        # through bore. Rounding each seam would cut gaps into the bearing.
+        boss = n + "/bearing"
+        if boss in r.byname:
+            recolor(r, boss, steelblue)
+            radius(r, boss, .667, 4)
+        else:
+            sectors = sorted(k for k in r.byname if k.startswith(boss + "/"))
+            # Match expanded.level.BEARING_SECTORS, including the last sector.
+            if sectors != [f"{boss}/{i:02}" for i in range(64)]:
+                raise ValueError(f"Incomplete bearing in {n} foot")
+            for key in sectors:
+                recolor(r, key, steelblue)
+            boss = sectors[0]
+        q = reference(r, boss).shift(86 * side, 0)
         q.sleeve(0, 0, 23.943, 11.81, 13.827, 12.873, cream, 0.697)
         q.sleeve(0, 0, 30.023, 5.231, 13.937, 2.798, steelblue, 0.397)
         q.sleeve(0, 0, 31.123, 5.345, 12.794, 0.921, nickel, 0.26)

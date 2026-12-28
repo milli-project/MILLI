@@ -208,11 +208,16 @@ def _attach(scene, robot, paired, spec, transform, random):
 
         scene.align_support = align_support
     main = spec["main"]
-    if main and ROBOTS[scene.key] != "dual_piper":
+    reverse = main and ROBOTS[scene.key] != "dual_piper"
+    if reverse or random:
         original_bind = scene.bind
 
         def bind(m, d, arms):
-            original_bind(m, d, arms[::-1])
+            original_bind(m, d, arms[::-1] if reverse else arms)
+            # Both standby paths have run mj_forward. Reject the installation
+            # before settling can launch a link clear of a deep intersection.
+            if random and d.ncon and np.any(scene.hands[d.contact.geom]):
+                raise motion.ReachError("Arm intersects the sampled installation at standby")
 
         scene.bind = bind
     # Leave the original default mount's identity byte compatible.

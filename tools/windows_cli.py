@@ -50,6 +50,7 @@ def main(args):
   .\milli.cmd audit DIR           Replay a random or registered episode
   .\milli.cmd demo runs\first     Run and audit native reference actions (--number 1..33)
   .\milli.cmd render runs\usb     Export onboard RGB (optional --key KEY)
+  .\milli.cmd realism --help      Inspect Cycles captures and mechanical evidence
   .\milli.cmd frames DIR          Export images recorded in observations.h5
   .\milli.cmd check-tasks         Check reset, step and verdict across all tasks
   .\milli.cmd material run ...    Optional AC-One USB finish
@@ -69,6 +70,8 @@ def main(args):
     if op in ("scientific", "python"):
         paths = os.environ.get("PYTHONPATH", "")
         os.environ["PYTHONPATH"] = os.pathsep.join(v for v in (paths, str(ROOT / "engine")) if v)
+    if op == "realism":
+        return run("-m", "tools.realism_cli", *args[1:])
     if op == "scientific":
         return run("-m", "engine.milli_scientific", *args[1:])
     if op == "life" and len(args) > 2 and args[1] in {"audit", "replay"}:

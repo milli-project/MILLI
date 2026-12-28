@@ -4,7 +4,6 @@ import math
 import numpy as np
 from .platform import (
     body,
-    free,
     box,
     cyl,
     shaft,
@@ -21,6 +20,7 @@ from .platform import (
     terminal,
     blocks,
 )
+from ..core import add
 from .multimeter import lead
 from .responses import four_wire
 
@@ -37,10 +37,17 @@ def branch(k, j):
 
 
 def clamp(w, root, key, pos, color, pivot, route, k, insulator):
-    b = free(w, key, pos, 0.006, (26.0, 8.0, 14.0), com=(0.0, 0.0, 0.0))
-    cyl(b, key + "/pin", [0, 0, 0], 3.8, 26.0, "brushed", X, mask=PART)
+    # Keep the 6 g rotating stock separate from the two hinged jaws.
+    # Infer its tensor from the three coaxial cylinders at one effective density.
+    shaft_r, length, cap_r, step = 3.8, 26.0, 2.78, 1.0
+    volume_mm3 = math.pi * (shaft_r**2 * length + 2 * cap_r**2 * step)
+    density = 0.006 * 1e9 / volume_mm3
+    b = body(w, key, pos)
+    add(b, "freejoint", name=key + "/free")
+    cyl(b, key + "/pin", [0, 0, 0], shaft_r, length, "brushed", X, mask=PART, density=density)
     for s in SIDES:
-        cyl(b, key + f"/cap{s}", [s * 13.5, 0.0, 0.0], 2.78, 1.0, "gold", X, mask=PART)
+        p = [s * (length + step) / 2, 0.0, 0.0]
+        cyl(b, key + f"/cap{s}", p, cap_r, step, "gold", X, mask=PART, density=density)
     # Left and right tails share a cross pin. The insulated carrier indexes the equalizer.
     for j in SIDES:
         tag = branch(key, j)

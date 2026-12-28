@@ -15,6 +15,7 @@ from mathutils import Euler as Euler
 from mathutils import Vector
 
 from mathutils import Matrix as Matrix
+from .fonts import load_font
 
 rng = random.Random(222)
 b.ops.wm.read_factory_settings(use_empty=True)
@@ -105,8 +106,8 @@ cable = mat("Shielded wire", "282E2D", 0, 0.45, 42)
 label = mat("Lab tape", "E7D5A7", 0, 0.63)
 led = mat("Power LED", "FFA442", 0, 0.28, 0, 2)
 window = mat("Frosted daylight", "D7EEFF", 0, 0.5, 0, 3.2)
-font = b.data.fonts.load("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")
-bold = b.data.fonts.load("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
+font = load_font("regular")
+bold = load_font("bold")
 
 
 def finish(o, m, bevel=0):
@@ -371,7 +372,7 @@ tape = mat("Tape", "E8CAA0", 0, 0.77, 51)
 leather = mat("Oxblood leather", "773C29", 0, 0.46, 17)
 pet = mat("PET pocket", "F6FAFA", 0, 0.105, 0, 0, 0.96)
 pet.node_tree.nodes.get("Principled BSDF").inputs["IOR"].default_value = 1.30
-italic = b.data.fonts.load("/usr/share/fonts/truetype/liberation/LiberationSerif-Italic.ttf")
+italic = load_font("italic")
 
 
 def written(t, x, y, z, size, m=char, ang=0, strong=False, left=False, hand=False):

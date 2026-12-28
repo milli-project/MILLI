@@ -1,0 +1,1017 @@
+{
+  "binder": [
+    {
+      "title": "Philofaxy · 活页环开合图解",
+      "url": "https://philofaxy.blogspot.com/2014/01/opening-and-closing-rings-on-your.html",
+      "kind": "procedure",
+      "scope": "同类活页本。核对机构端部拨片、双手位置及对合缝，不能推定本模型的开环角度。",
+      "provenance": "web"
+    },
+    {
+      "title": "Filofax · Personal 白色分隔页",
+      "url": "https://filofax.com/collections/dividers/products/white-dividers-personal",
+      "kind": "spec",
+      "scope": "对照卡纸、侧标签和 171 × 101 mm 外形。长尾夹为仿真自行添加。",
+      "provenance": "web"
+    },
+    {
+      "title": "Filofax Personal · 环装内页整理演示",
+      "url": "https://www.youtube.com/watch?v=FYAjb2pY5-4",
+      "kind": "video",
+      "scope": "同类六孔本的桌面布置和翻页遮挡。已核对视频条目，未逐帧验证孔距。",
+      "provenance": "web"
+    },
+    {
+      "title": "The Well-Appointed Desk · Filofax Personal 周计划摊开实拍",
+      "url": "https://www.wellappointeddesk.com/2015/01/inside-my-filofax-original-planner-personal-size/",
+      "kind": "scene",
+      "scope": "同类六孔活页本。对照桌上摊开时的纸叠厚薄、侧签错位和笔套遮挡，不推算环扣行程。",
+      "provenance": "web"
+    }
+  ],
+  "bottle": [
+    {
+      "title": "Amcor · 5544 号 PCO-1881 平盖",
+      "url": "https://www.amcor.com/product-listing/28mm-flat-cap-pco-1881-40-vol",
+      "kind": "spec",
+      "scope": "核对同规格 28 mm 瓶口与瓶盖外形。具体内侧牙型和扭矩需另测。",
+      "provenance": "web"
+    },
+    {
+      "title": "BOSL2 · 瓶口和瓶盖参数模型",
+      "url": "https://github.com/BelfrySCAD/BOSL2/blob/653e1b875ccce51804d5f911e0c3abec1ad19fc5/bottlecaps.scad",
+      "kind": "drawing",
+      "scope": "与模拟螺纹的设计来源一致。开源盖体内部结构与商品实物可能不同。",
+      "provenance": "repo"
+    },
+    {
+      "title": "Innerscene · 500 mL PET 瓶体",
+      "url": "https://www.innerscene.com/tools/library/3d-parts/pet-beverage-bottle-500-ml-with-screw-cap-bc40e476",
+      "kind": "drawing",
+      "scope": "瓶身肩部、底部支承和贴标区域的模型来源。模拟已替换原瓶颈与瓶盖。",
+      "provenance": "repo"
+    },
+    {
+      "title": "ALPLA · KR 500-1881 外形图",
+      "url": "https://product-catalogue.alpla.com/sites/default/files/2020-12/kr-500-1881.pdf#page=1",
+      "kind": "drawing",
+      "scope": "同类 500 mL 容器的包络对照，不能推定仿真瓶壁厚度。",
+      "provenance": "web"
+    },
+    {
+      "title": "Wikimedia Commons · Gazeuse 饮料瓶盖实拍",
+      "url": "https://commons.wikimedia.org/wiki/File%3AGazeuse_PET_bottle_cap_%282019%29.jpg",
+      "kind": "detail",
+      "scope": "用于观察同类塑料盖外表面和边缘。照片未注明 PCO 型号，不作螺纹定标。",
+      "provenance": "web"
+    },
+    {
+      "title": "Screw Cap Torque Test of Bottles · 瓶盖扭矩试验",
+      "url": "https://www.youtube.com/watch?v=px7WBfl_liI",
+      "kind": "video",
+      "scope": "同类容器的装夹与测量参考，已核对视频标题和简介，未取得 1881 规格的扭矩曲线。",
+      "provenance": "web"
+    },
+    {
+      "title": "Captiva · PET 饮料瓶手拧场景",
+      "url": "https://cdnimg.webstaurantstore.com/images/products/large/800622/2762729.jpg",
+      "kind": "scene",
+      "scope": "一手固定直立瓶体，另一手遮住部分盖沿，邻瓶在案板上。盖纹和瓶口标准另据尺寸图。",
+      "provenance": "web",
+      "page": "https://www.webstaurantstore.com/12-oz-round-pet-clear-carafe-juice-bottle-with-white-lid-case/500JBR12OSWK.html"
+    }
+  ],
+  "cabinet": [
+    {
+      "title": "Sugatsune · LAMP 2100-24 柜锁",
+      "url": "https://www.sugatsune.com/cabinet-lock-2100-24/",
+      "kind": "detail",
+      "scope": "同型号锁具的外壳和安装件。仿真柜体是独立设计，钥匙齿位为合成数据。",
+      "provenance": "web"
+    },
+    {
+      "title": "Sugatsune · 2100 系列安装尺寸",
+      "url": "https://www.sugatsune.com/content/site-assets/201B_PDF/625.pdf#page=1",
+      "kind": "drawing",
+      "scope": "核对门板、锁体与扣板相对位置。仅用安装图的柜门工况。",
+      "provenance": "web"
+    },
+    {
+      "title": "Foster · 木作图 194",
+      "url": "https://www.gutenberg.org/cache/epub/43574/pg43574-images.html#fig194",
+      "kind": "drawing",
+      "scope": "框板门、竖框与层板结构的参考图。各任务重新设计了外形尺寸和锁具。",
+      "provenance": "repo"
+    },
+    {
+      "title": "IKEA · IVAR 松木柜室内实景",
+      "url": "https://www.ikea.com/gb/en/p/ivar-cabinet-pine-40033763/",
+      "kind": "scene",
+      "scope": "同类木柜的门板纹理、地面与层板阴影。实物为双门款，不能据此改写单门机构。",
+      "provenance": "web"
+    }
+  ],
+  "cabinet_stocked": [
+    {
+      "title": "Sugatsune · LAMP 2100-24 柜锁",
+      "url": "https://www.sugatsune.com/cabinet-lock-2100-24/",
+      "kind": "detail",
+      "scope": "同型号锁具的外壳和安装件。仿真柜体是独立设计，钥匙齿位为合成数据。",
+      "provenance": "web"
+    },
+    {
+      "title": "Sugatsune · 2100 系列安装尺寸",
+      "url": "https://www.sugatsune.com/content/site-assets/201B_PDF/625.pdf#page=1",
+      "kind": "drawing",
+      "scope": "核对门板、锁体与扣板相对位置。仅用安装图的柜门工况。",
+      "provenance": "web"
+    },
+    {
+      "title": "Foster · 木作图 194",
+      "url": "https://www.gutenberg.org/cache/epub/43574/pg43574-images.html#fig194",
+      "kind": "drawing",
+      "scope": "框板门、竖框与层板结构的参考图。各任务重新设计了外形尺寸和锁具。",
+      "provenance": "repo"
+    },
+    {
+      "title": "IKEA · IVAR 置物柜实景",
+      "url": "https://www.ikea.com/gb/en/p/ivar-cabinet-pine-40033763/",
+      "kind": "scene",
+      "scope": "用摆放书和盒子的柜内照片检查层板遮挡。参考柜为双门，摆件和重心独立设计。",
+      "provenance": "web"
+    },
+    {
+      "title": "IKEA · 食品罐与层板收纳实景",
+      "url": "https://www.ikea.com/ca/en/rooms/kitchen/how-to/how-to-organize-food-storage-containers-pub6b17d4b0/",
+      "kind": "scene",
+      "scope": "核对罐体与木层板的接触阴影及罐体间遮挡。载荷和开门时的滑移须另测。",
+      "provenance": "web"
+    }
+  ],
+  "change_refill": [
+    {
+      "title": "Cameron187 · Customizable Triangular Pen",
+      "url": "https://www.thingiverse.com/thing:1460520",
+      "kind": "drawing",
+      "scope": "直插笔杆锥度、台阶孔与芯管的源参数。没有对应的量产笔芯型号和实物插入力。",
+      "provenance": "repo"
+    },
+    {
+      "title": "Wikimedia Commons · BIC Cristal 笔实拍",
+      "url": "https://commons.wikimedia.org/wiki/File%3A04-BICcristal2008-03-26.jpg",
+      "kind": "detail",
+      "scope": "核对透明管身、笔尖和墨管的外观。参照笔与模拟三角笔杆外形不同。",
+      "provenance": "web"
+    },
+    {
+      "title": "BIC · Cristal Re’New 替芯笔",
+      "url": "https://eu.bic.com/en-gb/stationery/bic-cristal-renew",
+      "kind": "spec",
+      "scope": "同类芯管的替换方式参照。实物有推出按钮，仿真不采用该按钮机构。",
+      "provenance": "web"
+    },
+    {
+      "title": "BIC Cristal Re’New 可换芯圆珠笔评测",
+      "url": "https://www.youtube.com/watch?v=4fD9-2eSDzM",
+      "kind": "video",
+      "scope": "同类笔的拆装参考。仅查到视频标题与说明，不能据此确认旧芯顶出行程。",
+      "provenance": "web"
+    },
+    {
+      "title": "JetPens · 换芯操作分解实拍",
+      "url": "https://static2.jetpens.com/images/a/000/128/128952.jpg?q=90&s=bb26ffab34a47462f60ef0b138e337b6",
+      "kind": "scene",
+      "scope": "观察退芯后分离的笔杆、笔芯与端盖如何放在木桌上。拆卸机构可能不同。",
+      "provenance": "web",
+      "page": "https://www.jetpens.com/blog/ballpoint-and-gel-pens-tips-and-tricks/pt/950"
+    }
+  ],
+  "chest": [
+    {
+      "title": "TAKIGEN · C-334 转片锁产品图",
+      "url": "https://www.takigen.co.jp/products/detail/C-334/C-334%28%23300%29",
+      "kind": "detail",
+      "scope": "同系列五金的可见外形。图中的产品尾号不用于确定模拟配合。",
+      "provenance": "web"
+    },
+    {
+      "title": "TAKIGEN · C-334 外形和安装图",
+      "url": "https://th.c.misumi-ec.com/en/book/TAK1_THA_01/pdf/1249.pdf#page=1",
+      "kind": "drawing",
+      "scope": "核对锁体、转片长度与安装面。仿真盖钩和内腔布局独立设计。",
+      "provenance": "repo"
+    },
+    {
+      "title": "Foster · 木作图 149",
+      "url": "https://www.gutenberg.org/cache/epub/43574/pg43574-images.html#fig149",
+      "kind": "drawing",
+      "scope": "历史手帕盒的斜接和嵌入合页构造。不能据此推断首饰盒质量与开合阻力。",
+      "provenance": "repo"
+    },
+    {
+      "title": "木盒平盖与钥匙的桌面实拍",
+      "url": "https://thumbnail.coupangcdn.com/thumbnails/remote/657x657q90trim/image/vendor_inventory/e0be/36faee0fb5b9fe72456d2d68073bec01183922f8ead2bdae20320b76d7c9.jpeg",
+      "kind": "scene",
+      "scope": "核对合页、木板厚度观感、钥匙外露和箱底支承。锁型不同。",
+      "provenance": "web",
+      "page": "https://www.coupang.com/np/search?q=%EB%82%98%EB%AC%B4%EC%83%81%EC%9E%90"
+    }
+  ],
+  "chest_stocked": [
+    {
+      "title": "TAKIGEN · C-334 转片锁产品图",
+      "url": "https://www.takigen.co.jp/products/detail/C-334/C-334%28%23300%29",
+      "kind": "detail",
+      "scope": "同系列五金的可见外形。图中的产品尾号不用于确定模拟配合。",
+      "provenance": "web"
+    },
+    {
+      "title": "TAKIGEN · C-334 外形和安装图",
+      "url": "https://th.c.misumi-ec.com/en/book/TAK1_THA_01/pdf/1249.pdf#page=1",
+      "kind": "drawing",
+      "scope": "核对锁体、转片长度与安装面。仿真盖钩和内腔布局独立设计。",
+      "provenance": "repo"
+    },
+    {
+      "title": "Foster · 木作图 149",
+      "url": "https://www.gutenberg.org/cache/epub/43574/pg43574-images.html#fig149",
+      "kind": "drawing",
+      "scope": "历史手帕盒的斜接和嵌入合页构造。不能据此推断首饰盒质量与开合阻力。",
+      "provenance": "repo"
+    },
+    {
+      "title": "Mele · Trinity 分格首饰盒",
+      "url": "https://us.melejewelrybox.com/product/trinity",
+      "kind": "spec",
+      "scope": "对照上翻盖、戒指收纳区与分格方式。非同款，仅支持内腔布局比较。",
+      "provenance": "web"
+    },
+    {
+      "title": "Pottery Barn · 漆面首饰盒",
+      "url": "https://www.potterybarn.com/products/hello-gorgeous-white-lacquer-jewelry-box/",
+      "kind": "detail",
+      "scope": "同类首饰盒商品图，核对盒沿及漆面反射，不约束活动负载的接触参数。",
+      "provenance": "web"
+    },
+    {
+      "title": "木箱内的合页和撑杆",
+      "url": "https://i.etsystatic.com/19004331/r/il/1eb909/1928163440/il_794xN.1928163440_8eg3.jpg",
+      "kind": "scene",
+      "scope": "观察内壁厚度、开盖限位及台面反射。空箱照片无法验证内装物受力。",
+      "provenance": "web",
+      "page": "https://www.etsy.com/listing/704247606/16th-18th-century-antique-reproduction-5"
+    }
+  ],
+  "door_key": [
+    {
+      "title": "Foster · 木作图 194",
+      "url": "https://www.gutenberg.org/cache/epub/43574/pg43574-images.html#fig194",
+      "kind": "drawing",
+      "scope": "框板门、竖框与层板结构的参考图。各任务重新设计了外形尺寸和锁具。",
+      "provenance": "repo"
+    },
+    {
+      "title": "IKEA · IVAR 松木柜室内实景",
+      "url": "https://www.ikea.com/gb/en/p/ivar-cabinet-pine-40033763/",
+      "kind": "scene",
+      "scope": "同类木柜的门板纹理、地面与层板阴影。实物为双门款，不能据此改写单门机构。",
+      "provenance": "web"
+    },
+    {
+      "title": "Bachmann · 双栓机构历史图",
+      "url": "https://patentimages.storage.googleapis.com/a7/62/fb/95809f9a477a2c/US1526110.pdf#page=1",
+      "kind": "drawing",
+      "scope": "历史柜锁的运动关系参考。仅用于复核两栓与门板的相对运动。",
+      "provenance": "repo"
+    }
+  ],
+  "ear_tip": [
+    {
+      "title": "OpenEarable · 2.0 耳套和传感器近景",
+      "url": "https://open-earable.teco.edu/",
+      "kind": "detail",
+      "scope": "同系列耳套与出音嘴外观。模拟采用 2.0.1 机壳，硅胶内形独立构造。",
+      "provenance": "web"
+    },
+    {
+      "title": "Röddiger 等 · OpenEarable 2.0 图 5",
+      "url": "https://publikationen.bibliothek.kit.edu/1000180676/159683121#page=15",
+      "kind": "drawing",
+      "scope": "装配图说明耳套、出音嘴和滤网的相对位置，未给出硅胶套的模具尺寸。",
+      "provenance": "web"
+    },
+    {
+      "title": "OpenEarable · 2.0.1 机壳设计文件",
+      "url": "https://open-earable.teco.edu/assets/blob/OpenEarable-Enclosure-2.0.zip",
+      "kind": "drawing",
+      "scope": "对应机壳及出音嘴 CAD。不能直接用于拟合耳套弹性。",
+      "provenance": "repo"
+    },
+    {
+      "title": "iXBT · 入耳耳机和硅胶套",
+      "url": "https://img.ixbt.site/live/images/original/00/96/98/2023/08/11/852d467b41.jpg",
+      "kind": "scene",
+      "scope": "手捏胶套与导音嘴对位，木桌作背景。同类入耳结构，不能代替 OpenEarable 传感器或套筒尺寸。",
+      "provenance": "web",
+      "page": "https://www.ixbt.com/live/digs/obzor-naushnikov-kiwi-ears-quintet-rovno-tochno-monitorno.html"
+    }
+  ],
+  "earbuds": [
+    {
+      "title": "SoundGuys · AirPods Pro 2 开盒实拍",
+      "url": "https://www.soundguys.com/apple-airpods-pro-2nd-generation-review-78938/",
+      "kind": "detail",
+      "scope": "同代 USB-C 充电盒的槽口、内衬、耳机姿态与高光。吸合力需独立测量。",
+      "provenance": "web"
+    },
+    {
+      "title": "Apple · AirPods Pro 2 USB-C 充电盒尺寸图",
+      "url": "https://developer.apple.com/download/files/accessories/dimensional-drawings/magsafe-charging-case-usb-c-for-airpods-pro-2nd-generation.pdf#page=2",
+      "kind": "drawing",
+      "scope": "核对同型号充电盒的外轮廓和接口。弹片形变与磁力曲线不在尺寸图内。",
+      "provenance": "web"
+    },
+    {
+      "title": "Apple · AirPods Pro 第二代耳机尺寸图",
+      "url": "https://developer.apple.com/download/files/accessories/dimensional-drawings/airpods-pro-2nd-generation.pdf#page=2",
+      "kind": "drawing",
+      "scope": "同代耳机多视图和安装后的外轮廓。内部卡齿行程为模拟假设。",
+      "provenance": "web"
+    },
+    {
+      "title": "Apple · AirPods Pro 2 与 USB-C 盒技术规格",
+      "url": "https://support.apple.com/en-us/111834",
+      "kind": "spec",
+      "scope": "核对耳机与盒体包络。规格不包含耳套越坎力或充电盒闭合力。",
+      "provenance": "web"
+    },
+    {
+      "title": "Sophia Stark · 木桌上的 AirPods、充电盒和电脑",
+      "url": "https://unsplash.com/photos/a-pair-of-ear-buds-sitting-next-to-a-laptop-ysGi_INOZsQ",
+      "kind": "scene",
+      "scope": "同系列耳机和闭合充电盒置于电脑上，周围有键盘和手机。对照支撑面的反光与投影，无法辨别充电口版本。",
+      "provenance": "web"
+    }
+  ],
+  "jotter": [
+    {
+      "title": "Parker · Jotter 圆珠笔 1953170",
+      "url": "https://www.parkerpen.com/writing-types/collections/jotter/jotter-ballpoint-pen/SAP_1953170.html",
+      "kind": "spec",
+      "scope": "标准 Jotter 外形与原配 Quinkflow 笔芯。未提供内部弹簧和螺纹公差。",
+      "provenance": "web"
+    },
+    {
+      "title": "Parker · 圆珠笔换芯图，第 10 页",
+      "url": "https://assets.parkerpen.com/is/content/NewellRubbermaid/FWLA/Parker/Warranty/prk_wrrnt_lflt_ln-en.pdf#page=10",
+      "kind": "procedure",
+      "scope": "原厂将 Jotter 列入本组，核对杆件分离和笔芯朝向。仿真从旋开的笔杆开始。",
+      "provenance": "web"
+    },
+    {
+      "title": "ISO 12757-1 · 图 4 和表 3",
+      "url": "https://cdn.standards.iteh.ai/samples/73283/1b0bbd644c4d451d877b3aeca1354456/ISO-12757-1-2017.pdf#page=9",
+      "kind": "drawing",
+      "scope": "G2 笔芯外形及标称尺寸。与导孔和簧座的配合仍需测量。",
+      "provenance": "repo"
+    },
+    {
+      "title": "The Well-Appointed Desk · Parker Jotter 手写试笔页",
+      "url": "https://www.wellappointeddesk.com/2014/12/review-parker-jotter-ballpoint-pen/",
+      "kind": "scene",
+      "scope": "同系列圆珠笔横放在手写稿下缘，可对照笔杆、字迹与纸面接触阴影。配色和笔芯版本可能不同。",
+      "provenance": "web"
+    }
+  ],
+  "jotter_change": [
+    {
+      "title": "Parker · Jotter 圆珠笔 1953170",
+      "url": "https://www.parkerpen.com/writing-types/collections/jotter/jotter-ballpoint-pen/SAP_1953170.html",
+      "kind": "spec",
+      "scope": "标准 Jotter 外形与原配 Quinkflow 笔芯。未提供内部弹簧和螺纹公差。",
+      "provenance": "web"
+    },
+    {
+      "title": "Parker · 圆珠笔换芯图，第 10 页",
+      "url": "https://assets.parkerpen.com/is/content/NewellRubbermaid/FWLA/Parker/Warranty/prk_wrrnt_lflt_ln-en.pdf#page=10",
+      "kind": "procedure",
+      "scope": "原厂将 Jotter 列入本组，核对杆件分离和笔芯朝向。仿真从旋开的笔杆开始。",
+      "provenance": "web"
+    },
+    {
+      "title": "ISO 12757-1 · 图 4 和表 3",
+      "url": "https://cdn.standards.iteh.ai/samples/73283/1b0bbd644c4d451d877b3aeca1354456/ISO-12757-1-2017.pdf#page=9",
+      "kind": "drawing",
+      "scope": "G2 笔芯外形及标称尺寸。与导孔和簧座的配合仍需测量。",
+      "provenance": "repo"
+    },
+    {
+      "title": "Parker Jotter Premium Tower Grey 换芯演示",
+      "url": "https://www.youtube.com/watch?v=rCNHgqvtQg4",
+      "kind": "video",
+      "scope": "同系列取出和更换笔芯的操作参考。只核对视频条目，未测出行程和旋合角。",
+      "provenance": "web"
+    },
+    {
+      "title": "Pen Addict · Jotter 拆开后的木桌实拍",
+      "url": "https://images.squarespace-cdn.com/content/v1/5005c8fc84ae929b37214ebd/1404706359527-F2R1ZBSTSHSFG1UCP8D9/image-asset.jpeg",
+      "kind": "scene",
+      "scope": "比较金属笔芯、尾管、笔身在台面的轴线方向、反射和接触阴影。纪念款。",
+      "provenance": "web",
+      "page": "https://www.penaddict.com/blog/2014/7/7/parker-jotter-60th-anniversary-ballpoint-pen-review"
+    }
+  ],
+  "keycap": [
+    {
+      "title": "mimnix · MIMKB-83 装配及材料清单",
+      "url": "https://github.com/mimnix/mimkb-83#wiring-instructions",
+      "kind": "procedure",
+      "scope": "核对外壳装配顺序、四个 8 × 2.5 mm 脚垫与轴体。原作使用 Outemu，任务组合了 MX 和 DSA。",
+      "provenance": "web"
+    },
+    {
+      "title": "mimnix · MIMKB-83 轴体安装实拍",
+      "url": "https://raw.githubusercontent.com/mimnix/mimkb-83/main/assets/Plate_w_switches.jpg",
+      "kind": "detail",
+      "scope": "对照机壳拼缝、稳定器槽和边框。仅核对机壳，不移植轴体的颜色与力值。",
+      "provenance": "web"
+    },
+    {
+      "title": "mimnix · MIMKB-83 整机实拍",
+      "url": "https://raw.githubusercontent.com/mimnix/mimkb-83/main/assets/Keyboard.jpg",
+      "kind": "detail",
+      "scope": "同来源成品的键区排布和机壳比例。原作 Cherry 轮廓与模拟 DSA 键帽不同。",
+      "provenance": "web"
+    },
+    {
+      "title": "MIMKB-83 · 机壳 FreeCAD 与 STL",
+      "url": "https://github.com/mimnix/mimkb-83/tree/b3caa0b2120fb7ba820a438e0f6c3706ac9c9b9f/model/body",
+      "kind": "drawing",
+      "scope": "固定版本的机壳构造参考，不能由刚性网格推断脚垫压缩量。",
+      "provenance": "repo"
+    },
+    {
+      "title": "KeyV2 · DSA 键帽建模源文件",
+      "url": "https://github.com/rsheldiii/KeyV2/tree/b76fc920fd0e466265f8e3f5042eebeec2396ea8/src",
+      "kind": "drawing",
+      "scope": "核对本任务的 DSA 第三排 1U 键帽包络和上表面。",
+      "provenance": "repo"
+    },
+    {
+      "title": "CHERRY · MX RED 开关",
+      "url": "https://www.cherry.de/en-us/product/mx2a-red",
+      "kind": "spec",
+      "scope": "同类轴参考预行程 2 mm、总行程 4 mm。45 cN 是触发力，不能代替压装力。",
+      "provenance": "web"
+    },
+    {
+      "title": "iFixit · Shadow-X 键帽更换图解",
+      "url": "https://www.ifixit.com/Guide/Epomaker+Shadow-X+Keycap+Replacement/178443",
+      "kind": "procedure",
+      "scope": "不同键盘的拆装实拍。对照键帽定向、按压和邻键遮挡。",
+      "provenance": "web"
+    },
+    {
+      "title": "KeebTalk · Space65 机械键盘装配工作台",
+      "url": "https://www.keebtalk.com/t/space65-build-journey/6650",
+      "kind": "scene",
+      "scope": "可见深色桌垫、裸露轴体、散放键帽及拔键器。Space65 与 MIMKB-83 不同，仅参考拆装布局和遮挡。",
+      "provenance": "web"
+    }
+  ],
+  "laptop_power": [
+    {
+      "title": "MNT · Finishing Reform",
+      "url": "https://mntre.com/media/reform_md/2020-01-18-finishing-reform.html",
+      "kind": "spec",
+      "scope": "早期 Reform 左侧的圆形电源口与邻接端口布局。以 R2 开源图复核最终尺寸。",
+      "provenance": "web"
+    },
+    {
+      "title": "MNT Research Community · 电源口识别",
+      "url": "https://community.mnt.re/t/what-is-the-charging-port/2658",
+      "kind": "spec",
+      "scope": "核对原型的 J1 直流插座，与后续 USB-C 供电版分开。",
+      "provenance": "web"
+    },
+    {
+      "title": "Adafruit · 3310 圆形电源插头近景",
+      "url": "https://www.adafruit.com/product/3310",
+      "kind": "detail",
+      "scope": "同规格 5.5 × 2.1 mm 插头的内外壁和前端。尾部防折套与模拟件不同。",
+      "provenance": "web"
+    },
+    {
+      "title": "MNT Reform · R2 机壳和电路板设计",
+      "url": "https://source.mnt.re/reform/reform/-/tree/73c561875a542665881ee8266c7242f327388084",
+      "kind": "drawing",
+      "scope": "仿真参考的开源版本。按面板和 J1 图检查插口高度，内部弹片另需标定。",
+      "provenance": "repo"
+    },
+    {
+      "title": "Ars Technica · MNT Reform 机身实拍",
+      "url": "https://arstechnica.com/gadgets/2022/01/review-mnt-reform-laptop-has-fully-open-hardware-and-software-for-better-or-worse/",
+      "kind": "detail",
+      "scope": "同系列机壳、面板接缝和端盖材质。早期评测样机不能代替插口尺寸图。",
+      "provenance": "web"
+    },
+    {
+      "title": "Jeff Geerling · MNT Reform 实机评测工作台",
+      "url": "https://www.jeffgeerling.com/blog/2024/mnt-reform-hackable-laptop-not-everyone/",
+      "kind": "scene",
+      "scope": "同系列电脑开机操作时的左侧走线、手腕位置和木桌上散放的零件。无法从照片确定圆口版本。",
+      "provenance": "web"
+    }
+  ],
+  "laptop_usbc": [
+    {
+      "title": "MNT · Reform 3.0 主板",
+      "url": "https://shop.mntre.com/products/mnt-reform-motherboard-30",
+      "kind": "spec",
+      "scope": "同版本圆口改为 USB-C 供电时的主板和面板变化。",
+      "provenance": "web"
+    },
+    {
+      "title": "Adafruit · 5978 USB-C 插头多视角实拍",
+      "url": "https://www.adafruit.com/product/5978",
+      "kind": "detail",
+      "scope": "对应开源插头的前端和金属外壳。演示板和模拟线缆的尾部不同。",
+      "provenance": "web"
+    },
+    {
+      "title": "MNT · Reform 主板 3.0 版 J12",
+      "url": "https://source.mnt.re/reform/reform/-/blob/73c561875a542665881ee8266c7242f327388084/reform2-motherboard30-pcb/reform2-motherboard30.kicad_pcb",
+      "kind": "drawing",
+      "scope": "定位 J12 母座在电路板上相对于机壳的位置，触片刚度需实测。",
+      "provenance": "repo"
+    },
+    {
+      "title": "MNT · Reform 3.0 端口面板",
+      "url": "https://source.mnt.re/reform/reform/-/blob/73c561875a542665881ee8266c7242f327388084/reform2-case-ports/ports-r3-v2-a.svg",
+      "kind": "drawing",
+      "scope": "同版本面板开口与邻接端口。仅用于几何和遮挡核对。",
+      "provenance": "repo"
+    },
+    {
+      "title": "Adafruit · 5978 插头 STEP",
+      "url": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5978%20USB-C%20Plug%20Breakout/5978%20USB-C%20Plug%20Breakout.step",
+      "kind": "drawing",
+      "scope": "约束 USB-C 公头外廓，不能推定不同厂商的母座和焊点尺寸。",
+      "provenance": "repo"
+    },
+    {
+      "title": "MNT Research · Jacqueline 的自制 Reform 工作台",
+      "url": "https://mntre.com/media/reform_md/2022-07-01-july-update.html",
+      "kind": "scene",
+      "scope": "同系列改装机。核对桌垫、设备间距与两侧线缆的自然弯曲，外壳及主板定制，不能用来定位 USB-C 口。",
+      "provenance": "web"
+    }
+  ],
+  "lens": [
+    {
+      "title": "Canon EOS R50 · RF 与 RF-S 卡口装卸图解",
+      "url": "https://cam.start.canon/en/C011/manual/html/UG-01_Preparations_0060.html",
+      "kind": "procedure",
+      "scope": "核对标记对齐、转动和锁止的次序。模拟为通用卡口，不能套用实机旋转角。",
+      "provenance": "web"
+    },
+    {
+      "title": "Canon EOS R50 镜头安装演示",
+      "url": "https://www.youtube.com/watch?v=cK-lua40XXU",
+      "kind": "video",
+      "scope": "同类相机的机身固定和安装动作参考。仅核对视频条目，未逐帧测量。",
+      "provenance": "web"
+    },
+    {
+      "title": "Canon · 机身与镜头手持对位",
+      "url": "https://i1.adis.ws/i/canon/3086C003_Battery-Grip-BG-E22_03?aspect=1%3A1&bg=rgb%28245%2C246%2C246%29&fmt=webp&qlt=80&sm=aspect&w=940",
+      "kind": "scene",
+      "scope": "核对金属卡口与镜尾、指尖遮挡、背带垂落。机身型号和适配器不同。",
+      "provenance": "web",
+      "page": "https://en.canon-me.com/store/ae/canon-ef-eos-r-control-ring-mount-adapter/2972C005/"
+    }
+  ],
+  "lint_filter": [
+    {
+      "title": "Samsung · 波轮洗衣机 Magic Filter 图解",
+      "url": "https://www.samsung.com/za/support/home-appliances/how-to-clean-the-magic-filter-in-samsung-washing-machine/",
+      "kind": "procedure",
+      "scope": "同类滤网下缘先入、上缘压至卡合的次序。两底脚间距和卡扣行程需独立量取。",
+      "provenance": "web"
+    },
+    {
+      "title": "Samsung · 顶开洗衣机 Magic Filter 清理视频",
+      "url": "https://www.samsung.com/in/support/home-appliances/samsung-top-load-washing-machine-how-to-clean-magic-filter/",
+      "kind": "video",
+      "scope": "原厂视频页用于核对桶壁与滤网的相对朝向。未据此确定具体机型公差。",
+      "provenance": "web"
+    },
+    {
+      "title": "洗衣桶侧壁滤盒的取出位置",
+      "url": "https://hc.com.vn/i/ecommerce/media/ck2943518-bo-loc-xo-vai-bi-tac-may-giat-khong-xa-duoc-nuoc.jpg",
+      "kind": "scene",
+      "scope": "可见滤网开口、圆筒内壁压花和手指拨动处。图为操作拼图，限于布局与遮挡。",
+      "provenance": "web",
+      "page": "https://hc.com.vn/ords/nnews/may-giat-khong-xa-nuoc"
+    }
+  ],
+  "lockbox": [
+    {
+      "title": "DrLex · 桌面上的开盖宝箱实拍",
+      "url": "https://raw.githubusercontent.com/DrLex0/print3D-hinged-locked-treasure-chest/36c6c585fdd85482ad17b132da84be9e6bab284b/images/chest1.jpg",
+      "kind": "scene",
+      "scope": "同设计来源的成品。可见盖上扣钩、插入的钥匙、合页和层纹，拍摄样件的比例需单独核对。",
+      "provenance": "web"
+    },
+    {
+      "title": "DrLex · 两倍尺寸打印件",
+      "url": "https://github.com/DrLex0/print3D-hinged-locked-treasure-chest/tree/36c6c585fdd85482ad17b132da84be9e6bab284b/Scaled200Pct",
+      "kind": "drawing",
+      "scope": "仿真参考的宝箱、钥匙与锁扣网格。打印弹性和摩擦不由网格确定。",
+      "provenance": "repo"
+    },
+    {
+      "title": "DrLex · 宝箱装配记录",
+      "url": "https://github.com/DrLex0/print3D-hinged-locked-treasure-chest",
+      "kind": "procedure",
+      "scope": "对照箱盖、合页和扣件的装配及打印公差说明，模型受力尚未据此标定。",
+      "provenance": "web"
+    }
+  ],
+  "mac_mag": [
+    {
+      "title": "Apple Developer · MacBook Pro 14 英寸尺寸图索引",
+      "url": "https://developer.apple.com/accessories/dimensional-drawings/",
+      "kind": "drawing",
+      "scope": "选择 14 英寸机身图并核对代次。网页会更新，坐标和孔位先按已有模型版本保留。",
+      "provenance": "web"
+    },
+    {
+      "title": "iFixit · MacBook Pro 14 英寸 MagSafe 拆装图",
+      "url": "https://www.ifixit.com/Guide/MacBook%2BPro%2B14-Inch%2B2021%2BMagSafe%2BPort%2BReplacement/150901",
+      "kind": "procedure",
+      "scope": "用 2021 款实拍核对入口边缘、端口模组和机壳接缝。磁力与导通未测。",
+      "provenance": "web"
+    },
+    {
+      "title": "Apple · Mac 笔记本充电说明",
+      "url": "https://support.apple.com/en-euro/102397",
+      "kind": "procedure",
+      "scope": "核对 MagSafe 3 插头接近与吸合方向。不同机身的端口位置需另查。",
+      "provenance": "web"
+    },
+    {
+      "title": "Danawa · 2021 款 MacBook Pro 木桌上 MagSafe 充电测试",
+      "url": "https://dpg.danawa.com/mobile/community/view?boardSeq=28&listSeq=5069525",
+      "kind": "scene",
+      "scope": "文章首图可对照左侧插头、线材越过木桌边缘的弯曲和屏幕反光。机身尺寸未确认与模型一致。",
+      "provenance": "web"
+    }
+  ],
+  "mac_usb": [
+    {
+      "title": "Adafruit · 5978 插头 STEP",
+      "url": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5978%20USB-C%20Plug%20Breakout/5978%20USB-C%20Plug%20Breakout.step",
+      "kind": "drawing",
+      "scope": "约束 USB-C 公头外廓，不能推定不同厂商的母座和焊点尺寸。",
+      "provenance": "repo"
+    },
+    {
+      "title": "Apple Developer · MacBook Pro 14 英寸尺寸图索引",
+      "url": "https://developer.apple.com/accessories/dimensional-drawings/",
+      "kind": "drawing",
+      "scope": "选择 14 英寸机身图并核对代次。网页会更新，坐标和孔位先按已有模型版本保留。",
+      "provenance": "web"
+    },
+    {
+      "title": "iFixit · MacBook Pro 14 英寸 USB-C 模组拆装图",
+      "url": "https://www.ifixit.com/Guide/MacBook%2BPro%2B14-Inch%2B2021%2BUSB-C%2BPorts%2BReplacement/150905",
+      "kind": "procedure",
+      "scope": "用 2021 款实拍核对母座与侧壁装配关系。由拆解图不能测得接触力。",
+      "provenance": "web"
+    },
+    {
+      "title": "Apple · Mac 笔记本充电说明",
+      "url": "https://support.apple.com/en-euro/102397",
+      "kind": "procedure",
+      "scope": "对照 USB-C 电源线连接方式。图中也有其他机型，不采用其孔距。",
+      "provenance": "web"
+    },
+    {
+      "title": "Danawa · MacBook Pro 桌边扩展坞供电实拍",
+      "url": "https://dpg.danawa.com/mobile/community/view?boardSeq=28&listSeq=5069525",
+      "kind": "scene",
+      "scope": "同系列电脑。第二张实拍展示左侧扩展坞与线缆在桌边的净空，供电线接入扩展坞，不能用来定位机身原生插口。",
+      "provenance": "web"
+    }
+  ],
+  "p52": [
+    {
+      "title": "Notebookcheck · ThinkPad P52 后侧实拍",
+      "url": "https://www.notebookcheck.net/Lenovo-ThinkPad-P52-i7-P1000-FHD-Workstation-Review.322974.0.html",
+      "kind": "detail",
+      "scope": "同型号的方形电源口与双 Thunderbolt 3、HDMI、网口相对位置。",
+      "provenance": "web"
+    },
+    {
+      "title": "Lenovo · ThinkPad P52 PSREF",
+      "url": "https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_P52/ThinkPad_P52_Spec.PDF",
+      "kind": "spec",
+      "scope": "核对非触控机身尺寸、接口及电源适配器类型。",
+      "provenance": "web"
+    },
+    {
+      "title": "Lenovo · ThinkPad P52 用户手册后视图",
+      "url": "https://download.lenovo.com/pccbbs/mobiles_pdf/p52_ug_20m9_20ma_ug_en.pdf#page=24",
+      "kind": "drawing",
+      "scope": "同型号的机身后侧连接器布局。由图估读的横坐标仍需同机实测。",
+      "provenance": "web"
+    },
+    {
+      "title": "ThinkPad P52 与电源适配器",
+      "url": "https://frankfurt.apollo.olxcdn.com/v1/files/hukr07ztfkad-BG/image%3Bs%3D3024x4032",
+      "kind": "scene",
+      "scope": "售卖图可见开盖姿态与线圈位置，方口内腔与电气触点另核。",
+      "provenance": "web",
+      "page": "https://www.olx.bg/d/ad/lenovo-thinkpad-p52-workstation-intel-i7-32gb-ram-nvidia-quadro-CID632-ID9UTcZ.html"
+    }
+  ],
+  "pods": [
+    {
+      "title": "Apple · AirPods Pro 第二代耳机尺寸图",
+      "url": "https://developer.apple.com/download/files/accessories/dimensional-drawings/airpods-pro-2nd-generation.pdf#page=2",
+      "kind": "drawing",
+      "scope": "同代耳机多视图和安装后的外轮廓。内部卡齿行程为模拟假设。",
+      "provenance": "web"
+    },
+    {
+      "title": "Apple · AirPods Pro 2 与 USB-C 盒技术规格",
+      "url": "https://support.apple.com/en-us/111834",
+      "kind": "spec",
+      "scope": "核对耳机与盒体包络。规格不包含耳套越坎力或充电盒闭合力。",
+      "provenance": "web"
+    },
+    {
+      "title": "Apple · AirPods Pro 耳套拆装指引",
+      "url": "https://support.apple.com/en-mide/guide/airpods/dev7ed6f2ebc/web",
+      "kind": "procedure",
+      "scope": "对照耳套基部的持握方向和扣合终态。不能由提示音推算反力。",
+      "provenance": "web"
+    },
+    {
+      "title": "SoundGuys · AirPods Pro 2 耳套及耳机实拍",
+      "url": "https://www.soundguys.com/apple-airpods-pro-2nd-generation-review-78938/",
+      "kind": "detail",
+      "scope": "同代耳套、充电盒和耳机的外形对照，卡扣受力未标定。",
+      "provenance": "web"
+    },
+    {
+      "title": "Apple · US11523205B2 耳套结构图",
+      "url": "https://patents.google.com/patent/US11523205B2/en",
+      "kind": "drawing",
+      "scope": "相近连接构造的示意，实际代次和公差仍需独立核实。",
+      "provenance": "repo"
+    },
+    {
+      "title": "白色耳机与耳套托盘",
+      "url": "https://cdn.mobilecity.vn/mobilecity-vn/images/2022/09/cach-thay-num-tai-nghe-airpods-pro-va-test-do-vua-van-1.jpg",
+      "kind": "scene",
+      "scope": "核对桌面零件分布、套口和指尖遮挡。非官方来源，不能确认代次或卡扣规格。",
+      "provenance": "web",
+      "page": "https://mobilecity.vn/tin-tuc/cach-thay-num-tai-nghe-airpods-pro-va-test-do-vua-van.html"
+    }
+  ],
+  "refill": [
+    {
+      "title": "Cameron187 · Customizable Triangular Pen",
+      "url": "https://www.thingiverse.com/thing:1460520",
+      "kind": "drawing",
+      "scope": "直插笔杆锥度、台阶孔与芯管的源参数。没有对应的量产笔芯型号和实物插入力。",
+      "provenance": "repo"
+    },
+    {
+      "title": "Wikimedia Commons · BIC Cristal 笔实拍",
+      "url": "https://commons.wikimedia.org/wiki/File%3A04-BICcristal2008-03-26.jpg",
+      "kind": "detail",
+      "scope": "核对透明管身、笔尖和墨管的外观。参照笔与模拟三角笔杆外形不同。",
+      "provenance": "web"
+    },
+    {
+      "title": "BIC · Cristal Re’New 替芯笔",
+      "url": "https://eu.bic.com/en-gb/stationery/bic-cristal-renew",
+      "kind": "spec",
+      "scope": "同类芯管的替换方式参照。实物有推出按钮，仿真不采用该按钮机构。",
+      "provenance": "web"
+    },
+    {
+      "title": "笔芯装入的手部近景",
+      "url": "https://pilotpen.com.au/img/containers/images/pens/g2-retractable/g2-refilling.jpg/25c22c14e9f403aa877cd92da4dce80f/g2-refilling.jpg",
+      "kind": "scene",
+      "scope": "观察两端支承和手指遮挡，不能由照片确定滑配间隙。",
+      "provenance": "web",
+      "page": "https://pilotpen.com.au/pens/g-2-retractable"
+    }
+  ],
+  "remote": [
+    {
+      "title": "Adafruit · TV-B-Gone 双 AA 装配实拍",
+      "url": "https://learn.adafruit.com/tv-b-gone-kit/solder-it",
+      "kind": "procedure",
+      "scope": "核对同类双电池座安装与两节电池的朝向。仿真遥控器外壳另有来源。",
+      "provenance": "web"
+    },
+    {
+      "title": "KiCad · Keystone 2462 双 AA 电池座",
+      "url": "https://gitlab.com/kicad/libraries/kicad-packages3D/-/blob/master/Battery.3dshapes/BatteryHolder_Keystone_2462_2xAA.step",
+      "kind": "drawing",
+      "scope": "电池座的参考 STEP。模型省略引脚，外壳和橡胶按键不是该零件的一部分。",
+      "provenance": "repo"
+    },
+    {
+      "title": "Innerscene · 电视遥控器三维模型",
+      "url": "https://www.innerscene.com/tools/library/3d-parts/tv-remote-control-generic-rubber-key-pad-300c0333",
+      "kind": "drawing",
+      "scope": "核对手柄、按键和面朝下支撑面。电池仓为另配组件。",
+      "provenance": "repo"
+    },
+    {
+      "title": "Retro Unit · 遥控器电池仓实拍",
+      "url": "https://retrounit.com.au/cdn/shop/products/284894014342-2.jpg?v=1658866083&width=1946",
+      "kind": "scene",
+      "scope": "观察双槽的分隔、滑盖、弹簧和手的遮挡。不假设电池型号相同。",
+      "provenance": "web",
+      "page": "https://retrounit.com.au/products/genuine-lg-akb72914276-remote-control-for-tv"
+    }
+  ],
+  "shirt_button": [
+    {
+      "title": "FreeSewing · Simon 衬衫纸样",
+      "url": "https://freesewing.eu/docs/designs/simon/",
+      "kind": "drawing",
+      "scope": "原型门襟和扣眼位置的来源。折叠范围与局部开口的柔性结构由模拟设计。",
+      "provenance": "web"
+    },
+    {
+      "title": "thistof · 公制钮扣参数模型",
+      "url": "https://www.thingiverse.com/thing:1729283",
+      "kind": "drawing",
+      "scope": "核对四孔结构和外廓。模型直径及缝线受力依据项目参数。",
+      "provenance": "repo"
+    },
+    {
+      "title": "衬衫纽扣开合分步演示",
+      "url": "https://www.youtube.com/watch?v=wjZH1KtUysM",
+      "kind": "video",
+      "scope": "对照穿扣动作与布料遮挡。已核对视频条目，未实测同款衣料形变。",
+      "provenance": "web"
+    },
+    {
+      "title": "条纹衬衫门襟与手指操作",
+      "url": "https://dziendobry.tvn.pl/_e/i/najnowsze/cdn-zdjecie-twc2jp-guziki-w-damskich-i-meskich-koszulach-dlaczego-znajduja-sie-po-przeciwnych-stronach-ph5780764/alternates/WEBP_SQUARE_1280",
+      "kind": "scene",
+      "scope": "观察扣合时门襟重叠、局部起皱和纽扣的相对位置。面料刚度未知。",
+      "provenance": "web",
+      "page": "https://dziendobry.tvn.pl/moda-i-uroda/damskie-i-meskie-koszule-dlaczego-maja-guziki-po-przeciwnych-stronach-st5780663"
+    }
+  ],
+  "stapler": [
+    {
+      "title": "Blue Summit · 订书机装钉图解",
+      "url": "https://www.bluesummitsupplies.com/pages/copy-of-copy-of-loading-instructions-3-pack-plastic-stapler",
+      "kind": "procedure",
+      "scope": "同类上装订书机的开盖、钉脚朝下及合盖过程。开盖角和推簧参数独立。",
+      "provenance": "web"
+    },
+    {
+      "title": "PaperPro · inPOWER 与 inJOY 20 装钉演示",
+      "url": "https://vimeo.com/88375180",
+      "kind": "video",
+      "scope": "对照桌面整条订书钉装入时的操作。型号不同，不能移植推块结构或行程。",
+      "provenance": "web"
+    },
+    {
+      "title": "Swingline · Standard Staples 规格",
+      "url": "https://www.swingline.com/p/staplers/stapling-accessories/standard-staples/",
+      "kind": "spec",
+      "scope": "参考 U 形钉腿长和成排供料形态，不能推定本任务整排的数量和宽度。",
+      "provenance": "web"
+    },
+    {
+      "title": "Swingline · 开盖装钉桌面",
+      "url": "https://i5.walmartimages.com/asr/527d342a-18cb-4528-9af4-0cbd9fffeace.bd42092ce2c08cc6340038d3c5952188.jpeg?odnBg=FFFFFF&odnHeight=768&odnWidth=768",
+      "kind": "scene",
+      "scope": "核对压盖张角、钉条与料槽对位、金属导轨和桌面阴影。不同型号的弹簧力未知。",
+      "provenance": "web",
+      "page": "https://www.walmart.com/ip/183305499"
+    }
+  ],
+  "x230": [
+    {
+      "title": "Notebookcheck · ThinkPad X230 后侧实拍",
+      "url": "https://www.notebookcheck.net/Lenovo-ThinkPad-X230-2306-2AU-Laptop-Review.75317.0.html",
+      "kind": "detail",
+      "scope": "同型号后部 20 V 电源口的朝向、开孔和外壳遮挡。",
+      "provenance": "web"
+    },
+    {
+      "title": "Lenovo · ThinkPad X230 PSREF",
+      "url": "https://psref.lenovo.com/syspool/Sys/PDF/withdrawnbook/ThinkPad_X230.pdf#page=2",
+      "kind": "spec",
+      "scope": "核对机身包络和供电接口，插头内部接触弹性仍为仿真假设。",
+      "provenance": "web"
+    },
+    {
+      "title": "SparePartWorld · ADLX65NCT2A 圆头适配器",
+      "url": "https://www.sparepartworld.com/laptop-spare-parts/ac-adapters/adapter-adlx65nct2a-144664615",
+      "kind": "spec",
+      "scope": "同类插头直径和伸出长度，不能认定为每种 X230 配置的原装线。",
+      "provenance": "repo"
+    },
+    {
+      "title": "ThinkPad 与圆口电源的工作桌",
+      "url": "https://miro.medium.com/v2/resize%3Afit%3A1400/1%2A03t0XaU-YAcPiNwAUVyQzg.jpeg",
+      "kind": "scene",
+      "scope": "对照键盘、适配器和软线自然堆放。插头和接口未连接，不用于推断插入深度。",
+      "provenance": "web",
+      "page": "https://medium.com/blockstream/build-a-pretty-good-lightning-network-node-468778a078b7"
+    }
+  ],
+  "yellow_leaf": [
+    {
+      "title": "威斯康星大学推广部 · 盆栽绿萝照片",
+      "url": "https://hort.extension.wisc.edu/articles/pothos-epipremmum-aureum/",
+      "kind": "scene",
+      "scope": "同种植株的垂叶、枝条层次和盆栽布置。盆器和灯光仅供视觉对照。",
+      "provenance": "web"
+    },
+    {
+      "title": "北卡州立大学 · Golden Pothos 图集",
+      "url": "https://plants.ces.ncsu.edu/plants/epipremnum-aureum/common-name/golden-pothos/",
+      "kind": "detail",
+      "scope": "对照斑纹、叶片朝向与叶柄连接。照片不能给出摘取负载。",
+      "provenance": "web"
+    },
+    {
+      "title": "Chen · 绿萝品种论文表 3",
+      "url": "https://journals.ashs.org/downloadpdf/view/journals/hortsci/59/12/article-p1736.pdf#page=4",
+      "kind": "measurement",
+      "scope": "论文检索页收录 Golden Pothos 对照组。仅用于叶片尺寸与离散性，未测黄叶脱离力。",
+      "provenance": "web"
+    }
+  ],
+  "zip_bag": [
+    {
+      "title": "Wikimedia Commons · 压合袋成品照片",
+      "url": "https://commons.wikimedia.org/wiki/File%3ADruckverschlussbeutel.jpg",
+      "kind": "detail",
+      "scope": "同类透明袋的薄膜边缘、焊边与封口外观，不据图确定材料厚度。",
+      "provenance": "web"
+    },
+    {
+      "title": "Wikimedia Commons · 压合封口剖面近景",
+      "url": "https://commons.wikimedia.org/wiki/File%3AZipLock_3.jpg",
+      "kind": "detail",
+      "scope": "同类袋口的扣条包覆和相交关系。截面尺寸与任务依据的历史设计分开。",
+      "provenance": "web"
+    },
+    {
+      "title": "US4795269A · 压合袋扣条剖面",
+      "url": "https://patents.google.com/patent/US4795269A/en",
+      "kind": "drawing",
+      "scope": "模型采用的历史单槽构造。不能等同现售产品或据此推断实际密封性。",
+      "provenance": "web"
+    },
+    {
+      "title": "Toppits · 压合袋双手操作图",
+      "url": "https://static01.galaxus.com/productimages/5/3/5/1/0/8/7/8/4/3/0/2/8/9/1/1/1/6/0/d056dd80-f132-4817-a291-d2707a0fd18c_cropped.jpg_720.jpeg",
+      "kind": "scene",
+      "scope": "核对薄膜透明性、封边和受压位置。图中的双道封边不可直接作为模拟袋的尺寸。",
+      "provenance": "web",
+      "page": "https://www.galaxus.ch/de/s7/product/toppits-doppelverschluss-gefrierbeutel-safeloc-25x-lebensmittelverpackung-5748722"
+    }
+  ],
+  "zipper": [
+    {
+      "title": "YKK · 开尾与双开尾拉链操作图",
+      "url": "https://lyncs.ykkfastening.com/shop/pages/about_products_10.aspx",
+      "kind": "procedure",
+      "scope": "使用第一节开尾款图示核对插销入盒、扶住底座及上拉顺序。齿距和行程属于模拟设计。",
+      "provenance": "web"
+    },
+    {
+      "title": "YKK · 拉链操作视频目录",
+      "url": "https://lyncs.ykkfastening.com/shop/pages/movie.aspx",
+      "kind": "video",
+      "scope": "可参照双开尾拉链的底端对齐与手部遮挡。双拉头的运动约束不能套入单拉头场景。",
+      "provenance": "web"
+    },
+    {
+      "title": "iFixit · VAUDE 夹克拉链操作",
+      "url": "https://guide-images.cdn.ifixit.com/igi/lWCWBgmBBOTEcUey.medium",
+      "kind": "scene",
+      "scope": "核对开尾、布带折皱和手指对拉头的遮挡。维修图不能确定拉力。",
+      "provenance": "web",
+      "page": "https://www.ifixit.com/Guide/How%2Bdo%2BI%2Breplace%2Ba%2Bbroken%2Bzip%2Bon%2Bmy%2BVaude%2Bjacket-/69115"
+    }
+  ]
+}

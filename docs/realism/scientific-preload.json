@@ -1,0 +1,348 @@
+{
+  "0": {
+    "spring_preload_N": 0.2713087218942572,
+    "at_timestep_us": {
+      "500": [
+        {
+          "peak_N": 0.0,
+          "contact_loss_count": 0,
+          "longest_loss_ms": 0.0,
+          "contact_at_end": true,
+          "peak_outward_um": 0.029245561004746845,
+          "residual_um": -0.010271538177693555
+        },
+        {
+          "peak_N": 0.09,
+          "contact_loss_count": 0,
+          "longest_loss_ms": 0.0,
+          "contact_at_end": true,
+          "peak_outward_um": 0.0589664879257408,
+          "residual_um": -0.008727316343623483
+        },
+        {
+          "peak_N": 0.2713087218942572,
+          "contact_loss_count": 0,
+          "longest_loss_ms": 0.0,
+          "contact_at_end": true,
+          "peak_outward_um": 0.24566511104654212,
+          "residual_um": -0.004412527479666849
+        },
+        {
+          "peak_N": 0.4069630828413858,
+          "contact_loss_count": 1,
+          "longest_loss_ms": 7.0,
+          "contact_at_end": true,
+          "peak_outward_um": 56.723685499365594,
+          "residual_um": -7.302486892037348
+        },
+        {
+          "peak_N": 0.5426174437885144,
+          "contact_loss_count": 1,
+          "longest_loss_ms": 8.5,
+          "contact_at_end": true,
+          "peak_outward_um": 152.92949900341353,
+          "residual_um": -0.7816916076566676
+        }
+      ],
+      "62.5": [
+        {
+          "peak_N": 0.0,
+          "contact_loss_count": 0,
+          "longest_loss_ms": 0.0,
+          "contact_at_end": true,
+          "peak_outward_um": 0.006202666549937172,
+          "residual_um": -0.008539617414687038
+        },
+        {
+          "peak_N": 0.09,
+          "contact_loss_count": 0,
+          "longest_loss_ms": 0.0,
+          "contact_at_end": true,
+          "peak_outward_um": 0.07225911825475476,
+          "residual_um": 0.00011702597625082604
+        },
+        {
+          "peak_N": 0.2713087218942572,
+          "contact_loss_count": 0,
+          "longest_loss_ms": 0.0,
+          "contact_at_end": true,
+          "peak_outward_um": 0.22637253845404542,
+          "residual_um": -0.008119777160727924
+        },
+        {
+          "peak_N": 0.4069630828413858,
+          "contact_loss_count": 1,
+          "longest_loss_ms": 6.6875,
+          "contact_at_end": true,
+          "peak_outward_um": 56.91720018572916,
+          "residual_um": -2.992011758251668
+        },
+        {
+          "peak_N": 0.5426174437885144,
+          "contact_loss_count": 1,
+          "longest_loss_ms": 8.5625,
+          "contact_at_end": true,
+          "peak_outward_um": 153.15984538821516,
+          "residual_um": -1.5917363999078007
+        }
+      ],
+      "31.25": [
+        {
+          "peak_N": 0.0,
+          "contact_loss_count": 0,
+          "longest_loss_ms": 0.0,
+          "contact_at_end": true,
+          "peak_outward_um": 0.00678863002127845,
+          "residual_um": -0.005006725489303506
+        },
+        {
+          "peak_N": 0.09,
+          "contact_loss_count": 0,
+          "longest_loss_ms": 0.0,
+          "contact_at_end": true,
+          "peak_outward_um": 0.0695876681840559,
+          "residual_um": -0.00872230718811177
+        },
+        {
+          "peak_N": 0.2713087218942572,
+          "contact_loss_count": 0,
+          "longest_loss_ms": 0.0,
+          "contact_at_end": true,
+          "peak_outward_um": 0.22001141029692328,
+          "residual_um": -0.0033855152959828675
+        },
+        {
+          "peak_N": 0.4069630828413858,
+          "contact_loss_count": 1,
+          "longest_loss_ms": 6.6875,
+          "contact_at_end": true,
+          "peak_outward_um": 56.96421526627256,
+          "residual_um": -4.367219956776772
+        },
+        {
+          "peak_N": 0.5426174437885144,
+          "contact_loss_count": 1,
+          "longest_loss_ms": 8.5625,
+          "contact_at_end": true,
+          "peak_outward_um": 153.24242332182453,
+          "residual_um": -4.345035644447679
+        }
+      ],
+      "15.625": [
+        {
+          "peak_N": 0.0,
+          "contact_loss_count": 0,
+          "longest_loss_ms": 0.0,
+          "contact_at_end": true,
+          "peak_outward_um": 0.003735393680046777,
+          "residual_um": -0.01510744104297958
+        },
+        {
+          "peak_N": 0.09,
+          "contact_loss_count": 0,
+          "longest_loss_ms": 0.0,
+          "contact_at_end": true,
+          "peak_outward_um": 0.06772847588747312,
+          "residual_um": -0.011244578339010243
+        },
+        {
+          "peak_N": 0.2713087218942572,
+          "contact_loss_count": 0,
+          "longest_loss_ms": 0.0,
+          "contact_at_end": true,
+          "peak_outward_um": 0.23033781750782972,
+          "residual_um": -0.008586624055610236
+        },
+        {
+          "peak_N": 0.4069630828413858,
+          "contact_loss_count": 1,
+          "longest_loss_ms": 6.6875,
+          "contact_at_end": true,
+          "peak_outward_um": 56.96947489077639,
+          "residual_um": -1.1309884914605985
+        },
+        {
+          "peak_N": 0.5426174437885144,
+          "contact_loss_count": 1,
+          "longest_loss_ms": 8.546875,
+          "contact_at_end": true,
+          "peak_outward_um": 153.26672539047073,
+          "residual_um": -4.455507089704012
+        }
+      ]
+    }
+  },
+  "7": {
+    "spring_preload_N": 0.2713087218942572,
+    "at_timestep_us": {
+      "500": [
+        {
+          "peak_N": 0.0,
+          "contact_loss_count": 0,
+          "longest_loss_ms": 0.0,
+          "contact_at_end": true,
+          "peak_outward_um": 0.029245561004746845,
+          "residual_um": -0.010271538177693555
+        },
+        {
+          "peak_N": 0.09,
+          "contact_loss_count": 0,
+          "longest_loss_ms": 0.0,
+          "contact_at_end": true,
+          "peak_outward_um": 0.0589664879257408,
+          "residual_um": -0.008727316343623483
+        },
+        {
+          "peak_N": 0.2713087218942572,
+          "contact_loss_count": 0,
+          "longest_loss_ms": 0.0,
+          "contact_at_end": true,
+          "peak_outward_um": 0.24566511104654212,
+          "residual_um": -0.004412527479666849
+        },
+        {
+          "peak_N": 0.4069630828413858,
+          "contact_loss_count": 1,
+          "longest_loss_ms": 7.0,
+          "contact_at_end": true,
+          "peak_outward_um": 56.723685499365594,
+          "residual_um": -7.302486892037348
+        },
+        {
+          "peak_N": 0.5426174437885144,
+          "contact_loss_count": 1,
+          "longest_loss_ms": 8.5,
+          "contact_at_end": true,
+          "peak_outward_um": 152.92949900341353,
+          "residual_um": -0.7816916076566676
+        }
+      ],
+      "62.5": [
+        {
+          "peak_N": 0.0,
+          "contact_loss_count": 0,
+          "longest_loss_ms": 0.0,
+          "contact_at_end": true,
+          "peak_outward_um": 0.006202666549937172,
+          "residual_um": -0.008539617414687038
+        },
+        {
+          "peak_N": 0.09,
+          "contact_loss_count": 0,
+          "longest_loss_ms": 0.0,
+          "contact_at_end": true,
+          "peak_outward_um": 0.07225911825475476,
+          "residual_um": 0.00011702597625082604
+        },
+        {
+          "peak_N": 0.2713087218942572,
+          "contact_loss_count": 0,
+          "longest_loss_ms": 0.0,
+          "contact_at_end": true,
+          "peak_outward_um": 0.22637253845404542,
+          "residual_um": -0.008119777160727924
+        },
+        {
+          "peak_N": 0.4069630828413858,
+          "contact_loss_count": 1,
+          "longest_loss_ms": 6.6875,
+          "contact_at_end": true,
+          "peak_outward_um": 56.91720018572916,
+          "residual_um": -2.992011758251668
+        },
+        {
+          "peak_N": 0.5426174437885144,
+          "contact_loss_count": 1,
+          "longest_loss_ms": 8.5625,
+          "contact_at_end": true,
+          "peak_outward_um": 153.15984538821516,
+          "residual_um": -1.5917363999078007
+        }
+      ],
+      "31.25": [
+        {
+          "peak_N": 0.0,
+          "contact_loss_count": 0,
+          "longest_loss_ms": 0.0,
+          "contact_at_end": true,
+          "peak_outward_um": 0.00678863002127845,
+          "residual_um": -0.005006725489303506
+        },
+        {
+          "peak_N": 0.09,
+          "contact_loss_count": 0,
+          "longest_loss_ms": 0.0,
+          "contact_at_end": true,
+          "peak_outward_um": 0.0695876681840559,
+          "residual_um": -0.00872230718811177
+        },
+        {
+          "peak_N": 0.2713087218942572,
+          "contact_loss_count": 0,
+          "longest_loss_ms": 0.0,
+          "contact_at_end": true,
+          "peak_outward_um": 0.22001141029692328,
+          "residual_um": -0.0033855152959828675
+        },
+        {
+          "peak_N": 0.4069630828413858,
+          "contact_loss_count": 1,
+          "longest_loss_ms": 6.6875,
+          "contact_at_end": true,
+          "peak_outward_um": 56.96421526627256,
+          "residual_um": -4.367219956776772
+        },
+        {
+          "peak_N": 0.5426174437885144,
+          "contact_loss_count": 1,
+          "longest_loss_ms": 8.5625,
+          "contact_at_end": true,
+          "peak_outward_um": 153.24242332182453,
+          "residual_um": -4.345035644447679
+        }
+      ],
+      "15.625": [
+        {
+          "peak_N": 0.0,
+          "contact_loss_count": 0,
+          "longest_loss_ms": 0.0,
+          "contact_at_end": true,
+          "peak_outward_um": 0.003735393680046777,
+          "residual_um": -0.01510744104297958
+        },
+        {
+          "peak_N": 0.09,
+          "contact_loss_count": 0,
+          "longest_loss_ms": 0.0,
+          "contact_at_end": true,
+          "peak_outward_um": 0.06772847588747312,
+          "residual_um": -0.011244578339010243
+        },
+        {
+          "peak_N": 0.2713087218942572,
+          "contact_loss_count": 0,
+          "longest_loss_ms": 0.0,
+          "contact_at_end": true,
+          "peak_outward_um": 0.23033781750782972,
+          "residual_um": -0.008586624055610236
+        },
+        {
+          "peak_N": 0.4069630828413858,
+          "contact_loss_count": 1,
+          "longest_loss_ms": 6.6875,
+          "contact_at_end": true,
+          "peak_outward_um": 56.96947489077639,
+          "residual_um": -1.1309884914605985
+        },
+        {
+          "peak_N": 0.5426174437885144,
+          "contact_loss_count": 1,
+          "longest_loss_ms": 8.546875,
+          "contact_at_end": true,
+          "peak_outward_um": 153.26672539047073,
+          "residual_um": -4.455507089704012
+        }
+      ]
+    }
+  }
+}

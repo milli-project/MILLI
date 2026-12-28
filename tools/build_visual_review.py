@@ -7,8 +7,14 @@ from pathlib import Path
 
 from PIL import Image
 
+if __package__:
+    from .realism_state import matched_reset
+else:
+    from realism_state import matched_reset
+
 
 CELLS = {
+    "keycap": ("键帽压装", "核对分片拼缝、稳定器槽、邻键间隙和键帽接触阴影。"),
     "earbuds": ("AirPods Pro 归盒", "观察窗光在白色外壳上的移动、硅胶耳塞的漫反射和底座接触阴影。"),
     "zipper": ("拉链闭合", "布带纤维跟随布面移动，铜齿与织物对侧窗光的反应不同。"),
     "lens": ("镜头安装", "观察镜身的阳极氧化表面和卡口金属的高光宽度。"),
@@ -51,17 +57,20 @@ def encode(path, width=None, checksum=None):
 def station(root, key, extras):
     folder = root/key
     records = {}
-    for profile in STAGES:
+    for profile in (*STAGES, "reference"):
         path = folder/profile/"metadata.json"
         if path.is_file():
             row = json.loads(path.read_bytes())
             if row["profile"] != profile:
                 raise ValueError(f"Wrong profile at {path}")
             records[profile] = row
-    ref = records["legacy"]
+    baseline = "legacy" if "legacy" in records else "realistic"
     expected_key = f"base/{key}-ac-n00" if key.isdecimal() else "life/"+key
-    if "realistic" not in records or ref["key"] != expected_key:
+    if ("realistic" not in records or (baseline == "realistic" and "reference" not in records)
+            or records[baseline]["key"] != expected_key):
         raise ValueError(f"Missing comparison or wrong workcell at {folder}")
+    ref = records[baseline]
+    matched_reset(list(records.values()))
     for row in records.values():
         if (any(row[k] != ref[k] for k in ("key", "seed", "state_sha256", "width", "samples"))
                 or row["cameras"].keys() != ref["cameras"].keys()):

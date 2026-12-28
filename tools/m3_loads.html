@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MILLI · M3 载荷与行程</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f5;color:#193132;font:15px/1.5 system-ui,sans-serif}
+header{background:#113a3b;color:#f6faf9;padding:16px 4%;display:flex;align-items:center;gap:18px}
+header b{letter-spacing:3px;color:#a2efd6;font:700 18px monospace}main{max-width:1280px;margin:auto;padding:18px 3%}
+h1{font-size:clamp(22px,3vw,31px);font-weight:600;margin:0}h2{font-size:16px}
+.top,#readings,.bar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+.bar{justify-content:flex-start}p{margin:8px 0 16px;color:#496265}select,button{font:inherit;background:#fff;color:inherit;padding:6px 10px;border:1px solid #b9ccca;border-radius:6px;cursor:pointer}
+select:focus-visible,button:focus-visible{outline:3px solid #108a76}
+button:hover,button[aria-pressed=true]{background:#0b6256;color:#fff}
+#readings{margin:18px 0;gap:1px;overflow:hidden;border:1px solid #d1dedb;border-radius:8px;background:#d1dedb}
+#readings>div{padding:12px 16px;flex:1 1 162px;background:#fff}small,#clock{color:#516767;font-size:13px}
+strong,output{display:block;font:600 21px/1.5 ui-monospace,monospace}output{font-size:14px}
+section{background:#fff;border:1px solid #d1dedb;border-radius:8px;padding:12px;margin-top:12px}
+figure{margin:12px 0}figcaption{display:flex;justify-content:space-between;gap:8px;font-size:14px;flex-wrap:wrap}
+canvas{width:100%;height:128px;display:block;cursor:crosshair;touch-action:pan-y}
+#details{overflow:auto}table{font-size:14px;width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}
+th,td{text-align:right;border-bottom:1px solid #e0e9e7;padding:6px 9px}th{background:#ecf4f2}td:first-child,th:first-child{text-align:left}
+summary{cursor:pointer;font-weight:600}details{margin:12px 0 4px}code{font-size:12px;overflow-wrap:anywhere}#verdict{color:#25654e}#verdict.bad{color:#a24a23}
+#position{width:100%;accent-color:#176d63}footer{margin:16px 0;font-size:13px;color:#516767}
+#shots{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#shots img{width:100%;height:auto;aspect-ratio:4/3;background:#eee;display:block}
+#events{justify-content:flex-start}#exposure{font-variant-numeric:tabular-nums}
+@media(max-width:690px){#shots{grid-template-columns:1fr}}
+</style>
+<header><b>MILLI</b>工业装配　/　M3 紧固台架</header>
+<main>
+<div class="top"><h1>螺钉行程与工具载荷</h1><select id="which" aria-label="选择动作与归档"></select></div>
+<p>每个工序从对应归档初态按 1 kHz 电机目标重新积分。平滑夹持调整开合节拍。首转减压在平滑版基础上仅改变首次反拧时的两指目标开度，保持六个手臂关节指令不变。螺钉与扳手均为自由刚体。</p>
+<div class="bar" id="runs"></div>
+<div id="readings"></div>
+<div class="bar"><b id="verdict"></b><span id="info"></span></div>
+<section id="photos" hidden>
+<h2>机载视角与接触事件</h2>
+<div id="events" class="bar"></div>
+<div id="shots"></div>
+<p id="exposure"></p>
+<details id="contactdetails" hidden><summary>曝光时刻的夹指接触点</summary>
+<p>接触中心坐标以扳手为参考系，X 轴沿长柄。表中每一行对应一个求解器接触约束，法向力由该姿态独立复算，与逐步记录核对。</p>
+<p id="coincident" hidden>同一夹指在同一零件上有重合约束。此处保留全部原始记录，不能按行数推断独立接触点数量。法向力和不宜直接用于真机定标。</p>
+<div style="overflow:auto"><table><thead><tr><th>夹指</th><th>接触部位</th><th>X / mm</th><th>Y / mm</th><th>Z / mm</th><th>法向力 / N</th><th>穿透 / µm</th></tr></thead><tbody id="contacts"></tbody></table></div>
+</details>
+<small id="sync"></small>
+</section>
+<section>
+<div class="bar"><b>同步时间轴</b><button id="whole">全程</button><button id="focus">附近 2 秒</button>
+<select id="channel" aria-label="查看附加信号"></select>
+<small id="clock"></small></div>
+<p>深线为 50 ms 均值，浅色范围保留窗内最小值和最大值。移动光标或滑块查看同一时刻的载荷。</p>
+<p>夹持穿透检查包括扳手与支架、双指与扳手、双指与螺钉头的接触。严格要求每个物理步均小于 100 µm。点击夹持峰值定位该时间窗，可切换到两指的独立法向载荷。</p>
+<input id="position" type="range" min="0" value="0" aria-label="选择时间">
+<div id="plots"></div>
+</section>
+<section id="frictionsection" hidden>
+<details open><summary>螺纹摩擦与积分步长</summary>
+<p>每组从相同的中途状态重新积分，导向孔摩擦保持不变。左侧三列力矩的有效摩擦系数分别为 0.30、0.45 和 0.60。点击起始时间查看原始记录的对应时间窗。</p>
+<div style="overflow:auto"><table><thead><tr><th>起点 / s</th><th>步长 / µs</th><th>低 / mN·m</th><th>原值 / mN·m</th><th>高 / mN·m</th><th>原值转角 / °</th><th>原值进给 / µm</th></tr></thead><tbody id="frictionrows"></tbody></table></div>
+<p id="frictionnote"></p></details></section>
+<section id="turnsection">
+<details><summary>每半圈的带载情况</summary>
+<p>按每步起点分组，只按目标方向上的实际角位移加权。扳手重新抓持时的回退会让部分区间累计超过半圈。啮合比例按已有侧壁载荷、插入深度和横向偏移判定。</p>
+<div id="details"><table><thead><tr><th>转动区间 / 圈</th><th>正向累计 / 圈</th><th>扭矩 / mN·m</th><th>下压力 / N</th><th>螺纹法向力和 / N</th><th>啮合比例</th></tr></thead><tbody id="bands"></tbody></table></div>
+</details>
+</section>
+<section><details><summary>测量方法和验证记录</summary>
+<p>深度从固定工件上表面量至螺钉尖端。圈数顺时针为正。工具力矩取作用于螺钉的接触力对螺钉原点的世界 Z 轴矩，拧入按顺时针为正，反拧按逆时针为正。归位过程采用拧入方向的符号。下压力向下为正。螺纹法向力是接触点标量之和，不能直接解释为轴向预紧力。</p>
+<p>在实际转动进度 1 至 11.5 圈内回归深度与角度，报告每圈进给量。仅绕竖直轴的力矩积分不含偏摆等其他方向的功。扳手与螺钉的轴向冲量残差按相邻 20 ms 记录复核。各量均来自数值台架，尚未以同机力矩传感器定标。</p>
+<div id="record"></div>
+</details></section>
+<footer>图中工程验收沿用 M3 台架判据。完整的动作与逐步记录供离线核验，图中载荷没有输入机器人策略。公开榜单需另按统一协议评测。</footer>
+</main>
+<script>
+"use strict";
+const data=/*DATA*/;
+const $=id=>document.getElementById(id), labels={drive:"拧入",undo:"反拧",store:"归位"};
+const fields={depth_mm:"尖端深度 · mm",drive_mNm:"工具力矩 · mN·m",downward_N:"工具下压力 · N",
+ clockwise_turns:"顺时针累计 · 圈",tilt_deg:"螺钉倾角 · °",thread_normal_N:"螺纹法向力和 · N",
+ seat_z_N:"头部支承力 · N",socket_normal_N:"内六角接触法向力和 · N",overlap_um:"最大接触穿透 · µm",speed_ratio:"最大关节速率 / 额定限速",
+ jaw_um:"夹持穿透 · µm",jaw1_key_N:"指 1 与扳手法向力和 · N",jaw2_key_N:"指 2 与扳手法向力和 · N"};
+const colors=["#076766","#b05b30","#355ba8","#755395"];
+const fmt=(n,d=3)=>Number.isFinite(n)?n.toFixed(d):"—";
+const add=(parent,tag,title)=>{const el=document.createElement(tag);el.textContent=title;parent.appendChild(el);return el};
+let run,idx=0,closeup=false,panels=[],start=0,end=0;
+let eventNumber=0;
+const stages={initial:"初态","turn_0.25":"转过 ¼ 圈","turn_6.25":"转过 6¼ 圈",torque:"力矩绝对峰值",seat:"头部支承峰值",jaw:"夹爪载荷峰值",rack:"工具架载荷峰值",last:"末次采样",grip_overlap:"夹持穿透峰值",breakaway_grip:"首次反转指力峰值"};
+function showEvent(i,jump){
+ eventNumber=i;
+ const p=run.exposures,f=p.frames[i];
+ Array.from($("events").children).forEach((b,k)=>b.setAttribute("aria-pressed", String(i===k)));
+ $("shots").replaceChildren();
+ for(const [key,name] of [["head","头部"],["right_wrist","右腕"]]){
+  const fig=add($("shots"),"figure",""),file=f.cameras[key].file;
+  const anchor=add(fig,"a","");anchor.href="frames/"+p.archive+"/"+file;anchor.target="_blank";anchor.rel="noopener";
+  const im=add(anchor,"img","");im.src=anchor.href;im.alt=name+"相机，"+fmt(f.seconds,6)+" 秒";
+  add(fig,"figcaption",name+"相机　"+p.width+" × "+p.width*3/4+"　"+p.samples+" spp　点图查看原帧");
+ }
+ $("exposure").textContent=fmt(f.seconds,6)+" s　进给深度 "+fmt(f.depth_mm,4)+" mm　工具力矩 "+fmt(f.drive_mNm,4)+" mN·m　下压力 "+fmt(f.downward_N,4)+" N　头部支承力 "+fmt(f.seat_z_N,4)+" N";
+ if(f.finger_key_N)$("exposure").textContent+="　夹持穿透 "+fmt(f.grip_overlap_um)+" µm　双指对扳手法向力 "+f.finger_key_N.map(v=>fmt(v)).join(" / ")+" N";
+ $("exposure").textContent+="　"+p.visual_profile;
+ $("contactdetails").hidden=!f.contacts?.length;
+ $("contacts").replaceChildren();
+ const identities=(f.contacts||[]).map(c=>JSON.stringify([c.finger,c.part,c.point_key_mm]));
+ $("coincident").hidden=new Set(identities).size===identities.length;
+ for(const c of f.contacts||[]){
+  const row=add($("contacts"),"tr","");
+  const part={key_long:"长柄",key_short:"短柄",key_chamfer:"倒角"}[c.part]||c.part;
+  for(const value of [c.finger,part,...c.point_key_mm.map(x=>fmt(x)),fmt(c.normal_N),fmt(c.overlap_um)])add(row,"td",value);
+ }
+ if(jump)move(Math.floor(f.step/(data.window_ms*run.record.substeps)),true);
+}
+data.runs.forEach((d,k)=>{
+ const variant={base:"原始指令",smooth:"平滑夹持",relieved:"首转减压"};
+ const name=labels[d.record.mode]+"  ·  归档 "+d.record.trial+"  ·  "+variant[d.record.variant||"base"];
+ $("which").add(new Option(name,k));
+ const b=add($("runs"),"button",name+"　"+fmt(d.physics.speed.peak_ratio,2)+"×");
+ b.onclick=()=>{$("which").value=k;choose()};
+});
+for(const key of Object.keys(fields).slice(3))$("channel").add(new Option(fields[key],key));
+function choose(){
+ run=data.runs[Number($("which").value)];
+ Array.from($("runs").children).forEach((b,k)=>b.setAttribute("aria-pressed",String(Number($("which").value)===k)));
+ const r=run.record,m=run.physics,decision=r.decision;
+ $("readings").replaceChildren();
+ for(const [label,value] of [["末次采样深度 · mm",fmt(m.end_depth_mm,4)],["顺时针累计 · 圈",fmt(m.clockwise_turns)],
+  ["进给 · mm/圈",fmt(m.pitch_mm,5)],["绝对峰值 · mN·m",fmt(m.peak_abs_torque_mNm)],["最大穿透 · µm",fmt(m.peak_overlap_um)]]){
+  const box=add($("readings"),"div","");add(box,"small",label);add(box,"strong",value);
+ }
+ $("verdict").classList.toggle("bad",!decision.passed);
+ $("verdict").textContent=decision.passed?"通过台架验收":"未通过 · "+decision.failed.join(" / ");
+ $("info").textContent=r.commands.toLocaleString()+" 条指令　"+(r.substeps*r.commands).toLocaleString()+" 个物理步　"+fmt(r.commands*.001,3)+" s";
+ function peakLink(text,channel,step){
+  add($("info"),"button",text).onclick=()=>{
+   $("channel").value=channel;
+   idx=Math.floor(step/(data.window_ms*r.substeps));closeup=true;build();
+   $("plots").scrollIntoView({block:"center"});
+  };
+ }
+ const s=m.speed,g=m.grip;
+ peakLink("峰值速度 "+fmt(s.peak_ratio)+"×　"+s.incidents+" 段超速　共 "+fmt(s.duration_ms)+" ms","speed_ratio",s.peak_step);
+ const pairs={holder:"扳手与支架",jaw1_key:"指 1 与扳手",jaw2_key:"指 2 与扳手",jaw1_head:"指 1 与螺钉头",jaw2_head:"指 2 与螺钉头"};
+ peakLink("夹持峰值 "+fmt(g.peak_um)+" µm　"+pairs[g.pair]+"　"+g.incidents+" 段超限　共 "+fmt(g.duration_ms)+" ms","jaw_um",g.peak_step);
+ $("record").replaceChildren();
+ for(const name of ["screw","L_key"])add($("record"),"p",name+"　最大轴向冲量残差 "+r.impulse[name].peak_Ns.toExponential(3)+" N·s");
+ add($("record"),"p","独立复算偏差上限　"+r.witness_delta_mNm_N[0].toExponential(3)+" mN·m　"+r.witness_delta_mNm_N[1].toExponential(3)+" N");
+ if(m.bands)add($("record"),"p","反向累计 "+fmt(m.reverse_turns,4)+" 圈，竖直轴力矩积分 "+fmt(m.yaw_work_mJ)+" mJ，进给残差绝对值第 95 百分位 "+fmt(m.pitch_residual_p95_um)+" µm。");
+ for(const [title,key] of [["初态","reset_sha256"],["指令","motor_sha256"],["逐步数据","raw_sha256"]]){
+  const p=add($("record"),"p",title+" SHA-256　");add(p,"code",r[key]);
+ }
+ $("bands").replaceChildren();$("turnsection").hidden=!m.bands;
+ $("frictionsection").hidden=!run.friction;
+ $("frictionrows").replaceChildren();
+ if(run.friction){
+  for(const c of run.friction.cases){
+   const row=add($("frictionrows"),"tr","");
+   const jump=add(add(row,"td",""),"button",fmt(c.start_ms/1000,3));
+   jump.onclick=()=>{closeup=true;move(Math.floor(c.start_ms/data.window_ms),true);$("plots").scrollIntoView({block:"center"})};
+   for(const text of [c.step_us,...c.mean_torque_mNm.map(t=>fmt(t)),fmt(c.rotation_deg[1]),fmt(c.advance_um[1])])add(row,"td",text);
+  }
+  const spans=Array.from(new Set(run.friction.cases.map(c=>c.duration_ms))).join("、");
+  $("frictionnote").textContent=run.friction.measurements.length+" 次局部复算，窗口长度 "+spans+" ms。表中力矩为时间均值。只改内螺纹低摩擦值和显式保持原有效系数两组对照均与原记录一致。局部结果不能外推完整行程。";
+ }
+ for(const b of m.bands||[]){
+  const row=add($("bands"),"tr","");
+  for(const text of [fmt(b.start_turn,1)+" – "+fmt(b.start_turn+.5,1),fmt(b.travel_turns,4),fmt(b.drive_mNm),fmt(b.downward_N),fmt(b.thread_normal_N),fmt(b.engaged_fraction*100,1)+"%"])add(row,"td",text);
+ }
+ const t=run.windows.time_s;
+ $("position").max=t.length-1;idx=Math.floor(t.length/2);closeup=false;
+ const frames=run.exposures?.frames;
+ $("events").replaceChildren();$("photos").hidden=!frames;
+ if(frames){
+  frames.forEach((f,i)=>{
+   const button=add($("events"),"button",f.labels.map(k=>stages[k]).join(" · "));
+   button.onclick=()=>showEvent(i,true);
+  });
+  showEvent(0,false);idx=0;
+ }
+ build();
+}
+function build(){
+ $("plots").replaceChildren();panels=[];
+ for(const [i,key] of ["depth_mm","drive_mNm","downward_N",$("channel").value].entries()){
+  const figure=add($("plots"),"figure",""),cap=add(figure,"figcaption",fields[key]);
+  const output=add(cap,"output",""),canvas=add(figure,"canvas","");
+  canvas.setAttribute("aria-label",fields[key]+" 随时间变化");
+  canvas.onpointermove=canvas.onpointerdown=e=>{
+    const x=e.clientX-canvas.getBoundingClientRect().left;
+    move(start+Math.round((x-70)/Math.max(1,canvas.clientWidth-86)*(end-start-1)),false);
+  };
+  panels.push({key,canvas,output,color:colors[i]});
+ }
+ move(idx,true);
+}
+function move(index,recenter){
+ const t=run.windows.time_s,n=t.length;
+ if(recenter){
+  const count=closeup?Math.min(n,2000/data.window_ms):n;
+  start=Math.max(0,Math.min(n-count,index-Math.floor(count/2)));end=start+count;
+ }
+ idx=Math.max(start,Math.min(end-1,index));$("position").value=idx;
+ $("whole").setAttribute("aria-pressed",String(!closeup));$("focus").setAttribute("aria-pressed",String(closeup));
+ $("clock").textContent=fmt(t[idx],3)+" – "+fmt(Math.min(t[idx]+data.window_ms/1000,run.record.commands*.001),3)+" s";
+ if(run.exposures){
+  const f=run.exposures.frames[eventNumber];
+  const here=Math.floor(f.step/(data.window_ms*run.record.substeps))===idx;
+  $("sync").textContent=here?"所选时间窗包含照片曝光点。上方数值为曝光时刻的瞬时测量。":"照片固定在所选事件。点击事件按钮，将曲线定位到该帧所在时间窗。";
+ }
+ for(const p of panels)plot(p);
+}
+function plot({canvas,key,output,color}){
+ const a=run.windows[key],t=run.windows.time_s,sel=a.slice(start,end),[low,mean,high]=a[idx];
+ output.textContent=fmt(mean)+"　["+fmt(low)+", "+fmt(high)+"]";
+ const w=canvas.clientWidth,h=canvas.clientHeight,dpr=window.devicePixelRatio||1;
+ canvas.width=w*dpr;canvas.height=h*dpr;
+ const c=canvas.getContext("2d");c.scale(dpr,dpr);
+ const lo=Math.min(...sel.map(v=>v[0])),hi=Math.max(...sel.map(v=>v[2])),span=Math.max(hi-lo,1e-5);
+ const x=i=>70+(i-start)*(w-86)/Math.max(end-start-1,1),y=v=>h-30-(v-lo)*(h-42)/span;
+ c.font="11px monospace";c.fillStyle="#506b6c";c.textAlign="right";
+ for(let k=0;k<=2;k++){
+  const v=lo+span*k/2;
+  c.fillText(fmt(v,span<.01?5:2),62,y(v)+4);
+  c.strokeStyle="#dae4e3";c.beginPath();c.moveTo(70,y(v));c.lineTo(w-16,y(v));c.stroke();
+ }
+ c.textAlign="center";
+ const ticks=w>540?8:3;
+ for(let j=0;j<=ticks;j++){
+  const i=start+Math.round((end-start-1)*j/ticks);
+  c.fillText(fmt(t[i],2),Math.min(w-24,x(i)),h-6);
+ }
+ c.strokeStyle=color;c.globalAlpha=.32;c.beginPath();
+ for(let i=start;i<end;i++){c.moveTo(x(i),y(a[i][0]));c.lineTo(x(i),y(a[i][2]))}c.stroke();
+ c.globalAlpha=1;c.lineWidth=1.35;c.beginPath();
+ for(let i=start;i<end;i++)c.lineTo(x(i),y(a[i][1]));c.stroke();
+ c.strokeStyle="#233d3f";c.lineWidth=1;c.beginPath();c.moveTo(x(idx),4);c.lineTo(x(idx),h-24);c.stroke();
+ c.fillStyle=color;c.beginPath();c.arc(x(idx),y(mean),3.3,0,2*Math.PI);c.fill();
+}
+$("which").onchange=choose;$("channel").onchange=build;
+$("position").oninput=e=>move(Number(e.target.value),true);
+$("whole").onclick=()=>{closeup=false;move(idx,true)};
+$("focus").onclick=()=>{closeup=true;move(idx,true)};
+window.onresize=()=>move(idx,false);choose();
+</script>
+</html>

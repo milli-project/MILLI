@@ -107,9 +107,15 @@ if "product" not in cfg:
     build(cfg["layout"])
 if os.environ.get("MILLI_VISUAL_PROFILE", "legacy") != "legacy":
     sys.path.insert(0, str(DIR.parent))
-    from visual_profile import configure
+    from visual_profile import configure, reference_pass
     from realism import enhance
     configure(s, enhance, cfg)
+    if reference_pass() and cfg["category"] != "keycap":
+        from workpiece_finish import finishes
+        finishes(cfg["category"])
+        if reference_pass() == 2:
+            from workpiece_detail import details
+            details(cfg)
 opt = bpy.data.cameras.new("Calibrated sensor")
 opt.sensor_width = 36.
 opt.sensor_fit = "HORIZONTAL"

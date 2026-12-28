@@ -62,7 +62,15 @@ def description(model, path, platform, scene):
         for surface in scene.kit.surfaces:
             if surface.body not in scene.object_links:
                 raise ValueError("Missing rigid body for " + surface.body)
-        cfg.update(product=scene.kit.draw(path/"shape.npz"), layout={})
+        notebooks = ("mac-mag", "mac-usb", "p52", "x230")
+        angles = scene.category in notebooks and os.environ.get("MILLI_VISUAL_PROFILE") == "reference"
+        product = scene.kit.draw(path/"shape.npz", preserve_angles=angles)
+        if angles:
+            # Split broad flat panels at the same angle as the display shell.
+            for part in product:
+                if part[1] in ("palmrest", "service cover", "lower pan"):
+                    part[3] = 5.0
+        cfg.update(product=product, layout={})
     elif hasattr(scene, "object_links"):
         from .domestic import geometry
         from engine.milli_robots.signals import plain

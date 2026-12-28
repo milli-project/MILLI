@@ -7,6 +7,7 @@ from .platform import (
     body,
     box,
     cyl,
+    shape,
     shaft,
     slide,
     PART,
@@ -32,6 +33,10 @@ PIXELS = 1.04
 R = 64.0
 SECTORS = tuple(f"rim/{k}" for k in range(30))
 SLOTS = (0.0, 120.0, 240.0)
+# Private collision bits above the six shared rig masks. Only the rolling
+# pair uses the curved support. The full cylinder remains active for hands,
+# all other moving parts and the visible surface.
+RIM, SHELL, TREAD = 1 << 6, 1 << 7, 1 << 8
 
 
 def bearing(w, root):
@@ -58,8 +63,8 @@ def bearing(w, root):
             quat=quat(rot("z", 12.0 * j)),
             material="lab-anodic",
             group=1,
-            contype=PART,
-            conaffinity=HANDS | FIXED,
+            contype=RIM,
+            conaffinity=HANDS | FIXED | PART,
             solref=".0014 1.2",
             solimp=".974 .999 .00004",
             density="0",
@@ -73,7 +78,17 @@ def bearing(w, root):
         slide(b, f"guide/{j}/slide", v, [-0.08, 0.1], k=2100.0, rest=-0.085, c=2.0)
         wheel = body(b, f"guide/{j}", mass=0.004, dims=(9.0, 9.0, 8.0))
         shaft(wheel, f"guide/{j}/spin", EZ, c=0.00000012)
-        cyl(wheel, f"guide/{j}", [0, 0, 0], 5.0, 8.0, "brushed", mu=0.17)
+        cyl(
+            wheel, f"guide/{j}", [0, 0, 0], 5.0, 8.0, "brushed",
+            mask=SHELL, aff=HANDS | PART, mu=0.17,
+        )
+        # Both axes are constrained to stay parallel. In the radial plane
+        # the ellipsoid has exactly the same 5 mm support function, but no
+        # pair of coincident axial flats for the convex solver to confuse.
+        shape(
+            wheel, f"guide/{j}/tread", "ellipsoid", [0, 0, 0], [5.0, 5.0, 4.0],
+            "brushed", mask=TREAD, aff=RIM, show=False, mu=0.17,
+        )
         cyl(b, f"guide/{j}/hub", [0, 0, 4.7], 1.8, 1.4, "brass")
         box(w, f"guide/{j}/arm", p - v * 8.0 - EZ * 8.8, [33.0, 10.0, 5.0], "brushed", T)
     plate = body(rim, "slide/carrier", mass=0.041, dims=(91, 60, 5), com=(0, 0, 100.5))
@@ -110,7 +125,7 @@ class Instrument(Apparatus):
     key = "S09"
     ports = ("eyepiece",)
     handles = tuple(k + "/grip" for k in KEYS)
-    monitor_pairs = {f"normal{j}": (f"guide/{j}", SECTORS) for j in range(3)}
+    monitor_pairs = {f"normal{j}": (f"guide/{j}/tread", SECTORS) for j in range(3)}
     monitor_pairs["interference"] = (
         tuple(f"glass/{j}/{part}" for j in range(5) for part in ("nose", "front")),
         ("slide", "holder/bolt", "holder/lip", "holder/toe", "holder/arm", "holder/back"),
@@ -153,6 +168,9 @@ class Instrument(Apparatus):
         )
 
     def build(self, w, root):
+        # Resolve sub-micron radial compression before the overlapping axial
+        # extents of the roller and rim become a spurious 9 mm contact.
+        group(root, "option").set("ccd_tolerance", "1e-10")
         scope.frame(w, KNOBS, polar=True, drives={"azimuth": dict(drag=0.0024, c=0.00035)})
         bearing(w, root)
         b = body(w, "turret", scope.D, mass=0.180, com=(0, 0, -15), dims=(58.0, 58.0, 54.0))

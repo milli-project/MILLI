@@ -2,7 +2,7 @@
 import os
 import random
 
-PROFILES = ("legacy", "light", "material", "realistic", "fast", "cinematic")
+PROFILES = ("legacy", "light", "material", "realistic", "reference-r1", "reference", "fast", "cinematic")
 
 
 def profile():
@@ -12,6 +12,11 @@ def profile():
     return name
 
 
+def reference_pass():
+    """Select the intermediate or final evidence-based finish in render workers."""
+    return {"reference-r1": 1, "reference": 2}.get(profile(), 0)
+
+
 def light_seed():
     seed = os.environ.get("MILLI_VISUAL_SEED")
     if seed is not None and (not seed.isascii() or not seed.isdecimal() or len(seed) > 10):
@@ -19,13 +24,21 @@ def light_seed():
     return None if seed is None else int(seed)
 
 
-def stamp():
+def stamp(*, cell=None):
     """The visual revision belongs to the evaluator, never to the policy observation."""
     name = profile()
+    return "" if name == "legacy" else revision(name, light_seed(), cell=cell)
+
+
+def revision(name, seed, *, cell=None):
     if name == "legacy":
         return ""
-    seed = light_seed()
-    return "visual-v1-" + name + ("" if seed is None else f"-s{seed}")
+    version = "v3" if name in ("reference", "reference-r1") else "v1"
+    # Evaluation plans cover multiple cells and must invalidate on any change.
+    # Single-cell surveys can reuse unaffected evidence.
+    if name == "reference":
+        version = {None: "v7", "04": "v7", "01": "v5", "shirt-button": "v6", "10": "v4"}.get(cell, version)
+    return f"visual-{version}-{name}" + ("" if seed is None else f"-s{seed}")
 
 
 def record(tag):
@@ -82,7 +95,7 @@ def configure(scene, enhance, context):
     name = profile()
     if name == "legacy":
         return
-    stage = "realistic" if name in ("fast", "cinematic") else name
+    stage = "realistic" if name in ("reference-r1", "reference", "fast", "cinematic") else name
     enhance(context, stage)
     if stage == "realistic" and "graph" in context:
         _cad_normals(context)

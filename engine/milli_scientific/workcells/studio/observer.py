@@ -80,6 +80,8 @@ class Optics:
             max_projection_error_px=residual,
             sha256=sha256(target.read_bytes()).hexdigest(),
         )
+        if "visual_profile" in self.rig.ep:
+            report["visual_profile"] = self.rig.ep["visual_profile"]
         (self.out / (stem + ".json")).write_text(json.dumps(report, indent=2) + "\n")
         return report
 
@@ -96,12 +98,16 @@ def main():
     rgb = Optics(args.root, args.out, args.samples)
     if args.episode:
         ep = json.loads((args.episode / "episode.json").read_text())
-        if ep["state_hash"] != rgb.rig.ep["state"]:
+        if ep["key"] != rgb.rig.key or ep["state_hash"] != rgb.rig.ep["state"]:
             raise RuntimeError("frame mismatch")
+        if ep.get("visual_profile") != rgb.rig.ep.get("visual_profile"):
+            raise RuntimeError("visual profile mismatch")
         for d in ep["captures"]:
             if "K" not in d["lens"]:
                 continue
             rgb.rig.apply(d["tick"])
+            if d["lens"] not in rgb.rig.ep["observations"][str(d["tick"])]["cameras"]:
+                raise RuntimeError("unregistered replay camera")
             rgb.expose(d["lens"], Path(d["file"]).stem, d["tick"])
     elif args.events:
         for event in args.events:

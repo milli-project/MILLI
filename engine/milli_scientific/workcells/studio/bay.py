@@ -10,6 +10,7 @@ import random
 import bpy as b
 import bmesh
 from mathutils import Vector, Matrix, Euler
+from .fonts import load_font
 
 Z = (0.0, 0.0, 0.0)
 X = (pi / 2, 0.0, 0.0)
@@ -131,12 +132,9 @@ class Bay:
 
             selected = next((m for m in b.data.fonts if test(m)), None)
             if selected is None:
-                selected = b.data.fonts.load(
-                    "/usr/share/fonts/truetype/dejavu/DejaVuSans"
-                    + ("-Bold" if bold else "")
-                    + ".ttf"
-                )
-                selected.pack()
+                selected = load_font("bold" if bold else "regular")
+                if not selected.packed_file:
+                    selected.pack()
             return selected
 
         self.fonts = (find(False), find(True))

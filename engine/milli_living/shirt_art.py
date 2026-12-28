@@ -1,5 +1,6 @@
 """Simon folded shirt. All folds and stitches use physical garment link frames."""
 
+import os
 from math import cos, exp, pi, sin
 
 import numpy as np
@@ -16,6 +17,11 @@ from artkit import (
     wire,
 )
 from mathutils import Quaternion, Vector
+
+if os.environ.get("MILLI_VISUAL_PROFILE") == "reference":
+    import shirt_binding as binding
+else:
+    binding = None
 
 BLUE = "Oxford cotton"
 NAVY = "Oxford reverse"
@@ -73,6 +79,8 @@ def materials():
         net.links.new(ramp.outputs[0], mix.inputs[0])
         net.links.new(original, mix.inputs[1])
         net.links.new(mix.outputs[0], bs.inputs["Base Color"])
+        if binding:
+            binding.oxford(net, bs, coordinates)
     paint(SEAM, "adc3cf", 0.71, grain=0.017, scale=0.42, sheen=0.38)
     paint(RIM, "4e708c", 0.71, grain=0.021, scale=0.51, sheen=0.34)
     paint(PEARL, "ede6d5", 0.264, grain=0.013, scale=1.3, coat=0.35)
@@ -88,6 +96,8 @@ def patch(root, k, point, nx, ny, thickness, reverse=False):
             a = j * (nx + 1) + i
             quad = (a, a + 1, a + nx + 2, a + nx + 1)
             faces.append(quad[::-1] if reverse else quad)
+    if binding and k == BOUND:
+        return binding.shell(root, k, v, faces, nx, ny, thickness, reverse)
     obj = mesh(root, k, v, faces, smooth=True)
     edge = obj.modifiers.new("Cotton layers", "SOLIDIFY")
     edge.thickness = thickness * 0.001
@@ -109,6 +119,11 @@ def button(root, y, z):
     # Four actual holes, underside winding and two pairs of sewn loops.
     p = group(root, "Sewn button", (0.0, y, z))
     holes = [ellipse(2 * cos(a), 2 * sin(a), 1.0, 1.0, 24) for a in np.arange(4) * pi / 2]
+    if binding:
+        binding.pearl(p, PEARL, holes)
+        for path, radius in binding.sewing():
+            wire(p, STITCH, path, radius, soft=False)
+        return
     perforate(p, PEARL, (0.0, 0.0, 0.0), ellipse(0.0, 0.0, 5.5, 5.5, 88), holes, 2.0, 0.184)
     for i in range(2):
         s = 1 - 2 * i
@@ -132,6 +147,32 @@ def button(root, y, z):
         bead(p, STITCH, (0.0, 0.0, h), 0.46, 0.108, n=28)
 
 
+def _edge_paths(side):
+    if binding:
+        return [(path, r, SEAM if i == 1 else RIM) for i, (path, r) in enumerate(binding.edges(side))]
+    # Overcasting crosses the raw edge, with the same taper at either end.
+    thread = []
+    for y in np.linspace(-7.04, 7.04, 37):
+        for theta in np.arange(12) * pi / 6:
+            t = y + 0.366 * theta / (2 * pi)
+            taper = min(1.0, max(0.0, (7.5 - abs(t)) / 1.32))
+            thread.append(
+                (side * (0.65 * taper + 0.49 + 0.516 * cos(theta)), t, 0.637 * sin(theta))
+            )
+    # Separate top cord and wrapped thread follow the moving fabric.
+    return [
+        (thread, 0.136, RIM),
+        (
+            [
+                (side * (0.65 * min(1.0, max(0.0, (7.5 - abs(t)) / 1.32)) + 0.143), t, 0.489)
+                for t in np.linspace(-7.31, 7.31, 65)
+            ],
+            0.196,
+            SEAM,
+        ),
+    ]
+
+
 def buttonhole(facing):
     """One continuous half-panel per side, tapered to the two sewn bar tacks."""
     # A denser grid around the working slit. Outside the slit both long edges
@@ -141,11 +182,15 @@ def buttonhole(facing):
         np.linspace(-11.0, 11.0, 177),
         np.linspace(11.0, 37.0, 21)[1:],
     ]
+    if binding:
+        yy = binding.rows()
+        taper_by_row = binding.cap(yy)
     for side in (-1, 1):
 
         def cloth(u, v):
-            y = yy[round(v * (len(yy) - 1))]
-            taper = min(1.0, max(0.0, (7.5 - abs(y)) / 1.32))
+            row = round(v * (len(yy) - 1))
+            y = yy[row]
+            taper = taper_by_row[row] if binding else min(1.0, max(0.0, (7.5 - abs(y)) / 1.32))
             return side * (16.0 * u + 0.65 * taper * (1.0 - u)), y, 0.0
 
         panel = patch(facing, BOUND, cloth, 56, len(yy) - 1, 1.05, side < 0)
@@ -154,57 +199,58 @@ def buttonhole(facing):
         rest = panel.data.attributes.new(name="warp", type="FLOAT_VECTOR", domain="POINT")
         rest.data.foreach_set("vector", v)
         PANELS[side] = (panel, v.reshape(-1, 3).astype(float) * 1000.0)
-        # Overcasting crosses the raw edge, with the same taper at either end.
-        thread = []
-        for y in np.linspace(-7.04, 7.04, 37):
-            for theta in np.arange(12) * pi / 6:
-                t = y + 0.366 * theta / (2 * pi)
-                taper = min(1.0, max(0.0, (7.5 - abs(t)) / 1.32))
-                thread.append(
-                    (side * (0.65 * taper + 0.49 + 0.516 * cos(theta)), t, 0.637 * sin(theta))
-                )
-        # Separate top cord and wrapped thread follow the moving fabric.
-        paths = [
-            (thread, 0.136, RIM),
-            (
-                [
-                    (side * (0.65 * min(1.0, max(0.0, (7.5 - abs(t)) / 1.32)) + 0.143), t, 0.489)
-                    for t in np.linspace(-7.31, 7.31, 65)
-                ],
-                0.196,
-                SEAM,
-            ),
-        ]
-        for path, r, k in paths:
+        if binding:
+            # The fabric is continuous beyond the bar tacks. Keep the
+            # opposite cutaway wall from darkening the uncut cloth.
+            for j in range(len(yy) - 1):
+                if yy[j] >= 7.5 or yy[j + 1] <= -7.5:
+                    panel.data.polygons[j * 56].use_smooth = False
+        for path, r, k in _edge_paths(side):
             line = wire(facing, k, path, r, soft=False)
             CORDS[side].append((line, np.array(path)))
+        if binding:
+            continue
         for j in range(4):
             y = side * (7.49 + j * 0.196)
             wire(facing, RIM, [(-1.42, y, 0.498), (0.0, y, 0.64), (1.42, y, 0.498)], 0.121)
+
+
+def _deformation(side, outer, R, disc):
+    if binding:
+        pivot, rotation = np.asarray(outer), np.asarray(R.to_matrix())
+        return lambda rest: binding.deform(rest, side, pivot, rotation, disc)
+    tip = outer + R @ Vector((-side * 6.85, 0.0, 0.0))
+    travel = max(0.0, side * outer.x - 7.5)
+
+    def deform(rest):
+        x, y, z = rest.T
+        along = np.clip((7.5 - np.abs(y)) / 1.62, 0.0, 1.0)
+        along = along * along * (3.0 - 2.0 * along)
+        u = np.clip((np.abs(x) - 0.65) / 13.84, 0.0, 1.0)
+        weight = along * (1.0 - u) ** 1.22
+        # Gather the fabric into shallow ripples towards the fixed seam.
+        ridge = np.sin(u * 11.4 + 0.27 * y) * np.sin(np.pi * u)
+        h = tip.z * (1.0 - u) ** 1.31 + 0.128 * travel * ridge
+        return np.column_stack((x + (tip.x - side * 0.65) * weight, y, z + weight * h))
+
+    return deform
 
 
 def update(poses):
     """Bind the slit to the measured edge poses without reading the scorer."""
     origin, q = poses["facing"]
     inv = Quaternion(q).inverted()
+    disc = None
+    if binding:
+        base, sewn = poses["button"]
+        axis = (inv @ Quaternion(sewn)) @ Vector((0.0, 0.0, 1.0))
+        center = inv @ (Vector(base) - Vector(origin)) * 1000 + 3.2 * axis
+        disc = np.asarray(center), np.asarray(axis)
     for side, (panel, v) in PANELS.items():
         point, rot = poses["lip" + str(side)]
         R = inv @ Quaternion(rot)
         outer = inv @ (Vector(point) - Vector(origin)) * 1000.0
-        tip = outer + R @ Vector((-side * 6.85, 0.0, 0.0))
-        travel = max(0.0, side * outer.x - 7.5)
-
-        def deform(rest):
-            x, y, z = rest.T
-            along = np.clip((7.5 - np.abs(y)) / 1.62, 0.0, 1.0)
-            along = along * along * (3.0 - 2.0 * along)
-            u = np.clip((np.abs(x) - 0.65) / 13.84, 0.0, 1.0)
-            weight = along * (1.0 - u) ** 1.22
-            # Gather the fabric into shallow ripples towards the fixed seam.
-            ridge = np.sin(u * 11.4 + 0.27 * y) * np.sin(np.pi * u)
-            h = tip.z * (1.0 - u) ** 1.31 + 0.128 * travel * ridge
-            return np.column_stack((x + (tip.x - side * 0.65) * weight, y, z + weight * h))
-
+        deform = _deformation(side, outer, R, disc)
         panel.data.vertices.foreach_set("co", (deform(v) * 0.001).astype(np.float32).ravel())
         panel.data.update()
         for line, xyz in CORDS[side]:

@@ -1,0 +1,1043 @@
+{
+  "mujoco": "3.16.0",
+  "resets": [
+    {
+      "seed": 0,
+      "summary": {
+        "cells": 30,
+        "bodies": 188,
+        "admissible": 188,
+        "reference": {
+          "composite_or_mesh": 142,
+          "uniform_match": 6,
+          "uniform_differs": 38,
+          "no_geometry": 2
+        },
+        "extent": {
+          "within_bounds": 129,
+          "spread_outside": 40,
+          "centre_outside": 17,
+          "no_geometry": 2
+        },
+        "assemblies": 119,
+        "free": 17,
+        "free_peak_unaccounted_N": 8.939380465683316e-08,
+        "free_peak_unaccounted_Nm": 9.67314136536665e-10
+      },
+      "cells": [
+        {
+          "cell": "S01",
+          "model": "0d6f9bd4e24c6e33f3ee99f37326294b4964ab458d7d11d681b72d9cdc2c530e",
+          "bodies": 2,
+          "assemblies": 2,
+          "free": [],
+          "centre_outside": [],
+          "spread_outside": [],
+          "uniform_differs": [],
+          "no_geometry": []
+        },
+        {
+          "cell": "S02",
+          "model": "64a2156e4e8fc3d0b796949d8cb8f3257b1234f26c589f7fbee82aa46a919ffd",
+          "bodies": 10,
+          "assemblies": 10,
+          "free": [
+            "sample",
+            "reference"
+          ],
+          "centre_outside": [],
+          "spread_outside": [
+            "sample/leaf-1-1",
+            "sample/leaf-11",
+            "sample/leaf1-1",
+            "sample/leaf11",
+            "reference/leaf-1-1",
+            "reference/leaf-11",
+            "reference/leaf1-1",
+            "reference/leaf11"
+          ],
+          "uniform_differs": [],
+          "no_geometry": []
+        },
+        {
+          "cell": "S03",
+          "model": "19e90a16c376162146c7f9df2cc8be82c46d1d624351bca394e07d9039699396",
+          "bodies": 3,
+          "assemblies": 3,
+          "free": [],
+          "centre_outside": [],
+          "spread_outside": [],
+          "uniform_differs": [],
+          "no_geometry": []
+        },
+        {
+          "cell": "S04",
+          "model": "83af6f9eaebd214e14da148dedc915bb8c446ed497bfd9908405bc0e6d659b89",
+          "bodies": 8,
+          "assemblies": 5,
+          "free": [],
+          "centre_outside": [
+            "roller/0/mount",
+            "roller/1/mount",
+            "roller/2/mount"
+          ],
+          "spread_outside": [
+            "encoder"
+          ],
+          "uniform_differs": [
+            "roller/0/mount",
+            "roller/0",
+            "roller/1/mount",
+            "roller/1",
+            "roller/2/mount",
+            "roller/2",
+            "encoder"
+          ],
+          "no_geometry": []
+        },
+        {
+          "cell": "S05",
+          "model": "d9151193369d44221bfec1d3ffb017930fe1ec9b14c9c9f61ae12d2df1fb8423",
+          "bodies": 10,
+          "assemblies": 10,
+          "free": [],
+          "centre_outside": [],
+          "spread_outside": [
+            "near/paddle",
+            "far/paddle"
+          ],
+          "uniform_differs": [],
+          "no_geometry": []
+        },
+        {
+          "cell": "S06",
+          "model": "10920ab6b9faee45ec34abad5b612b4629bcbc7c48d662cbad28349e3f55b044",
+          "bodies": 1,
+          "assemblies": 1,
+          "free": [],
+          "centre_outside": [],
+          "spread_outside": [],
+          "uniform_differs": [],
+          "no_geometry": []
+        },
+        {
+          "cell": "S07",
+          "model": "73b1bf2d986afc74e14bdfc2a943bfab34179c40c963b4ff6b9afa5dcebd59e5",
+          "bodies": 7,
+          "assemblies": 7,
+          "free": [],
+          "centre_outside": [],
+          "spread_outside": [
+            "stage-u",
+            "objective",
+            "stage-v",
+            "fine"
+          ],
+          "uniform_differs": [],
+          "no_geometry": []
+        },
+        {
+          "cell": "S08",
+          "model": "eb675e44caf66664f03e4478e23b12e5ee1b6b19090eb9965c2af9ace2ca4e78",
+          "bodies": 6,
+          "assemblies": 5,
+          "free": [],
+          "centre_outside": [],
+          "spread_outside": [
+            "longitudinal",
+            "eyering",
+            "lateral"
+          ],
+          "uniform_differs": [],
+          "no_geometry": []
+        },
+        {
+          "cell": "S09",
+          "model": "567adafecfb87a87b079c01029e08515411fa3445cfe21a5348c054adea3b460",
+          "bodies": 14,
+          "assemblies": 10,
+          "free": [],
+          "centre_outside": [
+            "guide-0",
+            "guide-1",
+            "guide-2"
+          ],
+          "spread_outside": [
+            "optic-u",
+            "azimuth",
+            "optic-v",
+            "slide-u",
+            "slide-v"
+          ],
+          "uniform_differs": [
+            "guide-0",
+            "guide/0",
+            "guide-1",
+            "guide/1",
+            "guide-2",
+            "guide/2"
+          ],
+          "no_geometry": []
+        },
+        {
+          "cell": "S10",
+          "model": "c0a1b7ce513c8852affe873503d5cb28c49b879fd986908dc58547583da54025",
+          "bodies": 14,
+          "assemblies": 14,
+          "free": [],
+          "centre_outside": [],
+          "spread_outside": [
+            "condenser-x",
+            "field-stop",
+            "condenser-y",
+            "condenser-z"
+          ],
+          "uniform_differs": [],
+          "no_geometry": []
+        },
+        {
+          "cell": "S11",
+          "model": "1cef5fc7d705ddade97239cfc2b1676f6b83950f3cd0860914c19161ac053bb6",
+          "bodies": 6,
+          "assemblies": 6,
+          "free": [],
+          "centre_outside": [],
+          "spread_outside": [
+            "s11_bezel",
+            "s11_main",
+            "s11_turns"
+          ],
+          "uniform_differs": [],
+          "no_geometry": []
+        },
+        {
+          "cell": "S12",
+          "model": "453a4df864691534e10f53b27fc452f493af29504dcf49839bd595a06dc3ae1c",
+          "bodies": 5,
+          "assemblies": 2,
+          "free": [
+            "bearing"
+          ],
+          "centre_outside": [],
+          "spread_outside": [
+            "spindle",
+            "spindle-measuring-face"
+          ],
+          "uniform_differs": [],
+          "no_geometry": []
+        },
+        {
+          "cell": "S13",
+          "model": "f9b31586fb2fb1738ed39398c69eca4eb5c1c3e2794dde4c1efff173b11cd607",
+          "bodies": 5,
+          "assemblies": 4,
+          "free": [],
+          "centre_outside": [
+            "shuttle"
+          ],
+          "spread_outside": [],
+          "uniform_differs": [],
+          "no_geometry": []
+        },
+        {
+          "cell": "S14",
+          "model": "d3520c1a6f467a08cfc25e8cc4d966735d604396a51c0b0858ec7b881a191a28",
+          "bodies": 2,
+          "assemblies": 1,
+          "free": [
+            "gauge"
+          ],
+          "centre_outside": [],
+          "spread_outside": [],
+          "uniform_differs": [],
+          "no_geometry": []
+        },
+        {
+          "cell": "S15",
+          "model": "f7feb871ee3a5c1ed9e7c45372d834eb41c4c251867dbd658e7087e285106697",
+          "bodies": 8,
+          "assemblies": 5,
+          "free": [],
+          "centre_outside": [],
+          "spread_outside": [
+            "toe",
+            "rack"
+          ],
+          "uniform_differs": [
+            "needle",
+            "button",
+            "reset/up",
+            "reset/down"
+          ],
+          "no_geometry": []
+        },
+        {
+          "cell": "S16",
+          "model": "4b4fbaa9577dff0e23183648caec8771831bbef9855051a989c2302d6f306984",
+          "bodies": 4,
+          "assemblies": 2,
+          "free": [
+            "positive",
+            "common"
+          ],
+          "centre_outside": [],
+          "spread_outside": [],
+          "uniform_differs": [],
+          "no_geometry": []
+        },
+        {
+          "cell": "S17",
+          "model": "800bbe31ec517973dfb57674f41f1496507e42147845f8ddb83256697909d14f",
+          "bodies": 2,
+          "assemblies": 1,
+          "free": [],
+          "centre_outside": [],
+          "spread_outside": [],
+          "uniform_differs": [],
+          "no_geometry": []
+        },
+        {
+          "cell": "S18",
+          "model": "a338d8ef538ef5e768ded4b2e984d899a3c53e1d0b495190f8b1a7c5af5f1c6f",
+          "bodies": 6,
+          "assemblies": 2,
+          "free": [
+            "high",
+            "low"
+          ],
+          "centre_outside": [],
+          "spread_outside": [
+            "high",
+            "low"
+          ],
+          "uniform_differs": [],
+          "no_geometry": []
+        },
+        {
+          "cell": "S19",
+          "model": "5bcc9aa848a8d1728aa843d0515bea388a9191a01fb8a40d23dd5fa9ff6d4631",
+          "bodies": 4,
+          "assemblies": 2,
+          "free": [],
+          "centre_outside": [
+            "feeler"
+          ],
+          "spread_outside": [],
+          "uniform_differs": [],
+          "no_geometry": []
+        },
+        {
+          "cell": "S20",
+          "model": "bce27d4eed273e8ffc2829f04586bda7111f656812e060304797e51ab72cb69c",
+          "bodies": 2,
+          "assemblies": 2,
+          "free": [
+            "screwdriver"
+          ],
+          "centre_outside": [],
+          "spread_outside": [
+            "rotor"
+          ],
+          "uniform_differs": [],
+          "no_geometry": []
+        },
+        {
+          "cell": "S21",
+          "model": "b1721c9948e961bff20f00adfb2e051bd778601cff24d7c6f681f3d2415c5fac",
+          "bodies": 11,
+          "assemblies": 3,
+          "free": [
+            "stock"
+          ],
+          "centre_outside": [
+            "near/shoe",
+            "far/shoe"
+          ],
+          "spread_outside": [],
+          "uniform_differs": [
+            "near/bearing",
+            "near/plunger",
+            "near/shoe",
+            "far/bearing",
+            "far/plunger",
+            "far/shoe"
+          ],
+          "no_geometry": []
+        },
+        {
+          "cell": "S22",
+          "model": "cdcb519f829ff662a9ec46570bb2650280125320981321e31a8bfacc43c0d37e",
+          "bodies": 8,
+          "assemblies": 4,
+          "free": [
+            "strip"
+          ],
+          "centre_outside": [],
+          "spread_outside": [],
+          "uniform_differs": [],
+          "no_geometry": []
+        },
+        {
+          "cell": "S23",
+          "model": "bd8af609132b3e0b9329cbb370d61e5b92426cd04f74f335b7aea515d45c205c",
+          "bodies": 3,
+          "assemblies": 1,
+          "free": [
+            "scanner"
+          ],
+          "centre_outside": [],
+          "spread_outside": [],
+          "uniform_differs": [],
+          "no_geometry": []
+        },
+        {
+          "cell": "S24",
+          "model": "3be2d9570abb1163b444c9ac05083ebb81201f5c1c87c89210841f56b940ef59",
+          "bodies": 7,
+          "assemblies": 4,
+          "free": [
+            "sample"
+          ],
+          "centre_outside": [],
+          "spread_outside": [
+            "jack"
+          ],
+          "uniform_differs": [
+            "jack",
+            "pusher",
+            "crank-peg"
+          ],
+          "no_geometry": []
+        },
+        {
+          "cell": "S25",
+          "model": "3b65001fd291fac4e0a9cc9f3f7585fc59e078d2ef13b3db0f2296a42c2c4e9a",
+          "bodies": 7,
+          "assemblies": 3,
+          "free": [
+            "spring"
+          ],
+          "centre_outside": [
+            "crosshead"
+          ],
+          "spread_outside": [
+            "cell"
+          ],
+          "uniform_differs": [],
+          "no_geometry": [
+            "nut"
+          ]
+        },
+        {
+          "cell": "S26",
+          "model": "58b63100639f74268340be76a6ab7bc3d502a06c4a5658d79fe974d9024539d7",
+          "bodies": 2,
+          "assemblies": 2,
+          "free": [
+            "weight"
+          ],
+          "centre_outside": [],
+          "spread_outside": [],
+          "uniform_differs": [],
+          "no_geometry": []
+        },
+        {
+          "cell": "S27",
+          "model": "561c2dee5968b3459ef31c636fc69eb2b59976cc6eb934c774cdbd7101831448",
+          "bodies": 8,
+          "assemblies": 4,
+          "free": [
+            "unknown"
+          ],
+          "centre_outside": [],
+          "spread_outside": [],
+          "uniform_differs": [
+            "unknown"
+          ],
+          "no_geometry": []
+        },
+        {
+          "cell": "S28",
+          "model": "a1a4527a7a8dfb4a603407d797e1a75bf83c2c874d595eef99114cd8cef79082",
+          "bodies": 5,
+          "assemblies": 2,
+          "free": [],
+          "centre_outside": [
+            "wedge"
+          ],
+          "spread_outside": [
+            "pad"
+          ],
+          "uniform_differs": [
+            "wedge",
+            "pad"
+          ],
+          "no_geometry": []
+        },
+        {
+          "cell": "S29",
+          "model": "08855cd7694a7cdee9369b94a4982be442a9b2e42037291075d4c443e2aa5024",
+          "bodies": 9,
+          "assemblies": 1,
+          "free": [],
+          "centre_outside": [
+            "north/ram",
+            "south/ram"
+          ],
+          "spread_outside": [],
+          "uniform_differs": [
+            "north/ram",
+            "north/shoe",
+            "south/ram",
+            "south/shoe"
+          ],
+          "no_geometry": []
+        },
+        {
+          "cell": "S30",
+          "model": "261cc548f3850151c068fe5b4d741590d11447bdb47a85fcc2b54eefef9c3ece",
+          "bodies": 9,
+          "assemblies": 1,
+          "free": [
+            "chassis"
+          ],
+          "centre_outside": [
+            "left/nut",
+            "right/nut",
+            "air"
+          ],
+          "spread_outside": [],
+          "uniform_differs": [
+            "left/nut",
+            "left/gimbal",
+            "right/nut",
+            "right/gimbal",
+            "air"
+          ],
+          "no_geometry": [
+            "liquid"
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 1,
+      "summary": {
+        "cells": 30,
+        "bodies": 188,
+        "admissible": 188,
+        "reference": {
+          "composite_or_mesh": 142,
+          "uniform_match": 6,
+          "uniform_differs": 38,
+          "no_geometry": 2
+        },
+        "extent": {
+          "within_bounds": 129,
+          "spread_outside": 40,
+          "centre_outside": 17,
+          "no_geometry": 2
+        },
+        "assemblies": 119,
+        "free": 17,
+        "free_peak_unaccounted_N": 1.742235539671795e-12,
+        "free_peak_unaccounted_Nm": 2.665579924499829e-14
+      },
+      "cells": [
+        {
+          "cell": "S01",
+          "model": "0d6f9bd4e24c6e33f3ee99f37326294b4964ab458d7d11d681b72d9cdc2c530e",
+          "bodies": 2,
+          "assemblies": 2,
+          "free": [],
+          "centre_outside": [],
+          "spread_outside": [],
+          "uniform_differs": [],
+          "no_geometry": []
+        },
+        {
+          "cell": "S02",
+          "model": "64a2156e4e8fc3d0b796949d8cb8f3257b1234f26c589f7fbee82aa46a919ffd",
+          "bodies": 10,
+          "assemblies": 10,
+          "free": [
+            "sample",
+            "reference"
+          ],
+          "centre_outside": [],
+          "spread_outside": [
+            "sample/leaf-1-1",
+            "sample/leaf-11",
+            "sample/leaf1-1",
+            "sample/leaf11",
+            "reference/leaf-1-1",
+            "reference/leaf-11",
+            "reference/leaf1-1",
+            "reference/leaf11"
+          ],
+          "uniform_differs": [],
+          "no_geometry": []
+        },
+        {
+          "cell": "S03",
+          "model": "19e90a16c376162146c7f9df2cc8be82c46d1d624351bca394e07d9039699396",
+          "bodies": 3,
+          "assemblies": 3,
+          "free": [],
+          "centre_outside": [],
+          "spread_outside": [],
+          "uniform_differs": [],
+          "no_geometry": []
+        },
+        {
+          "cell": "S04",
+          "model": "83af6f9eaebd214e14da148dedc915bb8c446ed497bfd9908405bc0e6d659b89",
+          "bodies": 8,
+          "assemblies": 5,
+          "free": [],
+          "centre_outside": [
+            "roller/0/mount",
+            "roller/1/mount",
+            "roller/2/mount"
+          ],
+          "spread_outside": [
+            "encoder"
+          ],
+          "uniform_differs": [
+            "roller/0/mount",
+            "roller/0",
+            "roller/1/mount",
+            "roller/1",
+            "roller/2/mount",
+            "roller/2",
+            "encoder"
+          ],
+          "no_geometry": []
+        },
+        {
+          "cell": "S05",
+          "model": "d9151193369d44221bfec1d3ffb017930fe1ec9b14c9c9f61ae12d2df1fb8423",
+          "bodies": 10,
+          "assemblies": 10,
+          "free": [],
+          "centre_outside": [],
+          "spread_outside": [
+            "near/paddle",
+            "far/paddle"
+          ],
+          "uniform_differs": [],
+          "no_geometry": []
+        },
+        {
+          "cell": "S06",
+          "model": "d0f8a2524ad49271545b12f1d180ee9856e60ec2f9a8e1ca626e054ebe77cbff",
+          "bodies": 1,
+          "assemblies": 1,
+          "free": [],
+          "centre_outside": [],
+          "spread_outside": [],
+          "uniform_differs": [],
+          "no_geometry": []
+        },
+        {
+          "cell": "S07",
+          "model": "73b1bf2d986afc74e14bdfc2a943bfab34179c40c963b4ff6b9afa5dcebd59e5",
+          "bodies": 7,
+          "assemblies": 7,
+          "free": [],
+          "centre_outside": [],
+          "spread_outside": [
+            "stage-u",
+            "objective",
+            "stage-v",
+            "fine"
+          ],
+          "uniform_differs": [],
+          "no_geometry": []
+        },
+        {
+          "cell": "S08",
+          "model": "eb675e44caf66664f03e4478e23b12e5ee1b6b19090eb9965c2af9ace2ca4e78",
+          "bodies": 6,
+          "assemblies": 5,
+          "free": [],
+          "centre_outside": [],
+          "spread_outside": [
+            "longitudinal",
+            "eyering",
+            "lateral"
+          ],
+          "uniform_differs": [],
+          "no_geometry": []
+        },
+        {
+          "cell": "S09",
+          "model": "567adafecfb87a87b079c01029e08515411fa3445cfe21a5348c054adea3b460",
+          "bodies": 14,
+          "assemblies": 10,
+          "free": [],
+          "centre_outside": [
+            "guide-0",
+            "guide-1",
+            "guide-2"
+          ],
+          "spread_outside": [
+            "optic-u",
+            "azimuth",
+            "optic-v",
+            "slide-u",
+            "slide-v"
+          ],
+          "uniform_differs": [
+            "guide-0",
+            "guide/0",
+            "guide-1",
+            "guide/1",
+            "guide-2",
+            "guide/2"
+          ],
+          "no_geometry": []
+        },
+        {
+          "cell": "S10",
+          "model": "c0a1b7ce513c8852affe873503d5cb28c49b879fd986908dc58547583da54025",
+          "bodies": 14,
+          "assemblies": 14,
+          "free": [],
+          "centre_outside": [],
+          "spread_outside": [
+            "condenser-x",
+            "field-stop",
+            "condenser-y",
+            "condenser-z"
+          ],
+          "uniform_differs": [],
+          "no_geometry": []
+        },
+        {
+          "cell": "S11",
+          "model": "1cef5fc7d705ddade97239cfc2b1676f6b83950f3cd0860914c19161ac053bb6",
+          "bodies": 6,
+          "assemblies": 6,
+          "free": [],
+          "centre_outside": [],
+          "spread_outside": [
+            "s11_bezel",
+            "s11_main",
+            "s11_turns"
+          ],
+          "uniform_differs": [],
+          "no_geometry": []
+        },
+        {
+          "cell": "S12",
+          "model": "4bbb0e2a22be58661befb494f12d3a0606c9d7f21d1d990eb7baa0506812eb40",
+          "bodies": 5,
+          "assemblies": 2,
+          "free": [
+            "bearing"
+          ],
+          "centre_outside": [],
+          "spread_outside": [
+            "spindle",
+            "spindle-measuring-face"
+          ],
+          "uniform_differs": [],
+          "no_geometry": []
+        },
+        {
+          "cell": "S13",
+          "model": "22085ba0c05323d695a903121b486e7758e4fe2ec7e290e5657ee72ef28b4c6a",
+          "bodies": 5,
+          "assemblies": 4,
+          "free": [],
+          "centre_outside": [
+            "shuttle"
+          ],
+          "spread_outside": [],
+          "uniform_differs": [],
+          "no_geometry": []
+        },
+        {
+          "cell": "S14",
+          "model": "eacc8c0bc593853a24a38ceaf148209ebce274fb5e9b2cbbebf4ce0aefa300d1",
+          "bodies": 2,
+          "assemblies": 1,
+          "free": [
+            "gauge"
+          ],
+          "centre_outside": [],
+          "spread_outside": [],
+          "uniform_differs": [],
+          "no_geometry": []
+        },
+        {
+          "cell": "S15",
+          "model": "b8b063ea2569ade13c50871bad63ebf6464733b152648f27aa173a5b4e986b57",
+          "bodies": 8,
+          "assemblies": 5,
+          "free": [],
+          "centre_outside": [],
+          "spread_outside": [
+            "toe",
+            "rack"
+          ],
+          "uniform_differs": [
+            "needle",
+            "button",
+            "reset/up",
+            "reset/down"
+          ],
+          "no_geometry": []
+        },
+        {
+          "cell": "S16",
+          "model": "4b4fbaa9577dff0e23183648caec8771831bbef9855051a989c2302d6f306984",
+          "bodies": 4,
+          "assemblies": 2,
+          "free": [
+            "positive",
+            "common"
+          ],
+          "centre_outside": [],
+          "spread_outside": [],
+          "uniform_differs": [],
+          "no_geometry": []
+        },
+        {
+          "cell": "S17",
+          "model": "60133f3a94877cd5c41078176d67f378dfc44f5ba1ebe903c9fa7fb6dd342857",
+          "bodies": 2,
+          "assemblies": 1,
+          "free": [],
+          "centre_outside": [],
+          "spread_outside": [],
+          "uniform_differs": [],
+          "no_geometry": []
+        },
+        {
+          "cell": "S18",
+          "model": "ad38a0d3f04f239deed58b4f0805fe4a90a93790af5bce6866f030891da84370",
+          "bodies": 6,
+          "assemblies": 2,
+          "free": [
+            "high",
+            "low"
+          ],
+          "centre_outside": [],
+          "spread_outside": [
+            "high",
+            "low"
+          ],
+          "uniform_differs": [],
+          "no_geometry": []
+        },
+        {
+          "cell": "S19",
+          "model": "5bcc9aa848a8d1728aa843d0515bea388a9191a01fb8a40d23dd5fa9ff6d4631",
+          "bodies": 4,
+          "assemblies": 2,
+          "free": [],
+          "centre_outside": [
+            "feeler"
+          ],
+          "spread_outside": [],
+          "uniform_differs": [],
+          "no_geometry": []
+        },
+        {
+          "cell": "S20",
+          "model": "bce27d4eed273e8ffc2829f04586bda7111f656812e060304797e51ab72cb69c",
+          "bodies": 2,
+          "assemblies": 2,
+          "free": [
+            "screwdriver"
+          ],
+          "centre_outside": [],
+          "spread_outside": [
+            "rotor"
+          ],
+          "uniform_differs": [],
+          "no_geometry": []
+        },
+        {
+          "cell": "S21",
+          "model": "cd14ed5ee38dd6a49eb06b9756cbf276fc80a3eb896eb56f84987d10e1df9393",
+          "bodies": 11,
+          "assemblies": 3,
+          "free": [
+            "stock"
+          ],
+          "centre_outside": [
+            "near/shoe",
+            "far/shoe"
+          ],
+          "spread_outside": [],
+          "uniform_differs": [
+            "near/bearing",
+            "near/plunger",
+            "near/shoe",
+            "far/bearing",
+            "far/plunger",
+            "far/shoe"
+          ],
+          "no_geometry": []
+        },
+        {
+          "cell": "S22",
+          "model": "a1089bf061e872d7a0db8ab0260f25798059212813a6514f1675c6070c4884ce",
+          "bodies": 8,
+          "assemblies": 4,
+          "free": [
+            "strip"
+          ],
+          "centre_outside": [],
+          "spread_outside": [],
+          "uniform_differs": [],
+          "no_geometry": []
+        },
+        {
+          "cell": "S23",
+          "model": "db28b604d2c1538f95dfe2a7a21f61f60916cdc0f56fe0f003d0e7711721ceac",
+          "bodies": 3,
+          "assemblies": 1,
+          "free": [
+            "scanner"
+          ],
+          "centre_outside": [],
+          "spread_outside": [],
+          "uniform_differs": [],
+          "no_geometry": []
+        },
+        {
+          "cell": "S24",
+          "model": "fd282245bf69862552c7a4e5c852393fc813f238ce6dc905bd4240cbe24c8f4d",
+          "bodies": 7,
+          "assemblies": 4,
+          "free": [
+            "sample"
+          ],
+          "centre_outside": [],
+          "spread_outside": [
+            "jack"
+          ],
+          "uniform_differs": [
+            "jack",
+            "pusher",
+            "crank-peg"
+          ],
+          "no_geometry": []
+        },
+        {
+          "cell": "S25",
+          "model": "cbe12c0e281033160b9674add2fa238735d379a5b38974004691cb4fa0d6d09b",
+          "bodies": 7,
+          "assemblies": 3,
+          "free": [
+            "spring"
+          ],
+          "centre_outside": [
+            "crosshead"
+          ],
+          "spread_outside": [
+            "cell"
+          ],
+          "uniform_differs": [],
+          "no_geometry": [
+            "nut"
+          ]
+        },
+        {
+          "cell": "S26",
+          "model": "85abab6105502d19a4bd256b9181ca7b48ceda0b1282774fb70c3d87bfd3c2d0",
+          "bodies": 2,
+          "assemblies": 2,
+          "free": [
+            "weight"
+          ],
+          "centre_outside": [],
+          "spread_outside": [],
+          "uniform_differs": [],
+          "no_geometry": []
+        },
+        {
+          "cell": "S27",
+          "model": "a32ad4a37a5015b679f14da694f094aa35549517065df34c639566eca475b549",
+          "bodies": 8,
+          "assemblies": 4,
+          "free": [
+            "unknown"
+          ],
+          "centre_outside": [],
+          "spread_outside": [],
+          "uniform_differs": [
+            "unknown"
+          ],
+          "no_geometry": []
+        },
+        {
+          "cell": "S28",
+          "model": "5ed7aa0f88d0875bf8831893c61a602ddf74c9806247c0c779e6ab8f22442ed8",
+          "bodies": 5,
+          "assemblies": 2,
+          "free": [],
+          "centre_outside": [
+            "wedge"
+          ],
+          "spread_outside": [
+            "pad"
+          ],
+          "uniform_differs": [
+            "wedge",
+            "pad"
+          ],
+          "no_geometry": []
+        },
+        {
+          "cell": "S29",
+          "model": "b07ca41c2b604e7576442bd1619ecad22305f7e54e68c07d1211bed64fc69392",
+          "bodies": 9,
+          "assemblies": 1,
+          "free": [],
+          "centre_outside": [
+            "north/ram",
+            "south/ram"
+          ],
+          "spread_outside": [],
+          "uniform_differs": [
+            "north/ram",
+            "north/shoe",
+            "south/ram",
+            "south/shoe"
+          ],
+          "no_geometry": []
+        },
+        {
+          "cell": "S30",
+          "model": "73b3be40a898624d09fb7798ce52dd5992d6ccc4f22fcbce39bfa4611aa8d85b",
+          "bodies": 9,
+          "assemblies": 1,
+          "free": [
+            "chassis"
+          ],
+          "centre_outside": [
+            "left/nut",
+            "right/nut",
+            "air"
+          ],
+          "spread_outside": [],
+          "uniform_differs": [
+            "left/nut",
+            "left/gimbal",
+            "right/nut",
+            "right/gimbal",
+            "air"
+          ],
+          "no_geometry": [
+            "liquid"
+          ]
+        }
+      ]
+    }
+  ]
+}

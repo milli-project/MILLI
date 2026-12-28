@@ -1,0 +1,1127 @@
+{
+  "solver": "3.16.0",
+  "physics_hz": 2000,
+  "control_hz": 50,
+  "rows": [
+    {
+      "key": "S14",
+      "seed": 0,
+      "compiled": "d3520c1a6f467a08cfc25e8cc4d966735d604396a51c0b0858ec7b881a191a28",
+      "state_hash": "573d44962adac7f3d32cc786b3ef6759a7e6a36a624adf5a6078186d2f38e8f6",
+      "action_hash": "7c81796868c495a99f2e8422308e77efc32b4d3e31eb4529d96c8a3cb5b97593",
+      "dense_hash": "6cd182700d55a0e23e59fdf6a415f08acdc1919896e766a0f753278ebec227cc",
+      "segments": [
+        {
+          "name": "probe",
+          "arm": "right",
+          "control_interval": [
+            1260,
+            1294
+          ],
+          "samples": 1361,
+          "top_range_mm": [
+            86.77861220092252,
+            86.77861224424859
+          ],
+          "tcp_min_z_gap": {
+            "mm": 24.058063599283308,
+            "step": 50400
+          },
+          "finger_min_z_gap": {
+            "mm": 17.984039042343746,
+            "step": 50400
+          },
+          "mesh_min_z_gap": {
+            "mm": 17.984058143735133,
+            "step": 50400
+          },
+          "min_3d_to_top": {
+            "mm": 19.11646421231773,
+            "xy_mm": 6.464885878936892,
+            "step": 50400,
+            "pair": [
+              "link7/pad_tip",
+              "probe/top"
+            ]
+          },
+          "contact_samples": 0
+        }
+      ]
+    },
+    {
+      "key": "S14",
+      "seed": 7,
+      "compiled": "c31c93bf0424b0b3e48f97bcac2ade8dafd0d4da9219f9acbac65c328cfd44ed",
+      "state_hash": "e56107753f14afdf3756c935a61266a7708cab9afdca1d6b9d16e1ae6a4db65a",
+      "action_hash": "e06a6665347fb952a16aa2eca927413c927828a16561f35804fffd336e565a75",
+      "dense_hash": "e9f5bb782dd8177de50029c5196682afb48decddf752d31595b86cdc1b5cc792",
+      "segments": [
+        {
+          "name": "probe",
+          "arm": "right",
+          "control_interval": [
+            1260,
+            1294
+          ],
+          "samples": 1361,
+          "top_range_mm": [
+            86.7802073711883,
+            86.78020744137946
+          ],
+          "tcp_min_z_gap": {
+            "mm": 24.06374256577698,
+            "step": 50400
+          },
+          "finger_min_z_gap": {
+            "mm": 17.989859992682252,
+            "step": 50400
+          },
+          "mesh_min_z_gap": {
+            "mm": 17.989880414899655,
+            "step": 50400
+          },
+          "min_3d_to_top": {
+            "mm": 19.120053546170823,
+            "xy_mm": 6.45874818784131,
+            "step": 50400,
+            "pair": [
+              "link7/pad_tip",
+              "probe/top"
+            ]
+          },
+          "contact_samples": 0
+        }
+      ]
+    },
+    {
+      "key": "S14",
+      "seed": 13,
+      "compiled": "cc436765f530c57559cf961077e4ecb82bdf5cff5c371865fd63f15978f9cfaa",
+      "state_hash": "3d575bd2e1aa38140b65e4fadb2682495715fc193bb31a6ad1e81b39e788b37a",
+      "action_hash": "e99a483dbde1a38db065a2471a16af6190eaea7f55907e535970898907cd3710",
+      "dense_hash": "0967132b58edb7b8767c2b969b6704f8b4aad3a8a7f75a88ae48ddfd2f33a722",
+      "segments": [
+        {
+          "name": "probe",
+          "arm": "right",
+          "control_interval": [
+            1260,
+            1294
+          ],
+          "samples": 1361,
+          "top_range_mm": [
+            86.78151720359573,
+            86.78151730064054
+          ],
+          "tcp_min_z_gap": {
+            "mm": 24.0678185140496,
+            "step": 50400
+          },
+          "finger_min_z_gap": {
+            "mm": 17.994325010190966,
+            "step": 50400
+          },
+          "mesh_min_z_gap": {
+            "mm": 17.9943447902495,
+            "step": 50400
+          },
+          "min_3d_to_top": {
+            "mm": 19.126569201571982,
+            "xy_mm": 6.464863456829633,
+            "step": 50400,
+            "pair": [
+              "link7/pad_tip",
+              "probe/top"
+            ]
+          },
+          "contact_samples": 0
+        }
+      ]
+    },
+    {
+      "key": "S14",
+      "seed": 31,
+      "compiled": "d72373aa08db7ed3866ef78b8607ecbb147e8328e3c44b4120f6b6c97a0c09ab",
+      "state_hash": "20ad0ed6134065b02be7dc0711823d34b3e97a5226b04314288982686de2b09b",
+      "action_hash": "727b14c3cd1e5f23b0f932674974e6319c37afde3a051682f7189852ca972b4f",
+      "dense_hash": "4d7a57c5b60d39f9ede4c45c12688151d5dc4b3bb20e2f76af17b649e818c62f",
+      "segments": [
+        {
+          "name": "probe",
+          "arm": "right",
+          "control_interval": [
+            1260,
+            1294
+          ],
+          "samples": 1361,
+          "top_range_mm": [
+            86.78170235933428,
+            86.7817024607847
+          ],
+          "tcp_min_z_gap": {
+            "mm": 24.039191703692843,
+            "step": 50400
+          },
+          "finger_min_z_gap": {
+            "mm": 17.96519774228064,
+            "step": 50400
+          },
+          "mesh_min_z_gap": {
+            "mm": 17.96521474404751,
+            "step": 50400
+          },
+          "min_3d_to_top": {
+            "mm": 19.104081750587845,
+            "xy_mm": 6.451468376692582,
+            "step": 50400,
+            "pair": [
+              "link8/pad_tip",
+              "probe/top"
+            ]
+          },
+          "contact_samples": 0
+        }
+      ]
+    },
+    {
+      "key": "S29",
+      "seed": 0,
+      "compiled": "08855cd7694a7cdee9369b94a4982be442a9b2e42037291075d4c443e2aa5024",
+      "state_hash": "8ba9210b4fae0af975c814fd9652735114b436a143091bcda657692d810685e0",
+      "action_hash": "a3179642d85c116823793c3ff1ba57986a66fcadd742914cdbfaf7daa46fe19d",
+      "dense_hash": "4b7f4b46c4165247c874a50c7f303c1a4b36beb18bfef847cb676ad694adc2e9",
+      "segments": [
+        {
+          "name": "north-key",
+          "arm": "left",
+          "control_interval": [
+            441,
+            478
+          ],
+          "samples": 1481,
+          "top_range_mm": [
+            111.5,
+            111.50000000000001
+          ],
+          "tcp_min_z_gap": {
+            "mm": 25.73845515518046,
+            "step": 17640
+          },
+          "finger_min_z_gap": {
+            "mm": 19.663187116008604,
+            "step": 17640
+          },
+          "mesh_min_z_gap": {
+            "mm": 19.663206182336204,
+            "step": 17640
+          },
+          "min_3d_to_top": {
+            "mm": 20.157282259082493,
+            "xy_mm": 4.42855388566939,
+            "step": 17640,
+            "pair": [
+              "L/link7/pad_tip",
+              "north/key"
+            ]
+          },
+          "contact_samples": 0,
+          "thread_advance_range_um": [
+            [
+              194.48283009408775,
+              194.72152161839642
+            ],
+            [
+              0.34743115415054476,
+              0.3757946089594095
+            ]
+          ]
+        },
+        {
+          "name": "south-rod",
+          "arm": "right",
+          "control_interval": [
+            665,
+            702
+          ],
+          "samples": 1481,
+          "top_range_mm": [
+            111.5,
+            111.50000000000001
+          ],
+          "tcp_min_z_gap": {
+            "mm": 20.213872891891402,
+            "step": 26600
+          },
+          "finger_min_z_gap": {
+            "mm": 14.133604600444146,
+            "step": 26600
+          },
+          "mesh_min_z_gap": {
+            "mm": 14.133051672264488,
+            "step": 26600
+          },
+          "min_3d_to_top": {
+            "mm": 28.21562146287361,
+            "xy_mm": 24.418968609579352,
+            "step": 26600,
+            "pair": [
+              "R/link8/pad_tip",
+              "south/key"
+            ]
+          },
+          "contact_samples": 0,
+          "thread_advance_range_um": [
+            [
+              193.0493936316773,
+              193.2847983778812
+            ],
+            [
+              0.5191450373643902,
+              0.5475084921709217
+            ]
+          ]
+        },
+        {
+          "name": "south-key",
+          "arm": "right",
+          "control_interval": [
+            1005,
+            1042
+          ],
+          "samples": 1481,
+          "top_range_mm": [
+            111.5,
+            111.50000000000001
+          ],
+          "tcp_min_z_gap": {
+            "mm": 25.735158485511985,
+            "step": 40200
+          },
+          "finger_min_z_gap": {
+            "mm": 19.663166955067243,
+            "step": 40200
+          },
+          "mesh_min_z_gap": {
+            "mm": 19.663177571709532,
+            "step": 40200
+          },
+          "min_3d_to_top": {
+            "mm": 20.17230782520626,
+            "xy_mm": 4.500189656611378,
+            "step": 40200,
+            "pair": [
+              "R/link8/pad_tip",
+              "south/key"
+            ]
+          },
+          "contact_samples": 0,
+          "thread_advance_range_um": [
+            [
+              190.91126943367462,
+              191.14177164888997
+            ],
+            [
+              194.47744566635419,
+              194.7158513069734
+            ]
+          ]
+        },
+        {
+          "name": "north-rod",
+          "arm": "left",
+          "control_interval": [
+            1090,
+            1127
+          ],
+          "samples": 1481,
+          "top_range_mm": [
+            111.5,
+            111.50000000000001
+          ],
+          "tcp_min_z_gap": {
+            "mm": 20.213655202811278,
+            "step": 43600
+          },
+          "finger_min_z_gap": {
+            "mm": 14.133288988704876,
+            "step": 43600
+          },
+          "mesh_min_z_gap": {
+            "mm": 14.13274917861991,
+            "step": 43600
+          },
+          "min_3d_to_top": {
+            "mm": 53.98902344099437,
+            "xy_mm": 52.10555021878135,
+            "step": 43600,
+            "pair": [
+              "L/link8/pad_tip",
+              "north/key"
+            ]
+          },
+          "contact_samples": 0,
+          "thread_advance_range_um": [
+            [
+              190.38373248903076,
+              190.613025117652
+            ],
+            [
+              193.93181859309422,
+              194.1689743976514
+            ]
+          ]
+        },
+        {
+          "name": "coast",
+          "arm": "left",
+          "control_interval": [
+            1336,
+            1382
+          ],
+          "samples": 1841,
+          "top_range_mm": [
+            111.5,
+            111.50000000000001
+          ],
+          "tcp_min_z_gap": {
+            "mm": 28.183751520332493,
+            "step": 53440
+          },
+          "finger_min_z_gap": {
+            "mm": 22.0875271653531,
+            "step": 53440
+          },
+          "mesh_min_z_gap": {
+            "mm": 22.087613707523975,
+            "step": 53440
+          },
+          "min_3d_to_top": {
+            "mm": 68.32650446983507,
+            "xy_mm": 64.64545536250151,
+            "step": 53440,
+            "pair": [
+              "L/link7/pad_tip",
+              "north/key"
+            ]
+          },
+          "contact_samples": 0,
+          "thread_advance_range_um": [
+            [
+              188.81724966681233,
+              189.09790165712417
+            ],
+            [
+              192.31161625958316,
+              192.60189810317652
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "key": "S29",
+      "seed": 7,
+      "compiled": "95e4520e353c689c7e95379b8d65732f038985e6448d9bb2ccf3856ee3061450",
+      "state_hash": "b73bde19996194b83ce1f45dcf3d896b3217cdd2e55281ff42a2dcc05671af7f",
+      "action_hash": "afba034bf35a3704370902a882ef22d5898014f2842758395926a62587171115",
+      "dense_hash": "a8316473678382a717c85a6cf3b453fbd9b2f2b00ffa28761be9837ad05ba231",
+      "segments": [
+        {
+          "name": "north-key",
+          "arm": "left",
+          "control_interval": [
+            444,
+            481
+          ],
+          "samples": 1481,
+          "top_range_mm": [
+            111.5,
+            111.50000000000001
+          ],
+          "tcp_min_z_gap": {
+            "mm": 25.73424246073448,
+            "step": 17760
+          },
+          "finger_min_z_gap": {
+            "mm": 19.658971191613432,
+            "step": 17760
+          },
+          "mesh_min_z_gap": {
+            "mm": 19.6589959420181,
+            "step": 17760
+          },
+          "min_3d_to_top": {
+            "mm": 20.155456219610926,
+            "xy_mm": 4.4390874245878305,
+            "step": 17760,
+            "pair": [
+              "L/link7/pad_tip",
+              "north/key"
+            ]
+          },
+          "contact_samples": 0,
+          "thread_advance_range_um": [
+            [
+              194.48478150867479,
+              194.72349035068245
+            ],
+            [
+              0.3497302341614648,
+              0.37809368533390536
+            ]
+          ]
+        },
+        {
+          "name": "south-rod",
+          "arm": "right",
+          "control_interval": [
+            668,
+            705
+          ],
+          "samples": 1481,
+          "top_range_mm": [
+            111.5,
+            111.50000000000001
+          ],
+          "tcp_min_z_gap": {
+            "mm": 20.2076376839314,
+            "step": 26720
+          },
+          "finger_min_z_gap": {
+            "mm": 14.125703850401058,
+            "step": 26720
+          },
+          "mesh_min_z_gap": {
+            "mm": 14.125346811310349,
+            "step": 26720
+          },
+          "min_3d_to_top": {
+            "mm": 26.098239968977296,
+            "xy_mm": 21.943247135384876,
+            "step": 26720,
+            "pair": [
+              "R/link8/pad_tip",
+              "south/key"
+            ]
+          },
+          "contact_samples": 0,
+          "thread_advance_range_um": [
+            [
+              193.05124159649344,
+              193.28666326825632
+            ],
+            [
+              0.5214441011179964,
+              0.5498075522881564
+            ]
+          ]
+        },
+        {
+          "name": "south-key",
+          "arm": "right",
+          "control_interval": [
+            1010,
+            1047
+          ],
+          "samples": 1481,
+          "top_range_mm": [
+            111.5,
+            111.50000000000001
+          ],
+          "tcp_min_z_gap": {
+            "mm": 25.734897982869224,
+            "step": 40400
+          },
+          "finger_min_z_gap": {
+            "mm": 19.661673066062963,
+            "step": 40400
+          },
+          "mesh_min_z_gap": {
+            "mm": 19.661691855664838,
+            "step": 40400
+          },
+          "min_3d_to_top": {
+            "mm": 20.166485882160273,
+            "xy_mm": 4.47940532407623,
+            "step": 40400,
+            "pair": [
+              "R/link8/pad_tip",
+              "south/key"
+            ]
+          },
+          "contact_samples": 0,
+          "thread_advance_range_um": [
+            [
+              190.90051918851356,
+              191.1310092102181
+            ],
+            [
+              194.47605357648507,
+              194.7144426830191
+            ]
+          ]
+        },
+        {
+          "name": "north-rod",
+          "arm": "left",
+          "control_interval": [
+            1095,
+            1132
+          ],
+          "samples": 1481,
+          "top_range_mm": [
+            111.5,
+            111.50000000000001
+          ],
+          "tcp_min_z_gap": {
+            "mm": 20.211968775099745,
+            "step": 43800
+          },
+          "finger_min_z_gap": {
+            "mm": 14.132075944308028,
+            "step": 43800
+          },
+          "mesh_min_z_gap": {
+            "mm": 14.131424222563153,
+            "step": 43800
+          },
+          "min_3d_to_top": {
+            "mm": 53.95630207087786,
+            "xy_mm": 52.07180276864024,
+            "step": 43800,
+            "pair": [
+              "L/link8/pad_tip",
+              "north/key"
+            ]
+          },
+          "contact_samples": 0,
+          "thread_advance_range_um": [
+            [
+              190.37301024417695,
+              190.60229068647578
+            ],
+            [
+              193.93046424330856,
+              194.167603661453
+            ]
+          ]
+        },
+        {
+          "name": "coast",
+          "arm": "left",
+          "control_interval": [
+            1341,
+            1387
+          ],
+          "samples": 1841,
+          "top_range_mm": [
+            111.5,
+            111.50000000000001
+          ],
+          "tcp_min_z_gap": {
+            "mm": 28.181033733233953,
+            "step": 53640
+          },
+          "finger_min_z_gap": {
+            "mm": 22.079698217533153,
+            "step": 53640
+          },
+          "mesh_min_z_gap": {
+            "mm": 22.079620634692972,
+            "step": 53640
+          },
+          "min_3d_to_top": {
+            "mm": 67.8603518839767,
+            "xy_mm": 64.15021081339206,
+            "step": 53640,
+            "pair": [
+              "L/link7/pad_tip",
+              "north/key"
+            ]
+          },
+          "contact_samples": 0,
+          "thread_advance_range_um": [
+            [
+              188.80661417702248,
+              189.08725126046926
+            ],
+            [
+              192.3103759726467,
+              192.60063819296985
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "key": "S29",
+      "seed": 13,
+      "compiled": "a4e07563e8628b1793a7188a277b69d2983387c11dadfc7c1cbeb52ea83d6314",
+      "state_hash": "fdcdf2e6ada53e80cb21ee4a0540ab5f4d2622ac1ed1fdc21a57199f7eb83456",
+      "action_hash": "76fee4d498afe01abb3c299b6516d3234f966c34bf1808e10baa3c525faee654",
+      "dense_hash": "31d3c65a1450f79742de9992f110e3b882c116eaf37a5b41603320f1ffff6679",
+      "segments": [
+        {
+          "name": "north-key",
+          "arm": "left",
+          "control_interval": [
+            431,
+            468
+          ],
+          "samples": 1481,
+          "top_range_mm": [
+            111.5,
+            111.50000000000001
+          ],
+          "tcp_min_z_gap": {
+            "mm": 25.732197546795636,
+            "step": 17240
+          },
+          "finger_min_z_gap": {
+            "mm": 19.65616789444531,
+            "step": 17240
+          },
+          "mesh_min_z_gap": {
+            "mm": 19.656085912184693,
+            "step": 17240
+          },
+          "min_3d_to_top": {
+            "mm": 20.147405830689607,
+            "xy_mm": 4.41385244459837,
+            "step": 17240,
+            "pair": [
+              "L/link7/pad_tip",
+              "north/key"
+            ]
+          },
+          "contact_samples": 0,
+          "thread_advance_range_um": [
+            [
+              194.48210904538257,
+              194.72079965054664
+            ],
+            [
+              0.3397644560738119,
+              0.36812789441130395
+            ]
+          ]
+        },
+        {
+          "name": "south-rod",
+          "arm": "right",
+          "control_interval": [
+            655,
+            692
+          ],
+          "samples": 1481,
+          "top_range_mm": [
+            111.5,
+            111.50000000000001
+          ],
+          "tcp_min_z_gap": {
+            "mm": 20.21533920935063,
+            "step": 26200
+          },
+          "finger_min_z_gap": {
+            "mm": 14.135628687699784,
+            "step": 26200
+          },
+          "mesh_min_z_gap": {
+            "mm": 14.135022065118255,
+            "step": 26200
+          },
+          "min_3d_to_top": {
+            "mm": 26.545070815814366,
+            "xy_mm": 22.46661454750416,
+            "step": 26200,
+            "pair": [
+              "R/link8/pad_tip",
+              "south/key"
+            ]
+          },
+          "contact_samples": 0,
+          "thread_advance_range_um": [
+            [
+              193.0486781385305,
+              193.28408196971898
+            ],
+            [
+              0.5114782451001897,
+              0.5398416834362577
+            ]
+          ]
+        },
+        {
+          "name": "south-key",
+          "arm": "right",
+          "control_interval": [
+            1006,
+            1043
+          ],
+          "samples": 1481,
+          "top_range_mm": [
+            111.5,
+            111.50000000000001
+          ],
+          "tcp_min_z_gap": {
+            "mm": 25.736376935688103,
+            "step": 40240
+          },
+          "finger_min_z_gap": {
+            "mm": 19.664444514565464,
+            "step": 40240
+          },
+          "mesh_min_z_gap": {
+            "mm": 19.66445557598405,
+            "step": 40240
+          },
+          "min_3d_to_top": {
+            "mm": 20.1736789649593,
+            "xy_mm": 4.500906967074557,
+            "step": 40240,
+            "pair": [
+              "R/link7/pad_tip",
+              "south/key"
+            ]
+          },
+          "contact_samples": 0,
+          "thread_advance_range_um": [
+            [
+              190.8421367033746,
+              191.07248111659567
+            ],
+            [
+              194.47450917716603,
+              194.71290491859494
+            ]
+          ]
+        },
+        {
+          "name": "north-rod",
+          "arm": "left",
+          "control_interval": [
+            1091,
+            1128
+          ],
+          "samples": 1481,
+          "top_range_mm": [
+            111.5,
+            111.50000000000001
+          ],
+          "tcp_min_z_gap": {
+            "mm": 20.202416499728717,
+            "step": 43640
+          },
+          "finger_min_z_gap": {
+            "mm": 14.120126648871592,
+            "step": 43640
+          },
+          "mesh_min_z_gap": {
+            "mm": 14.119619248509089,
+            "step": 43640
+          },
+          "min_3d_to_top": {
+            "mm": 64.41020699267055,
+            "xy_mm": 61.572919869894406,
+            "step": 43640,
+            "pair": [
+              "L/link8/guard_0",
+              "north/key"
+            ]
+          },
+          "contact_samples": 0,
+          "thread_advance_range_um": [
+            [
+              190.3149609153685,
+              190.54409656739102
+            ],
+            [
+              193.9289047355847,
+              194.1660507074552
+            ]
+          ]
+        },
+        {
+          "name": "coast",
+          "arm": "left",
+          "control_interval": [
+            1337,
+            1383
+          ],
+          "samples": 1841,
+          "top_range_mm": [
+            111.5,
+            111.50000000000001
+          ],
+          "tcp_min_z_gap": {
+            "mm": 24.195564356919373,
+            "step": 53480
+          },
+          "finger_min_z_gap": {
+            "mm": 18.105436472460088,
+            "step": 53480
+          },
+          "mesh_min_z_gap": {
+            "mm": 18.10549425916737,
+            "step": 53480
+          },
+          "min_3d_to_top": {
+            "mm": 74.66488730117365,
+            "xy_mm": 71.50572555815849,
+            "step": 53480,
+            "pair": [
+              "L/link7/guard_0",
+              "north/key"
+            ]
+          },
+          "contact_samples": 0,
+          "thread_advance_range_um": [
+            [
+              188.7495618691768,
+              189.03001719299328
+            ],
+            [
+              192.3087809892582,
+              192.5990463496724
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "key": "S29",
+      "seed": 31,
+      "compiled": "17bb54c66daaee88e2d79e29630fe3b61e91b81c01cced955cc37782c863314f",
+      "state_hash": "012f06479afe545c9fad05118cf2e1c274bac301a1bdf26c9ba0524cef2bd5b4",
+      "action_hash": "b5f2c1d721b25b06c942a4b6f71fb61e4984747d0a25168b61dd269ddb62a9e6",
+      "dense_hash": "0ea54b742d4465cbf079f4be75614cb8df7d8cd0a372e6933ce73595101a6fdc",
+      "segments": [
+        {
+          "name": "north-key",
+          "arm": "left",
+          "control_interval": [
+            440,
+            477
+          ],
+          "samples": 1481,
+          "top_range_mm": [
+            111.5,
+            111.50000000000001
+          ],
+          "tcp_min_z_gap": {
+            "mm": 25.741054269731404,
+            "step": 17600
+          },
+          "finger_min_z_gap": {
+            "mm": 19.66672945334734,
+            "step": 17600
+          },
+          "mesh_min_z_gap": {
+            "mm": 19.666751030979576,
+            "step": 17600
+          },
+          "min_3d_to_top": {
+            "mm": 20.165585117100843,
+            "xy_mm": 4.451709723705895,
+            "step": 17600,
+            "pair": [
+              "L/link7/pad_tip",
+              "north/key"
+            ]
+          },
+          "contact_samples": 0,
+          "thread_advance_range_um": [
+            [
+              194.48416333788595,
+              194.72284331067252
+            ],
+            [
+              0.3466647413643939,
+              0.3750282592952075
+            ]
+          ]
+        },
+        {
+          "name": "south-rod",
+          "arm": "right",
+          "control_interval": [
+            664,
+            701
+          ],
+          "samples": 1481,
+          "top_range_mm": [
+            111.5,
+            111.50000000000001
+          ],
+          "tcp_min_z_gap": {
+            "mm": 20.217410144983585,
+            "step": 26560
+          },
+          "finger_min_z_gap": {
+            "mm": 14.13664811602143,
+            "step": 26560
+          },
+          "mesh_min_z_gap": {
+            "mm": 14.13635265668771,
+            "step": 26560
+          },
+          "min_3d_to_top": {
+            "mm": 36.278261628098285,
+            "xy_mm": 33.40955752552398,
+            "step": 26560,
+            "pair": [
+              "R/link8/pad_tip",
+              "south/key"
+            ]
+          },
+          "contact_samples": 0,
+          "thread_advance_range_um": [
+            [
+              193.0507956366605,
+              193.28618916429377
+            ],
+            [
+              0.5183790120897795,
+              0.5467425300195713
+            ]
+          ]
+        },
+        {
+          "name": "south-key",
+          "arm": "right",
+          "control_interval": [
+            996,
+            1033
+          ],
+          "samples": 1481,
+          "top_range_mm": [
+            111.5,
+            111.50000000000001
+          ],
+          "tcp_min_z_gap": {
+            "mm": 25.73981037600491,
+            "step": 39840
+          },
+          "finger_min_z_gap": {
+            "mm": 19.666896083540927,
+            "step": 39840
+          },
+          "mesh_min_z_gap": {
+            "mm": 19.666914082992413,
+            "step": 39840
+          },
+          "min_3d_to_top": {
+            "mm": 20.171614320292544,
+            "xy_mm": 4.479847767850775,
+            "step": 39840,
+            "pair": [
+              "R/link8/pad_tip",
+              "south/key"
+            ]
+          },
+          "contact_samples": 0,
+          "thread_advance_range_um": [
+            [
+              190.96256156711243,
+              191.1931672123611
+            ],
+            [
+              194.47899417998758,
+              194.71742729456267
+            ]
+          ]
+        },
+        {
+          "name": "north-rod",
+          "arm": "left",
+          "control_interval": [
+            1081,
+            1118
+          ],
+          "samples": 1481,
+          "top_range_mm": [
+            111.5,
+            111.50000000000001
+          ],
+          "tcp_min_z_gap": {
+            "mm": 20.228050520346557,
+            "step": 43240
+          },
+          "finger_min_z_gap": {
+            "mm": 14.149406256352956,
+            "step": 43240
+          },
+          "mesh_min_z_gap": {
+            "mm": 14.148891020987389,
+            "step": 43240
+          },
+          "min_3d_to_top": {
+            "mm": 53.95419196747205,
+            "xy_mm": 52.06482895392459,
+            "step": 43240,
+            "pair": [
+              "L/link8/pad_tip",
+              "north/key"
+            ]
+          },
+          "contact_samples": 0,
+          "thread_advance_range_um": [
+            [
+              190.43478780248117,
+              190.66418338243648
+            ],
+            [
+              193.93330440946892,
+              194.17048743426406
+            ]
+          ]
+        },
+        {
+          "name": "coast",
+          "arm": "left",
+          "control_interval": [
+            1327,
+            1373
+          ],
+          "samples": 1841,
+          "top_range_mm": [
+            111.5,
+            111.50000000000001
+          ],
+          "tcp_min_z_gap": {
+            "mm": 28.192602768121784,
+            "step": 53080
+          },
+          "finger_min_z_gap": {
+            "mm": 22.092735265338987,
+            "step": 53080
+          },
+          "mesh_min_z_gap": {
+            "mm": 22.092452525306076,
+            "step": 53080
+          },
+          "min_3d_to_top": {
+            "mm": 67.60725903331357,
+            "xy_mm": 63.87771921247892,
+            "step": 53080,
+            "pair": [
+              "L/link7/pad_tip",
+              "north/key"
+            ]
+          },
+          "contact_samples": 0,
+          "thread_advance_range_um": [
+            [
+              188.86760476743703,
+              189.14838327654965
+            ],
+            [
+              192.31292113672674,
+              192.60323616873237
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

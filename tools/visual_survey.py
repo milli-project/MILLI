@@ -11,14 +11,36 @@ from PIL import Image
 
 import milli_sim
 from engine.visual_profile import PROFILES, stamp
+from tools.realism_state import matched_reset, physics, reset_identity
 
 STATIONS = "01 02 03 04 09 10 11 12 13 15 18 21 23 26 30".split()
 EVERYDAY = "earbuds zipper lens binder stapler lint-filter".split()
 
 
+def state_digest(obs):
+    state = hashlib.sha256()
+    for field in sorted(obs.keys() - {"images"}):
+        value = np.asarray(obs[field])
+        if value.dtype.hasobject:
+            raise ValueError(field)
+        state.update(field.encode() + str(value.shape).encode() + value.tobytes())
+    return state.hexdigest()
+
+
 def reset_view(name, profile, args, folder):
-    key = f"base/{name}-ac-n00" if name in STATIONS else "life/" + name
+    previous = os.environ.get("MILLI_VISUAL_PROFILE")
     os.environ["MILLI_VISUAL_PROFILE"] = profile
+    try:
+        return _capture(name, profile, args, folder)
+    finally:
+        if previous is None:
+            os.environ.pop("MILLI_VISUAL_PROFILE", None)
+        else:
+            os.environ["MILLI_VISUAL_PROFILE"] = previous
+
+
+def _capture(name, profile, args, folder):
+    key = f"base/{name}-ac-n00" if name in STATIONS else "life/" + name
     start = time.monotonic()
     with milli_sim.environment(key, observation="rgb_proprio", command="joint",
                                width=args.width, samples=args.samples, render_threads=args.threads,
@@ -26,12 +48,7 @@ def reset_view(name, profile, args, folder):
         seed = case.seed if name in STATIONS else args.seed
         obs, _ = env.reset(seed=seed)
         elapsed = time.monotonic() - start
-    state = hashlib.sha256()
-    for field in sorted(obs.keys() - {"images"}):
-        value = np.asarray(obs[field])
-        if value.dtype.hasobject:
-            raise ValueError(field)
-        state.update(field.encode() + str(value.shape).encode() + value.tobytes())
+        identity = reset_identity(*physics(env))
     dest = folder / name / profile
     dest.mkdir(parents=True, exist_ok=False)
     cameras = {}
@@ -43,10 +60,10 @@ def reset_view(name, profile, args, folder):
         cameras[camera] = hashlib.sha256(path.read_bytes()).hexdigest()
     if not cameras:
         raise ValueError("No mounted cameras")
-    record = dict(key=key, seed=int(seed), profile=profile, visual_revision=stamp() or "legacy",
+    record = dict(key=key, seed=int(seed), profile=profile, visual_revision=stamp(cell=name) or "legacy",
                   width=args.width, samples=args.samples,
                   threads=args.threads, seconds_to_first_observation=round(elapsed, 3),
-                  state_sha256=state.hexdigest(), cameras=cameras)
+                  state_sha256=state_digest(obs), physical_reset_sha256=identity, cameras=cameras)
     (dest / "metadata.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     print(name, profile, " ".join(cameras), f"{elapsed:.2f}s", flush=True)
     return record
@@ -55,7 +72,7 @@ def reset_view(name, profile, args, folder):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("out", type=Path)
-    p.add_argument("--cells", nargs="+", choices=STATIONS+EVERYDAY, default=STATIONS+EVERYDAY)
+    p.add_argument("--cells", nargs="+", choices=STATIONS+EVERYDAY+["keycap"], default=STATIONS+EVERYDAY)
     p.add_argument("--profiles", nargs="+", choices=PROFILES, default=["legacy", "realistic"])
     p.add_argument("--width", type=int, default=480)
     p.add_argument("--samples", type=int, default=6)
@@ -64,6 +81,7 @@ def main():
     args = p.parse_args()
     for name in args.cells:
         rows = [reset_view(name, profile, args, args.out.resolve()) for profile in args.profiles]
+        matched_reset(rows, required=True)
         if any(row["state_sha256"] != rows[0]["state_sha256"] or
                row["cameras"].keys() != rows[0]["cameras"].keys() for row in rows[1:]):
             raise RuntimeError(f"{name} reset state or camera inventory changed")

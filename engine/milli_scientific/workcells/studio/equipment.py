@@ -236,6 +236,18 @@ class Rig:
         self.aux = []
         self.names = {}
         self.nodes = {}
+        overrides = {}
+        if self.ep.get("visual_profile") in ("science-reference-v1", "science-reference-v2"):
+            from .component_specs import PARTS
+            if self.key not in PARTS:
+                raise ValueError("No Scientific reference for this workcell")
+        elif "visual_profile" in self.ep:
+            if self.key != "S26" or self.ep["visual_profile"] not in (
+                "s26-print-v1", "s26-print-v2", "s26-print-v3", "s26-print-v4"
+            ):
+                raise ValueError("Unsupported Scientific visual profile")
+            from .scale_finish import printed_scale
+            overrides = printed_scale(self.ep["visual_profile"])
         with np.load(path / "meshes.npz") as db:
             for col, g in enumerate(self.ids):
                 v = self.catalog[str(g)]
@@ -245,7 +257,7 @@ class Rig:
                 self.nodes.setdefault(n, []).append(col)
                 if self.replace(v):
                     continue
-                m = finish_for(v)
+                m = overrides[n] if n in overrides else finish_for(v)
                 obj = triangles(db, v, m) if "shape" in v else primitive(v, m)
                 obj.name = n + " · " + str(g)
                 self.items[col] = obj

@@ -223,3 +223,5 @@ def enhance(G, stage):
         _finishes(G)
     if stage == "realistic":
         _backplane(G)
+        from industrial_reference import enhance as reference_finish
+        reference_finish(G, "rj45")

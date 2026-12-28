@@ -120,6 +120,15 @@ def wrench(w):
     cyl(b, "screwdriver/cap", [0.0, 0.0, 86.0], 7.5, 4.0, "ivory", mask=PART)
 
 
+def trigger_phase(time_s, timestep_s):
+    """Derive both the counter and the 1 kHz trigger edge from the solver tick."""
+    # MuJoCo accumulates floating-point seconds. After many steps 0.5 ms
+    # edges can be just below the transition. Recover the integer tick first.
+    tick = round(time_s / timestep_s)
+    cycle, phase_ns = divmod(tick * round(timestep_s * 1e9), 1_000_000)
+    return cycle, phase_ns / 1_000_000
+
+
 def voltage(t, amp, offset):
     # Exact response of the high-pass error branch of a periodically excited divider.
     # Time unit = one full square-wave period. Both half-cycles contain residual tail.
@@ -214,8 +223,7 @@ class Instrument(Apparatus):
         # including the unobserved peak at the edge and the late plateau.
         peak = e / (1.0 + b)
         late = peak * b
-        clock = d.time * 1000.0
-        phase = clock % 1.0
+        cycle, phase = trigger_phase(d.time, m.opt.timestep)
         instant = self.amp * float(
             (1.0 if phase < 0.5 else 0.0)
             + (1.0 if phase < 0.5 else -1.0) * peak * math.exp(-(phase % 0.5) / TC)
@@ -232,7 +240,7 @@ class Instrument(Apparatus):
             residual=e,
             overshoot=max(peak, 0.0),
             plateau=abs(peak - late),
-            cycle=math.floor(clock + 0.00001),
+            cycle=cycle,
             vmax=self.amp * (1.0 + late),
             vmin=-self.amp * late,
             output=instant,

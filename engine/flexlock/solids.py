@@ -5,7 +5,9 @@ def solids(s):
     fmt={int(getattr(mj.mjtGeom,'mjGEOM_'+name.upper())):name for name in ('mesh','box','cylinder','capsule','sphere')}
     for i in range(m.ngeom):
         name=m.geom(i).name;part=m.body(m.geom_bodyid[i]).name
-        if part not in ('spatula','lever','tweezer0','tweezer1','dock'):continue
+        if part not in ('spatula','lever','tweezer0','tweezer1','dock') and not (
+                part.startswith('spring') and name.startswith('crown')):
+            continue
         mat=np.eye(4);mat[:3,3]=m.geom_pos[i]*1.e3
         mat[:3,:3]=Rotation.from_quat(np.roll(m.geom_quat[i],-1)).as_matrix()
         info=dict(part=part,n=name,kind=fmt[int(m.geom_type[i])],half=(m.geom_size[i]*1.e3).tolist(),coord=mat.tolist())

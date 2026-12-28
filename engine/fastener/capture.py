@@ -23,6 +23,30 @@ def join(m,prefix):
         if m.geom(i).name.startswith(prefix):
             w,f=geom_mesh(m,i);v.append(w);F.append(f+n);n+=len(w)
     return [np.vstack(v).round(7).tolist(),np.vstack(F).tolist()]
+def guide_clearance(m):
+    """Read the smooth lead-in across its 64 flats, in millimetres.
+
+    The threaded receiver is a separate solid. Direct replays do not carry
+    the task variant, so a registry lookup or a fixed bore can draw the
+    wrong entry even when physics is correct.
+    """
+    from precision.thread import MAJOR
+
+    radii = []
+    for i in np.flatnonzero(m.geom_bodyid == m.body("fixture").id):
+        if not m.geom(i).name.startswith("wall"):
+            continue
+        points, _ = geom_mesh(m, i)
+        xy = points[:, :2]
+        axis = xy.mean(axis=0)
+        radii.append(float(np.min(xy @ (axis / np.linalg.norm(axis)))))
+    if len(radii) != 64 or not np.isfinite(radii).all() or np.ptp(radii) > 4e-6:
+        raise ValueError("M3 guide is incomplete or not concentric")
+    # Mesh storage is float32. Restore the nominal sub-micron dimension
+    # without introducing tiny differences on the original 70 µm fixture.
+    return round(float(np.mean(radii)) - MAJOR*1000., 6)
+
+
 def objects(m):
     from free228 import bare_xml,ET
     from precision.thread import ROOT
@@ -31,8 +55,16 @@ def objects(m):
     steel={g.get('mesh'):np.fromstring(key.find("asset/mesh[@name='%s']"%g.get('mesh')).get('vertex'),sep=' ').reshape(-1,3).__mul__(1000.).tolist()for g in key.findall("worldbody/body[@name='L_key']/geom")}
     boxes=[dict(name=m.geom(i).name,size=(m.geom_size[i]*1.e3).tolist(),transform=matrix(d.geom_xpos[i],d.geom_xmat[i]))for i in np.where(m.geom_bodyid==m.body('key_holder').id)[0]]
     rack=dict(steel=steel,boxes=boxes)
-    return dict(key=rack,internal=join(m,'female'),external=join(m,'helix'),core=ROOT*1000.,
-                 screw_bottom=-14.2,clearance=.07)
+    parts = dict(key=rack,internal=join(m,'female'),external=join(m,'helix'),core=ROOT*1000.,
+                 screw_bottom=-14.2,clearance=guide_clearance(m))
+    from visual_profile import profile
+    if profile() == "reference":
+        from .surfaces import coupon, cut_runout, table
+        parts["internal"] = cut_runout(parts["internal"], min(1.54, 1.5+parts["clearance"]))
+        parts["seat"] = coupon(m, parts["clearance"])
+        parts["plate"] = table(boxes, d.body("fixture").xpos*1000, d.body("feed").xpos*1000)
+        parts["root_mesh"] = join(m, "shank")
+    return parts
 class View:
  def __init__(self,m,width,spp,threads,opts=None):
     self.d=mj.MjData(dual);self.d.qpos[:8]=parked('L')

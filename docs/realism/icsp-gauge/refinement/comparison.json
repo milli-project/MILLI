@@ -1,0 +1,76 @@
+{
+  "extra_sha256": "69e30966c02f384feeab26cedd9eebaae6efd87db6a8b2909c7e18094a35b41e",
+  "extra_steps": 6299440,
+  "extra_force_balance_error_N": 2.45029690981724e-15,
+  "patterns": {
+    "common": {
+      "finer": {
+        "n": 16,
+        "optimal": 16,
+        "centred": 7,
+        "passed": 5,
+        "all_apices": 16,
+        "halted": 11,
+        "flags": {
+          "through_all": 11,
+          "flush": 11,
+          "stable": 11,
+          "supported": 11,
+          "release": 11,
+          "load": 11
+        },
+        "nominal_disagreements": 0
+      },
+      "lost": [
+        0
+      ],
+      "gained": [],
+      "both_pass": [
+        1,
+        2,
+        6,
+        11,
+        13
+      ],
+      "stop_changed": [
+        0
+      ]
+    },
+    "alternating": {
+      "finer": {
+        "n": 16,
+        "optimal": 7,
+        "centred": 7,
+        "passed": 3,
+        "all_apices": 16,
+        "halted": 12,
+        "flags": {
+          "load": 13,
+          "through_all": 12,
+          "flush": 12,
+          "stable": 12,
+          "supported": 12,
+          "release": 12
+        },
+        "nominal_disagreements": 0
+      },
+      "lost": [
+        0
+      ],
+      "gained": [],
+      "both_pass": [
+        2,
+        6,
+        11
+      ],
+      "stop_changed": [
+        1
+      ]
+    }
+  },
+  "finer_paired": {
+    "common_only": 2,
+    "alternating_only": 0,
+    "p": 0.5
+  }
+}

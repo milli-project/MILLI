@@ -112,12 +112,22 @@ def bnc(y,textlabel,col):
 def shadowmat():return smoke
 def steelgrey():return shell
 def panelwork():
+    from visual_profile import reference_pass
+    detail = reference_pass() == 2
     # Port datum x=0. Below the connector, two separate grounded panel couplers.
     box(R,'Shell',(74.47,-43.5,-17.4),(116.9,172.5,45.0),painted,2.24)
     for y in (-43.5-85.,-43.5+85.):
         box(R,'Return flange',(8.49,y,-17.4),(15.1,2.,45.4),painted,.44)
     box(R,'Terminal PCB',(10.,0.,-4.91),(16.,24.,1.6),ins,.14)
-    box(R,'Top folded sheet',(67.,-43.5,5.34),(130.8,171.5,1.67),painted,.74)
+    if detail:
+        # Perforate the cover itself. Webs fill the lands between successive slots.
+        def sheet(left,right,start,end):
+            box(R,'Stamped web',((left+right)*.5,(start+end)*.5,5.34),
+                (right-left,end-start,1.67),painted)
+        for left,right in ((1.6,35.5),(53.5,64.),(82.,92.5),(110.5,132.4)):
+            sheet(left,right,-129.25,42.25)
+    else:
+        box(R,'Top folded sheet',(67.,-43.5,5.34),(130.8,171.5,1.67),painted,.74)
     for y in (-43.5-85.,-43.5+85.):box(R,'Wire splice gap',(3.0,y,-17.4),(.7,2.94,46.3),seal,.32)
     for low,high,z1,z2 in ((-130.,-8.25,-41.,6.2),(8.25,43.,-41.,6.2),(-8.25,8.25,-41.,-3.88),(-8.25,8.25,3.88,6.2)):
         box(R,'Panel cutout',(.04,.5*(low+high),.5*(z1+z2)),(1.38,high-low,z2-z1),graphite,.16)
@@ -132,10 +142,18 @@ def panelwork():
         for x in (40.,76.,107.):
             t=loc(R,(x,-43.5+h*86.21,-16.),(0,0,-h*pi/2));torx(t,(0,0,0),2.19,False,1.43)
     for x in [44.5,73.,101.5]:
+        start=-129.25
         for y in np.arange(-112.,26.,4.):
+            if detail:
+                sheet(x-9.,x+9.,start,y-.78)
+                start=y+.78
+                box(R,'Vent backing',(x,y,5.12),(18.,1.56,.042),shade)
+                box(R,'Folded vent lip',(x,y+.53,6.16),(17.88,.78,.22),painted,.057,(-.32,0.,0.))
+                continue
             box(R,'Pressed vent',(x,y,6.167),(18.,1.56,.18),shade,.088)
             box(R,'Louver',(x,y-.27,6.245),(17.57,1.138,.126),ins,.067)
             box(R,'Vent lip',(x,y+.73,6.244),(17.63,.49,.29),painted,.14)
+        if detail: sheet(x-9.,x+9.,start,42.25)
     box(R,'Brushed top trim',(13.59,-43.5,6.151),(21.5,159.61,.085),plate,.04)
     tag(R,'DAQ   02',(12.6,16.,6.218),5.08,printblack,'top',True)
     tag(R,'SIGNAL   ACQUISITION',(6.75,15.,6.218),2.25,printblack,'top')

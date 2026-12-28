@@ -4,7 +4,7 @@ import argparse
 import importlib
 from pathlib import Path
 import numpy as np
-from .verification import ensure, verify_pack, exact_replay, digest
+from .verification import check_evaluation, ensure, verify_pack, exact_replay, digest
 from .skin import verify, reopen
 from .benchtest import dump, WORK
 from .grading import load
@@ -36,7 +36,7 @@ def verify_one(row, replays, *, build):
     b, _ = reopen(row)
     module = importlib.import_module("." + WORK[key][0], __package__)
     grade = plain(module.score(load(row / "measure.npz"), b.scene))
-    same(grade, ep["evaluation"], "score")
+    check_evaluation(ep, grade)
     ensure(grade["pass_task"], "positive task")
     with np.load(row / "dense.npz") as f:
         hash2 = digest(f["q"])

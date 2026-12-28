@@ -87,6 +87,7 @@ def frame(w, knobs, *, black=False, polar=False, idler=True, substage=True, driv
             name,
             p,
             color=("coal", "anodic", "brushed")[i % 3],
+            solid=True,
             cap=("pine", "coal", "blue", "pine", "coal")[i],
             **(drives or {}).get(name, {}),
         )

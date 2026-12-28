@@ -18,6 +18,18 @@ def install(group, fn, *args):
 
 
 def dress(rig):
+    _assemble(rig)
+    if rig.ep.get("visual_profile") in ("science-reference-v1", "science-reference-v2"):
+        from .component_finish import apply
+
+        apply(rig)
+    elif rig.ep.get("visual_profile") in ("s26-print-v3", "s26-print-v4"):
+        from .scale_finish import turned_weight
+
+        turned_weight(rig)
+
+
+def _assemble(rig):
     if rig.key not in ("S01", "S05", "S11", "S26"):
         from .edition import full
 

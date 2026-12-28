@@ -1,0 +1,135 @@
+{
+  "base": "ec73614",
+  "m3": {
+    "layout_task": 4,
+    "seed": 6,
+    "integrator_trace": "0518b01f4f92bafdbe2136e29708638d1b4d13314c31d0e7ed902c2a5b08f196",
+    "seeds_0_9": {
+      "before": {
+        "unnecessary_exclusions": {
+          "layouts": 10,
+          "sites": 20
+        },
+        "intersecting_caps": {
+          "layouts": 7,
+          "sites": 12
+        },
+        "centres_under_support": {
+          "layouts": 3,
+          "sites": 4
+        }
+      },
+      "after": {
+        "unnecessary_exclusions": {
+          "layouts": 0,
+          "sites": 0
+        },
+        "intersecting_caps": {
+          "layouts": 0,
+          "sites": 0
+        },
+        "centres_under_support": {
+          "layouts": 0,
+          "sites": 0
+        }
+      }
+    },
+    "seeds_10_29": {
+      "before": {
+        "unnecessary_exclusions": {
+          "layouts": 19,
+          "sites": 36
+        },
+        "intersecting_caps": {
+          "layouts": 15,
+          "sites": 27
+        },
+        "centres_under_support": {
+          "layouts": 9,
+          "sites": 15
+        }
+      },
+      "after": {
+        "unnecessary_exclusions": {
+          "layouts": 0,
+          "sites": 0
+        },
+        "intersecting_caps": {
+          "layouts": 0,
+          "sites": 0
+        },
+        "centres_under_support": {
+          "layouts": 0,
+          "sites": 0
+        }
+      }
+    },
+    "max_pairwise_direction_angle_degrees": {
+      "before": [
+        60.35003,
+        26.8943,
+        18.61304,
+        30.4804,
+        14.25508
+      ],
+      "after": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "keycap": {
+    "seed": 4,
+    "state_sha256": "6f89f3c599566d877f9981369d5aa13b20e6d051c18715ac133f802341c4995c",
+    "probe_counts": {
+      "press": 16,
+      "slide": 18,
+      "convergence": 12
+    }
+  },
+  "S26": {
+    "seed": 0,
+    "fixed_action_state_hash": "135e88611ed11b9071497978d6dde9b6228f0e2f5973d072216616b6b1e7288a",
+    "errors_mm": {
+      "realistic": [
+        0.04485904126101711,
+        0.043700830673359364,
+        0.03829546538424724,
+        0.018273810092834058,
+        0.016403813133677357
+      ],
+      "reference": [
+        0.04445088783019992,
+        0.04387522761557913,
+        0.0384376368213777,
+        0.01843948672553683,
+        0.016304178349347512
+      ]
+    },
+    "replay_max_channel_diff": {
+      "00000-head-frame-000000.png": 0,
+      "01017-head-frame-000001.png": 0
+    }
+  },
+  "png_sha256": {
+    "m3-realistic.png": "00e6b7d31ecb9b9314b9b5a2fe0eb3c4ec11c0466fa644a1f9b8544e652e830b",
+    "m3-reference.png": "5ca0295bed1680ac73a41c279c12c0d8c94e6b97fbc2eee6988ee6fe38c43d3c",
+    "keycap-realistic.png": "08718c1a745825a9872a02e635e39f863d3bc12e8829e4812eeff6cb7710e54e",
+    "keycap-reference.png": "27e34a7dcb738f167a14845bb9bef65516684f8ebae9cb62e2964ce321371195",
+    "s26-realistic.png": "9e818eb271191da70b650684df3ed5a5f7419ad5a46e9855f6ce32934de38f2b",
+    "s26-reference.png": "51a497f8d7d3a39b269a33d692f4d4527ca47ba192499f58dfa81d7ce5bf2b2e",
+    "ffc-realistic.png": "17fe46d9942ae91d87f717288615985585a31d3ea9dd6209bdc9727ef8119159",
+    "ffc-reference.png": "ae2b30bf4ffd279d9007a0dfa613c7fc2cd0c6942d9e091b173840e2b54b5d6b"
+  },
+  "ffc": {
+    "seed": 6,
+    "camera": "left_wrist",
+    "start": "handoff",
+    "presteps": 252900,
+    "state_sha256": "006968f8a4aee0033a675d9b9e7c9401c36496f825d7d67b0bb40120981602bc",
+    "probes": 18
+  }
+}

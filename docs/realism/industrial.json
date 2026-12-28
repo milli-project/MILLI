@@ -1,0 +1,347 @@
+{
+  "rj45": [
+    {
+      "title": "Moxa EDS-205",
+      "url": "https://www.moxa.com/en/products/industrial-network-infrastructure/ethernet-switches/unmanaged-switches/eds-205-series",
+      "kind": "spec",
+      "scope": "五口机壳和 DIN 导轨安装方式。内部锁舌和簧片仍为项目模型。",
+      "provenance": "web"
+    },
+    {
+      "title": "Moxa 安装图",
+      "url": "https://moxa.com/getmedia/0e12973a-307d-45a0-804d-4cfe02109fbd/moxa-eds-205-series-qig-v7.0.pdf#page=4",
+      "kind": "drawing",
+      "scope": "第 4 页核对端口顺序、外形和安装支承。",
+      "provenance": "web"
+    },
+    {
+      "title": "HYDRO Exploitation · 通信柜接线实拍",
+      "url": "https://www.hydro.ch/data/images/galeries/Telecommunication/Vissoie_AC_HD7.png",
+      "kind": "scene",
+      "scope": "柜内可见操作人员的手、白色网线、邻接线束和 Moxa 多口设备。用于核对插接遮挡与弯线空间，设备端口排布不同于 EDS-205。",
+      "provenance": "web"
+    }
+  ],
+  "usb_c": [
+    {
+      "title": "Adafruit 4090 板端母座",
+      "url": "https://www.adafruit.com/product/4090",
+      "kind": "detail",
+      "scope": "多视角检查焊盘、端口台阶与外露长度，同类接口。",
+      "provenance": "web"
+    },
+    {
+      "title": "Adafruit 5978 插头",
+      "url": "https://www.adafruit.com/product/5978",
+      "kind": "detail",
+      "scope": "对照公头金属舌、圆角与板接关系，不代替线缆护套。",
+      "provenance": "web"
+    },
+    {
+      "title": "rbaron · Gimme Danger USB-PD 板上电测试画面",
+      "url": "https://img.youtube.com/vi/3Acu_VfSuck/maxres1.jpg",
+      "kind": "scene",
+      "scope": "视频画面可见夹持电路板的支架、USB-C 引线、万用表、面包板和操作手。仅参照台面布局和装夹遮挡，电路板与母座型号不同。",
+      "provenance": "web"
+    }
+  ],
+  "usb_a": [
+    {
+      "title": "SparkFun USB-A 母座",
+      "url": "https://www.sparkfun.com/sparkfun-usb-type-a-female-breakout.html?___store=default",
+      "kind": "detail",
+      "scope": "核对金属外壳的开孔、舌片与引脚方向，同类转接板。",
+      "provenance": "web"
+    },
+    {
+      "title": "SparkFun 母座连接图解",
+      "url": "https://learn.sparkfun.com/tutorials/usb-type-a-female-breakout-hookup-guide/all",
+      "kind": "procedure",
+      "scope": "核对插接方向和接线关系，不推断采集仪内部结构。",
+      "provenance": "web"
+    },
+    {
+      "title": "MySKU · USB 线缆测量桌面",
+      "url": "https://pic.mysku-st.net/uploads/pictures/06/60/83/2019/04/18/c06f77.jpg",
+      "kind": "scene",
+      "scope": "木桌上有 USB-A 插接件、转接板、万用表和带风扇的负载。参照转接板支承、仪表距离与线缆走向，母座和仪器并非项目原型。",
+      "provenance": "web"
+    }
+  ],
+  "m3": [
+    {
+      "title": "NIST 装配练习板",
+      "url": "https://www.nist.gov/el/intelligent-systems-division-73500/robotic-grasping-and-manipulation-assembly/robotic-grasping-0",
+      "kind": "scene",
+      "scope": "对照装配区、孔阵和供料相对位置。没有提供本项目定制试件尺寸。",
+      "provenance": "web"
+    },
+    {
+      "title": "NIST 练习板人工装拆",
+      "url": "https://www.nist.gov/video/nist-task-board-ntb-assemblydisassembly-human-hands",
+      "kind": "video",
+      "scope": "参考拿取、定位与回收顺序，非机械臂测力记录。",
+      "provenance": "web"
+    },
+    {
+      "title": "Prusa MK2S 装配手册",
+      "url": "https://help.prusa3d.com/wp-content/uploads/generated/original-prusa-i3-mk2s-kit-assembly_384_guide_88232_en_2026-05-12.pdf#page=20",
+      "kind": "procedure",
+      "scope": "第 20 页步骤 24 两颗 M3×12 的固定座和工具空间，非定制试件。",
+      "provenance": "web"
+    },
+    {
+      "title": "Accu SSCF-M3-12-A2",
+      "url": "https://www.accu.co.uk/metric-cap-head-screws/3820-SSCF-M3-12-A2",
+      "kind": "drawing",
+      "scope": "圆柱头为独立变体的尺寸参照，保留当前定制六角头几何。",
+      "provenance": "web"
+    }
+  ],
+  "icsp": [
+    {
+      "title": "Arduino UNO Rev3",
+      "url": "https://store.arduino.cc/products/arduino-uno-rev3",
+      "kind": "detail",
+      "scope": "板面布局、焊点及邻件遮挡，未据此估计孔公差。",
+      "provenance": "web"
+    },
+    {
+      "title": "Arduino A000066 引脚图",
+      "url": "https://content.arduino.cc/assets/A000066-full-pinout.pdf#page=4",
+      "kind": "drawing",
+      "scope": "核对 ICSP 位置和两排引脚方向。",
+      "provenance": "web"
+    },
+    {
+      "title": "伦敦艺术大学 Creative Technology Lab · UNO R3 接线台",
+      "url": "https://lab.arts.ac.uk/uploads/images/gallery/2024-10/scaled-1680-/9BsiOQuvRG7T3Xcl-avr-greenlight.jpg",
+      "kind": "scene",
+      "scope": "UNO R3、透明底座、灰色排线和 AVR ISP mkII 同台。排针已装，适合复核周边器件、线缆及装后遮挡，不用于确定裸孔间隙。",
+      "provenance": "web"
+    }
+  ],
+  "ffc": [
+    {
+      "title": "Hirose FH12-12S-0.5SH(55)",
+      "url": "https://www.hirose.com/product/p/CL0586-0704-0-55",
+      "kind": "spec",
+      "scope": "核对 12 位、0.5 mm 间距、0.3 mm 适用线厚和下触点。",
+      "provenance": "web"
+    },
+    {
+      "title": "iFixit ZIF 连接器步骤 1",
+      "url": "https://www.ifixit.com/Guide/Recognizing+%26+Disconnecting+Cable+Connectors/25629",
+      "kind": "procedure",
+      "scope": "近景参考翻盖、插入方向及工具遮挡，图中针数不同。",
+      "provenance": "web"
+    },
+    {
+      "title": "SunFounder · RasPad 3 摄像头排线装配实拍",
+      "url": "https://docs.sunfounder.com/projects/raspad3/en/latest/appendix/assemble_the_camera_module.html",
+      "kind": "scene",
+      "scope": "对照手指夹持白色排线、自然弯曲及主板边缘遮挡。树莓派相机接口不同于 FH12，不能推定锁扣运动及插拔力。",
+      "provenance": "web"
+    }
+  ],
+  "m2": [
+    {
+      "title": "iFixit Legion 5 左侧 SSD 拆装",
+      "url": "https://documents.cdn.ifixit.com/pdf/ifixit/guide_153526_en.pdf#page=10",
+      "kind": "procedure",
+      "scope": "第 10 页 M.2 2280 板边、邻件和固定螺钉，机器外壳不同。",
+      "provenance": "web"
+    },
+    {
+      "title": "Kingston · 笔记本 M.2 固态硬盘固定实拍（Tom’s Hardware 配图）",
+      "url": "https://www.tomshardware.com/news/worldwide-ssd-shipments-fall-by-over-10-percent",
+      "kind": "scene",
+      "scope": "对照螺丝刀接近板尾固定点时的工具空间、邻板和线束遮挡。仅为局部，不能确定仿真平台的孔位与预紧力。",
+      "provenance": "web"
+    }
+  ],
+  "din": [
+    {
+      "title": "Phoenix Contact PLC-RSC-24DC/21HC",
+      "url": "https://www.phoenixcontact.com/en-us/products/relay-module-plc-rsc-24dc21hc-2967620?type=pdf#page=1",
+      "kind": "spec",
+      "scope": "NS 35/7.5 导轨和继电器外形，同类继电器。",
+      "provenance": "web"
+    },
+    {
+      "title": "DIN Holder 安装演示",
+      "url": "https://www.youtube.com/watch?v=B95jnSjrXIM",
+      "kind": "video",
+      "scope": "参考导轨支承和锁扣动作，支架型号与项目不同。",
+      "provenance": "web"
+    },
+    {
+      "title": "Phoenix Contact · 铣床控制柜继电器排",
+      "url": "https://caas.phoenixcontact.com/caas/v1/stable/media/73424/full/b700?format=jpg",
+      "kind": "scene",
+      "scope": "可见相邻继电器、橙色标牌架、上下配线槽和绕线。图中系列与 PLC-RSC 的外形不同，仅对照并排安装与工具可达空间。",
+      "provenance": "web"
+    }
+  ],
+  "spring": [
+    {
+      "title": "Phoenix Contact Push-in",
+      "url": "https://www.phoenixcontact.com/en-ca/technologies/connection-technologies/push-in-connection",
+      "kind": "spec",
+      "scope": "带管形端头的导线与按钮释放关系，不推断内簧力。",
+      "provenance": "web"
+    },
+    {
+      "title": "PackExpo 直插演示",
+      "url": "https://www.youtube.com/watch?v=-O2PVwyRztQ",
+      "kind": "video",
+      "scope": "对照端头直接插入与操作按钮的不同路径。",
+      "provenance": "web"
+    },
+    {
+      "title": "Phoenix Contact · Novum Automation 端子接线柜",
+      "url": "https://caas.phoenixcontact.com/caas/v1/stable/media/76756/full/b700?format=jpg",
+      "kind": "scene",
+      "scope": "可见灰色端子、橙色操作件、束线标号及下方开槽线槽。粗细线径和端子型号不一，仅参照进线方向与遮挡，不推定弹簧力。",
+      "provenance": "web"
+    }
+  ],
+  "bearing": [
+    {
+      "title": "SKF 6004",
+      "url": "https://www.skf.com/sg/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-6004",
+      "kind": "spec",
+      "scope": "核对深沟球轴承型号。轴孔间隙为项目设计值。",
+      "provenance": "web"
+    },
+    {
+      "title": "Aquip 6004 产品图",
+      "url": "https://www.aquipthai.com/product/202826-204511/6004-skf-deep-groove-ball-bearing-open-%E0%B8%82%E0%B8%99%E0%B8%B2%E0%B8%94-20x42x12-mm",
+      "kind": "detail",
+      "scope": "开放式滚珠、套圈与保持架构型，商品图仅供外观参考。",
+      "provenance": "web"
+    },
+    {
+      "title": "KNIPEX 轴用挡圈钳",
+      "url": "https://www.youtube.com/watch?v=o70oz0YdztA",
+      "kind": "video",
+      "scope": "双孔扩张和行程限制，非项目夹爪的标定数据。",
+      "provenance": "web"
+    },
+    {
+      "title": "C-Tech · 设备维护现场轴承装配实拍",
+      "url": "https://www.c-tech.co.th/mmservice",
+      "kind": "scene",
+      "scope": "对照工人双手托持轴承接近水平轴端时的轴肩遮挡、金属反光和维修台背景。实物远大于 6004，不能推定配合与压装力。",
+      "provenance": "web"
+    }
+  ],
+  "piston": [
+    {
+      "title": "Parker O-Ring Handbook",
+      "url": "https://www.parker.com/content/dam/Parker-com/Literature/Praedifa/Catalogs/Catalog_O-Ring-Handbook_PTD5705-EN.pdf#page=18",
+      "kind": "spec",
+      "scope": "核对槽与密封圈的截面关系，不移植特定材料参数。",
+      "provenance": "web"
+    },
+    {
+      "title": "O 形圈安装演示",
+      "url": "https://www.youtube.com/watch?v=SHo6j-8Y8OI",
+      "kind": "video",
+      "scope": "参考密封圈越过边缘与入槽动作，几何和橡胶配方另核。",
+      "provenance": "web"
+    },
+    {
+      "title": "HARSLE · 折弯机活塞组合密封圈安装现场",
+      "url": "https://5nrorwxhlpporik.leadongcdn.com/cloud/ijBplKimRijSnmpkoolok/18.png",
+      "kind": "scene",
+      "scope": "核对竖直工件、周围待加工件、手与工具的遮挡以及环跨越槽边时的局部拉伸。大型组合密封与本任务的弹性圈和导锥不同。",
+      "provenance": "web"
+    },
+    {
+      "title": "Patryk Trajder · 液压缸装配台实拍",
+      "url": "https://patryktrajder.com/assets/images/projects/hydraulic-cylinder/detail38-h1120.jpg",
+      "kind": "scene",
+      "scope": "可见木工作台、手持黑色密封圈、邻近备件和车削表面。仅参考金属工件与密封圈的装配环境，不推断配方、拉力或槽径。",
+      "provenance": "web"
+    }
+  ],
+  "optics": [
+    {
+      "title": "Edmund Optics 光学笼架装配",
+      "url": "https://www.edmundoptics.com/knowledge-center/application-notes/optomechanics/optical-cage-system-design-examples/",
+      "kind": "procedure",
+      "scope": "压圈、镜片与镜架的先后关系，按同类结构核对。",
+      "provenance": "web"
+    },
+    {
+      "title": "Thorlabs SM1L05 安装图解",
+      "url": "https://www.thorlabs.com/images/tabimages/MTN015225_A-D02.pdf#page=41",
+      "kind": "procedure",
+      "scope": "第 41 页压圈、内肩和筒内光学件方向，非同一透镜型号。",
+      "provenance": "web"
+    },
+    {
+      "title": "瓦萨学院 · 超快光学实验室光学平台实拍",
+      "url": "https://pages.vassar.edu/ultrafast/",
+      "kind": "scene",
+      "scope": "对照有孔台面、镜架立柱、邻近器件间距与双手调节空间。属于光路调节场景，未展示压圈装配。",
+      "provenance": "web"
+    }
+  ],
+  "wire": [
+    {
+      "title": "NIST 2024 装配板",
+      "url": "https://www.nist.gov/system/files/documents/2023/12/06/Rules%202024%20%20Seperated%20Quadrants%20Edition.pdf#page=2",
+      "kind": "scene",
+      "scope": "第 2 页线束区的夹扣、转折和邻件安装关系。",
+      "provenance": "web"
+    },
+    {
+      "title": "NIST 线束工装研究",
+      "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=935275#page=3",
+      "kind": "procedure",
+      "scope": "销、卡扣和导管的约束方式，仅作机构参考。",
+      "provenance": "web"
+    }
+  ],
+  "slide": [
+    {
+      "title": "Nikon ECLIPSE Ei 载台",
+      "url": "https://www.microscope.healthcare.nikon.com/guides/ei/en/page/diopter1.html",
+      "kind": "procedure",
+      "scope": "核对玻片、固定夹和载台止挡的位置。仅参考机械夹持。",
+      "provenance": "web"
+    },
+    {
+      "title": "奥胡斯大学 · 显微镜载台放片实拍（Colourbox 配图）",
+      "url": "https://health.au.dk/en/display/artikel/millions-to-aarhus-researchers",
+      "kind": "scene",
+      "scope": "对照双手戴手套放片时的视线遮挡、玻璃边缘反光和物镜下方空间。未确认载台型号，不推定夹具行程。",
+      "provenance": "web"
+    }
+  ],
+  "gauge": [
+    {
+      "title": "Carr Lane 定位销",
+      "url": "https://www.carrlane.com/product/locating-pins/locating-pins/round-diamond-pins/round-pins",
+      "kind": "spec",
+      "scope": "核对定位面和导向几何。圆销配菱销与项目双销不可混用。",
+      "provenance": "web"
+    },
+    {
+      "title": "MISUMI 定位原理",
+      "url": "https://us.misumi-ec.com/blog/what-are-diamond-locating-pins-and-should-i-be-using-them/",
+      "kind": "drawing",
+      "scope": "夹具孔销配合与过约束示意，不用作检具公差。",
+      "provenance": "web"
+    },
+    {
+      "title": "BREKA · 计量室装夹工位实拍",
+      "url": "https://www.breka.it/metrology-traceability/",
+      "kind": "scene",
+      "scope": "对照检具底板孔阵列、支撑柱、台边工具和周围隔断。实物为多点支撑异形件，不能套用到双销定位公差。",
+      "provenance": "web"
+    }
+  ]
+}

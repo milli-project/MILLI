@@ -45,6 +45,8 @@ ZERO = np.array([334.0, 165.0, 92.0])
 PITCH = 115.0
 FOOT = ((-57.0, -34.0), (-57.0, 34.0), (55.0, 0.0))
 CLAMP = 0.125
+ZERO_HOLD_MS = 100
+TIMING_REVISION = "s15-clock-v2"
 
 
 def coupon(w, root):
@@ -268,7 +270,7 @@ class Instrument(Apparatus):
             self._latched = False
         elif self._press_time is None:
             self._press_time = clock
-        elif not self._latched and clock - self._press_time >= 0.1 - 1e-10:
+        elif not self._latched and clock - self._press_time >= ZERO_HOLD_MS / 1000 - 1e-10:
             self._reference = raw
             self._latched = True
 
@@ -409,7 +411,11 @@ def score(trace, scene):
     v = evaluation(trace, scene)
     a = (v["zeroA"] > 0.81) & (v["up"] > 0.05)
     b = (v["zeroB"] > 0.81) & (v["down"] > 0.05)
-    reset = blocks((a & b)[:v.N], v.steps(100))
+    # update_zero starts a timer on the first pressed sample. At 2 kHz it
+    # needs a still-pressed 201st sample to latch 100 ms later. Neither the
+    # release sample nor the zero-duration guard can supply that reading.
+    latch_delay = v.steps(ZERO_HOLD_MS)
+    reset = blocks((a & b)[:v.N], latch_delay + 1)
     v.require(
         len(reset) == 1 and len(blocks(a, v.steps(30))) == 1 and len(blocks(b, v.steps(30))) == 1,
         "zero",
@@ -433,7 +439,13 @@ def score(trace, scene):
             & (v["deflection"] > 0.045)
             & (abs(v["high"] - k) < 0.02)
         )
-        tracks[k] = blocks(on & valid, v.steps(200))
+        # Preserve the seated midpoint convention for archived metrology.
+        # A valid endpoint may close a window but carries no duration.
+        tracks[k] = [
+            (start, stop)
+            for start, stop in blocks(on & valid)
+            if min(stop, v.N) - start >= v.steps(200)
+        ]
         if reset and k == 15:
             v.require(valid[reset[0][0] : reset[0][1]].all(), "not_on_datum")
     selected = []
@@ -447,7 +459,7 @@ def score(trace, scene):
     zero = relative = None
     if len(selected) == 3 and reset:
         v.require(selected[0][0] < reset[0][0] < selected[1][0], "zero_order")
-        zero = v["dial_mm"][reset[0][0] + v.steps(100)]
+        zero = v["dial_mm"][reset[0][0] + latch_delay]
         relative = v["dial_mm"][-1] - zero
         v.require(abs(relative) <= 0.02, "zero_return")
     if len(selected) == 3:
@@ -464,7 +476,9 @@ def score(trace, scene):
         closure=closure,
         hold_ms=ms,
         foot_mm=v["lift"].max(),
-        seated_ms=[(j - i) * v.ms for i, j in selected],
+        timing_revision=TIMING_REVISION,
+        last_seat_at_guard=bool(selected and selected[-1][1] == v.N + 1),
+        seated_ms=[(min(j, v.N) - i) * v.ms for i, j in selected],
         reset_count=len(reset),
         zero_reference_mm=zero,
         returned_relative_mm=relative,

@@ -7,15 +7,16 @@ sample, controller request or scoring result is available to this process.
 
 import json
 import subprocess
+from copy import copy
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from hashlib import sha256
 import numpy as np
-from PIL import Image
 import mujoco as mj
 
 from engine.milli_robots.signals import plain
 from .benchtest import dump
+from .sensor import check_exposure
 from .studio_ports import emit
 
 
@@ -23,6 +24,10 @@ def rows(trial, ids, root, lens):
     scene, m = trial.scene, trial.m
     last = len(trial.actions)
     ticks = list(range(last + 1)) if scene.key == "S15" else sorted({0, last})
+    if scene.key == "S15":
+        # Reading an earlier clock resets the instrument's zero latch. Its
+        # timer and reference are scalar attributes, isolated by a shallow copy.
+        scene = copy(scene)
     world = []
     observed = {}
     ports = getattr(scene, "ports", ())
@@ -38,7 +43,7 @@ def rows(trial, ids, root, lens):
             d.qpos[:] = trial.states[t]
             d.qvel[:] = trial.samples[t]
             d.ctrl[:] = trial.ctrls[t]
-            d.time = t / trial.hz
+            d.time = trial.d.time - (last - t) / trial.hz
             mj.mj_forward(m, d)
         pose = np.column_stack((d.geom_xpos[ids] * 1000.0, d.geom_xmat[ids]))
         digest.update(pose.tobytes())
@@ -61,6 +66,7 @@ def rows(trial, ids, root, lens):
             observations=observed,
             state=signature,
             hz=trial.hz,
+            **getattr(trial, "studio_appearance", {}),
         ),
     )
     if panels:
@@ -112,18 +118,9 @@ def snapshots(trial, ids, store, samples, python, environment):
                 raise RuntimeError(f"Cycles failed to expose {stem}. See {store}/studio.log")
             png = src / (event + ".png")
             exposure = json.loads((src / (event + ".json")).read_text())
-            if (
-                exposure["tick"] != tick
-                or exposure["lens"] != plain(lens)
-                or exposure["sha256"] != sha256(png.read_bytes()).hexdigest()
-                or exposure["samples"] != samples
-                or not exposure["max_projection_error_px"] < 0.002
-            ):
-                raise RuntimeError("exposure does not match the requested pose")
-            with Image.open(png) as im:
-                pixels = np.array(im.convert("RGB"))
-            if pixels.shape != (480, 640, 3):
-                raise RuntimeError("invalid calibrated frame size")
+            pixels = check_exposure(
+                exposure, png, tick, lens, samples, getattr(trial, "studio_appearance", {})
+            )
             png.replace(store / (stem + ".png"))
             dump(store / (stem + ".json"), dict(exposure, source=receipt))
             return pixels

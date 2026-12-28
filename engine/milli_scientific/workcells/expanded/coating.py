@@ -26,6 +26,7 @@ from .platform import (
 from ..core import group, add, mm
 from .micrometer import part, sector
 from .responses import film
+from .withdraw import withdraw
 
 CENTER = np.array([355.0, -14.0, 21.0])
 DOCK = np.array([327.0, -178.0, 42.0])
@@ -278,7 +279,8 @@ def drive(
     s.wait(0.2)
     s.pinch(26.0, 0.28, name="returned")
     s.move(pickup + EZ * 48.0, 0.58)
-    s.move([348.0, -175.0, 146.0], 0.68, I, 48.0)
+    # Stay at least 24 mm above the docked probe during the lateral exit.
+    withdraw(s, 0, [348.0, -175.0, 146.0], 0.68, 48.0, g.dock[2] + HEIGHT + 24.0)
     s.wait(0.48, name="clear")
     s.photo("head", "meter")
     s.note("sequence", seated=readings)

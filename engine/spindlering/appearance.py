@@ -101,6 +101,8 @@ def head(g,x,y,z,r,a=0.,dark=False):
     for j,m in enumerate((oil,night)):
         g.disc('Socket',(x,y,z+.001+.006*j),r*(.565-j*.061),.006,m,.0013,n=6,r=(0,0,a))
 def bearing():
+    from visual_profile import reference_pass
+    detail = reference_pass() == 2
     o=Group('bearing');i=Group('bush')
     half=C['width_b']/2.;r=C['radius_b'];R=C['outside'];e=C['relief']
     # Both raceways have a concave seat for the ball, visible through the open cage.
@@ -126,6 +128,8 @@ def bearing():
         x,y=track*cos(u),track*sin(u)
         sphere(o,(track*cos(t),track*sin(t),0),3.175,polish,40,26)
         disk(o,'Cage clinch',(x,y),.663,-.952,.952,bronze,.107,n=28)
+        if detail:
+            disk(o,'Cage upset',(x,y),.52,-1.016,-.942,steel,.036,n=32)
         disk(o,'Cage head',(x,y),.435,.94,1.014,steel,.057,n=32)
     for sign in (-1,1):
         rings=432;vs=[];fs=[]
@@ -204,6 +208,8 @@ def worktop():
     for j in (-1,1):
         g.part('Fence joint',(j*71.169,-2.961,19.993-Z),(.304,116.6,.021),burn)
 def spindle():
+    from visual_profile import reference_pass
+    detail = reference_pass() == 2
     g=Group('spindle');Z=C['Z'];L=-.5*C['axial']-C['seat']-12.
     h=C['axial']*.5;ro=C['shaft'];M=h+C['extension'];groove=C['groove']
     disk(g,'Mounting flange',(0,0),36.,20.-Z,30.-Z,casting,.62,n=144)
@@ -214,9 +220,9 @@ def spindle():
         disk(g,'Flange screw',(x,y),3.543,30.615-Z,34.423-Z,burn,.221,n=48)
         head(g,x,y,34.88-Z,3.124,.142+j*1.739,True)
         if j==1:g.part('Witness mark',(x+2.81,y,34.911-Z),(1.067,.53,.042),red,.018)
-    disk(g,'Spindle housing',(0,0),25.87,30.-Z,L-12.,anod,.61,n=128)
+    disk(g,'Spindle housing',(0,0),25.9 if detail else 25.87,30.-Z,L-12.,anod,.61,n=128)
     for a in (1.8,2.36,6.64):
-        disk(g,'Turning relief',(0,0),25.893,L-12.-a-.194,L-12.-a,steel,.037,25.77,144)
+        disk(g,'Turning relief',(0,0),25.923 if detail else 25.893,L-12.-a-.194,L-12.-a,steel,.037,25.77,144)
     disk(g,'Labyrinth seal',(0,0),24.696,L-12.08,L-11.98,black,.039,17.2)
     disk(g,'Seal land',(0,0),22.09,L-12.021,L-11.947,steel,.026,20.81,104)
     disk(g,'Shoulder base',(0,0),17.05,L-12.,L-6.7,shaft,.228,n=140)
